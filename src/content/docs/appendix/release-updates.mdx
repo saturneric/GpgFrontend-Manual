@@ -32,10 +32,13 @@ mainly `release/`, `scripts/release/`, `.github/workflows/build.yml`,
   and you pick one. See
   [Which Updates the App Offers](/appendix/version-policy/#which-updates-the-app-offers).
 - **The update check is your choice.** It only runs by itself if you agreed
-  during setup, at most once a day, and sends no name or account. To change
-  it, go to **Edit** > **Settings** > **Updates** (on macOS:
+  during setup, at most once a day, and sends no name or account. The server
+  still sees your IP address, your system family (Windows, macOS or Linux)
+  and the commit your app was built from, which tells it your version. To
+  change it, go to **Edit** > **Settings** > **Updates** (on macOS:
   **Preferences**).
-- **Every file is signed.** The key for stable releases is never stored on a
+- **Every release file is signed.** Test builds have a signed list of
+  checksums instead. The key for stable releases is never stored on a
   server. To check a download yourself, see
   [Code & Binary Verify](/appendix/code-binary-verify/).
 - **What changed in each release** is on the
@@ -68,6 +71,15 @@ The maintainer explains the reasons in more detail in
 ["GpgFrontend's New Version Model and Release Mechanism"][blog-version-model].
 
 The rest of this page is for experts.
+
+<Aside type="note" title="Current tooling, newer than v2.2.5">
+
+Some parts below describe the release tooling as it is now on the
+development branch, which is newer than v2.2.5: the GitHub Releases mirror
+(`github-release.yml`), the Android builds and their Google Play uploads. The
+v2.2.5 source has none of these.
+
+</Aside>
 
 ## Architecture
 
@@ -165,7 +177,8 @@ Rules:
   candidate is staged beside its series' betas.
 - No job in `build.yml` publishes downloads. It has no `contents: write`, so
   it cannot create a GitHub release, and it cannot write to the release store.
-  There is one exception, for Android: a separate job uploads every build it
+  There is one exception, for Android (current tooling only, see the note
+  above): a separate job uploads every build it
   stages to the internal testing track of Google Play. Stable releases, betas
   and release candidates go to the app `com.bktus.gpgfrontend`; nightlies go
   to `com.bktus.gpgfrontend.nightly`.
@@ -174,7 +187,8 @@ Rules:
 
 GitHub Releases is a mirror, filled after a release is published, never
 before. The workflow `.github/workflows/github-release.yml` runs every hour
-(and by hand):
+(and by hand). It is part of the current tooling and is not in the v2.2.5
+source:
 
 - It reads the signed update index from the public servers, the same way the
   app does, and checks it against the trust root.
@@ -199,7 +213,7 @@ Betas, release candidates and nightlies are not mirrored.
 
 A nightly is a separate product everywhere. On Windows it has its own
 UpgradeCode, install folder, registry key and shortcut, and installs beside a
-stable release. On Android it is its own app.
+stable release. On Android (current tooling only) it is its own app.
 
 ### Promotion on the Signing Host
 
@@ -528,7 +542,8 @@ choice of server is gone.
 - **Flatpak and Mac App Store:** the module is not built. Updates come from
   the store, and the wizard does not show the option.
 - **Android:** the Android app is built without modules, so there is no
-  update check in the app.
+  update check in the app. This is current tooling only. v2.2.5 has no
+  Android build.
 - **Builds without the trust files:** a build made without `release/root` and
   `release/index-keys` cannot verify anything. The dialog says **Updates
   aren't available for this build** and does not check.

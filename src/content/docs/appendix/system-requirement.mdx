@@ -45,21 +45,26 @@ macOS 15 or later, on both Intel and Apple Silicon.
 </TabItem>
 </Tabs>
 
-<Aside type="note" title="Changed in v2.2.3">
+<Aside type="note" title="Qt5 builds">
 
-There are no Qt5 builds of v2.2.x. If your system needs Qt5, use a v2.1.x
-release. See [Downloads](/overview/downloads/).
+No stable release of the 2.2 series has a Qt5 build. Only the 2.2.0-beta.1
+test build had one. Since v2.2.3, the code needs Qt 6.5 or newer. If your
+system needs Qt5, for example Windows 7, use a v2.1.x release. See
+[Downloads](/overview/downloads/).
 
 </Aside>
 
 ## GnuPG
 
-- Minimum: 2.2.0. Some features need a newer version.
+- Minimum: 2.1.0. With an older GnuPG, GpgFrontend uses rPGP instead.
+- Many features, such as smart cards, need 2.2.0 or later. Some need a newer
+  version still.
 - Recommended: 2.4.0 or later.
 - On Windows, the official packages already include a recent GnuPG, so there
   is nothing extra to install.
-- The Mac App Store version (GpgFrontend Lite) does not use GnuPG at all. It
-  works only with the built-in rPGP engine, so you need nothing extra.
+- GnuPG is not available or supported in the Mac App Store version
+  (GpgFrontend Lite), which uses the built-in rPGP engine. You need nothing
+  extra.
 
 Since v2.2, the app also has a second, built-in engine (rPGP). If GnuPG is
 missing, or older than 2.1.0, GpgFrontend does not use it. The app still

@@ -288,13 +288,23 @@ also decides which modules ship:
   generator, and it uses only the rPGP engine.
 - `flatpak`: the Flathub build.
 
+<Aside type="note" title="Development branch, newer than v2.2.5">
+
+On the development branch, the `sandbox` flavor also leaves the GnuPG engine
+out of the build. In v2.2.5 the flavor does not change which engines are
+built, but GnuPG is not available or supported in the Lite edition, which
+uses rPGP.
+
+</Aside>
+
 `GPGFRONTEND_INSTALL_KIND` says how the build reaches its users, for example
-`appimage`, `msi`, `msix`, `portable-zip`, `dmg`, `distro` or `source`. The
-update check uses it to pick the file to download, or to show only a notice
-when a store or package manager does the updates. It defaults to `source` (a
-build from a checkout, which is only shown a notice), to `distro` with
-`GPGFRONTEND_BUILD_APP_FOR_PACKAGE=ON`, and to `mas` or `flatpak` for those
-flavors. A kind that does not fit the flavor stops the configure step.
+`appimage`, `msi`, `msix`, `portable-zip`, `dmg`, `mas`, `flatpak`, `distro`
+or `source`. The update check uses it to pick the file to download, or to show
+only a notice when a store or package manager does the updates. It defaults
+to `source` (a build from a checkout, which is only shown a notice), to
+`distro` with `GPGFRONTEND_BUILD_APP_FOR_PACKAGE=ON`, and to `mas` or
+`flatpak` for those flavors. A kind that does not fit the flavor stops the
+configure step.
 
 `GPGFRONTEND_BUILD_APP_FOR_PACKAGE=ON` prepares a build for a DEB or RPM
 package. It also turns on `GPGFRONTEND_BUILD_STRIP_RPATH` by default.
@@ -335,6 +345,13 @@ which builds the project if needed and reads the test results:
 ```sh
 QT_QPA_PLATFORM=offscreen ./scripts/run_tests.sh
 ```
+
+<Aside type="note" title="Development branch, newer than v2.2.5">
+
+`gf_core_tests` is on the development branch only. In v2.2.5, all the C++
+tests are in the main binary and run with `gpgfrontend -t`.
+
+</Aside>
 
 Setting `QT_QPA_PLATFORM=offscreen` lets the tests run headless, without a
 display server. By default the script runs these phases, one after another:
@@ -409,7 +426,9 @@ mode, take each picture, upload it and put the new link into the page. Its
   `-DGPGFRONTEND_BUILD_TESTS=ON`. It cannot be combined with
   `GPGFRONTEND_BUILD_MODE=release`.
 - **Where the scenes live:** each window state is a scenario in
-  `src/shot/`, and the demo data is in `resource/shot/`.
+  `src/shot/`, and the demo data is in `resource/shot/`. These are the paths
+  on the development branch. In v2.2.5 they are `src/screenshot/` and
+  `resource/screenshot/`.
 - **Changes are noticed:** each screenshot lists the source files it depends
   on. When you change one of them, the next run marks that screenshot as out
   of date and takes it again.
@@ -440,8 +459,9 @@ branch of the original repository. Describe what you changed and why.
 ### Via Email with Git Patch
 
 Generate a git patch for your commits with `git format-patch` and send it to
-the project's contribution email address. Include a description of your
-changes and the reasons for them in your email.
+the maintainer's email address, which is on the [Contact](/overview/contact/)
+page. Include a description of your changes and the reasons for them in your
+email.
 
 ## Contact
 

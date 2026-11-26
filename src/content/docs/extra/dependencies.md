@@ -19,10 +19,11 @@ Some changes over time are worth knowing:
   internal cryptography (not your OpenPGP messages) moved to OpenSSL, with
   AES-GCM as the only mode.
 - Since v2.2.0, this internal cryptography uses **libsodium** instead of
-  OpenSSL. This covers hashing, HMAC, random numbers, password hashing and
-  key derivation. OpenSSL is still used by the email module, for its secure
-  (TLS) connections to mail servers. Qt may also use it for other secure
-  connections.
+  OpenSSL. Its main use is to encrypt the app's own saved data
+  (XChaCha20-Poly1305). It also covers hashing, HMAC, random numbers,
+  password hashing and key derivation. OpenSSL is still used by the email
+  module, for its secure (TLS) connections to mail servers. Qt may also use
+  it for other secure connections.
 - Since v2.2.5, the update check also uses **libsodium**. It checks the
   signature on the list of releases that the app downloads, so a fake list
   is refused. See [How Releases and Updates Work](/appendix/release-updates/).
@@ -64,7 +65,7 @@ Some changes over time are worth knowing:
 
 ### macOS
 
-- **macOS Application Bundles**: [Link][apple-aboutbundles]
+- **macOS Application Bundles**: [About Bundles (Apple)][apple-aboutbundles]
 - **Xcode Command Line Tools**: [https://developer.apple.com/xcode/][apple-xcode]
 - **WebKit**: part of macOS. Shows HTML email formatted.
 
@@ -83,9 +84,8 @@ and the Status Panel. The font is licensed under the SIL Open Font License 1.1
 
 ## Icons
 
-The icons in this software come from [Alibaba Iconfont][iconfont]. This
-vector icon library is free to use. It is not a registered trademark, has no
-copyright issues, and may be used commercially.
+The icons in this software come from [Alibaba Iconfont][iconfont], a vector
+icon library.
 
 [qt]: https://www.qt.io
 [qttranslations]: https://github.com/qt/qttranslations

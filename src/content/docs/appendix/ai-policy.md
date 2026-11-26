@@ -20,7 +20,7 @@ If you only read one thing, read this table.
 | :------------------------------------ | :-------------------------------------------------------------------- |
 | Is there AI inside the app?           | **No.** There is no AI feature of any kind.                           |
 | Does anything I do get sent to an AI? | **No.** There is no AI service in the app to send it to.              |
-| Did AI write the encryption?          | **No.** GnuPG and rPGP do that, and the app has no crypto of its own. |
+| Did AI write the encryption?          | **No.** GnuPG and rPGP do it. The app invents no encryption of its own. |
 | Was this app designed by AI?          | **No.** It has been built by hand since 2021.                         |
 | Is AI used at all, then?              | **Yes.** It helps write ordinary code, tests and documentation.       |
 
@@ -83,10 +83,12 @@ independent projects with their own developers, their own review and their own
 audits. GpgFrontend asks them to do the job rather than inventing its own.
 
 You can check this yourself, without trusting anybody. The source code contains
-no encryption algorithms of its own. It calls the GnuPG library from more than
-two hundred places, and the rPGP library from the Rust side. There is no
-home-made cryptography in it to get wrong, no matter who or what wrote the
-surrounding code.
+no encryption algorithms of its own. For OpenPGP, it calls the GnuPG library
+from more than two hundred places, and the rPGP library from the Rust side.
+The app's own saved data, profile files and key packages are protected with
+the well-known **libsodium** library (XChaCha20-Poly1305 encryption, and
+Argon2id to turn a password into a key). There is no home-made cryptography in
+it to get wrong, no matter who or what wrote the surrounding code.
 
 **They are not in the app.** Neither GpgFrontend nor any of its modules contains
 an AI feature or contacts an AI service. Nothing you type, encrypt, sign or open

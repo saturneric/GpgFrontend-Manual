@@ -42,19 +42,20 @@ import { Card, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components";
   </Card>
   <Card title="Truly Private" icon="seti:lock">
     Everything runs on your own computer. No account, no cloud, no tracking. Your
-    secrets never leave your machine.
+    data stays on your machine, except when you use a network feature yourself:
+    key servers, email, or the update check.
   </Card>
-  <Card title="Works on Every Computer" icon="laptop">
-    Use it on Windows, macOS, and Linux, or carry it on a USB drive and leave
-    nothing behind.
+  <Card title="Windows, macOS, and Linux" icon="laptop">
+    Use it on all three systems. On Windows and Linux, you can also carry it on
+    a USB drive, with your keys and settings kept next to the app.
   </Card>
   <Card title="Free and Open Source" icon="open-book">
     Always free, with no hidden costs. Anyone can check the code, and it is built
     to last.
   </Card>
   <Card title="Modern and Future-Proof" icon="rocket" invert>
-    Choose the trusted GnuPG engine or a modern Rust one, and make new keys that
-    stay safe even when quantum computers arrive.
+    Choose the trusted GnuPG engine or a modern Rust one, and make new keys
+    designed to resist attacks from future quantum computers.
   </Card>
 </CardGrid>
 
@@ -102,7 +103,7 @@ Already know OpenPGP? Jump straight to what makes GpgFrontend different:
 <CardGrid>
   <LinkCard
     title="Two Engines"
-    description="Switch between the GnuPG and Rust rPGP engines at any time."
+    description="Use the GnuPG or the Rust rPGP engine. Each key database uses one of them."
     href="/overview/glance/"
   />
   <LinkCard
@@ -127,7 +128,7 @@ Already know OpenPGP? Jump straight to what makes GpgFrontend different:
   />
   <LinkCard
     title="Portable Mode"
-    description="Run from a USB drive and leave no trace on the host machine."
+    description="Run from a USB drive on Windows or Linux, with your keys and settings kept next to the app."
     href="/advanced/portable-mode/"
   />
 </CardGrid>

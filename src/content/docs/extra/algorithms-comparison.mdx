@@ -9,7 +9,7 @@ sidebar:
 import { Aside, Badge, Card, CardGrid } from "@astrojs/starlight/components";
 
 GpgFrontend supports many algorithms across two engines: the mature **GnuPG**
-backend and the experimental **rPGP** backend. When you pick one, it helps to
+backend and the newer **rPGP** backend. When you pick one, it helps to
 weigh four things: how strong it is, which engine supports it, the OpenPGP version
 it needs, and whether other tools can read it.
 
@@ -35,8 +35,8 @@ protocols.
 </Card>
 <Card title="Want to try post-quantum or OpenPGP v6?" icon="rocket">
 
-Switch to the **rPGP engine**. These options are experimental and may not work
-with other tools yet.
+Switch to the **rPGP engine**. These options are new and may not work with
+other tools yet.
 
 </Card>
 </CardGrid>
@@ -60,9 +60,9 @@ older systems, while Curve25519 stays fast for everyday work.
 | ECDH (Curve25519 / X448) | Elliptic     | Encrypt        | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Modern default for encryption  |
 | Brainpool curves         | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" />                                     | Non-NIST alternative           |
 | secp256k1                | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" />                                     | Used in blockchain             |
-| ML-DSA                   | Post-Quantum | Sign           | <Badge text="rPGP only" variant="caution" />                                   | Experimental, OpenPGP v6       |
-| SLH-DSA                  | Post-Quantum | Sign           | <Badge text="rPGP only" variant="caution" />                                   | Experimental; large signatures |
-| Kyber / ML-KEM           | Post-Quantum | Encrypt        | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> | Experimental; always hybrid    |
+| ML-DSA                   | Post-Quantum | Sign           | <Badge text="rPGP only" variant="caution" />                                   | New; OpenPGP v6                |
+| SLH-DSA                  | Post-Quantum | Sign           | <Badge text="rPGP only" variant="caution" />                                   | New; large signatures          |
+| Kyber / ML-KEM           | Post-Quantum | Encrypt        | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> | New; always hybrid             |
 
 Some rows have exceptions:
 
@@ -210,22 +210,22 @@ future large-scale quantum computers. In OpenPGP, PQC support is still new. The
 rPGP engine follows the finished standard for it, [RFC 9980][rfc9980] (since
 v2.2.3; before, it followed a draft).
 
-GpgFrontend v2.2 adds experimental PQC key generation through its multi-engine
-design, mainly via the Rust-based **rPGP** engine.
+GpgFrontend v2.2 adds PQC key generation through its multi-engine design,
+mainly via the Rust-based **rPGP** engine.
 
 ### ML-DSA (signing)
 
 **ML-DSA** is a post-quantum signature algorithm derived from Dilithium, for
 signing and verification.
 
-In GpgFrontend it is available only through the experimental **rPGP** engine, and
-only as a **hybrid** option (paired with a classical algorithm), not as a standard
+In GpgFrontend it is available only through the **rPGP** engine, and only as
+a **hybrid** option (paired with a classical algorithm), not as a standard
 GnuPG-compatible signing key. Supported combinations:
 
 - **ML-DSA-65 + Ed25519**
 - **ML-DSA-87 + Ed448**
 
-These keys are for experimental OpenPGP v6 and rPGP work. Don't use them when you
+These keys are for trying out OpenPGP v6 with rPGP. Don't use them when you
 need GnuPG compatibility.
 
 ### SLH-DSA (signing)
@@ -234,8 +234,8 @@ need GnuPG compatibility.
 from SPHINCS+. Its signatures can be much larger than usual, which makes it less
 practical for everyday message signing.
 
-In GpgFrontend it is available only through the experimental **rPGP** engine.
-Supported variants:
+In GpgFrontend it is available only through the **rPGP** engine. Supported
+variants:
 
 - **SLH-DSA-SHAKE-128S**
 - **SLH-DSA-SHAKE-128F**
@@ -252,9 +252,9 @@ an encryption subkey, pairing a post-quantum part with a classical ECDH part.
 Unlike ML-DSA and SLH-DSA above, Kyber is **not rPGP-only**. Both engines support
 it:
 
-- **GnuPG** 2.5.0 or later. The Windows build of GpgFrontend v2.2.4 comes with
-  GnuPG 2.5.24, so it works out of the box with the GnuPG engine.
-- **rPGP** 0.1.2 or later.
+- **GnuPG** 2.5.0 or later. Since v2.2.3, the Windows build of GpgFrontend
+  comes with GnuPG 2.5.24, so it works out of the box with the GnuPG engine.
+- **rPGP**, the engine built into GpgFrontend.
 
 Available sizes:
 
