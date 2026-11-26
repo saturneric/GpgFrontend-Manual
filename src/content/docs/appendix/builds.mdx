@@ -1,0 +1,207 @@
+---
+title: Editions and Builds
+description: "The kinds of GpgFrontend build (installed, portable, Flatpak, Mac App Store Lite, test and self-made builds) and what each one adds, hides or leaves out."
+sidebar:
+  order: 2
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+GpgFrontend comes in several kinds of **build**. A build is one packaged copy
+of the program, made for one system and one way of installing. All builds
+share the same core. But some leave out a feature, or hide a menu or an
+option.
+
+This page lists those differences in one place. If a menu or setting from
+this manual is missing on your computer, check here first.
+
+## The Kinds of Build
+
+### Official Downloads
+
+These come from the [Downloads](/overview/downloads/) page. They are the full
+desktop edition, with both engines: GnuPG and the built-in rPGP engine. An
+**engine** is the program that does the actual encryption work.
+
+- **Windows**: an installer (`.msi`). You can also get GpgFrontend from the
+  Microsoft Store or with WinGet.
+- **macOS**: a disk image (`.dmg`). Homebrew installs the same full edition.
+- **Linux**: an AppImage, a single file you make executable and run.
+
+### Installed or Portable
+
+The normal download is **installed**. It keeps your keys and settings in your
+user folder.
+
+The **portable** download keeps them in the program's own folder instead, so
+you can run it from a USB drive. It is a separate download, for Windows and
+Linux only. There is no portable build for macOS. The two kinds do not share
+any data. See [Portable Mode](/advanced/portable-mode/).
+
+### Flatpak
+
+A Linux package from Flathub. It runs in a **sandbox**: a closed-off space
+the system gives the app, which keeps it away from the rest of your system.
+Flathub delivers its updates. It has both engines, and it brings its own
+GnuPG.
+
+### Mac App Store: GpgFrontend Lite
+
+**GpgFrontend Lite** is the edition in the Mac App Store. It also runs in a
+sandbox, the macOS App Sandbox. GnuPG is not available or supported in the
+Lite edition, which uses rPGP. The App Store delivers its updates. To compare
+it with the regular edition, see the
+[FAQ](/overview/faq/#gpgfrontend-lite-mac-app-store).
+
+<Aside type="caution" title="Back up keys made in Lite">
+
+Lite keeps your keys inside its sandbox storage. Removing the app or
+resetting your system can erase them. Export and back up your keys right
+after you make or import them.
+
+</Aside>
+
+### Test Builds
+
+Test builds let you try what is coming next. There are three kinds:
+
+- A **beta** or a **release candidate** runs as the normal app. It uses the
+  same keys and settings as your everyday copy.
+- A **nightly build** is made automatically from the newest code. It runs as
+  a separate app, **GpgFrontend Testing**. It keeps its files in its own
+  folder, `GpgFrontendTesting`, so it never touches your everyday setup.
+
+See
+[Stable, Beta, Release Candidate and Nightly](/appendix/version-policy/#stable-beta-release-candidate-and-nightly).
+
+### Builds You Make Yourself
+
+You can also build GpgFrontend from its source code. A build made in
+**Release** mode behaves like an official download. A build made in another
+mode, such as **Debug**, also shows tools for developers. See
+[Build Mode and Flavor](/appendix/contribute/#build-mode-and-flavor).
+
+## What Differs Between Builds
+
+### Engines and Built-in Parts
+
+| What                                                | Official downloads and portable | Flatpak                 | Mac App Store Lite                                                  |
+| --------------------------------------------------- | ------------------------------- | ----------------------- | ------------------------------------------------------------------- |
+| GnuPG engine                                        | Yes                             | Yes, its own GnuPG      | GnuPG is not available or supported in the Lite edition, which uses rPGP |
+| rPGP engine                                         | Yes                             | Yes                     | Yes                                                                 |
+| Smart cards (**Smart Card Controller**)             | Yes, with GnuPG                 | No                      | No                                                                  |
+| **VersionChecking** module (update check)           | Yes                             | No: Flathub updates it  | No: the App Store updates it                                        |
+| **GatherGnupgInfo** module (**Help** > **GnuPG**)   | Yes                             | Yes                     | No                                                                  |
+| **InstantMessaging**, **PGPInspect**, **KeyServerSync**, **Email** modules | Yes     | Yes                     | Yes                                                                 |
+| Add modules made by others                          | Windows and Linux only          | No                      | No                                                                  |
+
+Modules are optional parts that add a feature. See
+[Module Controller](/advanced/module-controller/) for what each module adds.
+
+One more module, **WebEngine**, shows HTML email with its formatting. It is
+needed on Linux. The official downloads leave it out. So whether you can
+preview an HTML email depends on your system and build. See
+[HTML Messages Open as Source](/email/verify-inspect/#html-messages-open-as-source).
+
+### Menus and Options Hidden in Sandboxed Builds
+
+The Flatpak and Mac App Store builds hide some menus and options, because
+they do not work inside a sandbox.
+
+| What                                                                                 | Flatpak                          | Mac App Store Lite |
+| ------------------------------------------------------------------------------------ | -------------------------------- | ------------------ |
+| **Advanced** menu                                                                    | Shown, with the items modules add | Hidden             |
+| **Advanced** > **Open Module Controller**                                            | Hidden                           | Hidden             |
+| **Advanced** > **Open Smart Card Controller**                                        | Hidden                           | Hidden             |
+| **Profiles** menu (and with it, temporary profiles and profile files)                | Shown                            | Hidden             |
+| **Help** > **Check for Updates**                                                     | Not there                        | Not there          |
+| **Help** > **GnuPG**                                                                 | Shown                            | Not there          |
+| Settings: **Network** page                                                           | Hidden                           | Hidden             |
+| Settings: **Updates** page                                                           | Not there                        | Not there          |
+| Settings, **General**: the **Data** box                                              | Hidden                           | Hidden             |
+| Settings, **General**: the **Base** box (**Module Discovery**)                       | Hidden                           | Hidden             |
+| Settings, **General**: **Default Workspace As:** and **File Panel Opens At:**        | Hidden                           | Hidden             |
+| Settings, **GnuPG**: the **Maintenance** box and **Clear password cache on exit**    | Hidden                           | Hidden             |
+| Settings, **Key Databases**: the **Local Only** tab and the **Edit** action          | Hidden                           | Hidden             |
+| Adding a key database: **Choose Folder…** and **Convert to Relative Path**           | Hidden                           | Hidden             |
+| Turning off the built-in key database                                                | Not possible                     | Not possible       |
+| Setup wizard: **Check for updates on startup**                                       | Hidden                           | Hidden             |
+
+Settings here means the Settings window (on macOS, Preferences). Some of
+these also change what you see:
+
+- When GpgFrontend starts, it always opens a Text Editor tab, not the File
+  Panel.
+- A new File Panel may ask you to pick a folder in a window called **Select
+  Default Path**. See [File Operations](/guides/file-operations/).
+- Key databases can only live inside your profile. See
+  [Sandbox Builds](/advanced/key-database/#sandbox-builds-flatpak-and-mac-app-store).
+- Without the **Advanced** menu, Lite has no IMAP Controller. Open the
+  OpenPGP Structure Inspector from the Text Editor's right-click menu
+  instead. See [OpenPGP Structure Inspector](/advanced/pgp-inspector/).
+
+### Test and Self-Made Builds
+
+| What                                                                  | Stable, beta and release candidate | Nightly                      |
+| --------------------------------------------------------------------- | ---------------------------------- | ---------------------------- |
+| App name                                                              | **GpgFrontend**                    | **GpgFrontend Testing**      |
+| Keys and settings                                                     | Shared with your everyday copy     | Kept apart, in their own folder |
+| Settings, **Updates**: **Also offer beta versions**                   | Shown                              | Hidden                       |
+| Signed with the maintainer's OpenPGP key                              | Yes                                | No. A signed checksum list instead |
+
+To check a test build's files, see
+[Check a Test Build](/appendix/code-binary-verify/#check-a-test-build).
+
+Builds that are not made in Release mode differ in two more ways:
+
+- The [Module Controller](/advanced/module-controller/#tabs-for-developers)
+  shows three more tabs for developers: **Events**, **Module Status** and
+  **Commands**.
+- When something unexpected goes wrong, a Release build shows a message
+  titled **Standard Exception Thrown** or **Unhandled Exception Thrown** and
+  keeps running. A build in another mode does not show this message.
+
+The official downloads are made in Release mode.
+
+### Differences by Operating System
+
+| What                                                  | Windows                          | macOS                                   | Linux                                   |
+| ----------------------------------------------------- | -------------------------------- | --------------------------------------- | --------------------------------------- |
+| Portable download                                     | Yes (`.zip`)                     | No                                      | Yes                                     |
+| GnuPG                                                 | Included in the official packages | Install it with Homebrew (not in Lite)  | Usually already there (Flatpak brings its own) |
+| Default name of an exported key file                  | `Name[email](key ID)_….asc`      | `Name<email>(key ID)_….asc`             | `Name<email>(key ID)_….asc`             |
+| Default name of a revocation certificate              | `Name[email](key ID).rev`        | `Name<email>(key ID).rev`               | `Name<email>(key ID).rev`               |
+| **GUI Pinentry Not Found** warning                    | Never                            | Possible, with the GnuPG engine         | Possible, with the GnuPG engine (never in Flatpak) |
+| Add modules made by others                            | Yes                              | No                                      | Yes (not in Flatpak)                    |
+| Short link for very long key database folder paths    | Not needed                       | Yes                                     | Yes                                     |
+
+Some notes on this table:
+
+- Windows does not allow `<` and `>` in file names. So the default file name
+  uses square brackets there instead.
+- **Pinentry** is the small window in which GnuPG asks for your passphrase.
+  On Linux and macOS, GpgFrontend warns you a few seconds after it starts if
+  it finds no graphical one. The Flatpak build brings its own pinentry. See
+  the [FAQ](/overview/faq/).
+- On Linux and macOS, GnuPG cannot work in a folder whose path is very long.
+  GpgFrontend then makes a short link for you. See
+  [Long Folder Paths With GnuPG](/advanced/key-database/#long-folder-paths-with-gnupg).
+- macOS only loads code signed by the app's own maker. So GpgFrontend on
+  macOS refuses modules you add. See
+  [macOS Cannot Load Added Modules](/advanced/module-controller/#macos-cannot-load-added-modules).
+- For which system versions each build needs, see
+  [System Requirement](/appendix/system-requirement/).
+
+### Installed and Portable Copies
+
+| What                                                   | Installed                           | Portable                                   |
+| ------------------------------------------------------ | ----------------------------------- | ------------------------------------------ |
+| Where keys and settings are kept                       | Your user folder                    | The program's own folder                   |
+| Built-in key database                                  | Normally your GnuPG home folder     | A `db` folder inside the portable folder   |
+| **System keychain** to protect the program's own key   | Yes                                 | Greyed out in the **Portable** profile     |
+| **Convert to Relative Path** when adding a key database | Off unless you tick it             | Ticked for you                             |
+
+A **Local** profile that you make inside a portable copy can still use the
+system keychain and this computer's built-in key database. See
+[Portable Mode](/advanced/portable-mode/) and
+[Application Secure Key](/advanced/app-secure-key/).

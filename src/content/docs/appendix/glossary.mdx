@@ -1,0 +1,264 @@
+---
+title: Glossary
+description: "Plain explanations of the words used in GpgFrontend and this manual, from ADSK to web of trust, each with a link to the page that explains it in full."
+sidebar:
+  order: 4
+---
+
+This page explains the words you meet in GpgFrontend and in this manual. Each
+entry is short. Follow its link for the full story.
+
+### ADSK
+
+Short for **Additional Decryption Subkey**. It attaches another key's
+encryption subkey to your key. Messages encrypted to you can then also be read
+by the owner of that other key, such as your organization's backup key. See
+[Add a Decryption Subkey](/guides/generate-use-subkey/#add-a-decryption-subkey-adsk).
+
+### Application Secure Key
+
+A key that GpgFrontend makes for itself. It locks the data the program saves
+for you, such as settings and your list of key databases. It is not one of
+your OpenPGP keys. See [Application Secure Key](/advanced/app-secure-key/).
+
+### ASCII Armor
+
+A way of writing encrypted data, signatures or keys as plain text, so you can
+paste them into an email or a chat. Such files usually end in `.asc`. Tick
+**Use ASCII Armor** to get them. See
+[File Extensions](/guides/file-operations/#file-extensions).
+
+### Certificate
+
+Your public key as you share it, together with your user IDs and the
+signatures that belong to them. Not the same as a
+[revocation certificate](#revocation-certificate). See
+[What's in a Certificate](/guides/fundamental-concepts/#whats-in-a-certificate).
+
+### Certification
+
+A signature that one key puts on another key's user ID. It says "I checked
+that this key belongs to this person." Certifications build the
+[web of trust](#web-of-trust). See
+[Certifications on a UID](/guides/view-keypair-info/#certifications-on-a-uid).
+
+### Engine
+
+The program that does the actual encryption work for GpgFrontend. There are
+two: [GnuPG](#gnupg) and [rPGP](#rpgp). Each key database opens with its own
+engine. See
+[Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
+
+### Expiry
+
+The date after which a key can no longer sign or encrypt. You can move the
+date later again, as long as you have the private key. See
+[Limits](/appendix/limits/#keys-and-expiry) for the dates you can pick.
+
+### Fingerprint
+
+A long code that is different for every key. Compare it with the owner, by a
+way you trust, to be sure a key is really theirs. See
+[Fingerprint](/guides/view-keypair-info/#fingerprint).
+
+### GnuPG
+
+Also called **GPG**. The most widely used free program for OpenPGP. It is one
+of GpgFrontend's two engines, and works with the widest range of other tools.
+See
+[The Names: PGP, OpenPGP, GPG, rPGP](/guides/fundamental-concepts/#the-names-pgp-openpgp-gpg-rpgp).
+
+### IMAP and SMTP
+
+The two ways a mail program talks to a mail server. **IMAP** reads the mail
+that is waiting for you. **SMTP** sends mail. See
+[Email Overview](/email/overview/).
+
+### Key Category
+
+A label you put on keys to tidy up your key list, such as `Work` or
+`Family`. It only changes what you see. You cannot encrypt to a category. See
+[Key Categories](/guides/key-categories/).
+
+### Key Database
+
+A folder where GpgFrontend keeps your keys. Every key you make or import goes
+into one. You start with the **Built-in Key Database** and can add more. See
+[Key Database](/advanced/key-database/).
+
+### Key Generation Profile
+
+A saved set of choices for making a key, such as the algorithm and how long
+the key is valid. GpgFrontend calls it a "profile" in the **Generate Key**
+window. It is not the same as an app [profile](#profile). See
+[The Profiles Tab](/guides/settings/#the-profiles-tab).
+
+### Key Group
+
+A set of public keys that you can use as one key. Encrypt to the group, and
+everyone in it can read the message. See [Key Groups](/guides/key-group/).
+
+### Key ID
+
+A short code that names a key. It is easier to read than the fingerprint, but
+not as safe for checking that a key is genuine. See
+[Key ID](/guides/view-keypair-info/#key-id).
+
+### Key Pair
+
+Your [public key](#public-key) and your [private key](#private-key) together.
+They are made at the same time and only work with each other. See
+[The Two Keys](/guides/fundamental-concepts/#the-two-keys).
+
+### Key Server
+
+A place on the internet that stores public keys, like a phone book for keys.
+You can find, publish and update keys there. See
+[Key Server Operations](/guides/key-server-operations/).
+
+### KeyPackage
+
+An encrypted file (`.gfpack`) that holds a set of your keys, so you can move
+them to another computer. It is opened with a separate key file and a PIN. See
+[KeyPackage](/advanced/key-package/).
+
+### Lite Edition
+
+**GpgFrontend Lite**, the edition in the Mac App Store. GnuPG is not
+available or supported in the Lite edition, which uses rPGP. See
+[Editions and Builds](/appendix/builds/#mac-app-store-gpgfrontend-lite).
+
+### Module
+
+An optional part of GpgFrontend that adds a feature, such as key servers or
+email. Several come with the program. You can turn them on or off. See
+[Module Controller](/advanced/module-controller/).
+
+### OpenPGP
+
+The open standard for encrypting and signing that GpgFrontend follows. Other
+programs that follow it can usually read what GpgFrontend makes. See
+[Fundamental Concepts](/guides/fundamental-concepts/).
+
+### Passphrase
+
+A long password that protects your private key. If someone copies your key
+file, they still cannot use it without the passphrase. See
+[Making Your First Key](/guides/fundamental-concepts/#making-your-first-key).
+
+### PGP/MIME
+
+The standard format for signed and encrypted email. GpgFrontend writes email in
+this format. Mail apps that only know the older "inline PGP" may not open it.
+See [Write and Protect a Message](/email/compose-protect/).
+
+### Pinentry
+
+The small window in which GnuPG asks for your passphrase. It is a separate
+program that comes with GnuPG. The rPGP engine uses GpgFrontend's own window
+instead. See
+[Differences by Operating System](/appendix/builds/#differences-by-operating-system).
+
+### Portable Mode
+
+A copy of GpgFrontend that keeps your keys and settings in its own folder, for
+example on a USB drive. It is a separate download for Windows and Linux. See
+[Portable Mode](/advanced/portable-mode/).
+
+### Post-Quantum Key
+
+A key made with new algorithms that are meant to stay safe even against a
+future quantum computer. **ML-KEM** is the one for encryption. GpgFrontend
+always pairs it with a classic algorithm. See
+[Post-Quantum Cryptography](/guides/post-quantum/).
+
+### Primary Key
+
+The main part of a full key. It stands for your identity, ties your user IDs
+to the key, and makes and manages the subkeys. See
+[Inside a Full Key](/guides/fundamental-concepts/#inside-a-full-key-primary-key-and-subkeys).
+
+### Private Key
+
+The half of your key pair that you keep secret. You use it to decrypt what is
+sent to you and to sign. Some tools call it the **secret key**. See
+[The Two Keys](/guides/fundamental-concepts/#the-two-keys).
+
+### Profile
+
+One complete GpgFrontend setup: its own keys, settings and saved state, like a
+separate user account inside the program. You can save one to a profile file
+(`.gfp`). Not the same as a
+[key generation profile](#key-generation-profile). See
+[Profiles](/advanced/profiles/).
+
+### Public Key
+
+The half of your key pair that you share. Others use it to encrypt for you and
+to check your signatures. See
+[The Two Keys](/guides/fundamental-concepts/#the-two-keys).
+
+### Revocation Certificate
+
+A small file that marks one key as revoked (cancelled). Make one while you
+still have your key, and keep it safe: anyone who has it can revoke your key.
+See [Key Revocation](/advanced/key-revocation/).
+
+### rPGP
+
+The second engine, built into GpgFrontend and written in the Rust programming
+language. It also supports newer OpenPGP features, such as v6 keys. See
+[The Names: PGP, OpenPGP, GPG, rPGP](/guides/fundamental-concepts/#the-names-pgp-openpgp-gpg-rpgp).
+
+### Sandboxed Build
+
+A build that runs in a sandbox: a closed-off space the system gives the app.
+The Flatpak and Mac App Store builds are sandboxed, so they hide some menus
+and options. See
+[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
+
+### Secure Level
+
+A setting that decides how hard GpgFrontend works to clear passphrases and
+decrypted text out of memory. The levels are **Standard**, **Enhanced**,
+**Strong** and **Maximum**. See [Memory Security](/advanced/memory-security/).
+
+### Signature
+
+Proof, made with a private key, that a message or file comes from the key's
+owner and was not changed. Anyone with the matching public key can check it.
+See
+[Encrypting and Signing](/guides/fundamental-concepts/#encrypting-and-signing).
+
+### Smart Card
+
+A small device, such as a YubiKey or a Nitrokey, that holds your private key
+and does the signing and decrypting itself. The key never leaves the card. See
+[OpenPGP Smart Cards](/guides/smart-card/).
+
+### Subkey
+
+A key that belongs to your primary key and does one daily job, such as
+encrypting or signing. Using subkeys for daily work lowers the risk to your
+primary key. See
+[Generate and Use Subkeys](/guides/generate-use-subkey/).
+
+### Trust Level
+
+How much you trust a key's owner to check other people's keys. GpgFrontend
+calls it **Owner Trust**. The levels are **Undefined**, **Never**,
+**Marginal**, **Full** and **Ultimate**. See
+[Owner Trust](/guides/openpgp-trust-manage/#owner-trust).
+
+### User ID (UID)
+
+The label that says who a key belongs to: a name, and often an email address
+and a comment. A key can have several. A UID proves nothing by itself:
+compare fingerprints to be sure. See
+[UID Info](/guides/view-keypair-info/#uid-info).
+
+### Web of Trust
+
+A way to decide which keys are genuine without a central authority. People
+certify the keys they have checked, and you choose whose checks you rely on.
+See [Trust Chain Management](/guides/openpgp-trust-manage/).
