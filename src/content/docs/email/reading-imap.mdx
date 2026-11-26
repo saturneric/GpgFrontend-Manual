@@ -67,7 +67,10 @@ At the top of the window:
   comes from a failed attempt, such as **the password was refused**, you can
   still pick the account. Click the refresh button to try again.
 - **Folder**: pick a folder, such as your inbox.
-- **Search subject or sender**: type a word to find matching messages.
+- **Search subject or sender**: type a word to find matching messages. The
+  search runs on your mail server, so the server sees the words you search
+  for. Only plain ASCII text can be searched: English letters, digits and
+  common signs, without accents or other scripts.
 - The refresh button (**Reload this folder from the server**) fetches the
   folder again.
 
@@ -79,8 +82,9 @@ Messages come in pages of 50. Use **Previous** and **Next** to move between
 pages. The bottom of the window shows where you are, for example **Page 1 of
 4**.
 
-If a search finds very many messages, only the first ones are shown. Type more
-words to get fewer results.
+A search shows up to 50 matches, the newest ones first. If there are more,
+the window says **Showing the first 50 matches; narrow the search to see
+fewer.** Type more words to get fewer results.
 
 ### Remembered Folder Lists
 
@@ -88,6 +92,8 @@ When you open an account again, GpgFrontend first shows the list from your
 last visit, so the window is not empty while you wait. It says **Shown from
 the previous visit to this account; refreshing.** while it gets the newest
 list from the server.
+
+This list is kept in memory only. It is gone when you close GpgFrontend.
 
 ## Open a Message
 
@@ -141,7 +147,10 @@ Click **Attachments** on the action row, or right-click a file in the list.
 Both menus have these:
 
 - **Open**: open the file with the app your computer uses for it. You can also
-  double-click the file.
+  double-click the file. GpgFrontend first writes a copy of the file to a
+  temporary folder on your computer. For an encrypted message, this copy is
+  not encrypted. The folder is removed when you close the mail tab. If
+  GpgFrontend crashes, the copy may be left behind.
 - **Save...**: save the selected files to a folder.
 - **Remove**: take the selected files out of the message. This only works on a
   message you can edit.
@@ -185,8 +194,9 @@ installers, archives such as ZIP, and SVG images. Here is why:
 - An archive is refused because you cannot tell what is inside until it is
   unpacked.
 
-When a file is refused, GpgFrontend explains why. You can still click
-**Save...**, then open the file yourself if you are sure where it came from.
+When a file is refused, GpgFrontend explains why. Then the save window opens
+by itself. Save the file, and open it yourself only if you are sure where it
+came from.
 
 ### Size Limit When Attaching
 

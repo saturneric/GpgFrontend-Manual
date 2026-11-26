@@ -105,9 +105,15 @@ Before, you clicked **Add** and filled in the **Identity**, **Receiving
   Posteo, GpgFrontend already knows the servers.
 - For other addresses, it asks your DNS server (the internet's address book)
   where the mail servers for your domain are. Before it does, the first step
-  tells you so. Nothing is looked up while you type.
+  tells you so. Nothing is looked up while you type. It also checks whether
+  common names such as `imap.example.com`, `smtp.example.com` and
+  `mail.example.com` exist. It waits up to 4 seconds for the answers.
 - If nothing is found, it guesses addresses such as `imap.example.com` and
   `smtp.example.com`.
+
+The lookup uses your computer's normal DNS settings. It does not visit any
+web page, and it does not use the proxy on the **Network** page of Settings.
+The mail connections themselves do not use that proxy either.
 
 The **Source** line under **Server settings** says where the servers came
 from: built-in settings for your provider, found in DNS, guessed, or
@@ -171,6 +177,11 @@ shows it next to the list, for example **Port 993**.
 computer, such as `localhost`. For any other server, the connection is always
 encrypted.
 
+With **STARTTLS**, the connection starts unencrypted and then switches to
+TLS. If the server will not switch, GpgFrontend stops and reports an error.
+It never goes on without encryption, so your password is not sent in the
+clear.
+
 ### Password
 
 Type the password for your mail account in the **Password** box.
@@ -224,6 +235,9 @@ If you click **Yes**, GpgFrontend trusts **only this exact certificate** for thi
 account. Any other certificate, even a new one from the same server, is still
 refused. Click **Test Connection** again to confirm it works.
 
+Even a trusted certificate is refused when it has expired, is not valid yet,
+or was made for a different server name.
+
 Under **Advanced**, the account then says **Receiving server** or **Sending
 server**, followed by **Trusting one certificate** and the fingerprint. Click
 **Stop trusting it** to undo this.
@@ -258,8 +272,13 @@ Your mail password is never saved as plain text in the settings file. It is
 kept in GpgFrontend's protected storage, which is encrypted with the
 [Application Secure Key](/advanced/app-secure-key/).
 
-Your password is only as safe as that key. For the best protection, guard that
-key with your system's keychain or a PIN.
+Your password is only as safe as that key. The password is saved even when
+the key has no extra protection, and GpgFrontend does not warn you about it.
+For the best protection, guard that key with your system's keychain or a PIN.
+
+The other account details are kept in GpgFrontend's normal settings, without
+encryption. They include your name and address, the server names, the user
+names, and the fingerprint of a certificate you chose to trust.
 
 ## Send a Message
 
@@ -290,6 +309,10 @@ yet."
     server only. They are not written in the message, so no other reader can
     see them.
   - **Contains**: the size, and how many attachments.
+
+This window does not show whether the message is signed or encrypted. Check
+the status button on the message before you click **Send...**. See
+[Read the Security Badge](/email/verify-inspect/#read-the-security-badge).
 
 When you are ready, click **Send**. To stop, click **Cancel**.
 

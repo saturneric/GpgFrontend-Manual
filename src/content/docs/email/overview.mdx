@@ -29,9 +29,15 @@ sending and receiving.
 - **Read** messages from your mail server.
 - **Check** a message you received: is the signature good, and can you open it?
 
-Every email is kept as an `.eml` file. This is a common email file format. Most
-email apps can open it and save it. So you can still move messages between
-GpgFrontend and your usual email app if you like.
+Every email you save is kept as an `.eml` file. This is a common email file
+format. Most email apps can open it and save it. So you can still move
+messages between GpgFrontend and your usual email app if you like.
+
+Mail tabs you have not saved are not files. If **Cache text editor contents.**
+is on (it is by default), GpgFrontend keeps a copy of them, so they come
+back the next time you start it. This copy includes text you decrypted. It is
+locked with the program's own key. See
+[Unsaved Editor Tabs](/advanced/memory-security/#unsaved-editor-tabs).
 
 All signing, encrypting, checking and decrypting happens on your own computer.
 Your private keys never leave it.

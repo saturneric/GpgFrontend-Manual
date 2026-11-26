@@ -80,11 +80,24 @@ every reader could see who got a secret copy.
 
 GpgFrontend still uses these addresses in two ways:
 
-- When you encrypt, it can use them to pick the keys to encrypt to.
+- In the **Message Details** window, on the **Security** tab, they are listed
+  under **Keys for these addresses**. There you can see which keys you have
+  for them.
 - When you send, it gives them to your mail server, so the Bcc people still
   get the message.
 
 The Bcc addresses are not saved in the `.eml` file.
+
+<Aside type="caution" title="Encrypting for a Bcc person">
+
+Bcc addresses do not choose the keys to encrypt to. To encrypt for a Bcc
+person, tick their key in the Key ToolBox yourself.
+
+Everyone who gets an encrypted message can see the key IDs it was encrypted
+to. A key ID is a short code that names a key. So the other readers can see
+the Bcc person's key ID, and may work out who got a secret copy.
+
+</Aside>
 
 <Aside type="note" title="New in v2.2.3">
 
@@ -160,9 +173,14 @@ message by hand.
 First pick your keys in the
 [Key ToolBox](/guides/understand-interface/#key-toolbox) on the right:
 
-- **To sign:** check your own private key.
-- **To encrypt:** check the public key of each person who should read the
-  message. Check your own key too if you want to read it later.
+- **To sign:** tick your own private key, and only that one. If more than one
+  key is ticked, a **Multiple Keys Selected** window appears and nothing is
+  signed.
+- **To encrypt:** tick the public key of each person who should read the
+  message. Every ticked key becomes a recipient, and no other key is added.
+  GpgFrontend does not add your own key by itself. Tick it too if you want to
+  read the message later. This also goes for the copy in your Sent folder: it
+  is the encrypted message, so without your own key you cannot open it.
 
 Then use the **Security menu**. This is the menu that opens from the status
 button:
@@ -183,8 +201,22 @@ button:
 
 </Steps>
 
+With **Encrypt and Sign...**, the ticked keys are the recipients. A **Select
+Signing Key(s)** window then opens. Pick the one key to sign with, and click
+**Confirm**. The message is signed first and then encrypted, so the signature
+is hidden inside the encrypted message.
+
 The result shows in the **Status Panel**. The status button changes to tell you
 what the message is now, for example **Encrypted**.
+
+When you encrypt, the subject line is replaced with `...` on the outside. The
+real subject is kept inside the encrypted part. The **From**, **To**, **Cc**
+and **Date** lines and the message ID stay readable to anyone who handles the
+message, such as mail servers.
+
+When you sign, GpgFrontend also attaches your whole public key, as a file
+named `OpenPGP_0x` followed by your key ID and `.asc`. Every name and email
+address on that key can be read by anyone who gets the message.
 
 You can also use the **Sign** and **Encrypt** buttons on the main toolbar. They
 do the same thing. **Encrypt & Sign** is in the **Operations** menu. If you
@@ -291,6 +323,12 @@ result as a set of cards:
   the key database you are using right now.
 - **The reader cannot open your message.** Make sure their email app supports
   PGP/MIME. Apps that only know older "inline PGP" may not open it.
+- **A message shows Not signed or encrypted, but its text has
+  `-----BEGIN PGP MESSAGE-----` or `-----BEGIN PGP SIGNED MESSAGE-----` in
+  it.** This is inline PGP: the protected text sits right in the body. Mail
+  tabs do not decrypt or verify it. Copy that text, paste it into a text tab
+  (**File** > **Workspace** > **New Text Editor**), and decrypt or verify it
+  there. See [Decrypt Text](/guides/text-operations/#decrypt-text).
 - **Keep private keys safe.** Never upload them to an email provider.
 
 ## Good to Know (Technical Details)
@@ -300,17 +338,22 @@ You can skip this section.
 <details>
 <summary>Show the technical details</summary>
 
-- GpgFrontend follows the OpenPGP standards ([RFC 4880][rfc4880] and
-  [RFC 3156][rfc3156]). The messages work with Thunderbird and other OpenPGP
-  email apps.
+- GpgFrontend builds messages in the PGP/MIME format
+  ([RFC 3156][rfc3156]). The signing and encrypting are done by GnuPG, which
+  uses the OpenPGP format. That format was first set out in
+  [RFC 4880][rfc4880], which [RFC 9580][rfc9580] has since replaced. The
+  messages work with Thunderbird and other OpenPGP email apps.
 - It makes **PGP/MIME** messages, not inline PGP. A signed message has its
   signature in a separate part. An encrypted message is wrapped as one
   encrypted part. This keeps the body, attachments and formatting intact.
+- It does not read or write inline PGP, and it does not support Autocrypt
+  (a way some email apps swap keys by themselves, through a mail header).
 - `.eml` files work almost everywhere. You can always move a message to or from
   another email app.
 
 </details>
 
 [rfc4880]: https://www.rfc-editor.org/rfc/rfc4880
+[rfc9580]: https://www.rfc-editor.org/rfc/rfc9580
 [rfc3156]: https://www.rfc-editor.org/rfc/rfc3156
 [img-1]: https://img.bktus.com/aUxEgwei.webp
