@@ -1,6 +1,6 @@
 ---
 title: Frequently Asked Questions (FAQ)
-description: "Answers to common GpgFrontend questions about downloads, supported platforms, updates, engines, and OpenPGP key management."
+description: "Answers to common GpgFrontend questions about downloads, supported platforms, updates, engines, and OpenPGP key management, plus the messages you may see."
 sidebar:
   label: FAQ
   order: 5
@@ -181,6 +181,22 @@ in both engines.
 
 If you need full compatibility with an existing GnuPG setup, use the regular
 GpgFrontend desktop edition with the GnuPG engine.
+
+</details>
+
+<details>
+<summary>My keys vanished after I changed the engine or the key database. Where are they?</summary>
+
+They are almost certainly still on your computer. A key database is a place
+where GpgFrontend keeps keys. Each one has its own keys, and the main window
+only shows the one you are in. Look at the key database button above the key
+list, click it, and pick the database that holds your keys.
+
+If you changed **Key engine:** of the built-in database, switch it back.
+GnuPG and rPGP keep their keys apart, and GpgFrontend never moves or deletes
+them when you switch. A different [profile](/advanced/profiles/) also has its
+own keys. See
+[Switch Between Key Databases](/advanced/key-database/#switch-between-key-databases-in-the-main-window).
 
 </details>
 
@@ -418,6 +434,21 @@ or `sudo dnf install gnupg`.
 </details>
 
 <details>
+<summary>Can I use the keys I already have in GnuPG?</summary>
+
+Yes, in the regular desktop edition with the GnuPG engine. Its built-in key
+database is normally your GnuPG home directory, the same place the `gpg`
+command line uses. So your existing keys show up on their own, with nothing to
+import.
+
+There are two exceptions. A [profile](/advanced/profiles/) that keeps its own
+keys starts out empty. So does a [portable copy](/advanced/portable-mode/),
+which keeps its keys in its own folder. In those cases, export the keys from
+GnuPG and import them. For GpgFrontend Lite, see the Lite questions above.
+
+</details>
+
+<details>
 <summary>How do I import or export keys in GpgFrontend?</summary>
 
 <Steps>
@@ -435,11 +466,67 @@ list in the main window. See
 </details>
 
 <details>
+<summary>How do I share my public key?</summary>
+
+Your public key is safe to give to anyone. People need it to encrypt messages
+for you and to check your signatures.
+
+<Steps>
+
+1. Click **Manage Keys**. The **KeyPair Management** window opens.
+2. Right-click your key, open **Export** and choose **Export Public Key...**.
+3. Pick where to save the file, then send the file to the other person.
+
+</Steps>
+
+To paste the key into a message instead, open **Copy** in the same menu and
+choose **Copy Public Key Block**. You can also publish your key to a key
+server, so others can find it there. See
+[Export a Public Key](/guides/import-export-key-pair/#export-a-public-key)
+and [Publish Your Key](/guides/key-server-operations/#publish-your-key).
+
+</details>
+
+<details>
 <summary>Can I encrypt and decrypt files as well as text?</summary>
 
 Yes, GpgFrontend handles both text and files. See
 [File Operations](/guides/file-operations/) and
 [Text Operations](/guides/text-operations/).
+
+</details>
+
+<details>
+<summary>Why is Encrypt greyed out?</summary>
+
+There are two common reasons:
+
+- **No key is ticked.** In the **Key ToolBox**, tick the public key of each
+  person who should read the message. To encrypt with a password instead, use
+  **Operations** > **Sym. Encrypt**.
+- **A ticked key cannot encrypt.** For example, it has expired or was revoked.
+  Hold the mouse over **Encrypt**. The tooltip names the key and the reason.
+
+See
+[When Encryption Is Not Possible](/guides/encryption-safety/#when-encryption-is-not-possible).
+
+</details>
+
+<details>
+<summary>Decrypt says I have no key. What now?</summary>
+
+To decrypt, you need the **private key** that matches a public key the sender
+encrypted to. The public key alone is not enough. When it is missing, the
+**Status Panel** turns red and says **Decryption failed:** with the reason.
+
+- Check the key database button above the key list. Your private key may be
+  in another key database. Switch to it and try again.
+- Switch the **Status Panel** to **Details**. It usually lists the key IDs
+  the message was encrypted to. A key ID is a short code that names a key.
+  If none of them is yours, the message was not encrypted for you. Ask the
+  sender to encrypt it again to your public key.
+
+See [Decrypt Text](/guides/text-operations/#decrypt-text).
 
 </details>
 
@@ -453,6 +540,20 @@ To manage a card, click **Advanced** > **Open Smart Card Controller**. This
 opens the **Smart Card Controller** window. Sandboxed builds (Flatpak and the
 Mac App Store edition) do not have this window. See
 [OpenPGP Smart Cards](/guides/smart-card/).
+
+</details>
+
+<details>
+<summary>Does GpgFrontend work with Thunderbird?</summary>
+
+Not directly. GpgFrontend is not an add-on for Thunderbird, and Thunderbird
+does not use GpgFrontend's keys. Thunderbird has its own OpenPGP support.
+
+They still work side by side. GpgFrontend writes signed and encrypted email in
+PGP/MIME, the standard format that Thunderbird also reads. You can save a
+message as an `.eml` file and open it in the other app. To use the same key in
+both, export it from one and import it into the other. See
+[Write and Protect a Message](/email/compose-protect/).
 
 </details>
 
@@ -475,6 +576,19 @@ GpgFrontend comes in these languages:
 To change the language, open **Settings** (**Preferences** on macOS),
 choose **General**, and pick your language under **Language**. Want to help
 translate? See the [translation guide](/appendix/translate-interface/).
+
+</details>
+
+<details>
+<summary>Is there a dark mode?</summary>
+
+There is no dark mode switch in GpgFrontend itself. It uses the colours your
+system gives it, so when your system is set to a dark look, GpgFrontend can
+look dark too. How well this works depends on your system.
+
+You can also try another **Theme** on the **Appearance** page in **Settings**
+(on macOS, **Preferences**). The list shows the styles your system offers. See
+[The Appearance Page](/guides/settings/#the-appearance-page).
 
 </details>
 
@@ -508,6 +622,19 @@ profile from the file for that session only. See
 
 The Mac App Store Lite edition has no **Profiles** menu. There, back up your
 keys with a [KeyPackage](/advanced/key-package/) instead.
+
+</details>
+
+<details>
+<summary>Can I run GpgFrontend from a USB stick?</summary>
+
+Yes, with the portable version. It keeps its keys and settings in its own
+folder, next to the program, so you can carry it from computer to computer.
+It is made for Windows and Linux. There is no portable version for macOS.
+
+Get it from the [Downloads](/overview/downloads/) page with **Download the
+portable version**. Whoever holds the stick holds your keys, so keep it safe
+and use a strong passphrase. See [Portable Mode](/advanced/portable-mode/).
 
 </details>
 
@@ -612,6 +739,25 @@ Verify](/appendix/code-binary-verify/).
 ## Your Keys, Privacy, and Security
 
 <details>
+<summary>Where are my keys stored?</summary>
+
+On your own computer, in a key database: a folder where GpgFrontend keeps
+keys. Which folder depends on the database:
+
+- **The built-in key database** is normally your GnuPG home directory, the
+  same place the `gpg` command line uses. If your profile keeps its own keys,
+  it is a folder inside the profile instead.
+- **A database you added on the In Profile tab** is a folder inside your
+  profile.
+- **A database on the Local Only tab** is the folder you chose.
+
+To see the exact folder of the built-in database, open **Settings** (on macOS,
+**Preferences**), go to **Key Databases**, and look at **Location:**. See
+[How Keys Are Stored](/advanced/key-storage/).
+
+</details>
+
+<details>
 <summary>How does GpgFrontend handle passphrases or PINs?</summary>
 
 This depends on the engine used by the active key database.
@@ -644,6 +790,20 @@ your private key and remember your passphrase.
 </details>
 
 <details>
+<summary>Should I make a revocation certificate now?</summary>
+
+Yes. A revocation certificate is a small file that tells others to stop using
+your key. You need the private key to make one. If you lose the key later, it
+is too late.
+
+So make it soon after you create your key, and keep the `.rev` file somewhere
+safe, such as an offline or encrypted drive. Anyone who holds the file can
+revoke your key with it. See
+[Make a Revocation Certificate](/advanced/key-revocation/#make-a-revocation-certificate).
+
+</details>
+
+<details>
 <summary>How does GpgFrontend keep communication secure?</summary>
 
 It uses a proven OpenPGP engine (GnuPG by default, or the rPGP engine when
@@ -663,6 +823,246 @@ There is also no AI feature in the app, and nothing you do is ever sent to an
 AI service. See the [AI Policy](/appendix/ai-policy/).
 
 </details>
+
+## Messages You May See
+
+These are the messages people meet most often. For each one you find the
+title of the window, what it says, why it appears, and what to do. Some texts
+contain a file name or a number, shown here as `...`.
+
+### When GpgFrontend Starts
+
+#### GUI Pinentry Not Found
+
+It says: "No suitable \*graphical\* Pinentry program was found on your
+system." It then asks you to install one, such as `pinentry-qt`,
+`pinentry-gnome3`, or `pinentry-mac` on macOS, and to restart GpgFrontend.
+
+**Why:** GnuPG never asks for your passphrase itself. It uses a small helper
+program called a pinentry, which opens the passphrase window. GpgFrontend
+looked for one with a window and found none. Without it, GnuPG cannot ask you
+for your passphrase.
+
+The message appears about 3 seconds after the main window opens. It only
+appears on Linux and macOS, and only when the GnuPG engine is available. It
+never appears on Windows, or in the Flatpak build, which brings its own
+pinentry. GpgFrontend looks for these programs, in this order:
+
+- **Linux:** `pinentry-gnome3`, `pinentry-qt`, `pinentry-gtk`,
+  `pinentry-gtk2`.
+- **macOS:** `pinentry-mac`, `pinentry-qt`.
+
+**What to do:**
+
+<Steps>
+
+1. Install one of the programs above.
+   - On Linux, use your package manager, for example
+     `sudo apt install pinentry-qt`.
+   - On macOS, use Homebrew: `brew install pinentry-mac`.
+2. Quit GpgFrontend and start it again. The message no longer appears.
+
+</Steps>
+
+#### Loading Failed
+
+It says: "A critical error occurred while loading GpgFrontend."
+
+**Why:** something went wrong while the main window was being built.
+GpgFrontend closes after you click **OK**.
+
+**What to do:** start GpgFrontend again. If the message comes back every time,
+please report it. See [Contact](/overview/contact/).
+
+### Profile Messages
+
+A [profile](/advanced/profiles/) is one complete GpgFrontend setup, with its
+own keys and settings. These messages appear when a profile cannot be opened
+or changed.
+
+#### Cannot Open Profile
+
+The text depends on the problem. The window says what went wrong.
+
+**Why:** the profile you asked for could not be opened. For example, it no
+longer exists, or the file you opened is not a profile file, or the file is
+damaged.
+
+**What to do:** read the reason in the window. If you opened a profile file,
+make sure it is a `.gfp` file saved by GpgFrontend, and try a fresh copy of
+it. See [Profiles](/advanced/profiles/).
+
+#### Cannot Lock Profile
+
+It says: "The lock file at ... could not be created. Please check your
+storage and permissions."
+
+**Why:** while a profile is open, GpgFrontend keeps a small lock file in its
+folder. This stops two windows from using the same profile at once. The lock
+file could not be written there.
+
+**What to do:** check that the drive has free space and is not read-only, and
+that you are allowed to write to the profile's folder. Then start GpgFrontend
+again.
+
+#### Profile Is Already Open
+
+**Why:** the profile is in use by another GpgFrontend window. See
+[If a Profile Is Already Open](/advanced/profiles/#if-a-profile-is-already-open).
+
+#### Profile Is Too New
+
+It says: "This application data was last used by ..., which stores it in a
+format this version does not understand." It ends with "Continuing would
+damage it. Please use ... or later, or start this version with a different
+profile." The same text can appear with the title **Profile Cannot Be
+Opened**.
+
+**Why:** a newer version of GpgFrontend has used this profile and changed how
+its data is stored. Your older version stops, so it does not damage the data.
+
+**What to do:** update GpgFrontend to the version the message names, or a
+newer one. See [Downloads](/overview/downloads/).
+
+#### Profile Upgrade Failed
+
+It says: "Upgrading this profile stopped at step '...'." It ends with "The
+profile is intact. Please report this."
+
+**Why:** after an update, GpgFrontend brings each profile's data up to date
+the first time it opens it. One of those steps failed. Your profile was not
+changed.
+
+**What to do:** please report it, with the step the message names. See
+[Contact](/overview/contact/).
+
+#### Profile Is Open
+
+It says: "\"...\" is open in another window. Close it first."
+
+**Why:** you tried to delete a profile that another GpgFrontend window is
+using.
+
+**What to do:** close that window, then delete the profile again.
+
+### File Messages
+
+#### Error: Cannot read from the following files
+
+It says: "Cannot read from the following files:", followed by a list of file
+names. The window title is **Error**.
+
+**Why:** you started a task on files, such as encrypting or decrypting, and
+some of them do not exist any more, or you are not allowed to read them.
+
+**What to do:** check that the files are still there. Check that your user
+account may open them. Then try again.
+
+#### Error: Cannot write to the following files
+
+It says: "Cannot write to the following files:", followed by a list of file
+names. The window title is **Error**.
+
+**Why:** the result would go into a folder you are not allowed to write to.
+
+**What to do:** copy the files into a folder of your own, such as your
+documents folder, and run the task there.
+
+#### Unable to Open File
+
+It says: "The file cannot be read."
+
+**Why:** you double-clicked a file in the
+[File Panel](/guides/understand-interface/#file-panel) that you are not
+allowed to read. For a folder, the title is **Unable to Open Folder**.
+
+**What to do:** check the file's permissions in your system's file manager.
+
+#### Unable to Move to Trash
+
+It says: "The item "..." could not be moved to Trash." When several items
+failed, it says how many.
+
+**Why:** you chose **Move to Trash** in the File Panel, and your system would
+not move the item to its Trash.
+
+**What to do:** check that you are allowed to change the item. You can also
+delete it with your system's file manager.
+
+#### Directory Permission Denied
+
+It says: "You do not have permission to access the directory "..."."
+
+**Why:** you dropped a folder onto GpgFrontend that your user account is not
+allowed to open.
+
+**What to do:** check the folder's permissions, or use a folder of your own.
+
+### Key Messages
+
+#### Partially Failed
+
+It says one of these:
+
+- "Failed to set owner trust on ... key(s)."
+- "Failed to update expiry on ... key(s)."
+- "Some subkeys failed to be added as ADSKs."
+
+**Why:** you changed several keys at once, with **Set Owner Trust for Checked
+Keys...** or **Extend Expiry of Checked Keys...** in the **KeyPair
+Management** window. Or you added several subkeys at once as extra decryption
+subkeys (ADSKs). Some of them were changed, and some were not.
+
+**What to do:** look at the keys that were not changed, and try them one at a
+time. See [Manage Your Keys](/guides/key-management/).
+
+#### Revocation Failed
+
+It says: "Failed to revoke the subkey. Please try again." For a user ID, it
+says "Failed to revoke the UID. Please try again."
+
+**Why:** you tried to revoke a subkey or a user ID in the **Key Details**
+window, and it did not work. A user ID is a name and email address on a key.
+
+**What to do:** try again. If you are asked for your passphrase, check that
+you type it correctly.
+
+#### Export Error
+
+It says: "Couldn't open ... for writing"
+
+**Why:** you exported a key, but the file you picked could not be written.
+
+**What to do:** export again and pick a folder of your own, such as your
+documents folder.
+
+#### Illegal Operation
+
+It says: "Cannot delete the primary key or an invalid subkey." Or: "Cannot
+revoke the primary key or an invalid subkey."
+
+**Why:** on the **Keychain** tab of the **Key Details** window, you chose to
+delete or revoke the primary key. The primary key is the main part of a key,
+and it cannot be removed or revoked from there.
+
+**What to do:** pick a subkey instead. To revoke the whole key, use a
+revocation certificate. See [Key Revocation](/advanced/key-revocation/).
+
+### When Something Unexpected Happens
+
+#### Standard Exception Thrown or Unhandled Exception Thrown
+
+It says that an exception (an unexpected error inside the program) happened.
+It adds: "This is not a serious problem", and asks you to report it if you
+can.
+
+**Why:** a part of GpgFrontend ran into an error it did not expect. Only
+release builds show this window. Other builds handle the error in a different
+way. See [Editions and Builds](/appendix/builds/).
+
+**What to do:** save your work. If the program behaves oddly afterwards,
+restart it. Please report what you were doing when it happened. See
+[Contact](/overview/contact/).
 
 ## Community and Support
 
