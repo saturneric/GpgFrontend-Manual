@@ -1,0 +1,154 @@
+---
+// How GnuPG decides that a key is valid for you, from your own signature or
+// from signatures of people you gave Owner Trust to.
+// Used by src/content/docs/guides/openpgp-trust-manage.mdx.
+---
+
+<figure class="web-of-trust">
+  <svg
+    viewBox="0 0 650 350"
+    role="img"
+    aria-labelledby="web-of-trust-title web-of-trust-desc"
+  >
+    <title id="web-of-trust-title">Three ways a key becomes valid</title>
+    <desc id="web-of-trust-desc">
+      First: you sign a key's user ID yourself, so it is valid. Second: you
+      gave Anna Full Owner Trust, and Anna signed Carol's key, so Carol's key
+      is valid. Third: you gave Ben, Cleo and Dev Marginal Owner Trust, and all
+      three signed Erik's key, so Erik's key is valid.
+    </desc>
+    <defs>
+      <marker
+        id="web-of-trust-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,0 L10,5 L0,10 z" class="arrow-head"></path>
+      </marker>
+    </defs>
+
+    <text class="head" x="65" y="24" text-anchor="middle">You</text>
+    <text class="head" x="315" y="24" text-anchor="middle">
+      People you trust
+    </text>
+    <text class="head" x="575" y="24" text-anchor="middle">Their key</text>
+
+    <!-- Row 1: you signed it yourself -->
+    <rect class="box you" x="10" y="44" width="110" height="64" rx="10"></rect>
+    <text class="name" x="65" y="72" text-anchor="middle">You</text>
+    <text class="note" x="65" y="93" text-anchor="middle">your own key</text>
+    <g class="arrow"><line x1="126" y1="76" x2="504" y2="76"></line></g>
+    <text class="label" x="315" y="68" text-anchor="middle">
+      you signed its user ID
+    </text>
+    <rect class="box valid" x="510" y="44" width="130" height="64" rx="10"
+    ></rect>
+    <text class="name" x="575" y="72" text-anchor="middle">Fay's key</text>
+    <text class="ok" x="575" y="93" text-anchor="middle">valid</text>
+
+    <!-- Row 2: one Full signer -->
+    <rect class="box you" x="10" y="148" width="110" height="64" rx="10"></rect>
+    <text class="name" x="65" y="176" text-anchor="middle">You</text>
+    <text class="note" x="65" y="197" text-anchor="middle">your own key</text>
+    <g class="arrow">
+      <line x1="126" y1="180" x2="224" y2="180"></line>
+      <line x1="406" y1="180" x2="504" y2="180"></line>
+    </g>
+    <text class="label" x="175" y="172" text-anchor="middle">trust</text>
+    <text class="label" x="455" y="172" text-anchor="middle">signed</text>
+    <rect class="box" x="230" y="148" width="170" height="64" rx="10"></rect>
+    <text class="name" x="315" y="176" text-anchor="middle">Anna</text>
+    <text class="note" x="315" y="197" text-anchor="middle">Full</text>
+    <rect class="box valid" x="510" y="148" width="130" height="64" rx="10"
+    ></rect>
+    <text class="name" x="575" y="176" text-anchor="middle">Carol's key</text>
+    <text class="ok" x="575" y="197" text-anchor="middle">valid</text>
+
+    <!-- Row 3: three Marginal signers -->
+    <rect class="box you" x="10" y="266" width="110" height="64" rx="10"></rect>
+    <text class="name" x="65" y="294" text-anchor="middle">You</text>
+    <text class="note" x="65" y="315" text-anchor="middle">your own key</text>
+    <g class="arrow">
+      <line x1="126" y1="298" x2="224" y2="298"></line>
+      <line x1="406" y1="298" x2="504" y2="298"></line>
+    </g>
+    <text class="label" x="175" y="290" text-anchor="middle">trust</text>
+    <text class="label" x="455" y="290" text-anchor="middle">all signed</text>
+    <rect class="box" x="230" y="266" width="170" height="64" rx="10"></rect>
+    <text class="name" x="315" y="294" text-anchor="middle">Ben, Cleo, Dev</text>
+    <text class="note" x="315" y="315" text-anchor="middle">Marginal each</text>
+    <rect class="box valid" x="510" y="266" width="130" height="64" rx="10"
+    ></rect>
+    <text class="name" x="575" y="294" text-anchor="middle">Erik's key</text>
+    <text class="ok" x="575" y="315" text-anchor="middle">valid</text>
+  </svg>
+  <figcaption>
+    GnuPG's default rule: your own signature, one Full signer, or three
+    Marginal signers.
+  </figcaption>
+</figure>
+
+<style>
+  .web-of-trust {
+    margin: 1.5rem auto;
+    max-width: 40rem;
+  }
+  .web-of-trust svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .head {
+    fill: var(--sl-color-gray-2);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .box {
+    fill: var(--sl-color-gray-6);
+    stroke: var(--sl-color-gray-4);
+    stroke-width: 1.5;
+  }
+  .box.you,
+  .box.valid {
+    stroke: var(--sl-color-accent);
+    stroke-width: 2;
+  }
+  .name {
+    fill: var(--sl-color-white);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .note {
+    fill: var(--sl-color-gray-2);
+    font-size: 13px;
+  }
+  .ok {
+    fill: var(--sl-color-text-accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .label {
+    fill: var(--sl-color-gray-2);
+    font-size: 13px;
+    font-style: italic;
+  }
+  .arrow line {
+    stroke: var(--sl-color-gray-3);
+    stroke-width: 2;
+    fill: none;
+    marker-end: url(#web-of-trust-arrow);
+  }
+  .arrow-head {
+    fill: var(--sl-color-gray-3);
+  }
+  .web-of-trust figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    text-align: center;
+  }
+</style>

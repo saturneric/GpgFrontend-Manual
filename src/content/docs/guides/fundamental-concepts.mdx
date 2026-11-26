@@ -7,6 +7,8 @@ sidebar:
 ---
 
 import { Aside, Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+import EncryptSignFigure from "../../../components/figures/EncryptSignFigure.astro";
+import KeyStructureFigure from "../../../components/figures/KeyStructureFigure.astro";
 
 Every day you trust other people with private things: emails, files, backups, ID
 documents, and passwords. OpenPGP lets you protect those things yourself, so only
@@ -65,6 +67,8 @@ your public key to check that it really came from you and wasn't changed.
 
 You can do both at once: lock a message and sign it. Then it is private, and
 the reader can check who sent it.
+
+<EncryptSignFigure />
 
 ## Making Your First Key
 
@@ -174,6 +178,8 @@ A full OpenPGP key is made of a few parts:
 - One or more **user IDs**, usually a name and email address.
 - Extra details, such as when it was made, when it expires, the algorithm, and
   what it can be used for.
+
+<KeyStructureFigure />
 
 This keeps your identity separate from everyday tasks. Using subkeys for daily
 work lowers the risk to your primary key. Advanced users keep the primary key

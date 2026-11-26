@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import { Aside, Card, CardGrid, Steps } from "@astrojs/starlight/components";
+import SeriesLifecycleFigure from "../../../components/figures/SeriesLifecycleFigure.astro";
 
 Every copy of GpgFrontend has a version number, like `v2.3.1`. The number
 tells you two things: which feature release you have, and how many rounds of
@@ -186,6 +187,8 @@ When a newer series comes out, the older one does not stop right away:
    The app recommends the current release, next to your fixes.
 3. After that date it reaches **end of life**. It gets no fixes at all. The
    app only offers the current release.
+
+<SeriesLifecycleFigure />
 
 Your copy keeps working the whole time. Your keys and settings are not
 touched, and nothing is removed. Moving to the newer series is up to you.

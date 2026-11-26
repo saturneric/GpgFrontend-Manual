@@ -1,0 +1,158 @@
+---
+// Which key does what when you encrypt and when you sign.
+// Used by src/content/docs/guides/fundamental-concepts.mdx.
+---
+
+<figure class="encrypt-sign">
+  <svg
+    viewBox="0 0 660 330"
+    role="img"
+    aria-labelledby="encrypt-sign-title encrypt-sign-desc"
+  >
+    <title id="encrypt-sign-title">Encrypting and signing</title>
+    <desc id="encrypt-sign-desc">
+      Encrypting: a readable message is locked with your friend's public key.
+      Only your friend's private key unlocks it again. Signing: you sign a
+      message with your private key. Anyone with your public key can check
+      that it came from you and was not changed.
+    </desc>
+    <defs>
+      <marker
+        id="encrypt-sign-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,0 L10,5 L0,10 z" class="arrow-head"></path>
+      </marker>
+    </defs>
+
+    <!-- Encrypt row -->
+    <text class="row" x="10" y="26">Encrypt: only your friend can read it</text>
+    <rect class="box" x="10" y="44" width="130" height="64" rx="10"></rect>
+    <text class="name" x="75" y="72" text-anchor="middle">Message</text>
+    <text class="note" x="75" y="93" text-anchor="middle">anyone can read</text>
+
+    <rect class="box locked" x="265" y="44" width="130" height="64" rx="10"
+    ></rect>
+    <text class="name" x="330" y="72" text-anchor="middle">Locked</text>
+    <text class="note" x="330" y="93" text-anchor="middle">looks like noise</text>
+
+    <rect class="box" x="520" y="44" width="130" height="64" rx="10"></rect>
+    <text class="name" x="585" y="72" text-anchor="middle">Message</text>
+    <text class="note" x="585" y="93" text-anchor="middle">readable again</text>
+
+    <g class="arrow">
+      <line x1="146" y1="76" x2="259" y2="76"></line>
+      <line x1="401" y1="76" x2="514" y2="76"></line>
+    </g>
+    <text class="key public" x="202" y="128" text-anchor="middle">
+      friend's public key
+    </text>
+    <text class="key private" x="457" y="128" text-anchor="middle">
+      friend's private key
+    </text>
+    <text class="who" x="202" y="146" text-anchor="middle">you lock</text>
+    <text class="who" x="457" y="146" text-anchor="middle">friend unlocks</text>
+
+    <!-- Sign row -->
+    <text class="row" x="10" y="196">Sign: anyone can check it came from you</text>
+    <rect class="box" x="10" y="214" width="130" height="64" rx="10"></rect>
+    <text class="name" x="75" y="242" text-anchor="middle">Message</text>
+    <text class="note" x="75" y="263" text-anchor="middle">you wrote it</text>
+
+    <rect class="box sealed" x="265" y="214" width="130" height="64" rx="10"
+    ></rect>
+    <text class="name" x="330" y="242" text-anchor="middle">Signed</text>
+    <text class="note" x="330" y="263" text-anchor="middle">still readable</text>
+
+    <rect class="box" x="520" y="214" width="130" height="64" rx="10"></rect>
+    <text class="name" x="585" y="242" text-anchor="middle">Checked</text>
+    <text class="note" x="585" y="263" text-anchor="middle">from you, unchanged</text>
+
+    <g class="arrow">
+      <line x1="146" y1="246" x2="259" y2="246"></line>
+      <line x1="401" y1="246" x2="514" y2="246"></line>
+    </g>
+    <text class="key private" x="202" y="298" text-anchor="middle">
+      your private key
+    </text>
+    <text class="key public" x="457" y="298" text-anchor="middle">
+      your public key
+    </text>
+    <text class="who" x="202" y="316" text-anchor="middle">you sign</text>
+    <text class="who" x="457" y="316" text-anchor="middle">anyone checks</text>
+  </svg>
+  <figcaption>
+    Public keys lock and check. Private keys unlock and sign.
+  </figcaption>
+</figure>
+
+<style>
+  .encrypt-sign {
+    margin: 1.5rem auto;
+    max-width: 40rem;
+  }
+  .encrypt-sign svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .row {
+    fill: var(--sl-color-white);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .box {
+    fill: var(--sl-color-gray-6);
+    stroke: var(--sl-color-gray-4);
+    stroke-width: 1.5;
+  }
+  .box.locked,
+  .box.sealed {
+    stroke: var(--sl-color-accent);
+    stroke-width: 2;
+  }
+  .name {
+    fill: var(--sl-color-white);
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .note {
+    fill: var(--sl-color-gray-2);
+    font-size: 13px;
+  }
+  .key {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .key.public {
+    fill: var(--sl-color-text-accent);
+  }
+  .key.private {
+    fill: var(--sl-color-white);
+  }
+  .who {
+    fill: var(--sl-color-gray-2);
+    font-size: 13px;
+    font-style: italic;
+  }
+  .arrow line {
+    stroke: var(--sl-color-gray-3);
+    stroke-width: 2;
+    fill: none;
+    marker-end: url(#encrypt-sign-arrow);
+  }
+  .arrow-head {
+    fill: var(--sl-color-gray-3);
+  }
+  .encrypt-sign figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    text-align: center;
+  }
+</style>

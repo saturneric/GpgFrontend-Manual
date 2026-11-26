@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import KeyStructureFigure from "../../../components/figures/KeyStructureFigure.astro";
 
 A **subkey** is an extra key attached to your main key (the **primary key**).
 Subkeys do the everyday jobs, like encryption, signing, and login. The primary
@@ -128,6 +129,8 @@ work between them keeps you safer:
   other people's keys. You rarely need it day to day.
 - **Subkeys do the daily work.** Each one handles a single job, like signing or
   encryption.
+
+<KeyStructureFigure />
 
 Because the jobs are split, you get:
 

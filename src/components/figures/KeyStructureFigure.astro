@@ -1,0 +1,110 @@
+---
+// The parts of a full OpenPGP key: primary key, user IDs and subkeys.
+// Used by src/content/docs/guides/fundamental-concepts.mdx and
+// src/content/docs/guides/generate-use-subkey.mdx.
+---
+
+<figure class="key-structure">
+  <svg
+    viewBox="0 0 580 270"
+    role="img"
+    aria-labelledby="key-structure-title key-structure-desc"
+  >
+    <title id="key-structure-title">Parts of an OpenPGP key</title>
+    <desc id="key-structure-desc">
+      The primary key stands for your identity. It is tied to one or more user
+      IDs, such as a name and email address, and to subkeys. An encryption
+      subkey unlocks what is sent to you, a signing subkey signs messages and
+      files, and an authentication subkey is used for logins such as SSH.
+    </desc>
+
+    <g class="link">
+      <path d="M290,86 L290,110 L75,110 L75,150"></path>
+      <path d="M290,110 L218,110 L218,150"></path>
+      <path d="M290,110 L362,110 L362,150"></path>
+      <path d="M290,110 L505,110 L505,150"></path>
+    </g>
+
+    <rect class="box primary" x="170" y="14" width="240" height="72" rx="10"
+    ></rect>
+    <text class="name" x="290" y="44" text-anchor="middle">Primary key</text>
+    <text class="note" x="290" y="68" text-anchor="middle">
+      your identity; ties all parts together
+    </text>
+
+    <rect class="box uid" x="8" y="150" width="134" height="104" rx="10"></rect>
+    <text class="name" x="75" y="180" text-anchor="middle">User ID</text>
+    <text class="note" x="75" y="206" text-anchor="middle">name and</text>
+    <text class="note" x="75" y="224" text-anchor="middle">email address</text>
+
+    <rect class="box" x="151" y="150" width="134" height="104" rx="10"></rect>
+    <text class="name" x="218" y="180" text-anchor="middle">Encryption</text>
+    <text class="sub" x="218" y="198" text-anchor="middle">subkey</text>
+    <text class="note" x="218" y="222" text-anchor="middle">unlocks what is</text>
+    <text class="note" x="218" y="240" text-anchor="middle">sent to you</text>
+
+    <rect class="box" x="295" y="150" width="134" height="104" rx="10"></rect>
+    <text class="name" x="362" y="180" text-anchor="middle">Signing</text>
+    <text class="sub" x="362" y="198" text-anchor="middle">subkey</text>
+    <text class="note" x="362" y="222" text-anchor="middle">signs messages</text>
+    <text class="note" x="362" y="240" text-anchor="middle">and files</text>
+
+    <rect class="box" x="438" y="150" width="134" height="104" rx="10"></rect>
+    <text class="name" x="505" y="180" text-anchor="middle">Authentication</text>
+    <text class="sub" x="505" y="198" text-anchor="middle">subkey</text>
+    <text class="note" x="505" y="222" text-anchor="middle">logins, such</text>
+    <text class="note" x="505" y="240" text-anchor="middle">as SSH</text>
+  </svg>
+  <figcaption>
+    You can have several user IDs and subkeys. Not every key has all three
+    kinds of subkey.
+  </figcaption>
+</figure>
+
+<style>
+  .key-structure {
+    margin: 1.5rem auto;
+    max-width: 36rem;
+  }
+  .key-structure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .box {
+    fill: var(--sl-color-gray-6);
+    stroke: var(--sl-color-gray-4);
+    stroke-width: 1.5;
+  }
+  .box.primary {
+    stroke: var(--sl-color-accent);
+    stroke-width: 2;
+  }
+  .box.uid {
+    stroke-dasharray: 6 5;
+  }
+  .name {
+    fill: var(--sl-color-white);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .sub {
+    fill: var(--sl-color-white);
+    font-size: 14px;
+  }
+  .note {
+    fill: var(--sl-color-gray-2);
+    font-size: 13px;
+  }
+  .link path {
+    stroke: var(--sl-color-gray-3);
+    stroke-width: 2;
+    fill: none;
+  }
+  .key-structure figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    text-align: center;
+  }
+</style>
