@@ -1,6 +1,6 @@
 ---
 title: "Application Data Storage"
-description: "How GpgFrontend protects the data it saves for you, such as key server entries and key generation profiles."
+description: "How GpgFrontend protects the data it saves for you, such as your key database list and key generation profiles."
 sidebar:
   label: Application Data Storage
   order: 9
@@ -8,9 +8,9 @@ sidebar:
 
 import { Aside, FileTree, Steps } from "@astrojs/starlight/components";
 
-Besides your keys, GpgFrontend saves a few things of its own: key server
-entries, key generation profiles, window positions, your list of key
-databases, key groups, key categories, and so on. Modules keep their secrets
+Besides your keys, GpgFrontend saves a few things of its own: key
+generation profiles, window positions, your list of key databases, key
+groups, key categories, and so on. Modules keep their secrets
 here too, such as the phrase of the Instant Messaging module. The sensitive
 parts are encrypted with the program's own key.
 
@@ -52,13 +52,17 @@ For the key that does the protecting, and the choices you have about it, see
 
 <Aside type="danger" title="This cannot be undone">
 
-This deletes every file in the `data_objs` folder, not only window positions
-and the key server list. You also lose:
+This deletes every file in the `data_objs` folder. You lose:
 
+- your **Appearance** settings and the saved window positions;
 - the list of key databases you added (the built-in one stays);
 - your key groups and key categories;
+- your key generation profiles;
+- module settings, and which modules you chose to trust;
 - the saved copy of your unsaved text editor tabs;
 - secrets that modules saved, such as the Instant Messaging phrase.
+
+Your list of key servers is not stored there, so it stays.
 
 Your keys are not touched. They stay in their key database folders. A key
 database folder inside your profile that is no longer on the list shows up in
@@ -97,15 +101,20 @@ nothing away.
 
 </FileTree>
 
+A backup of `data_objs` is useless without the `secure` folder next to it.
+That folder holds the key the files are locked with. See
+[Application Secure Key](/advanced/app-secure-key/#where-the-key-is-kept).
+
 ## Key Changes
 
 Below the **Maximum** [Secure Level](/advanced/memory-security/), the program
 uses one key all the time. You can move between those levels freely.
 
 At **Maximum**, GpgFrontend makes a new key every week and saves new data
-with it. Old files stay readable, because each file records which key it was
-written with. A file moves to the new key the next time GpgFrontend saves it.
-You never see this happen.
+with it. It only switches to a new week's key when it starts. Old files stay
+readable, because each file records which key it was written with. A file
+moves to the new key the next time GpgFrontend saves it. You never see this
+happen.
 
 If you lower the level from **Maximum**, data saved with those weekly keys can
 no longer be opened. GpgFrontend warns you first. See
@@ -128,6 +137,11 @@ How long it waits depends on the [Secure Level](/advanced/memory-security/):
 | Already moved aside                | Deleted after 30 days        | Deleted after 7 days      |
 
 Until a file is deleted, you can still find it in `data_objs.quarantine`.
+
+If GpgFrontend cannot find the key for any of the saved files at all, it
+assumes the program's key itself is wrong, not the files. In that run it does
+not move aside files whose key is missing, and it deletes nothing from
+`data_objs.quarantine`.
 
 <Aside type="note" title="Changed in v2.2.0">
 

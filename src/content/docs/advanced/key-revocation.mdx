@@ -79,7 +79,8 @@ The longer way goes through the key's own window:
 
    ![The Revocation Options window][img-2]
 
-4. Choose where to save the file. Its name ends in `.rev`.
+4. Choose where to save the file. A name is already filled in, in the form
+   `Name<email>(key ID).rev`. On Windows it is `Name[email](key ID).rev`.
 
 5. Keep the `.rev` file somewhere safe, such as an offline or encrypted
    drive.
@@ -94,6 +95,10 @@ Once the certificate is imported, the key stays revoked.
 
 </Aside>
 
+The usual way goes through the key's own window. Its
+**Revoke Certificate Operation** button is only there for a key whose private
+primary key you have.
+
 <Steps>
 
 1. Open the key's **Key Details** window and click the **Operations** tab.
@@ -104,9 +109,14 @@ Once the certificate is imported, the key stays revoked.
 3. A window called **Import Key Revocation Certificate** asks if you really
    want to do this. Click **OK**.
 
-4. Pick the `.rev` file you saved earlier and open it.
+4. Pick the `.rev` file you saved earlier and open it. The file must be a
+   certificate for the key in this window, and at most 1 MB in size. A
+   certificate for another key is refused with "This certificate revokes a
+   different key (...), not the one shown here."
 
-5. The key is now marked as revoked on this computer.
+5. A **Key Revoked** window says "The key has been revoked." Close it. The
+   **Key Details** window closes too. The key is now marked as revoked on this
+   computer.
 
    ![The Key Details window of a revoked key][img-3]
 
@@ -125,6 +135,17 @@ Once the certificate is imported, the key stays revoked.
    ```
 
 </Steps>
+
+### If You No Longer Have the Private Key
+
+Without the private key, the **Revoke Certificate Operation** button is not
+shown. In a key database that uses the GnuPG engine, you can import the
+certificate like any other key instead. Open the `.rev` file in a text editor
+and copy all of its text. Then, in the **KeyPair Management** window, click
+**Import Key** and choose **Clipboard**. The **Key Import Details** window
+shows the result.
+
+This does not work in a key database that uses the rPGP engine.
 
 ## Good Habits
 

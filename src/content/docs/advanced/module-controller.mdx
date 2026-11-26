@@ -65,9 +65,11 @@ in the module list, what the module does, and where its features appear.
   **File** > **Workspace** menu, **Open IMAP Controller** to the **Advanced**
   menu, and the **Mail Accounts** settings page under **Features**.
 
-One more module, **WebEngine**, is optional. On Linux, it shows HTML email
-with its formatting. Only builds made with this module have it. The official
-downloads leave it out. See [Verify and Inspect](/email/verify-inspect/).
+One more module, **WebEngine**, is optional. It shows HTML email with its
+formatting. It is needed on Linux, where GpgFrontend has no built-in way to
+show HTML. Without it, an HTML email is shown as its source code. Only builds
+made with this module have it. The official downloads leave it out. See
+[Verify and Inspect](/email/verify-inspect/).
 
 Some versions leave modules out:
 
@@ -249,9 +251,9 @@ You can ignore these tabs unless you build modules.
   the GnuPG paths found on your computer. Use the search box, **Expand All** and
   **Collapse All** to look around. This tab is in every version.
 - **Events**, **Module Status** and **Commands**
-  <Badge text="Developer test builds" variant="note" />: tools for testing
-  modules. They only appear in test builds that developers make for
-  themselves. Normal releases, beta builds and nightly builds all hide them.
+  <Badge text="Not in Release builds" variant="note" />: tools for testing
+  modules. They only appear in builds that are not made in Release mode. The
+  official downloads are made in Release mode, so they hide these tabs.
 
 To get a report about your modules without opening the window, start GpgFrontend
 from a terminal with `--module-status FILE`. It loads the modules, writes a JSON

@@ -9,7 +9,8 @@ sidebar:
 import { Aside, Badge, FileTree, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
 GpgFrontend keeps one key of its own. This key locks the data the program
-saves for you: settings, cached details, key server entries, and so on.
+saves for you: settings, cached details, your list of key databases, and so
+on.
 
 This is **not** one of your OpenPGP keys. It never touches your messages,
 your files, or your keyring. GpgFrontend makes it for you the first time it
@@ -107,6 +108,19 @@ Click **Show Details...** to see the reason your system gave. Then:
   the first and **Yes** in the second. **Go Back** or **Cancel** stops the
   reset.
 
+<Aside type="caution" title="What a reset makes unreadable">
+
+A new key cannot read anything saved with the old one. Besides settings and
+cached details, this includes your list of key databases, your key groups and
+your key categories. Your OpenPGP keys themselves are not affected.
+
+Key databases you added disappear from the list:
+
+- Ones on the **In Profile** tab can be put back from the **Recycle Bin** tab.
+- Ones on the **Local Only** tab must be added again.
+
+</Aside>
+
 <Aside type="note" title="New in v2.2.3">
 
 On Linux, GpgFrontend now asks the system to unlock a locked keychain, and
@@ -135,7 +149,8 @@ lose data.
 
 There is no reset that keeps your data. If you cannot remember the PIN, the
 only way to start the program again is to delete the key. Everything the key
-was protecting then becomes unreadable forever.
+was protecting then becomes unreadable forever. This includes your list of
+key databases, your key groups and your key categories.
 
 GpgFrontend offers that as **Forgot PIN? Reset…** after three wrong tries, and
 warns you twice before doing it.
@@ -193,7 +208,12 @@ The first three are about memory, and are explained on
 
 **Maximum** is the only level that changes how the key is used. Every week,
 GpgFrontend makes a new key from the program's key, and saves new data with
-it.
+it. The weeks are fixed blocks of 7 days, counted from 1 January 1970. They do
+not start when you turn Maximum on. GpgFrontend only picks up a new week's key
+when it starts. If it keeps running, it goes on using the old one.
+
+Each weekly key is saved as its own file in the `secure` folder (see
+[Where the Key Is Kept](#where-the-key-is-kept)).
 
 Weekly keys help little while the program's key has **No extra protection**.
 The settings page says so when you pick both, and suggests **System keychain**
@@ -203,7 +223,9 @@ or **PIN at startup**.
 
 While Maximum is on, your data is saved with keys that keep changing. If you
 lower the level, the program stops loading those keys, and anything saved
-while Maximum was on can no longer be read. It is deleted a short while later.
+while Maximum was on can no longer be read. GpgFrontend moves it aside after
+7 days and deletes it 30 days later. If you lower the level to
+**Strong (also lock memory pages)**, it is 3 days and 7 days.
 
 GpgFrontend asks you to confirm this before it happens. The message is called
 **Turn Off Weekly Key Rotation?** and ends with **Lower the level anyway?**.
@@ -211,8 +233,12 @@ Click **Yes** to go ahead, or **No** to keep Maximum.
 
 </Aside>
 
-Changes on the **Advanced** settings page only take effect after GpgFrontend
-restarts. GpgFrontend offers to restart for you.
+Secure Level and the log settings on the **Advanced** page only take effect
+after GpgFrontend restarts. GpgFrontend offers to restart for you.
+
+Key protection is different. When you change it and click **OK**, the key is
+locked the new way at once, and any PIN window opens then. **Change PIN…**
+also works at once.
 
 ## Where the Key Is Kept
 
@@ -239,6 +265,7 @@ OpenPGP keys, messages or files.
 - @profile/ your profile folder
   - secure/
     - app.key the program's key
+    - &lt;16 letters and digits&gt;.key a weekly key, only with Maximum
 
 </FileTree>
 
@@ -260,4 +287,6 @@ folder was restored or copied without the key file.
 - Back up your OpenPGP private keys and revocation certificates separately.
   This key is not a backup of anything.
 - If you pick a PIN, write it down and keep it somewhere safe.
+- If you use **Maximum**, back up the whole `secure` folder, not only
+  `app.key`. Each weekly key is saved there as its own file.
 - If you want protection with nothing to remember, pick **System keychain**.

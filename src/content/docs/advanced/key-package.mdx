@@ -18,8 +18,10 @@ GpgFrontend can save two kinds of file, and they are easy to mix up:
 
 - A **KeyPackage** (`.gfpack`) carries **keys**. Use it when you only want to
   move keys.
-- A **profile file** (`.gfp`) carries a **whole setup**: keys, settings and
-  saved state together. See [Profiles](/advanced/profiles/).
+- A **profile file** (`.gfp`) carries a **whole setup**: settings, saved
+  state and the keys kept inside the profile. It does not carry keys in a
+  Local Only key database, or in the built-in key database of your computer.
+  See [Profiles](/advanced/profiles/).
 
 If you want your new computer to look and behave exactly like the old one,
 use a profile file. If you only want your keys, use a KeyPackage.
@@ -86,6 +88,7 @@ next step, or **Back** to change something.
 
    - **Package name**: a name is already filled in, in the form
      `KeyPackage_<random id>`. Click **Generate name** for a different one.
+     A name can be at most 200 characters long.
    - **Save to**: click **Browse...** and choose where to save the `.gfpack`
      file.
    - **Key file**: the key file is saved beside the package. To keep it apart,
@@ -101,6 +104,8 @@ next step, or **Back** to change something.
    keep it to yourself. The PIN cannot be recovered.
 
    Check the summary of what you chose, then click **Export key package**.
+   If a file with the same name is already there, a **Replace File?** window
+   asks first. The old file is only replaced if you click **Yes**.
 
    ![The Protection step][img-5]
 
@@ -137,7 +142,9 @@ On the target device:
 
 <Steps>
 
-1. Open the **KeyPair Management** window and click **Import Key**.
+1. Open the **KeyPair Management** window. The keys go into the key database
+   that is selected there, so pick the right one first. Then click
+   **Import Key**.
 
 2. From the dropdown menu, select **Key Package**. The **Import Key Package**
    window opens. It walks you through three steps: **Files**, **Unlock** and
@@ -148,9 +155,13 @@ On the target device:
 3. **Files**: next to **Key package**, click **Browse...** and choose the
    `.gfpack` file you transferred.
 
-   If the key file is in the same folder, GpgFrontend finds it by itself and
-   says **Found beside the package.** If not, click **Browse...** next to
+   GpgFrontend finds the key file by itself only if it is in the same folder
+   and has the same name, for example `MyKeys.gfpack` and `MyKeys.key`. It
+   then says **Found beside the package.** If not, click **Browse...** next to
    **Key file** and choose the matching `.key` file. Click **Continue**.
+
+   A package larger than 32 MiB, or a key file larger than 1 MiB, cannot be
+   opened.
 
 4. **Unlock**: enter the **PIN** you set when you created the KeyPackage, then
    click **Continue**. This only opens the package. Nothing is imported yet.
@@ -195,15 +206,15 @@ Once the keys are imported and working:
 ## Version Compatibility
 
 The KeyPackage format has changed between GpgFrontend versions. Create and
-import KeyPackages with the **same major version** of GpgFrontend whenever
-possible.
+import KeyPackages with the **same series** of GpgFrontend (2.1 or 2.2).
 
 <Aside type="caution" title="Old KeyPackages">
 
 - KeyPackages created with **v2.1.9 or later** cannot be imported by versions
   older than v2.1.9.
-- KeyPackages created with **v2.2.0 or later** may not be compatible with
-  v2.1.x either, because the internal format changed again.
+- KeyPackages from **v2.1.x** and **v2.2.x** are not compatible. v2.2 cannot
+  open a package made by v2.1, and v2.1 cannot open a package made by v2.2,
+  because the internal format changed again.
 
 If you still have old KeyPackages, import them **before** upgrading, or export
 your keys again with the new version after upgrading.
@@ -227,10 +238,11 @@ protection has improved over time:
   **libsodium**, matching the rest of GpgFrontend's application-managed
   cryptography. This is also why the format changed again.
 
-Today the keys are encrypted with a random passphrase, 256 characters long,
-using XChaCha20-Poly1305 (a modern way to lock data that also detects
-tampering). That passphrase is then locked with your PIN, using Argon2id (a
-method that makes guessing the PIN slow), and written to the key file.
+Today the keys are encrypted with a random passphrase (256 random bytes made
+by libsodium), using XChaCha20-Poly1305 (a modern way to lock data that also
+detects tampering). That passphrase is then locked with your PIN, using
+Argon2id (a method that makes guessing the PIN slow), and written to the key
+file.
 
 So the PIN does not encrypt the KeyPackage directly. It protects the key file,
 which in turn holds the actual encryption key. This is why the import needs

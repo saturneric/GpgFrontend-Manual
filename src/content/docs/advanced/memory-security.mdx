@@ -78,15 +78,20 @@ This costs almost nothing and is a sensible step up.
 ### Strong (2)
 
 Everything from Enhanced, plus the memory holding your secrets is **locked**.
-Locked memory cannot be written to the swap file or into a hibernation image,
-so it does not end up on your disk by accident.
+Locked memory cannot be written to the swap file, so it does not end up on
+your disk that way.
 
 This is the strongest memory protection. Pick it if you are handling
 something sensitive.
 
+This level also makes the cleanup of saved data stricter. Saved data that can
+no longer be read is removed sooner. See
+[Application Data Storage](/advanced/app-data-storage/).
+
 ### Maximum (3)
 
-Everything from Strong. It adds no further memory protection.
+Everything from Strong, including the stricter cleanup of saved data. It adds
+no further memory protection.
 
 Instead, it makes GpgFrontend use a new key for its saved data every week.
 That is about the data the program saves, not about memory. It has a catch,
