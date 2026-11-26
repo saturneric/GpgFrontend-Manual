@@ -16,25 +16,6 @@ export default defineConfig({
       head: [
         {
           tag: "meta",
-          attrs: { property: "og:type", content: "website" },
-        },
-        {
-          tag: "meta",
-          attrs: { property: "og:site_name", content: "GpgFrontend" },
-        },
-        {
-          tag: "meta",
-          attrs: {
-            property: "og:url",
-            content: "https://gpgfrontend.bktus.com",
-          },
-        },
-        {
-          tag: "meta",
-          attrs: { name: "twitter:card", content: "summary_large_image" },
-        },
-        {
-          tag: "meta",
           attrs: {
             property: "og:image",
             content: "https://gpgfrontend.bktus.com/images/og-default.png",
@@ -115,7 +96,6 @@ export default defineConfig({
         themes: ["github-dark", "github-light"],
         styleOverrides: { codeFontSize: "0.9rem" },
         defaultProps: {
-          showLineNumbers: true,
           wrap: true,
         },
       },
