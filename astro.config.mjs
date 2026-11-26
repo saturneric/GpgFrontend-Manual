@@ -9,7 +9,16 @@ export default defineConfig({
   site: "https://gpgfrontend.bktus.com",
   integrations: [
     starlight({
-      plugins: [starlightThemeNova(), starlightLinksValidator()],
+      plugins: [
+        starlightThemeNova({
+          nav: [
+            { label: "Download", href: "/overview/downloads/" },
+            { label: "FAQ", href: "/overview/faq/" },
+            { label: "Release Notes", href: "/overview/release-notes/" },
+          ],
+        }),
+        starlightLinksValidator(),
+      ],
       title: "GpgFrontend",
       description: "A Free, Easy-to-Use, Cross-Platform OpenPGP Crypto Tool.",
       lastUpdated: true,
@@ -68,8 +77,50 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "overview" } }],
         },
         {
+          // Listed by hand to group the guides. A new guide page must be
+          // added here; its sidebar.order is not used.
           label: "Brief Guides",
-          items: [{ autogenerate: { directory: "guides" } }],
+          items: [
+            {
+              label: "Start Here",
+              items: [
+                "guides/fundamental-concepts",
+                "guides/understand-interface",
+                "guides/generate-key",
+              ],
+            },
+            {
+              label: "Encrypt and Sign",
+              items: [
+                "guides/text-operations",
+                "guides/file-operations",
+                "guides/encryption-safety",
+                "guides/symmetric-encrypt-decrypt",
+                "guides/instant-messaging",
+              ],
+            },
+            {
+              label: "Keys",
+              items: [
+                "guides/import-export-key-pair",
+                "guides/view-keypair-info",
+                "guides/generate-use-subkey",
+                "guides/key-management",
+                "guides/key-group",
+                "guides/key-categories",
+                "guides/smart-card",
+                "guides/post-quantum",
+              ],
+            },
+            {
+              label: "Share and Trust",
+              items: [
+                "guides/key-server-operations",
+                "guides/openpgp-trust-manage",
+              ],
+            },
+            "guides/settings",
+          ],
         },
         {
           label: "Email",
@@ -81,10 +132,12 @@ export default defineConfig({
         },
         {
           label: "Appendix",
+          collapsed: true,
           items: [{ autogenerate: { directory: "appendix" } }],
         },
         {
           label: "Extra",
+          collapsed: true,
           items: [{ autogenerate: { directory: "extra" } }],
         },
       ],
