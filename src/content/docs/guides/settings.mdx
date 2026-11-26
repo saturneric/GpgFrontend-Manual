@@ -383,6 +383,10 @@ replaces each placeholder with a value. For example, the default name pattern
 **Placeholders** to see them all. Some useful ones:
 
 - `{token}`: 8 random letters and digits, the same in every field.
+- `{token:N}`: the first N letters and digits of that same random value. N
+  can be any number from 4 to 32. For example, `{token:12}` gives 12 of them.
+  With a number outside that range, a note below the field says "Unknown
+  placeholder." and lists the ones you can use.
 - `{domain}` and `{tld}`: a made-up domain. `{tld}` gives `test`, `example` or
   `invalid`, so no mail can ever reach the address.
 - `{date}`: today's date.
@@ -397,6 +401,7 @@ see what it makes and where it appears in the **Generate Key** window.
 
 - **New…** makes a profile. Choose its **Name**, an optional
   **Description**, the **Primary key**, and whether to add a **Subkey**.
+  The name can be up to 96 characters long, and the description up to 200.
 - **Edit…** changes the selected profile.
 - **More** has **Duplicate**, **Set as Default**, **Hide** and **Delete**.
   For a profile that is already hidden, **Hide** becomes **Show**.
@@ -437,8 +442,15 @@ yourself.
 4. Click OK in the settings window (on macOS, close the window). A **Restart
    Required** message appears. Click **Save and Restart**.
 
-If the folder does not hold `gpgconf`, an **Illegal GnuPG Path** message
-tells you so, and nothing changes.
+If GpgFrontend cannot use the folder, an **Illegal GnuPG Path** message tells
+you why, and nothing changes. The message says one of these:
+
+- "Target GnuPG Path is not an exists readable directory.": the folder does
+  not exist, or GpgFrontend is not allowed to read it.
+- "Target GnuPG Path is not an absolute path.": the path does not start at
+  the top of the drive.
+- "Target GnuPG Path contains no "gpgconf" executable.": the folder does not
+  hold the `gpgconf` program. On Windows the file is `gpgconf.exe`.
 
 ### Maintenance
 
@@ -486,6 +498,33 @@ waits as long as needed. The default is 60 seconds.
 
 This only applies to rPGP keys. GnuPG asks for passphrases in its own
 window, which has its own time limit.
+
+#### The rPGP Passphrase Window
+
+When the rPGP engine needs a passphrase, a window called **Passphrase
+Required** opens. If the passphrase you typed before was wrong, the window is
+called **Incorrect Passphrase** instead. It then says in red: "The passphrase
+you entered was incorrect. Please try again."
+
+- **Passphrase:**: type your passphrase here. Tick **Show** to see what you
+  type instead of dots.
+- **Strength:**: a bar and a word, from **Very weak** to **Strong**. It shows
+  how hard your new passphrase is to guess. It appears when you choose a new
+  passphrase.
+- **Confirm:**: type the new passphrase a second time. It appears when you
+  make a new key or subkey, change a key's passphrase, or encrypt with a
+  password only.
+- **Closing in**: a countdown at the bottom, for example `Closing in 0:59`.
+  When it reaches zero, the window closes and the task is cancelled. It is
+  not shown when **Passphrase Prompt Timeout (seconds):** is **Never**.
+
+When the window asks you to confirm, two messages can stop you after you
+click **OK**:
+
+- **Empty Passphrase**: "Passphrase cannot be empty. Please enter a valid
+  passphrase."
+- **Passphrase Mismatch**: "The two passphrases do not match. Please enter
+  them again." The **Confirm:** field is cleared, so you can type it again.
 
 ### Passphrase Encryption
 
@@ -617,7 +656,18 @@ and the **Clear password cache on exit** option.
 - **Clear Password Cache**: make GnuPG forget every passphrase it remembers.
 - **Reload Components**: make GnuPG read its settings again.
 - **Restart Components**: stop and restart GnuPG's background programs.
-  GpgFrontend asks you to confirm first.
+  GpgFrontend asks you to confirm first, in a window called **Confirm**.
+  Click **Yes** to go on.
+
+When a button is done, a window tells you how it went. It is called
+**Successful Operation** when it worked, and **Failed Operation** when it did
+not. The text in it depends on the button:
+
+| Button                   | When it worked                                    | When it failed                                             |
+| ------------------------ | ------------------------------------------------- | ---------------------------------------------------------- |
+| **Clear Password Cache** | "Clear password cache successfully"               | "Failed to clear password cache of GnuPG"                  |
+| **Reload Components**    | "Reload all the GnuPG's components successfully"  | "Failed to reload all or one of the GnuPG's component(s)"  |
+| **Restart Components**   | "Restart all the GnuPG's components successfully" | "Failed to restart all or one of the GnuPG's component(s)" |
 
 These buttons act the moment you click them. Cancel does not undo them.
 Restarting interrupts anything GnuPG is doing, so do not use it during a
@@ -652,6 +702,34 @@ The other tabs of the About window are also useful:
   documentation, the source code and the release notes.
 - **Build Information** lists the versions GpgFrontend was built with. Click
   **Copy Build Information** to copy them.
+- **Translators** lists the people who translated GpgFrontend into other
+  languages. A link at the bottom leads to the
+  [translation guide](/appendix/translate-interface/).
+- **Rust Engine** only appears if your copy of GpgFrontend has the rPGP
+  engine. Its **rPGP Engine** card shows the engine's version and the Rust
+  compiler it was built with. The **Key Dependencies** card lists the main
+  parts the engine is built from, with their versions. Click **Copy Engine
+  Information** to copy all of it.
+
+To see how GnuPG is set up, click **Help** > **GnuPG**. The window shows the
+GnuPG version at the top, and three tabs below it. You can only look here.
+Nothing in this window can be changed.
+
+| Tab             | What it shows                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Components**  | Each program that is part of GnuPG: its **Name**, **Description**, **Version**, **Checksum** and **Binary Path**        |
+| **Directories** | The folders GnuPG uses, by **Directory Type** and **Path**                                                              |
+| **Options**     | GnuPG's settings: for each one, the **Component**, **Group**, **Key**, **Description**, **Default Value** and **Value** |
+
+On the **Options** tab, **Key** is the name of a setting, not an OpenPGP key.
+The **Checksum** is a code worked out from the program file. If the file
+changes, the code changes too. The **Binary Path** is where the program file
+is.
+
+The **GnuPG** item comes from the built-in **GatherGnupgInfo** module. It
+appears only while that module is switched on in
+[Module Controller](/advanced/module-controller/). The Mac App Store Lite
+edition does not include this module, so it has no **GnuPG** item.
 
 <Aside type="note" title="Changed in v2.2.3">
 
