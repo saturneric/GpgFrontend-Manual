@@ -67,6 +67,13 @@ The **Default** profile is stored here:
   </TabItem>
 </Tabs>
 
+Not everything of the **Default** profile is in that folder:
+
+- Its built-in keys are normally in your GnuPG home folder, the same place
+  the `gpg` command line uses. That is outside the folder above.
+- On Linux and macOS, its settings are kept in the system's own settings store
+  for programs, also outside the folder above.
+
 Profiles you make yourself live in a `profiles` folder inside that one. You do
 not have to go looking for them: in **Manage Profiles**, pick a profile and
 choose **Show in Folder** from the **⋯** button or the right-click menu.
@@ -143,8 +150,8 @@ this page needs the full edition.
    **Name**, **Keys** and **Settings**.
 
 2. **Name**: type a name, such as `Work`. This name shows in the profile list
-   and the status bar. Any name works, but it cannot be empty. You can change
-   it later. Click **Continue**.
+   and the status bar. Any name works, but it cannot be empty. Choose with
+   care: a profile cannot be renamed later. Click **Continue**.
 
 3. **Keys**: choose where the profile's built-in key database lives. Click
    one of the two choices:
@@ -217,8 +224,10 @@ keyring**.
 
 ## Save a Profile to a File
 
-A profile file has the ending `.gfp`. It holds the whole setup, keys included,
-in one file you can copy anywhere.
+A profile file has the ending `.gfp`. It holds the whole setup in one file you
+can copy anywhere. That includes the keys kept inside the profile, but not
+keys kept elsewhere. See
+[What Goes In, and What Does Not](#what-goes-in-and-what-does-not).
 
 <Steps>
 
@@ -240,7 +249,9 @@ in one file you can copy anywhere.
 
    If you cannot think of a good one, click **Generate a strong passphrase**.
    The program makes one, shows it, and copies it to the clipboard. Write it
-   down somewhere safe right away. Click **Continue**.
+   down somewhere safe right away. It stays on the clipboard until you copy
+   something else, so copy something harmless over it when you are done.
+   Click **Continue**.
 
    <Aside type="caution" title="The passphrase cannot be recovered">
 
@@ -275,7 +286,11 @@ the file.
 
 A passphrase is now required. You can no longer save a profile file without
 one. The file is locked with XChaCha20-Poly1305, using a key made from your
-passphrase with Argon2id. These are strong, modern ways to lock data.
+passphrase with Argon2id. These are strong, modern ways to lock data. (v2.2.2
+used the same locks, but only when you chose to set a passphrase.)
+
+The file is also written and read in small pieces now, instead of being held
+in memory all at once.
 
 </Aside>
 
@@ -305,9 +320,16 @@ database **is unavailable** until you point it at a folder there.
 For the full list of which key databases go into the file, see
 [What Travels in a Profile Package](/advanced/key-database/#what-travels-in-a-profile-package).
 
-Settings that only make sense on this computer also stay behind. For example,
-the place where a custom GnuPG is installed, the workspace folder, and how this
-profile's own key is protected.
+Settings that only make sense on this computer also stay behind:
+
+- whether a custom GnuPG is used, and where it is installed;
+- the workspace folder;
+- how this profile's own key is protected, including whether the system's
+  password store is used;
+- where this computer opens profile files.
+
+All other settings go into the file. That includes a proxy user name and
+password, if you saved them in the proxy settings.
 
 <Aside type="tip" title="Check before you rely on it">
 
@@ -363,6 +385,14 @@ You have two ways to do this, and they behave differently.
 It is now a normal profile on this computer, and the file is not needed any
 more.
 
+The imported profile's own key starts with no extra protection, whatever the
+file's owner used. To protect it, see
+[Application Secure Key](/advanced/app-secure-key/).
+
+This is also the only way to give a profile a new name: export it, import the
+file under the new name, then delete the old profile. Point any **Local Only**
+key databases at their folders again in the new profile.
+
 ### Work straight out of the file
 
 <Steps>
@@ -375,9 +405,16 @@ more.
 
 </Steps>
 
-Nothing is added to this computer. When you close the window, the program asks
-whether to write your changes back into the same file. This is the one to use
-on a computer you do not want to leave anything on.
+The profile is not added to this computer's list of profiles. While you work,
+an unpacked copy is kept in memory or in a folder (see
+[Where the Open File Is Kept](#where-the-open-file-is-kept)), and a small
+hidden folder in the `profiles` folder keeps track of it. When you close the
+window, the program asks whether to write your changes back into the same
+file, and then deletes the copy. This is the one to use on a computer you do
+not want to leave anything on.
+
+If GpgFrontend crashes or is forced to quit, the copy may stay behind. It is
+removed the next time you open a profile file or a temporary profile.
 
 ### Open a Profile File From the File Panel
 
@@ -490,9 +527,14 @@ and damage its saved data.
 
 <Aside type="danger" title="There is no undo">
 
-The program asks twice, because there is no undo. Its keys, settings and
-saved state are removed from this computer for good. Export it to a file
-first if you might want it back.
+The program asks twice, because there is no undo. The profile's folder is
+removed from this computer for good. That folder holds its settings, its saved
+state, and the keys kept inside it (including its **Recycle Bin**). If the
+profile's key was kept in the system's password store, that entry is removed
+too. Export it to a file first if you might want it back.
+
+Keys kept outside the profile folder are not touched. That means the keys in
+this computer's GnuPG home folder and in **Local Only** key databases.
 
 </Aside>
 

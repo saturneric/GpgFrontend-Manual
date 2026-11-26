@@ -65,8 +65,16 @@ The **In Profile** and **Local Only** tabs show these columns:
 - **Role**: shows **Default** for the default database.
 - **Folder**: where its keys are kept.
 
-Nothing you change on this page is saved until you click **OK**. If you click
-**Cancel**, every change you made in the settings window is thrown away.
+Most changes on this page are saved only when you click **OK**. If you click
+**Cancel**, they are thrown away. A few things happen at once, and **Cancel**
+does not undo them:
+
+- When you add a database on the **In Profile** tab, its empty folder is made
+  as soon as you click **OK** in the **Add Key Database** window. If you then
+  click **Cancel**, the empty folder stays and shows up in the **Recycle Bin**.
+- **Delete Permanently** in the **Recycle Bin** deletes the folder at once.
+  If you removed that database in this same visit, the removal is saved at
+  once too.
 
 ## The Built-in Key Database
 
@@ -377,13 +385,17 @@ database uses. Most are databases you removed from **In Profile**. A folder
 that got there some other way, for example one you copied in yourself, is
 listed too.
 
+GpgFrontend never empties the Recycle Bin by itself. A folder stays there,
+with its keys, until you delete it.
+
 For each folder you see its **Name**, **Engine**, **Size** and **Folder**.
 The size may show `…` for a moment while GpgFrontend measures it.
 
 ![The Recycle Bin tab][img-3]
 
-A database you just removed shows up here after you click **OK** in the
-settings window.
+A database you just removed shows up here straight away, greyed out. Point
+at its name to see: "Removed from your key databases, and moved here when you
+press OK. Restore keeps it where it was."
 
 ### Bring a Database Back
 
@@ -396,6 +408,11 @@ settings window.
 3. Click **OK** in the settings window.
 
 </Steps>
+
+If you removed the database in this same visit, **Restore** simply undoes the
+removal. If it was removed earlier, it comes back as a new database. It is no
+longer the default, even if it was before. Choose
+[Use as Default](#choose-the-default-key-database) again if you want that.
 
 You may see one of these messages:
 
@@ -559,8 +576,9 @@ backups, see [How Keys Are Stored](/advanced/key-storage/).
 
 ## Limits and Error Messages
 
-- You can have **up to 8 key databases**, counting the built-in one. Adding a
-  ninth shows **Maximum Key Database Limit Reached**. Remove one first.
+- You can have **up to 8 key databases**. The built-in one counts when it is
+  turned on. Adding a ninth shows **Maximum Key Database Limit Reached**.
+  Remove one first.
 - You need **at least one** key database. Trying to remove the last one, or to
   turn off the built-in one when it is the only one, shows **Key Database
   Required**.
@@ -595,10 +613,14 @@ another computer:
 
 - **In Profile** databases travel. Their keys go into the file.
 - **Local Only** databases never travel. Their keys stay on this computer.
-- Databases in the **Recycle Bin** never travel.
+- Databases in the **Recycle Bin** are left out when you use **Export This
+  Profile...**. When you work straight out of a profile file and save your
+  changes back into it, they are kept in the file.
 - The **built-in** database travels only when it is **this profile's own**
   built-in key database. When it is this computer's GnuPG home directory, the
-  person who opens the file uses their own built-in database instead.
+  person who opens the file uses their own built-in database instead. If
+  GnuPG is not found on this computer, the built-in database is an rPGP folder
+  inside the profile, and it travels.
 
 Your **default** choice travels too, if the database it names travels or is
 the built-in one. If not, the other computer picks its own default.

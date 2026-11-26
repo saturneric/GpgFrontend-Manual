@@ -100,6 +100,11 @@ There is no way to get a temporary profile back once it is destroyed.
 
 </Aside>
 
+If GpgFrontend crashes or is forced to quit, the window never gets the chance
+to destroy the profile. What is left of it stays on the computer until the
+next time you open a temporary profile or a profile file. GpgFrontend removes
+it then.
+
 ### Keep It Instead
 
 If you decide you want to keep what you made, save it first:

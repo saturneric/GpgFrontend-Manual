@@ -1,6 +1,6 @@
 ---
 title: "Portable Mode"
-description: "Run GpgFrontend from a USB drive with a portable download, keeping all data and settings next to the application and leaving nothing on the host computer."
+description: "Run GpgFrontend from a USB drive with a portable download, keeping your keys and settings next to the application instead of in the host computer's user folders."
 sidebar:
   label: Portable Mode
   order: 3
@@ -8,9 +8,10 @@ sidebar:
 
 import { Aside, Badge, Card, CardGrid, Steps } from "@astrojs/starlight/components";
 
-A **portable** copy of GpgFrontend keeps everything in its own folder, right
-next to the program. Nothing is written to the computer's user folders, so
-nothing of yours is left behind.
+A **portable** copy of GpgFrontend keeps your keys and settings in its own
+folder, right next to the program, not in the computer's user folders. It
+leaves very little behind on the computer. See
+[Where Things Are Kept](#where-things-are-kept) for the few exceptions.
 
 Use it when you want to:
 
@@ -29,7 +30,7 @@ There are two kinds of download:
     The normal choice. Settings and keys go in your user folder.
   </Card>
   <Card title="Portable" icon="seti:folder">
-    Everything stays in the program's own folder.
+    Keys and settings stay in the program's own folder.
     <Badge text="Windows and Linux" variant="note" />
   </Card>
 </CardGrid>
@@ -55,7 +56,9 @@ To get it:
 
 Older versions had a `PortableMode=true` switch in an `ENV.ini` file, and
 before that a `PORTABLE.txt` file. Both are gone and no longer do anything.
-If you were using one, download the portable build instead.
+If you were using one, download the portable build instead. The other
+options that `ENV.ini` held are now kept in each profile's own `profile.json`
+file.
 
 </Aside>
 
@@ -72,19 +75,35 @@ whole setup to one file and open it in the other copy.
 
 ## Where Things Are Kept
 
-A portable copy stores its settings, keys, logs and modules in the folder it
-was unpacked into. On Linux, an AppImage uses the folder that holds the
-`.AppImage` file.
+A portable copy stores its settings, keys, logs and modules in its main
+folder: the folder that holds the program's `bin` folder. On Linux, an
+AppImage uses the folder that holds the `.AppImage` file.
+
+The **Portable** profile has its own built-in key database, in a folder named
+`db` inside that main folder. It never uses the computer's GnuPG home folder,
+so keys already on the computer do not show up, and your keys are not added
+there.
 
 So whoever holds the drive holds your keys. Keep the drive somewhere safe, and
 use a strong passphrase on your private keys.
 
-There is one exception. When you open a profile file or a
-[temporary profile](/advanced/temporary-profiles/), GpgFrontend needs a place
-to unpack it while you work. It may use the computer's memory or its
-temporary folder for that, not the drive. The copy is deleted when the window
-closes. See
-[Where the Open File Is Kept](/advanced/profiles/#where-the-open-file-is-kept).
+There are a few exceptions, where something is written to the computer:
+
+- When you open a profile file or a
+  [temporary profile](/advanced/temporary-profiles/), GpgFrontend needs a
+  place to unpack it while you work. It may use the computer's memory or its
+  temporary folder for that, not the drive. The copy is deleted when the
+  window closes. See
+  [Where the Open File Is Kept](/advanced/profiles/#where-the-open-file-is-kept).
+- Some tasks use the computer's temporary folder for a short time. For
+  example, opening an email attachment, or saving a profile to a file.
+- On Linux, GnuPG cannot work in a folder whose path is very long. Then
+  GpgFrontend makes a short link to the key database folder in one of the
+  computer's temporary folders. Your keys stay on the drive.
+- A **Local** profile you make inside the portable copy can use **This
+  computer's built-in key database** or the **System keychain**. Then its
+  keys, or its secret, are kept on the computer. See
+  [What a Portable Copy Cannot Do](#what-a-portable-copy-cannot-do).
 
 ## What a Portable Copy Cannot Do
 
