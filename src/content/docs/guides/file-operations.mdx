@@ -1,6 +1,6 @@
 ---
 title: File Operations
-description: "Encrypt, decrypt, sign, and verify files and folders in GpgFrontend using the File Panel and quick direct-selection workflows."
+description: "Encrypt, decrypt, sign, and verify files and folders in GpgFrontend using the File Panel."
 sidebar:
   order: 5
 ---
@@ -269,9 +269,11 @@ is. You send both files together. You need **your private key**.
    own** key. If you tick no key, or a key that can't sign, **Sign** is greyed
    out.
 3. **Click Sign.**
-4. **Choose a key, if asked.** If your key has more than one signing subkey
-   that still works (not revoked or expired), a window called **Select Signing
-   Key(s)** opens. Tick the key or subkey to use and click **Confirm**.
+4. **Choose a key, if asked.** If your key has more than one part that can
+   sign and still works (not revoked or expired), a window called **Select
+   Signing Key(s)** opens. The main key counts too, if it can sign. Tick the
+   key or subkey to use and click **Confirm**. Your choice is used with the
+   rPGP engine. With GnuPG, GnuPG itself chooses which signing part to use.
 5. **Enter your passphrase** when asked.
 6. **Find the signature file.** It appears next to the original, for example
    `report.pdf.sig`.
@@ -309,7 +311,10 @@ GpgFrontend finds the original by taking `.sig` or `.asc` off the signature's
 name. If it cannot find that file, a window called **File to be Verified**
 asks for the full path of the original:
 
-- Type or paste the full path to the original file and click **OK**.
+- Type or paste the full path to the original file and click **OK**. The
+  path must start from the top of the drive (for example
+  `/home/me/report.pdf` or `C:\Users\me\report.pdf`). If it doesn't, or the
+  file can't be read, an **Error** message appears and nothing is verified.
 - Leave the box **empty** and click **OK** if the file you selected holds the
   data and the signature together in one file.
 
@@ -434,6 +439,16 @@ You don't need to unpack anything by hand.
 A file that ends in `.tar.pgp` is not unpacked. Decrypting it gives you a
 plain `.tar` archive, which you can unpack with another program.
 
+<Aside type="caution" title="Dots and capital letters in the name">
+
+GpgFrontend only unpacks the archive when everything after the **first** dot
+in the name is exactly `tar.gpg` or `tar.asc`, in small letters. A name like
+`my.photos.tar.gpg` or `PHOTOS.TAR.GPG` decrypts to a plain `.tar` archive
+instead. This also happens when you encrypt a folder whose name has a dot in
+it, such as `my.photos`. Unpack the `.tar` archive with another program.
+
+</Aside>
+
 If a folder with that name is already there, GpgFrontend asks first. If you
 go on, your existing folder is not deleted. It is renamed to `photos.bak`
 and kept next to the new one. If `photos.bak` is taken too, the name is
@@ -501,8 +516,8 @@ once.
 
 ## If an Operation Is Interrupted
 
-Since v2.2.2, GpgFrontend writes its result to a temporary file first. It
-only moves the result to its final place once the whole task has worked.
+GpgFrontend writes its result to a temporary file first. It only moves the
+result to its final place once the whole task has worked.
 
 - If a task fails or is interrupted, you get **no** new file. You never get a
   half-written one next to your original.

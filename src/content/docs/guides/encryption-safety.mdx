@@ -115,10 +115,16 @@ message. So the post-quantum protection does not hold for it.
 ## Weak Recipient Keys (rPGP Engine)
 
 The rPGP engine follows the current OpenPGP rules. It will not encrypt to
-keys that those rules call too weak:
+keys that those rules call too weak, or to keys it can't work with:
 
 - **DSA** keys.
 - **RSA** keys shorter than **2048 bits**.
+- Keys that encrypt with **ElGamal**, an old method.
+- Elliptic-curve keys (a modern, compact kind of key) built on the
+  **Brainpool** or **secp256k1** curves. A curve is the maths such a key is
+  built on.
+- Elliptic-curve keys set up to use an old, weak hash method: **MD5**,
+  **SHA-1** or **RIPEMD-160**.
 
 If only some of the ticked keys are like that, GpgFrontend skips them and
 encrypts to the rest. The result in the Status Panel says **Encrypted with
@@ -130,6 +136,11 @@ The people whose keys were skipped **cannot** read the message. Ask them for a
 newer, stronger key.
 
 If none of the ticked keys can be used, nothing is encrypted.
+
+There is one more case where rPGP encrypts nothing. Some keys say they can only
+read the newer message format, while other keys can't read that format. If
+you tick both kinds at once, there is no format that every recipient can read,
+so the whole encryption fails. Encrypt the message separately for each group.
 
 ## Messages With No Tamper Check
 

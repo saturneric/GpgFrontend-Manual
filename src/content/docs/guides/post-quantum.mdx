@@ -77,21 +77,34 @@ A quick plain-words guide:
   </Card>
 </CardGrid>
 
-All of them need the newer **version 6 (v6)** key format. GpgFrontend picks v6
-for you when you choose a post-quantum option.
+With the rPGP engine, all of them need the newer **version 6 (v6)** key
+format. GpgFrontend picks v6 for you when you choose a post-quantum option.
 
 The table below lists the exact options for reference. The last column shows
-the oldest engine version that can make each one.
+which engine can make each one.
 
 | Algorithm              | OpenPGP Type | Purpose    | Engine support |
 | ---------------------- | ------------ | ---------- | -------------- |
-| ML-KEM-768 + X25519    | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5.0" variant="note" /> <Badge text="rPGP 0.1.2" variant="tip" /> |
-| ML-KEM-1024 + X448     | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5.0" variant="note" /> <Badge text="rPGP 0.1.2" variant="tip" /> |
-| ML-DSA-65 + Ed25519    | Hybrid sign  | Signing    | <Badge text="rPGP 0.1.2" variant="tip" /> |
-| ML-DSA-87 + Ed448      | Hybrid sign  | Signing    | <Badge text="rPGP 0.1.2" variant="tip" /> |
-| SLH-DSA-SHAKE-128S     | Hash-based   | Signing    | <Badge text="rPGP 0.1.2" variant="tip" /> |
-| SLH-DSA-SHAKE-128F     | Hash-based   | Signing    | <Badge text="rPGP 0.1.2" variant="tip" /> |
-| SLH-DSA-SHAKE-256S     | Hash-based   | Signing    | <Badge text="rPGP 0.1.2" variant="tip" /> |
+| ML-KEM-768 + X25519    | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> |
+| ML-KEM-1024 + X448     | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> |
+| ML-KEM-768 + X448      | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> |
+| ML-KEM-1024 + X25519   | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> |
+| ML-KEM-768 or ML-KEM-1024 + NIST P-256, P-384 or P-521 | Hybrid KEM | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> |
+| ML-KEM-768 or ML-KEM-1024 + Brainpool P-256, P-384 or P-512 | Hybrid KEM | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> |
+| ML-DSA-65 + Ed25519    | Hybrid sign  | Signing    | <Badge text="rPGP" variant="tip" /> |
+| ML-DSA-87 + Ed448      | Hybrid sign  | Signing    | <Badge text="rPGP" variant="tip" /> |
+| SLH-DSA-SHAKE-128S     | Hash-based   | Signing    | <Badge text="rPGP" variant="tip" /> |
+| SLH-DSA-SHAKE-128F     | Hash-based   | Signing    | <Badge text="rPGP" variant="tip" /> |
+| SLH-DSA-SHAKE-256S     | Hash-based   | Signing    | <Badge text="rPGP" variant="tip" /> |
+
+<Aside type="note" title="GnuPG and rPGP keys are not the same">
+
+GnuPG (version 2.5 or newer) makes its ML-KEM keys in a format of its own,
+called version 5. The rPGP engine makes post-quantum keys in the standard
+version 6 format, and it can't read version 5 keys. So don't expect a
+post-quantum key made with one engine to work with the other.
+
+</Aside>
 
 ## Make a Post-Quantum Key
 
@@ -122,8 +135,9 @@ the oldest engine version that can make each one.
 
 </Steps>
 
-In **Expert Mode**, the **Key format** choice is locked to v6 while a
-post-quantum algorithm is selected.
+With the rPGP engine, **Expert Mode** has a **Key format** choice. It is
+locked to v6 while a post-quantum algorithm is selected. The GnuPG engine has
+no **Key format** choice.
 
 That's it. You now hold a post-quantum OpenPGP key.
 

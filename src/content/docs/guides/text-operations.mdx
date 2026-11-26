@@ -65,10 +65,11 @@ You need **their public key** in your key list.
 2. **Write your message.** Type it, or paste it in.
 3. **Pick the recipient.** In the **Key ToolBox**, tick the box in front of the
    person's public key. To send to several people, tick each of their keys.
-4. **Click Encrypt.** Or press <kbd>Ctrl</kbd>+<kbd>E</kbd>.
-5. **Answer any questions.** GpgFrontend may stop to check your recipients,
-   for example when a key has expired. See
-   [Checks Before Encrypting](#checks-before-encrypting).
+4. **Click Encrypt.** Or press <kbd>Ctrl</kbd>+<kbd>E</kbd>. If **Encrypt**
+   is greyed out, one of the ticked keys can't encrypt, for example because it
+   has expired. Hold the mouse over **Encrypt** to see which key it is.
+5. **Answer any questions.** GpgFrontend may stop and ask you to confirm your
+   recipients. See [Checks Before Encrypting](#checks-before-encrypting).
 6. **See the result.** The text in the tab is replaced by a block that starts
    with `-----BEGIN PGP MESSAGE-----`. The **Status Panel** at the bottom shows
    whether it worked.
@@ -134,9 +135,11 @@ instead. You find this in the **Operations** menu. See
 
 ### Checks Before Encrypting
 
-GpgFrontend checks your recipients before it encrypts. For example, it tells
-you when a key has expired, and it can ask you to confirm when you encrypt to
-more than one person. See [Encryption Safety](/guides/encryption-safety/).
+GpgFrontend checks your recipients before it encrypts. If a ticked key has
+expired or was revoked, **Encrypt** is greyed out, and its tooltip (the small
+text that shows when you hold the mouse over it) names the key. GpgFrontend can
+also ask you to confirm when you encrypt to more than one person. See
+[Encryption Safety](/guides/encryption-safety/).
 
 ## Decrypt Text
 
@@ -189,10 +192,12 @@ key**.
 2. **Pick your key.** In the **Key ToolBox**, tick the box in front of **your
    own** key. Pick a key that can sign: its **Usage** column shows an `S`.
 3. **Click Sign.** Or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>.
-4. **Choose a subkey, if asked.** If your key has more than one signing subkey
-   that still works (not revoked or expired), a window called
-   **Select Signing Key(s)** opens. Tick the key or subkey to use and click
-   **Confirm**.
+4. **Choose a subkey, if asked.** If your key has more than one part that can
+   sign and still works (not revoked or expired), a window called
+   **Select Signing Key(s)** opens. The main key counts too, if it can sign.
+   Tick the key or subkey to use and click **Confirm**. Your choice is used
+   with the rPGP engine. With GnuPG, GnuPG itself chooses which signing part
+   to use.
 5. **Enter your passphrase.** Type the passphrase of your private key.
 6. **See the result.** Your text now sits between two lines:
    `-----BEGIN PGP SIGNED MESSAGE-----` at the top and a
@@ -236,9 +241,11 @@ list.
    You do not need to tick any key.
 4. **Read the result in the Status Panel.**
    - **Green**: the signature is good. The message is unchanged and was signed
-     by the key shown.
-   - **Orange**: the signature is good, but there is something to check, for
-     example a key you have not marked as trusted.
+     by the key shown. If you have not marked that key as trusted, the text
+     says **Valid but Not Fully Trusted**, but the colour is still green.
+   - **Orange**: the signature could not be fully checked. Most often you
+     don't have the sender's public key. See
+     [If the Sender's Key Is Missing](#if-the-senders-key-is-missing).
    - **Red**: the signature is bad. The message was changed, or it was not
      signed by that key. Do not trust it.
 
