@@ -65,8 +65,15 @@ ones, **Paired with** and **Its key length** also appear. You can also tick
 
 ![The Add Subkey window with Expert Mode on][img-10]
 
-Post-quantum subkeys are only offered for keys in the v6 format. For a key in
-the older v4 format, a note in the window says so.
+Which post-quantum subkeys you get depends on the engine:
+
+- **rPGP**: post-quantum subkeys are only offered for keys in the v6 format.
+- **GnuPG 2.5 or later**: Kyber subkeys are offered for any key, also for one
+  in the older v4 format.
+
+For a v4 key, the window shows a note that post-quantum subkeys are not
+offered. With GnuPG 2.5 or later, look at the **Algorithm** list instead: the
+Kyber subkeys are still there.
 
 <Aside type="note" title="Changed in v2.2.4">
 
@@ -323,7 +330,7 @@ GnuPG is the recommended engine for the widest compatibility. rPGP adds
 experimental support for OpenPGP v6 and some post-quantum algorithms. In the
 table, "Auth" means authenticate (log in) and "PQC" means post-quantum. For
 more detail, see
-[Comparison of Cryptographic Algorithms](/extra/algorithms-comparison).
+[Comparison of Cryptographic Algorithms](/extra/algorithms-comparison/).
 
 | Algorithm                       | Purpose                | Engine |
 | ------------------------------- | ---------------------- | ------ |

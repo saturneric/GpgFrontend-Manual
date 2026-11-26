@@ -66,8 +66,9 @@ exact email address or the full fingerprint.
 
 ### After You Import
 
-When a key comes in, GpgFrontend shows a message to confirm it. If you already
-have that key, anything new is added to your copy.
+When a key comes in, the **Key Import Details** window opens. It sums up what
+was imported. If you already have that key, anything new is added to your
+copy.
 
 You can then check the key in the key list:
 
@@ -109,6 +110,15 @@ Publishing lets other people find your public key.
 - Once a key is on a key server, it can spread to other servers. It may be
   impossible to remove it.
 
+<Aside type="caution" title="Check which key you publish">
+
+**Publish Public Key to Key Server** works on any key in your list, also on
+keys that belong to other people. Only publish someone else's key if they
+asked you to. The whole public key is sent, including the certifications
+(signatures) that you or others made on it. Over HKP, this cannot be undone.
+
+</Aside>
+
 Key servers accept keys in one of two ways. They are called **VKS** and
 **HKP**. What happens next depends on which one your default key server
 supports:
@@ -117,8 +127,10 @@ supports:
   <Card title="VKS" icon="approve-check">
     The newer way. The server checks that each email address on the key is
     really yours. `keys.openpgp.org` works like this. GpgFrontend uploads the
-    key and shows each email address with its status. The server then sends
-    you an email. Click the link in that email. If you do not, other people
+    key and shows each email address with its status. The server keeps your
+    email addresses hidden until you confirm them. GpgFrontend does not ask
+    the server to send the confirmation email. To get it, ask for
+    verification on the key server's website. Until then, other people
     cannot find your key by its email address.
   </Card>
   <Card title="HKP" icon="warning">
@@ -136,6 +148,10 @@ including your own.
 
 If the server does not have the key, the message says "The key server does not
 have this key."
+
+When the default server uses VKS, GpgFrontend keeps each answer for 5 minutes.
+If you ask about the same key again within that time, you get the saved copy,
+not a new one from the server.
 
 ### Check Whether a Key Is Published
 
@@ -244,7 +260,8 @@ mean.) If a tested server has no VKS, GpgFrontend warns you with **No Verified
 Publishing** before it makes the change.
 
 Searching is different. It uses HKP, and you can pick any server from the list
-in the search window.
+in the search window. On a server that only supports VKS, a search finds
+nothing or shows an error.
 
 ### Test or Delete a Server
 

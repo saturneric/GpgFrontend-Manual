@@ -1,6 +1,6 @@
 ---
 title: Best Practices for OpenPGP Trust Chain Management
-description: "Manage the OpenPGP web of trust in GpgFrontend by setting Owner Trust levels and signing other keys' UIDs to build a reliable, decentralized trust model."
+description: "Manage the OpenPGP web of trust in GpgFrontend: set Owner Trust levels, and certify other keys' UIDs only when you really need to."
 sidebar:
   order: 16
   label: Trust Chain Management
@@ -55,7 +55,10 @@ The trust levels are:
 - **Never:** You do not trust this owner to vouch for other keys.
 - **Marginal:** You trust this owner a little.
 - **Full:** You trust this owner completely.
-- **Ultimate:** This is your own key. GpgFrontend sets this for you.
+- **Ultimate:** This is your own key. GnuPG gives this level to keys it
+  makes for you. GpgFrontend never changes a level by itself. If you import
+  one of your own keys from elsewhere, it starts as **Unknown**. Set it to
+  **Ultimate** yourself.
 
 With Owner Trust, you stay in control of your trust network and you do not need
 constant updates from key servers.
@@ -119,6 +122,15 @@ The two connect like this. GnuPG treats a key as valid for you in two cases:
 So Owner Trust decides **how much other people's signatures count** when GnuPG
 works out whether a key is valid for you.
 
+<Aside type="note" title="Trust never blocks encryption">
+
+GpgFrontend lets you encrypt to any key you pick, even when GnuPG does not
+treat it as valid. Trust and validity only change how the result of a
+signature check is worded, for example whether a signature counts as fully
+trusted.
+
+</Aside>
+
 This is also why we suggest Owner Trust over signing for everyday use. It gives
 you the same result, and no signatures need to go to public key servers.
 
@@ -172,6 +184,10 @@ the owner first, in person or over a channel you trust. Then:
 
 </Steps>
 
+Your certification can always be exported and shared with the key.
+GpgFrontend has no option for a local certification that stays only on your
+computer.
+
 You can also certify one of your own keys with another of your own keys.
 **Certify Key...** is greyed out when you have no private key to certify with.
 
@@ -222,7 +238,7 @@ key's owner made. Your certification of another person's key is one.
 
 **Key servers behave differently.**
 
-- Servers like keys.openpgp.org and SKS servers treat third-party signatures
+- keys.openpgp.org and other key servers treat third-party signatures
   differently.
 - Some accept them, some need the UID checked first, and some reject them.
 

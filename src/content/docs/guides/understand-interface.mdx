@@ -274,16 +274,16 @@ Main features:
 
 - **Selection**: tick the boxes to pick keys for a task. With the keyboard,
   move to a key and press <kbd>Space</kbd> to tick or untick it.
-- **Type / Usage / Email**: see at a glance what each key is for.
+- **Type / Usage / Email Address**: see at a glance what each key is for.
 - **Search**: the box at the top finds keys by name, email, key ID, or
   fingerprint. Press <kbd>Escape</kbd> to clear it.
 - **Categories**: the thin coloured strip beside the list filters your keys.
   See [Key Categories](/guides/key-categories/).
 
-Keys that are expired, revoked, or unavailable are hidden by default. You can
-find them in the **Manage Keys** window. That window is also where you look
-after your keys. The Key ToolBox is only for picking them. See
-[Manage Your Keys](/guides/key-management/).
+Keys that are expired, revoked, or disabled are hidden by default. To see
+them, click **Manage Keys** to open the **KeyPair Management** window. That
+window is also where you look after your keys. The Key ToolBox is only for
+picking them. See [Manage Your Keys](/guides/key-management/).
 
 ### The Small Buttons Above the List
 
@@ -334,7 +334,8 @@ they mean.
   - `pub/sec`: a key pair with both a public and a private key.
   - `pub/sec#`: a key pair whose primary private key is not on this
     computer.
-  - `pub/sec^`: a key pair stored on a smart card.
+  - `pub/sec^`: one or more parts of the key are stored on a smart card.
+    The `^` can follow `#`, as in `pub/sec#^`.
   - `group`: a key group (several public keys used together as one recipient).
 - **Usage** (what the key can do):
   - `C` (Certification): can sign other keys (usually primary keys only).
@@ -351,7 +352,7 @@ glance.
 
 Use the **Columns** button to show or hide columns such as **Expire Date** and
 **Status**. Each key list remembers its own columns. So the Key ToolBox can
-show a few columns while the Manage Keys window shows many.
+show a few columns while the KeyPair Management window shows many.
 
 ## Toolbars
 
@@ -370,7 +371,7 @@ left to right:
 8. **New Keypair**: make a new key pair. Press and hold the button, or
    right-click it, for **Quick Generate**. That makes a key in one click.
 9. **Import**: add existing public or private keys.
-10. **Manage Keys**: open the key management window.
+10. **Manage Keys**: open the **KeyPair Management** window.
 
 ![The Operations toolbar at the top of the main window][img-4]
 
@@ -449,8 +450,12 @@ Instant messaging has no toolbar buttons. Its actions are in the
 
 ## Open Settings
 
-Click **Edit** > **Settings**. On macOS, **Settings** is in the
-**GpgFrontend** application menu instead, as usual for Mac apps.
+Click **Edit** > **Settings**.
+
+On macOS, the item is in the **GpgFrontend** application menu instead, as
+usual for Mac apps. You can also press <kbd>Cmd</kbd>+<kbd>,</kbd>. There the
+window is called **Preferences**. It has no **OK** or **Cancel** button: your
+changes are saved when you close the window.
 
 ## See the Application Log
 

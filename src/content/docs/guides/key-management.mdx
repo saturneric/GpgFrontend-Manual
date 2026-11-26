@@ -1,6 +1,6 @@
 ---
 title: "Manage Your Keys"
-description: "Use the Key Management window to find, copy, export, certify, and renew your OpenPGP keys, one at a time or in bulk."
+description: "Use the KeyPair Management window to find, copy, export, certify, and renew your OpenPGP keys, one at a time or in bulk."
 sidebar:
   label: Manage Keys
   order: 12
@@ -113,6 +113,9 @@ These are in the **Key Operations** submenu.
   checked it is really theirs. See
   [Trust Chain Management](/guides/openpgp-trust-manage/).
 - **Set Expiry...**: change when the key expires, or make it never expire.
+  This only changes the primary key. Subkeys keep their own dates and can
+  still expire. To change a subkey, see
+  [Key Pair Details](/guides/view-keypair-info/#what-you-can-do-to-a-single-subkey).
 - **New Subkey**: add a subkey to your key. See
   [Subkeys](/guides/generate-use-subkey/).
 - **Set Owner Trust Level**: say how much you trust the key's owner to check
@@ -218,9 +221,11 @@ On macOS, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>, and
 
    - **Set Owner Trust for Checked Keys...**: give them all the same trust
      level.
-   - **Extend Expiry of Checked Keys...**: set a later expiry date on all of
+   - **Extend Expiry of Checked Keys...**: set a new expiry date on all of
      them at once. Useful when several keys expire around the same time. It
-     only changes keys you have the private key for.
+     only changes keys you have the private key for. Despite the name, the
+     new date can also be earlier than the old one. Only the primary keys
+     change. Their subkeys keep their own dates and can still expire.
    - **Back Up All Private Keys...**: save every private key in this key
      database into one file, a [KeyPackage](/advanced/key-package/). This is
      the best way to make a full backup. It does not matter which keys are

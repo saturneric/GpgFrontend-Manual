@@ -32,8 +32,8 @@ Store edition).
 
 <Aside type="note" title="Needs the GnuPG engine">
 
-Smart cards only work with the GnuPG engine, and need GnuPG version 2.3.0 or
-later. The rPGP engine cannot talk to a card.
+Smart cards only work with the GnuPG engine, and need a GnuPG version newer
+than 2.3.0 (so 2.3.1 or later). The rPGP engine cannot talk to a card.
 
 - If **Open Smart Card Controller** is missing from the **Advanced** menu,
   GpgFrontend did not find GnuPG on this computer when it started. Install
@@ -130,29 +130,44 @@ There is also a **More** button with two items:
 
 ## Make New Keys on the Card
 
-**Generate Card Keys** creates the keys on the card itself, so the private key
-has never existed anywhere else. This is the safest way to use a card.
+**Generate Card Keys** creates the signing and login keys on the card itself,
+so their private keys have never existed anywhere else.
+
+The encryption key is different. If your card can accept keys from outside,
+GnuPG makes the encryption key on your computer first. It saves a backup copy
+of it as a file in your GnuPG folder, then puts the key on the card.
+GpgFrontend always says yes to this backup. The backup lets you still decrypt
+old messages if the card is lost. Keep that file as safe as any private key.
+
+<Aside type="caution" title="Old keys on the card are replaced">
+
+Generating keys overwrites any keys already on the card. GpgFrontend does not
+ask again, and it does not offer to back up the old keys first. If you still
+need them, make sure you have another copy before you start.
+
+</Aside>
 
 <Steps>
 
 1. Open the **Smart Card Controller** window and click **Generate Card Keys**.
    The **Card Key Generation** window opens.
 
-2. Type your **Name**. **Email** and **Comment** are optional.
+2. Type your **Name** and **Email**. **Comment** is optional.
 
 3. Pick an **Expire Date**, or tick **Non Expire** for keys that never
    expire. The earliest date you can pick is two years from today.
 
 4. Click **Generate**. This replaces any keys that are already on the card.
+   The window warns about this, but does not ask you to confirm.
 
 5. Wait for the message "Card key generation completed successfully."
 
 </Steps>
 
-The catch is that you cannot back the key up, because it cannot be copied off
-the card. If the card is lost or breaks, that key is gone. Plan for that. Many
-people keep a separate key that is stored offline, and treat the card keys as
-ones they can replace.
+The catch is that you cannot back up the signing and login keys, because
+they cannot be copied off the card. If the card is lost or breaks, those keys
+are gone. Plan for that. Many people keep a separate key that is stored
+offline, and treat the card keys as ones they can replace.
 
 ## Move an Existing Key to the Card
 

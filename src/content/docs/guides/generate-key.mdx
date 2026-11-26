@@ -1,6 +1,6 @@
 ---
 title: Generate Key Pair
-description: "Create GnuPG-compatible OpenPGP key pairs in GpgFrontend, from simple templates to advanced control over algorithm, key size, and expiry."
+description: "Create OpenPGP key pairs in GpgFrontend with the GnuPG or rPGP engine, from simple templates to advanced control over algorithm, key size, and expiry."
 sidebar:
   order: 3
 ---
@@ -111,7 +111,7 @@ GnuPG usually makes the key and its subkey in one go, so it asks once. For a
 post-quantum or hybrid key, it may ask a second time for the subkey.
 
 If you untick the passphrase box, a warning reminds you that anyone who gets
-your secret key file can then sign and decrypt as you.
+your private key file can then sign and decrypt as you.
 
 ![The Validity & Protection step][img-3]
 
@@ -255,11 +255,11 @@ mind before you share a key:
 - **rPGP post-quantum keys are rPGP-only too.** ML-DSA, SLH-DSA, and hybrid KEM
   keys made by rPGP always use the OpenPGP v6 format. They are meant for testing
   and rPGP-based work, not for use with GnuPG.
-- **GnuPG chooses its own key format.** With the GnuPG engine, GnuPG picks the
-  format based on its version and settings. GpgFrontend doesn't set it, so the
-  **Key format** choice is not shown. Current releases make **v4** keys, but
-  newer versions (such as the 2.5.x line) may make **v5** keys. A v5 key does
-  not work with the rPGP engine or with many other OpenPGP tools. See
+- **GnuPG chooses its own key format.** With the GnuPG engine, GpgFrontend
+  doesn't set the format, so the **Key format** choice is not shown. GnuPG
+  makes **v4** keys, except for Ed448, X448 and post-quantum (ML-KEM) keys.
+  Those are always **v5** keys. A v5 key does not work with the rPGP engine
+  or with many other OpenPGP tools. See
   [Key Format Version](/guides/view-keypair-info/#key-format-version).
 - **A v4 key always keeps at least one UID.** A v4 key stores its usage and
   expiry with its UIDs (User IDs, the name and email on the key). So GpgFrontend

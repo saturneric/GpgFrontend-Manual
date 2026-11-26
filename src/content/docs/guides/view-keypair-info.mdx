@@ -59,7 +59,7 @@ You can change the owner. See [UID Info](#uid-info).
 
 The primary key is the main key of the key pair. You need its private part to
 manage the key pair, for example to add or revoke subkeys. To learn more, see
-[Fundamental Concepts](/guides/fundamental-concepts).
+[Fundamental Concepts](/guides/fundamental-concepts/).
 
 A "missing" primary key means that only the _private part_ of the primary key
 is not there. The whole key is not gone. Remember: the primary key and every
@@ -100,7 +100,8 @@ GpgFrontend cannot tell the format, this field is not shown.
 - `v6` is the format from the current OpenPGP standard, RFC 9580. Post-quantum
   keys need it.
 - `v5` is the format from **LibrePGP**, a separate standard that split off from
-  OpenPGP. GnuPG 2.5 and later can make and use v5 keys.
+  OpenPGP. GnuPG makes v5 keys only for the Ed448 and X448 curves and for
+  post-quantum (ML-KEM) keys. Other new GnuPG keys are v4.
 
 The two standards are not compatible with each other. A v5 key works with
 GnuPG and other LibrePGP tools, and a v6 key works with RFC 9580 tools. Many
@@ -108,8 +109,10 @@ tools support only one of the two.
 
 <Aside type="caution" title="The rPGP engine cannot read v5 keys">
 
-rPGP follows RFC 9580 only. It cannot use a v5 key. If you work with v5 keys,
-use a GnuPG key database for them. See [Multi-Key Database](/advanced/key-database/).
+rPGP follows RFC 9580 only. It cannot read a v5 key. If you import one into
+an rPGP key database, it is left out without a warning. If you work with v5
+keys, use a GnuPG key database for them. See
+[Multi-Key Database](/advanced/key-database/).
 
 </Aside>
 
@@ -222,9 +225,8 @@ Right-click a UID in the list to see what you can do with it:
 have the private part of the primary key. They are greyed out for the primary
 UID.
 
-You cannot delete the primary UID. On a v4 key you also cannot delete the last
-UID, because the key needs it to keep working. Add a new UID first if you want
-to replace it. This rule is new in v2.2.3.
+You cannot delete the primary UID. To replace it, add a new UID, make it the
+primary UID, then delete the old one.
 
 ### Certifications on a UID
 
@@ -276,7 +278,9 @@ Two more things to know:
 
 The **Keychain** tab lists the primary key and all subkeys. For each one, the
 list shows its **Key ID**, **Key Type**, **Algorithm** and **Usage**. If there
-are more than five, scroll the list.
+are more than five, scroll the list. **Key Type** reads **Primary Key**,
+**Subkey**, or **ADSK** (see
+[Add a Decryption Subkey](/guides/generate-use-subkey/#add-a-decryption-subkey-adsk)).
 
 Click a row to see all its details below the list, such as its size, dates and
 fingerprint. Here, too, you can click the Key ID or the fingerprint to copy it.
@@ -304,7 +308,8 @@ smart card. See [OpenPGP Smart Cards](/guides/smart-card/).
 
 ### What You Can Do to a Single Subkey
 
-Right-click a subkey in the list for actions that apply to just that one:
+Right-click a row in the list for actions that apply to just that key. The
+menu only opens when you have the private part of the primary key.
 
 - **Export**: save this subkey to a file. See
   [Subkeys](/guides/generate-use-subkey/).
@@ -312,7 +317,7 @@ Right-click a subkey in the list for actions that apply to just that one:
 - **Change Passphrase**: set a new passphrase for this subkey alone. The
   others keep theirs. New in v2.2.2.
 - **Move to Card** <Badge text="GnuPG only" variant="note" />: move this
-  subkey onto a smart card. See
+  key onto a smart card. This also works on the primary key row. See
   [OpenPGP Smart Cards](/guides/smart-card/). This needs the GnuPG engine and
   a GnuPG smart card service (`scdaemon`) that is new enough.
 - **Revoke**: mark this subkey as no longer to be used.
@@ -321,10 +326,10 @@ Right-click a subkey in the list for actions that apply to just that one:
 Items your OpenPGP engine cannot do are left out of the menu. Items that do
 not fit the row you clicked are greyed out.
 
-<Aside type="note" title="Setting an expiry now works on rPGP too">
+<Aside type="note" title="New in v2.2.2">
 
-Until v2.2.2, changing an expiry date needed the GnuPG engine. The rPGP engine
-can now do it as well, for both primary keys and subkeys.
+The rPGP engine can now change an expiry date, for both primary keys and
+subkeys. Before v2.2.2, this needed the GnuPG engine.
 
 </Aside>
 
