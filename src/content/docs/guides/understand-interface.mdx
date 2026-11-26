@@ -94,7 +94,8 @@ In the Text Editor you type new text or open a text file. For the steps, see
   sign, and verify the text in the tab.
 - **Standard shortcuts**: the usual keys work, such as
   <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy, <kbd>Ctrl</kbd>+<kbd>V</kbd> to paste,
-  and <kbd>Ctrl</kbd>+<kbd>S</kbd> to save.
+  and <kbd>Ctrl</kbd>+<kbd>S</kbd> to save. See
+  [Keyboard Shortcuts](#keyboard-shortcuts).
 - **Plain text only**: text is saved as UTF-8 with no formatting, for clarity
   and compatibility. Rich text editing may come later.
 - **Built-in font**: by default the editor uses JetBrains Mono NL, a font that
@@ -152,6 +153,44 @@ starts with **Automatic**.
 
 </Aside>
 
+#### Find Text
+
+<Steps>
+
+1. Click **Edit** > **Find**, or press <kbd>Ctrl</kbd>+<kbd>F</kbd>
+   (<kbd>Cmd</kbd>+<kbd>F</kbd> on macOS).
+2. A find bar opens at the top of the text. Type a word in the **Find:**
+   box. GpgFrontend jumps to the next match as you type.
+3. To go to the next match, press <kbd>Enter</kbd> or <kbd>F3</kbd>, or click
+   the next button. To go back, press <kbd>Shift</kbd>+<kbd>F3</kbd>, or
+   click the previous button.
+4. To close the find bar, press <kbd>Esc</kbd> or click its close button.
+
+</Steps>
+
+The search looks only at the text in the current tab. Upper and lower case
+must match: "Key" does not find "key". When the search reaches the end of
+the text, it starts again from the top.
+
+<kbd>F3</kbd>, <kbd>Shift</kbd>+<kbd>F3</kbd> and <kbd>Esc</kbd> work only
+while the find bar has the focus. **Find** is greyed out in a File Panel
+tab.
+
+#### Quote Text and Remove Spacing
+
+The **Edit** menu has two tools that change the whole text in the tab:
+
+- **Quote**: puts `> ` at the start of every line, as email apps do when you
+  reply to a message. It works on all of the text, not only the part you
+  selected.
+- **Remove spacing**: turns each pair of line breaks into one. This removes
+  the empty lines that often appear when you paste text from a web mail
+  page.
+
+Both work only in a Text Editor tab. In an email tab they are greyed out,
+because changing the lines of a message could break it. You can also show
+them as buttons: click **View** > **Text Tools**.
+
 ### Mail Editor
 
 The Mail Editor works on email messages saved as .eml files. EML is a
@@ -179,6 +218,46 @@ For everything you can do with email, see the
 The Mail Editor comes from the **Email** module. If that module is turned off,
 **Mail Editor** is not in the **Workspace** menu. See
 [Module Controller](/advanced/module-controller/).
+
+### Unsaved Changes
+
+A text or email tab with changes that are not saved yet has a `*` at the
+start of its title.
+
+#### Close a Tab With Changes
+
+When you close such a tab, a message called **Unsaved Document** asks:
+"The document "name" has been modified. Do you want to save your changes?"
+Pick one of the buttons:
+
+- **Save**: save the tab, then close it. If the tab was never saved to a
+  file, a **Save File** window asks where to put it first.
+- **Discard**: close the tab and lose the changes. On macOS this button is
+  called **Don't Save**. Some Linux desktops call it **Close without
+  Saving**.
+- **Cancel**: keep the tab open.
+
+#### Quit With Unsaved Tabs
+
+What happens depends on the setting **Cache text editor contents.** in
+**Settings** (on macOS, **Preferences**) > **General**:
+
+- **On** (the default): GpgFrontend does not ask. It keeps a copy of your
+  unsaved tabs and brings them back the next time it starts. See
+  [Unsaved Editor Tabs](/advanced/memory-security/#unsaved-editor-tabs).
+- **Off**, with one unsaved tab: the same **Unsaved Document** message
+  appears.
+- **Off**, with two or more unsaved tabs: a window called **Unsaved Files**
+  appears. It lists the tabs, and all of them are ticked. Untick any you do
+  not want to save. Then click a button:
+  - **Save**: save the ticked tabs and quit. Changes in unticked tabs are
+    lost. If a save does not finish, for example because you closed the
+    **Save File** window, GpgFrontend stays open.
+  - **Discard**: quit without saving anything.
+  - **Cancel**: stay in GpgFrontend.
+
+The same questions appear when GpgFrontend has to restart, for example after
+some changes in **Settings**.
 
 ## Status Panel
 
@@ -265,6 +344,26 @@ clear card, never an empty one.
   the **Status** view shows a report.
 - **Clear**: empties the panel, ready for the next task.
 
+### Magnify a Report
+
+Click **Magnify** to open the report in a window called **Document
+Preview**. Its title also shows the report's ID, if it has one. At first the
+whole report fits in the window, but a small report is never shown larger
+than its real size.
+
+The small buttons at the top of the window, from left to right:
+
+- **Zoom out**: make the report smaller.
+- The number between the zoom buttons shows the current size, such as
+  `100%`.
+- **Zoom in**: make the report bigger.
+- **Fit to window**: show the whole report in the window.
+- **Actual size (100%)**: show the report at its real size.
+
+You can also turn the mouse wheel to zoom in and out. The size can go from
+10% to 1000%. When the report is bigger than the window, drag it with the
+mouse to see other parts.
+
 ## Key ToolBox
 
 On the right side, the **Key ToolBox** lists all your keys: public keys, private
@@ -284,6 +383,11 @@ Keys that are expired, revoked, or disabled are hidden by default. To see
 them, click **Manage Keys** to open the **KeyPair Management** window. That
 window is also where you look after your keys. The Key ToolBox is only for
 picking them. See [Manage Your Keys](/guides/key-management/).
+
+To hide the Key ToolBox and give the workspace more room, click **View** >
+**Key ToolBox**. Click it again to show the list. You can also drag the
+Key ToolBox by its title to the left side of the window, or out into a
+window of its own.
 
 ### The Small Buttons Above the List
 
@@ -448,6 +552,39 @@ The **On click** choice is new in v2.2.3.
 Instant messaging has no toolbar buttons. Its actions are in the
 **Operations** menu. See [Instant Messaging](/guides/instant-messaging/).
 
+## Use the File and Edit Menus
+
+### File Menu
+
+- **Open**: open a file (**File...**) or a folder (**Directory...**) in a
+  File Panel tab.
+- **Workspace**: open a new tab. **New File Panel** and **New Text Editor**
+  are always there. The Email module adds **Mail Editor**.
+- **Save File**: save the current tab. If it was never saved, GpgFrontend
+  asks where to put it.
+- **Save As...**: save the current tab under a new name or in another place.
+- **Print**: print the text in the current tab. Your system's print window
+  opens first, so you can pick a printer.
+- **Close Tab**: close the current tab. If it has unsaved changes,
+  GpgFrontend asks first. See [Unsaved Changes](#unsaved-changes).
+- **Quit**: close GpgFrontend.
+
+**Save File**, **Save As...**, **Print** and **Close Tab** are greyed out in
+a File Panel tab. To close a File Panel tab, click the **X** on the tab, or
+right-click its title and choose **Close**.
+
+### Edit Menu
+
+- **Undo** and **Redo**: take back your last change, or bring it back.
+- **Zoom In** and **Zoom Out**: make the text bigger or smaller.
+- **Copy**, **Cut**, **Paste** and **Select All**: the usual text tools.
+- **Find**: search the text. See [Find Text](#find-text).
+- **Quote** and **Remove spacing**: see
+  [Quote Text and Remove Spacing](#quote-text-and-remove-spacing).
+- **Settings**: open the settings window. See [Open Settings](#open-settings).
+
+All of these except **Settings** are greyed out in a File Panel tab.
+
 ## Open Settings
 
 Click **Edit** > **Settings**.
@@ -493,6 +630,48 @@ you are working with.
 
 Click the engine label or the mode label to open the **Status** tab of the
 About window. It shows these details in full.
+
+## Keyboard Shortcuts
+
+These keys work in the main window. On macOS, use <kbd>Cmd</kbd> where
+Windows and Linux use <kbd>Ctrl</kbd>, and <kbd>Option</kbd> where they use
+<kbd>Alt</kbd>.
+
+| Action | Windows and Linux | macOS |
+| --- | --- | --- |
+| New Text Editor | <kbd>Ctrl</kbd>+<kbd>N</kbd> or <kbd>Ctrl</kbd>+<kbd>T</kbd> | <kbd>Cmd</kbd>+<kbd>N</kbd> or <kbd>Cmd</kbd>+<kbd>T</kbd> |
+| New File Panel | <kbd>Ctrl</kbd>+<kbd>B</kbd> | <kbd>Cmd</kbd>+<kbd>B</kbd> |
+| Save File | <kbd>Ctrl</kbd>+<kbd>S</kbd> | <kbd>Cmd</kbd>+<kbd>S</kbd> |
+| Save As | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> |
+| Print | <kbd>Ctrl</kbd>+<kbd>P</kbd> | <kbd>Cmd</kbd>+<kbd>P</kbd> |
+| Close Tab | <kbd>Ctrl</kbd>+<kbd>W</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>F4</kbd>) | <kbd>Cmd</kbd>+<kbd>W</kbd> |
+| Quit | <kbd>Ctrl</kbd>+<kbd>Q</kbd> (Linux only) | <kbd>Cmd</kbd>+<kbd>Q</kbd> |
+| Next tab | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> | <kbd>Cmd</kbd>+<kbd>&#125;</kbd> |
+| Previous tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | <kbd>Cmd</kbd>+<kbd>&#123;</kbd> |
+| Undo | <kbd>Ctrl</kbd>+<kbd>Z</kbd> | <kbd>Cmd</kbd>+<kbd>Z</kbd> |
+| Redo | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>Y</kbd>) | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> |
+| Cut | <kbd>Ctrl</kbd>+<kbd>X</kbd> | <kbd>Cmd</kbd>+<kbd>X</kbd> |
+| Copy | <kbd>Ctrl</kbd>+<kbd>C</kbd> | <kbd>Cmd</kbd>+<kbd>C</kbd> |
+| Paste | <kbd>Ctrl</kbd>+<kbd>V</kbd> | <kbd>Cmd</kbd>+<kbd>V</kbd> |
+| Select All | <kbd>Ctrl</kbd>+<kbd>A</kbd> | <kbd>Cmd</kbd>+<kbd>A</kbd> |
+| Find | <kbd>Ctrl</kbd>+<kbd>F</kbd> | <kbd>Cmd</kbd>+<kbd>F</kbd> |
+| Zoom In | <kbd>Ctrl</kbd>+<kbd>+</kbd> | <kbd>Cmd</kbd>+<kbd>+</kbd> |
+| Zoom Out | <kbd>Ctrl</kbd>+<kbd>-</kbd> | <kbd>Cmd</kbd>+<kbd>-</kbd> |
+| Settings | none (KDE desktop: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd>) | <kbd>Cmd</kbd>+<kbd>,</kbd> |
+| Encrypt | <kbd>Ctrl</kbd>+<kbd>E</kbd> | <kbd>Cmd</kbd>+<kbd>E</kbd> |
+| Encrypt & Sign | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> |
+| Sym. Encrypt | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd> | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>E</kbd> |
+| Decrypt | <kbd>Ctrl</kbd>+<kbd>D</kbd> | <kbd>Cmd</kbd>+<kbd>D</kbd> |
+| Decrypt & Verify | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> |
+| Sign | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> |
+| Verify | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> |
+
+A shortcut does nothing while its menu item is greyed out. For example,
+<kbd>Ctrl</kbd>+<kbd>W</kbd> does not close a File Panel tab.
+
+The find bar has its own keys. See [Find Text](#find-text). The Instant
+Messaging module adds two more shortcuts. See
+[Instant Messaging](/guides/instant-messaging/).
 
 [img-1]: https://img.bktus.com/iEXiXvQp.webp
 [img-4]: https://img.bktus.com/VI0WuNwA.webp
