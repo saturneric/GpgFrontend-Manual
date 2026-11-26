@@ -98,7 +98,7 @@ settings as your stable copy, so back up your keys first.
 <Card title="Release candidate" icon="rocket">
 
 An early test version of the next feature release, like `2.4.0-rc.1`. It is a
-beta, never a stable release. There is one only while that feature release
+test build, never a stable release. There is one only while that feature release
 is not out yet. It uses the same keys and settings as your stable copy.
 
 </Card>
@@ -106,7 +106,7 @@ is not out yet. It uses the same keys and settings as your stable copy.
 
 An automatic test build, made from the newest code. It can be broken. Its
 version looks like `2.4.0-alpha.120`. It runs as a separate app, **GpgFrontend
-Testing**, with its own keys and settings.
+Testing**, with its own settings and profile.
 
 </Card>
 </CardGrid>
@@ -120,9 +120,8 @@ offer beta versions**. It is off unless you tick it.
 A beta used to be a tagged early version of a new series, like
 `v2.2.0-beta.1`, and it ran as **GpgFrontend Testing**. Now a beta is an
 untagged test build of the next fix release, and it runs as the normal app.
-The early version of a new series is now a release candidate. The beta
-setting used to be in the **Check for Updates** window. It is now under
-**Settings** > **Updates**.
+The early version of a new series is now a release candidate. The **Also
+offer beta versions** setting is new.
 
 </Aside>
 
@@ -139,6 +138,10 @@ that series is doing:
 | Stable         | It still gets fixes.                  | Fix releases of your series.                            |
 | Legacy         | It gets security fixes only, for now. | Fix releases of your series, and the current release.   |
 | End of life    | It gets nothing any more.             | Only the current release.                               |
+
+The 2.1 series is an exception. Its update check only ever offers the newest
+stable release, never a 2.1 fix. Get 2.1 fixes from the
+[Downloads](/overview/downloads/) page.
 
 The **current release** is the newest release of the series that legacy
 users are meant to move to. The app follows the chain from series to series
@@ -202,7 +205,7 @@ maintainer's own rule, not something the app enforces.
 | **2.0** | A rebuilt core. Everything inside was rewritten.                                              |
 | **2.1** | A modern toolkit, more control over GnuPG, and a long run of steady, careful releases.        |
 | **2.2** | Two engines instead of one, plus support for newer OpenPGP standards.                         |
-| **2.3** | The first feature release under the new numbering.                                            |
+| **2.3** | In development. The first feature release under the new numbering.                            |
 
 The 2.0 release notes show that the number was picked on purpose:
 

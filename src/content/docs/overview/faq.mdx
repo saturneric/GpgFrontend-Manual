@@ -60,7 +60,11 @@ from an app store or a package manager, update there instead.
 The built-in update check offers newer fix releases of your own series (for
 example, 2.2.x). If your series is old, it also offers the current release
 and marks it **(recommended)**. If your series gets no more fixes, it only
-offers the current release. You choose what to download. See
+offers the current release. You choose what to download.
+
+The 2.1 series is different. Its update check only ever offers the newest
+stable release, never a 2.1 fix. To get a 2.1 fix, download it from the
+[Downloads](/overview/downloads/) page. See
 [Which Updates the App Offers](/appendix/version-policy/#which-updates-the-app-offers).
 
 </details>
@@ -70,7 +74,8 @@ offers the current release. You choose what to download. See
 
 Only if you allow it. The update check is off unless you turn it on. You can
 do that on the last page of the **Welcome to GpgFrontend** window, which opens
-at the first start, or in **Settings** > **Updates**.
+at the first start, or in **Settings** > **Updates** (**Preferences** on
+macOS).
 
 When it is on, GpgFrontend checks quietly in the background when it starts, at
 most once a day. It never pops up a window. If a newer version exists, a small
@@ -185,7 +190,7 @@ GpgFrontend desktop edition with the GnuPG engine.
 <summary>Is GpgFrontend available on the Mac App Store?</summary>
 
 Yes, as **GpgFrontend Lite**. It is a lightweight edition that uses the rPGP
-engine and does not include GnuPG.
+engine. GnuPG is not available or supported in it.
 
 The regular GpgFrontend desktop edition is not on the Mac App Store. The next
 question explains why. If you need the regular edition, get it from the
@@ -208,12 +213,12 @@ one. It uses the rPGP engine and keeps its keys inside the sandbox storage
 that macOS manages for the app. It still handles the everyday OpenPGP tasks:
 encryption, decryption, signing, verification, and local key management.
 
-| Feature               | Regular Desktop Edition      | Lite Edition (App Store)          |
-| :-------------------- | :--------------------------- | :-------------------------------- |
-| **Engine**            | **GnuPG** (Primary) + rPGP   | **rPGP Only** (Pure Rust)         |
-| **Environment**       | Full System Access           | macOS Sandbox (Enhanced Security) |
-| **GnuPG Integration** | Yes (System GPG)             | No (Self-contained)               |
-| **Best For**          | Professional & Critical Work | Modern v6 Workflows & Quick Tasks |
+| Feature                    | Regular Desktop Edition     | Lite Edition (App Store)           |
+| :------------------------- | :-------------------------- | :--------------------------------- |
+| **Engine**                 | **GnuPG** (main) and rPGP   | **rPGP** only                      |
+| **Runs in the sandbox**    | No                          | Yes                                |
+| **Works with GnuPG**       | Yes                         | No. GnuPG is not available in Lite |
+| **Smart cards**            | Yes, with the GnuPG engine  | No                                 |
 
 <Aside type="note" title="Technical background">
 
@@ -242,8 +247,8 @@ lost, your encrypted data cannot be recovered.
 <details>
 <summary>Can GpgFrontend Lite use my existing GnuPG keyring?</summary>
 
-No. GpgFrontend Lite does not include GnuPG and does not connect to it. So
-it cannot directly use the keys you already have in GnuPG.
+No. GnuPG is not available or supported in GpgFrontend Lite, which uses
+rPGP. So it cannot directly use the keys you already have in GnuPG.
 
 To use a key from another OpenPGP app, export the key from that app and
 import it into GpgFrontend Lite. Be careful when you export secret keys, and
@@ -285,7 +290,7 @@ OpenPGP tasks on macOS.
 Closed-source tools may limit which platforms they run on, hide how data is
 encrypted, or tie you to their own products.
 
-<Aside>
+<Aside type="note" title="You stay in control">
   GPG/OpenPGP lets you choose your own balance of privacy and convenience. It's
   like a "manual transmission" for digital security: maximum control, no forced
   automation, and nothing is hidden unless you want it to be.
@@ -364,6 +369,7 @@ share, and a private key that you keep. It is more flexible and secure:
 - Anyone can encrypt for you, even if you've never met.
 - Digital signatures prove who wrote a message and that it wasn't changed.
 - Keys can be revoked or replaced at any time without breaking old data.
+  Keep the old private key, though: you still need it to read old messages.
 
 </details>
 
@@ -379,14 +385,12 @@ from other GPG programs and from older PGP programs.
 ## Using GpgFrontend
 
 <details>
-<summary>What if I see "GnuPG not installed correctly"?</summary>
+<summary>What if GnuPG is missing or too old?</summary>
 
-This message mainly applies to GpgFrontend versions before **2.2.0**, or to
-tasks that need GnuPG in the regular desktop edition.
-
-Since GpgFrontend **2.2.0**, if GnuPG is not available, GpgFrontend switches
-to the built-in rPGP engine. The app still starts and offers the basic OpenPGP
-features.
+GpgFrontend works with GnuPG 2.1.0 or newer. Most features need GnuPG 2.2.0
+or newer. If GnuPG is missing, or older than 2.1.0, GpgFrontend uses the
+built-in rPGP engine instead. The app still starts and offers the basic
+OpenPGP features. See [Getting Started](/overview/getting-started/).
 
 To use the GnuPG engine, the keys you already have in GnuPG, smart cards, or
 other GnuPG-only features, install GnuPG:
@@ -442,8 +446,8 @@ Yes, GpgFrontend handles both text and files. See
 <details>
 <summary>Does GpgFrontend support OpenPGP smart cards or tokens?</summary>
 
-Yes, if your GnuPG supports smart cards. Smart cards need the **GnuPG
-engine**. The rPGP engine does not support smart cards or tokens.
+Yes, with GnuPG newer than 2.3.0. Smart cards need the **GnuPG engine**. The
+rPGP engine does not support smart cards or tokens.
 
 To manage a card, click **Advanced** > **Open Smart Card Controller**. This
 opens the **Smart Card Controller** window. Sandboxed builds (Flatpak and the
@@ -468,9 +472,9 @@ GpgFrontend comes in these languages:
 - Polish
 - Turkish
 
-To change the language, open **Settings**, choose **General**, and pick your
-language under **Language**. Want to help translate? See the
-[translation guide](/appendix/translate-interface/).
+To change the language, open **Settings** (**Preferences** on macOS),
+choose **General**, and pick your language under **Language**. Want to help
+translate? See the [translation guide](/appendix/translate-interface/).
 
 </details>
 
@@ -490,12 +494,17 @@ want a setup you can carry to another computer. See
 <details>
 <summary>Can I move my whole setup to another computer?</summary>
 
-Yes. Open the **Profiles** menu and choose **Export This Profile**. That writes
-your keys, settings and saved state into a single `.gfp` file, protected by a
-passphrase you choose.
+Yes. Open the **Profiles** menu and choose **Export This Profile...**. That
+writes your settings, saved state and the keys kept inside your profile into
+a single `.gfp` file, protected by a passphrase you choose. Key databases on
+the **Local Only** tab are not included. Neither is a built-in key database
+that lives outside the profile (shown as "This computer's built-in key
+database").
 
-On the other computer, use **Import Profile File**, or just double-click the
-file. See [Profiles](/advanced/profiles/).
+On the other computer, open the **Profiles** menu and choose **Import Profile
+File...**. Double-clicking the `.gfp` file does not import it: it opens the
+profile from the file for that session only. See
+[Profiles](/advanced/profiles/).
 
 The Mac App Store Lite edition has no **Profiles** menu. There, back up your
 keys with a [KeyPackage](/advanced/key-package/) instead.
@@ -524,6 +533,11 @@ newest code, with new features and fixes that are still being tested. They
 are less stable than official releases and may change in ways that break
 things. Do not use them for important work. Get them from the
 [Downloads page](/overview/downloads/#test-versions).
+
+A nightly build runs as a separate app, named **GpgFrontend Testing**. It keeps
+its own settings and profile, apart from your normal GpgFrontend. Betas and
+release candidates are different: they use the same settings and keys as
+your normal GpgFrontend. So back up your keys before you try one.
 
 Nightly files are not signed with the maintainer's OpenPGP key. Instead, each
 nightly build comes with a checksum list (`SHA256SUMS.txt`). The project's
@@ -610,12 +624,12 @@ With the **rPGP engine**, there are no such helper programs. So GpgFrontend
 asks for the passphrase itself and passes it to the rPGP engine. The engine
 keeps it in memory for a while, so you do not have to type it again for every
 task. It is never written to disk. You can set how long it is kept on the
-**rPGP** page in **Settings**.
+**rPGP** page in **Settings** (**Preferences** on macOS).
 
 For GpgFrontend's own encryption (for example a KeyPackage), passphrases and
 PINs are used only in memory and cleared right away. On the **Advanced** page
-in **Settings**, you can change **Secure Level** and **Application Key
-Protection**. See [Memory Security](/advanced/memory-security/) and
+in **Settings** (**Preferences** on macOS), you can change **Secure Level**
+and **Application Key Protection**. See [Memory Security](/advanced/memory-security/) and
 [App Secure Key](/advanced/app-secure-key/).
 
 </details>

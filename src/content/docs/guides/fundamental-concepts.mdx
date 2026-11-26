@@ -99,8 +99,10 @@ person.
 - **Check signatures** when you download software, to be sure the files weren't
   changed.
 
-If you use **GpgFrontend Lite** or an rPGP key database, your keys live in the
-app's own storage. Always export and back them up after you create or import them.
+If you use **GpgFrontend Lite** (the Mac App Store edition), your keys live
+inside the app. GnuPG is not available or supported in Lite, which uses rPGP.
+Keys in any rPGP key database are also kept by GpgFrontend, not by GnuPG.
+Always export and back them up after you create or import them.
 
 ## Where to Go Next
 
@@ -152,8 +154,8 @@ These names get mixed up a lot:
 - **OpenPGP** is the open standard based on PGP.
 - **GnuPG**, often called **GPG**, is the most widely used free program that
   follows OpenPGP.
-- **rPGP** is a newer program (written in Rust) that GpgFrontend uses to try out
-  newer features like OpenPGP v6.
+- **rPGP** is a newer engine built into GpgFrontend (written in Rust). It also
+  supports newer features like OpenPGP v6.
 
 GpgFrontend can work with GnuPG or with rPGP. See
 [Engines and Compatibility](#engines-and-compatibility) below.
@@ -210,8 +212,8 @@ GpgFrontend. GpgFrontend supports more than one engine:
     range of other tools.
   </Card>
   <Card title="rPGP" icon="rocket">
-    An experimental engine for trying newer OpenPGP features, including
-    OpenPGP v6 and some post-quantum algorithms.
+    A newer engine built into GpgFrontend. It also supports newer OpenPGP
+    features, including OpenPGP v6 and some new post-quantum algorithms.
   </Card>
 </CardGrid>
 

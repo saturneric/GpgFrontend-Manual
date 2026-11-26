@@ -85,7 +85,7 @@ The technical settings, plus logging.
 | **General**           | Application    | Language, how operations behave, where the File Panel opens, which modules to look for                                    |
 | **Appearance**        | Application    | Theme, toolbar buttons, and the fonts of the text editor and the Status Panel                                             |
 | **Network**           | Application    | Proxy settings                                                                                                            |
-| **Updates**           | Application    | Whether GpgFrontend checks for a new version when it starts                                                               |
+| **Updates**           | Application    | Whether GpgFrontend checks for a new version once a day, and whether it also offers beta versions                         |
 | **Key Databases**     | Keys & Engines | Your key databases, which one is the default, and the built-in database's engine                                          |
 | **Key Generation**    | Keys & Engines | The default key type, the made-up identity for Quick Generate, and your key profiles                                      |
 | **GnuPG**             | Keys & Engines | What happens to GnuPG on exit, keeping it offline, using your own copy, and fixing it when it stops responding            |
@@ -146,6 +146,8 @@ Sandboxed builds hide the whole **Base** box.
   on the Key List. When it is not ticked, the import starts right away. It is
   ticked at first. The question window has its own box, **Ask before
   importing keys next time.** Untick it there to stop the question.
+  **Be careful:** the label says the opposite of what the box does. Ticked
+  means GpgFrontend asks first. Unticked means it imports without asking.
 - **Remember which keys are checked in the key list between restarts.** This
   is **off** by default.
 - **Allow only one checked key in the key list.** When you tick a key, the
@@ -187,7 +189,11 @@ system. Changing it reloads the window.
 - **Reveal in File Explorer**: open the folder where GpgFrontend keeps its
   data, in your system's file manager.
 - **Clear All Data Objects (Total Size: ...)**: delete the data GpgFrontend has
-  saved for you, such as window positions, states and your key server list.
+  saved in your profile. This includes your list of key databases, your
+  **Appearance** choices (fonts and toolbar), window and dialog positions,
+  module settings and trust decisions, key generation defaults, key groups
+  and categories, and the saved text editor contents. Your list of key
+  servers is kept, even though the question window says otherwise.
   GpgFrontend asks first. See [App Data Storage](/advanced/app-data-storage/).
 
 Sandboxed builds hide the **Data** box.
@@ -304,9 +310,8 @@ see [How Releases and Updates Work](/appendix/release-updates/#update-checking).
 <Aside type="note" title="Changed in v2.2.5">
 
 The check now asks the project's own servers and verifies a signed update
-index, instead of asking GitHub Releases. **Also offer beta versions** moved
-here from the **Check for Updates** window. When more than one version is
-offered, you now pick which one to download.
+index, instead of asking GitHub Releases. **Also offer beta versions** is new.
+When more than one version is offered, you now pick which one to download.
 
 </Aside>
 
@@ -337,14 +342,15 @@ Below it, your other key databases are sorted into three tabs:
 | Tab             | What it holds                                                                        |
 | --------------- | ------------------------------------------------------------------------------------ |
 | **In Profile**  | Key databases kept inside your profile                                               |
-| **Local Only**  | Key databases outside your profile, on this computer only                            |
 | **Recycle Bin** | Key databases you removed from **In Profile**. Their keys are still on this computer |
+| **Local Only**  | Key databases outside your profile, on this computer only                            |
 
 Right-click a key database for more actions, such as **Open** (show its
 folder) and **Copy Folder Path**.
 
-Sandboxed builds hide the **Local Only** tab and the **Edit** action. There,
-the built-in database cannot be turned off.
+Sandboxed builds, such as Flatpak or the Mac App Store edition, hide the
+**Local Only** tab and the **Edit** action. There, the built-in database
+cannot be turned off.
 
 For the details, see [Key Database](/advanced/key-database/).
 
@@ -389,8 +395,8 @@ The list shows every profile and its **Status**: **Default**, **Hidden**,
 **Unavailable** (your engine cannot make it) or **Offered**. Click a profile to
 see what it makes and where it appears in the **Generate Key** window.
 
-- **New…** makes a profile. Choose its **Name**, the **Primary key**, and
-  whether to add a **Subkey**.
+- **New…** makes a profile. Choose its **Name**, an optional
+  **Description**, the **Primary key**, and whether to add a **Subkey**.
 - **Edit…** changes the selected profile.
 - **More** has **Duplicate**, **Set as Default**, **Hide** and **Delete**.
   For a profile that is already hidden, **Hide** becomes **Show**.
@@ -441,9 +447,17 @@ Three buttons that fix a stuck GnuPG. See
 
 ### If You See "GnuPG Unavailable"
 
-This box only shows up when GnuPG cannot start because the folder path of the
-key database is too long. GnuPG needs a short path for its helper program.
-Move to a key database in a shorter folder, on the **Key Databases** page.
+GnuPG needs a short folder path for its helper program. On Linux and macOS,
+when the folder of a key database has a long path, GpgFrontend first makes a
+short link to it by itself. You do not have to do anything.
+
+The **GnuPG Unavailable** box only shows up when that short link could not be
+made either, so GnuPG cannot start. Move to a key database in a shorter
+folder, on the **Key Databases** page.
+
+When you add or edit a GnuPG key database whose path is too long, and no
+short link can be made, a **Key Database Path Too Long** message tells you so.
+Choose a folder with a shorter path.
 
 ## The rPGP Page
 
@@ -569,6 +583,10 @@ These changes restart the program:
 - anything on the **Advanced** page.
 
 A module's settings page may also ask for a restart.
+
+**Module Discovery** on the **General** page also takes effect only at the
+next start, but GpgFrontend does not show a message for it. Close and open
+GpgFrontend yourself.
 
 <Aside type="note" title="Changed in v2.2.3">
 

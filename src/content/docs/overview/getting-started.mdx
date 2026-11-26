@@ -1,5 +1,5 @@
 ---
-title: Initializing Your Cipher Machine
+title: Getting Started
 description: "Get started with GpgFrontend: install the app, choose the GnuPG or rPGP engine, and prepare your OpenPGP environment on any platform."
 sidebar:
   label: Getting Started
@@ -30,18 +30,18 @@ a part called the **engine**. There are two engines:
 
 Find your system in the table to see which engine to use:
 
-| System           | Recommended Engine  | What you need to do                                          |
-| :--------------- | :------------------ | :----------------------------------------------------------- |
-| **Windows**      | **GnuPG** (bundled) | Nothing. GnuPG comes with GpgFrontend.                       |
-| **macOS**        | **GnuPG**           | Install GnuPG with Homebrew: `brew install gnupg`.           |
-| **macOS (Lite)** | **rPGP** (built-in) | Nothing. This is the Mac App Store version. It has no GnuPG. |
-| **Linux**        | **GnuPG**           | Usually nothing. To check, run `gpg --version`.              |
-| **BSD**          | **GnuPG**           | Install GnuPG yourself with ports or pkg.                    |
+| System           | Recommended Engine  | What you need to do                                                                    |
+| :--------------- | :------------------ | :------------------------------------------------------------------------------------- |
+| **Windows**      | **GnuPG** (bundled) | Nothing. GnuPG comes with GpgFrontend.                                                 |
+| **macOS**        | **GnuPG**           | Install GnuPG with Homebrew: `brew install gnupg`.                                     |
+| **macOS (Lite)** | **rPGP** (built-in) | Nothing. This is the Mac App Store version. GnuPG is not available or supported in it. |
+| **Linux**        | **GnuPG**           | Usually nothing. To check, run `gpg --version`.                                        |
+| **BSD**          | **GnuPG**           | Install GnuPG yourself with ports or pkg.                                              |
 
 <Aside type="note" title="Which GnuPG version?">
-  GpgFrontend needs GnuPG 2.2.0 or newer for full support. If GnuPG is
-  missing, or older than 2.1.0, GpgFrontend does not use it. It uses the
-  built-in **rPGP** engine instead, so the basics keep working.
+  GpgFrontend works with GnuPG 2.1.0 or newer. Most features need GnuPG 2.2.0
+  or newer. If GnuPG is missing, or older than 2.1.0, GpgFrontend uses the
+  built-in **rPGP** engine instead.
 </Aside>
 
 ## Step 2: Install GpgFrontend
@@ -70,8 +70,9 @@ the [Downloads](/overview/downloads/) page.
 <Steps>
 
 1. **Download** the `windows-x86_64-portable.zip` file from the
-   [Downloads](/overview/downloads/) page. To find it, open
-   **More download options** in the download box.
+   [Downloads](/overview/downloads/) page. Click **Download the portable
+   version** under the main download button. You can also find it under
+   **More download options**.
 2. **Unpack** the ZIP file into any folder you like.
 3. **Open** the `bin` folder inside it and run `GpgFrontend.exe`.
 
@@ -142,7 +143,10 @@ also appears. It has three pages:
 
 1. **Welcome to GpgFrontend**. This page has a **Language:** list. Pick your
    language there. The window switches to it straight away, so you do not have
-   to read the rest in English.
+   to read the rest in English. When you finish the window, the main window
+   reloads in the new language. If you have unsaved tabs, GpgFrontend asks you
+   about them first. If you close the window early, your language choice is
+   not kept.
 2. **Choose a guide**. This page has links to guides for the basics. You can
    skip it.
 3. **Ready to use**. This page has two checkboxes:
