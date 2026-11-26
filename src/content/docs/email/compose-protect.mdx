@@ -209,14 +209,8 @@ is hidden inside the encrypted message.
 The result shows in the **Status Panel**. The status button changes to tell you
 what the message is now, for example **Encrypted**.
 
-When you encrypt, the subject line is replaced with `...` on the outside. The
-real subject is kept inside the encrypted part. The **From**, **To**, **Cc**
-and **Date** lines and the message ID stay readable to anyone who handles the
-message, such as mail servers.
-
-When you sign, GpgFrontend also attaches your whole public key, as a file
-named `OpenPGP_0x` followed by your key ID and `.asc`. Every name and email
-address on that key can be read by anyone who gets the message.
+Encryption does not hide everything. Before you send, read
+[What Encryption Hides and What It Does Not](#what-encryption-hides-and-what-it-does-not).
 
 You can also use the **Sign** and **Encrypt** buttons on the main toolbar. They
 do the same thing. **Encrypt & Sign** is in the **Operations** menu. If you
@@ -237,6 +231,51 @@ The menu changes with the message. This is what you see:
 "Broken" means the message says it uses OpenPGP, but it is not built the right
 way. To learn how to check a message you received, see
 [Verify and Inspect a Message](/email/verify-inspect/).
+
+## What Encryption Hides and What It Does Not
+
+Encryption locks the content of a message. But some parts must stay readable,
+so that mail servers can deliver it. Know what others can see before you
+send.
+
+| Part of the message                                           | Who can read it                                                     |
+| ------------------------------------------------------------- | ------------------------------------------------------------------- |
+| The body text                                                 | Only the people you encrypted to                                    |
+| Attachments and their file names                              | Only the people you encrypted to                                    |
+| The **Subject**                                               | Only the people you encrypted to. On the outside it shows as `...`. |
+| **From**, **To**, **Cc**, **Date** and the other header lines | Anyone who handles the message, such as mail servers                |
+| The key IDs the message was encrypted to                      | Anyone who has the message, including every recipient               |
+
+The real subject is kept inside the encrypted part, so the people you
+encrypted to still see it. The message ID (a code that names the message)
+is a header line too, so it also stays readable.
+
+### Your Public Key Goes With Every Signature
+
+When you sign, GpgFrontend also attaches your whole public key, as a file
+named `OpenPGP_0x` followed by your key ID and `.asc`. Every name and email
+address on that key can be read by anyone who gets the message.
+
+- With **Sign...** only, that includes mail servers.
+- With **Encrypt and Sign...**, the key is inside the encrypted part. Only the
+  people you encrypted to can see it.
+
+If a key holds a name or address you do not want to share, sign with another
+key.
+
+### Recipients Can See Each Other's Keys
+
+Each encrypted message lists the key IDs it was encrypted to. A key ID is a
+short code that names a key. So every recipient can see which keys the others
+used. This includes a key you ticked for a Bcc person. See
+[About Bcc](#about-bcc).
+
+### You Cannot Read Your Own Message Unless You Add Your Key
+
+GpgFrontend encrypts only to the keys you tick. It does not add your own key
+by itself. If you do not tick your own key, you cannot open the message later,
+not even the copy in your Sent folder. See
+[Sign or Encrypt the Message](#sign-or-encrypt-the-message).
 
 ## Signed and Encrypted Messages Are Locked
 
