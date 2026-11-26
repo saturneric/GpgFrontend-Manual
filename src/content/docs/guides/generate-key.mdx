@@ -69,6 +69,15 @@ A few rules apply to what you can type here:
   confirm it when you click **Continue**. Short names are often a typo, and
   they make your key harder for other people to recognise.
 
+If something you typed breaks a rule, a short warning appears under that
+field, and **Continue** stays greyed out until you fix it. The warnings are:
+
+- "This is not a valid email address."
+- "Must not contain '(', ')', '&lt;', '&gt;' or control characters."
+
+For a short name, a **Short Name** window asks "Do you want to continue?".
+Click **Yes** to keep the name, or **No** to change it.
+
 At the bottom, the window says which key database the key will be saved in.
 To use another one, close the window, switch to that
 [key database](/advanced/key-database/), and start again.
@@ -103,6 +112,10 @@ This step has two choices:
   can pick another period, **Never**, or **Custom date**. An expiry date is a
   safety net. If you lose the key, it stops working by itself on that date.
   You can extend the date at any time before then.
+
+  The periods are **3 months**, **6 months**, **1 year**, **2 years**,
+  **5 years** and **10 years**. With **Custom date**, a date field appears
+  beside the list. The earliest date you can pick is one day from now.
 - **Protect the secret key with a passphrase**: ticked by default. Keep it
   ticked. GpgFrontend asks you for the passphrase while it makes the key.
 
@@ -129,6 +142,11 @@ your private key file can then sign and decrypt as you.
 4. A **Key Generated** message shows your new key's fingerprint. Click **OK**.
 
 </Steps>
+
+Sometimes the key is made, but its subkey is not. Then a **Subkey Not Added**
+message says so and gives the reason. The new key is already in your key
+list. Add a subkey to it from its Key Details window (see
+[Subkeys](/guides/generate-use-subkey/)), or delete it and start again.
 
 ## Make a Key in One Click
 
@@ -183,7 +201,7 @@ or 2. Step 2 then becomes **Key Details**, where you choose:
 ![The Key Details step with Expert Mode on][img-6]
 
 With Expert Mode on, the expiry is set for each key here, so step 3 only asks
-about the passphrase.
+about the passphrase. The same periods and the same earliest date apply.
 
 To keep your choices for later, click **Save as Profile…** and give them a
 name. GpgFrontend remembers whether Expert Mode was on for next time.

@@ -114,7 +114,10 @@ These are in the **Key Operations** submenu.
   [Trust Chain Management](/guides/openpgp-trust-manage/).
 - **Set Expiry...**: change when the key expires, or make it never expire.
   This only changes the primary key. Subkeys keep their own dates and can
-  still expire. To change a subkey, see
+  still expire. It opens the same **Modify Key Expiration Date** window as
+  the Key Details window. See
+  [Modify Expiration Datetime](/guides/view-keypair-info/#modify-expiration-datetime-primary-key).
+  To change a subkey, see
   [Key Pair Details](/guides/view-keypair-info/#what-you-can-do-to-a-single-subkey).
 - **New Subkey**: add a subkey to your key. See
   [Subkeys](/guides/generate-use-subkey/).
@@ -137,6 +140,11 @@ under the **Key Operations** button in the toolbar.
   key on your keyboard does the same. GpgFrontend asks you to confirm first. To
   delete the ticked keys instead, use **Key** > **Delete** > **Delete Checked
   Keys**.
+
+When you delete keys, a **Deleting Keys** window lists the name and email of
+each key. Click **Yes** to delete them, or **No** to keep them. If some keys
+could not be deleted, a second message says "Not every selected key could be
+deleted. The key list shows the ones that are still there."
 
 <Aside type="danger" title="Deleting is permanent">
 
@@ -244,6 +252,29 @@ not ticked any key, they use the rows you selected instead.
 **Delete Checked Keys** is stricter. It only works on ticked keys.
 
 </Aside>
+
+### Extend the Expiry of Several Keys
+
+<Steps>
+
+1. Tick the keys, then choose **Operations** > **Bulk** > **Extend Expiry of
+   Checked Keys...**.
+2. The **Extend Expiry of Checked Keys** window opens. It says how many
+   private keys it will change.
+3. Set the new date and time. It starts at two years from now. It cannot be
+   in the past, and it can be at most 1 January 2106. To remove the expiry
+   date, tick **Never expires** instead.
+4. Click **OK**. GpgFrontend changes the keys one after another.
+
+</Steps>
+
+GpgFrontend skips every key you have no private key for, and every key group.
+If that leaves nothing, a **Nothing to Extend** message says that expiry can
+only be set on keys you own.
+
+If some keys could not be changed, a **Partially Failed** message says how
+many. **Set Owner Trust for Checked Keys...** shows the same message when it
+fails for some keys.
 
 ## When an Action Is Greyed Out
 

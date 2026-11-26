@@ -212,10 +212,13 @@ click **New UID**. These rules apply:
 
 Right-click a UID in the list to see what you can do with it:
 
-- **Set As Primary**: make this UID the primary UID.
+- **Set As Primary**: make this UID the primary UID. A **Set Primary UID**
+  window shows the UID. Click **Yes** to go on.
 - **Revoke UID**: mark the UID as no longer valid. GpgFrontend asks you to
-  confirm, then asks for a reason. This cannot be undone. Others see the
-  revoked UID once you share the updated key.
+  confirm, then asks for a reason (see
+  [Give a Reason for a Revocation](#give-a-reason-for-a-revocation)). This
+  cannot be undone. Others see the revoked UID once you share the updated
+  key.
 - **Delete UID**: remove the UID from your copy of the key. Others who
   already have your key still see it. GpgFrontend asks you to confirm.
 - **Certify User ID...**: see
@@ -227,6 +230,26 @@ UID.
 
 You cannot delete the primary UID. To replace it, add a new UID, make it the
 primary UID, then delete the old one.
+
+### Give a Reason for a Revocation
+
+When you revoke a UID or a subkey, or make a revocation certificate, the
+**Revocation Options** window opens:
+
+<Steps>
+
+1. Pick a reason in **Revocation Reason (Code)**. The list depends on what
+   you revoke:
+
+   - For a UID: `0 -> No Reason.` or `4 -> User ID is no longer valid.`
+   - For a subkey or a whole key: `0 -> No Reason.`,
+     `1 -> This key is no more safe.`, `2 -> Key is outdated.` or
+     `3 -> Key is no longer used`.
+
+2. If you like, type a few words about why in **Revocation Reason (Text)**.
+3. Click **OK**. To stop, click **Cancel**.
+
+</Steps>
 
 ### Certifications on a UID
 
@@ -282,6 +305,10 @@ are more than five, scroll the list. **Key Type** reads **Primary Key**,
 **Subkey**, or **ADSK** (see
 [Add a Decryption Subkey](/guides/generate-use-subkey/#add-a-decryption-subkey-adsk)).
 
+Below the list are two buttons: **New Subkey** adds a subkey, and
+**Add ADSK(s)** adds an ADSK. You only see them when you have the private
+part of the primary key and your OpenPGP engine can do the task.
+
 Click a row to see all its details below the list, such as its size, dates and
 fingerprint. Here, too, you can click the Key ID or the fingerprint to copy it.
 
@@ -313,15 +340,23 @@ menu only opens when you have the private part of the primary key.
 
 - **Export**: save this subkey to a file. See
   [Subkeys](/guides/generate-use-subkey/).
-- **Edit Expire Date**: give this subkey its own expiry date.
+- **Edit Expire Date**: give this subkey its own expiry date. The
+  **Modify Subkey Expiration Date** window opens. It works like the one for
+  the primary key. See
+  [Modify Expiration Datetime](#modify-expiration-datetime-primary-key).
 - **Change Passphrase**: set a new passphrase for this subkey alone. The
   others keep theirs. New in v2.2.2.
 - **Move to Card** <Badge text="GnuPG only" variant="note" />: move this
   key onto a smart card. This also works on the primary key row. See
   [OpenPGP Smart Cards](/guides/smart-card/). This needs the GnuPG engine and
   a GnuPG smart card service (`scdaemon`) that is new enough.
-- **Revoke**: mark this subkey as no longer to be used.
-- **Delete**: remove this subkey from your key.
+- **Revoke**: mark this subkey as no longer to be used. A **Revoke Subkey**
+  window asks you to confirm. Then you pick a reason. See
+  [Give a Reason for a Revocation](#give-a-reason-for-a-revocation). This
+  cannot be undone.
+- **Delete**: remove this subkey from your key. A **Delete Subkey
+  Confirmation** window shows the subkey's Key ID. Click **Yes** to delete
+  it. This cannot be undone.
 
 Items your OpenPGP engine cannot do are left out of the menu. Items that do
 not fit the row you clicked are greyed out.
@@ -409,6 +444,41 @@ A button with a menu. It has two choices: **Export Full Secret Key** and
 Changes the date and time when the primary key expires. Use it to keep the key
 valid for as long as you need.
 
+<Steps>
+
+1. Click **Modify Expiration Datetime (Primary Key)**. The **Modify Key
+   Expiration Date** window opens. A line at the top says when the key
+   expires now and how much time is left. It can also say that the key never
+   expires, or has already expired.
+2. In **Validity Period**, pick **3 Months**, **6 Months**, **1 Year**,
+   **2 Years**, **5 Years**, **10 Years** or **Never Expires**. These count
+   from now.
+
+   To pick your own day and time, choose **Custom Date** and set
+   **Expires On**. If you change **Expires On** directly, **Validity Period**
+   switches to **Custom Date** by itself.
+3. Check the line above the buttons. It says how long the key will be valid
+   and until when, or "Will never expire."
+4. Click **OK**. A **Success** message says "The expire date of the key pair
+   has been updated."
+
+</Steps>
+
+When the window opens, **Expires On** shows the key's current expiry date. If
+the key never expires, or has already expired, it shows a date two years from
+now instead.
+
+These limits apply:
+
+- The new date must be at least one minute from now. If it is earlier, the
+  line above the buttons turns red and says "The expiration date must be in
+  the future.", and **OK** is greyed out.
+- The latest date you can pick is 31 December 2099, 23:59.
+
+If the change fails, a **Failure** message says "Failed to update the expire
+date of the key pair." and gives the reason. If you close the passphrase
+window instead of typing it, nothing changes and the window stays open.
+
 #### Modify Password
 
 Changes the passphrase that protects the private key. Do this if you think
@@ -419,7 +489,8 @@ someone may know the current one.
 A button with a menu. It has two choices:
 
 - **Generate Revoke Certificate**: makes a revocation certificate for the key.
-  This is a file that lets you cancel the key later.
+  This is a file that lets you cancel the key later. First you pick a reason.
+  See [Give a Reason for a Revocation](#give-a-reason-for-a-revocation).
 - **Import Revoke Certificate** <Badge text="Irreversible" variant="danger" />:
   imports a revocation certificate. This revokes the key, and it cannot be
   undone.

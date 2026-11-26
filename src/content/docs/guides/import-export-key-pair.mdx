@@ -219,9 +219,22 @@ You can also export from the key's **Key Details** window:
 
    ![][img-5]
 
-3. Choose where to save the file.
+3. A warning window opens. Read it, then click **OK**.
+4. Choose where to save the file.
+5. An **Export Successful** message says where the file was saved.
 
 </Steps>
+
+Which warning you see depends on what you export:
+
+- **Exporting Private Key**: for **Export Full Secret Key**, and for
+  **Export Private Key...** in the **KeyPair Management** window. It reminds
+  you that anyone with the file can pretend to be you.
+- **Exporting Short Private Key**: for **Export Shortest Secret Key**. It
+  also says that the file keeps only the latest self-signatures (the
+  signatures your key made on its own UIDs).
+
+To stop, click **Cancel**. Nothing is saved.
 
 <Aside type="caution" title="Never share your private key">
 
