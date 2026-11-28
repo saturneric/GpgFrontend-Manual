@@ -36,8 +36,9 @@ look like `imap.example.com` and `smtp.example.com`.
 
 <Steps>
 
-1. Click **Edit** > **Settings**.
-2. In the **Features** group, click **Mail Accounts**.
+1. Click **Edit** > **Settings**. The Settings window opens.
+2. In the **Features** group, click **Mail Accounts**. The **Mail Accounts**
+   page opens.
 
 </Steps>
 
@@ -319,20 +320,19 @@ When you are ready, click **Send**. To stop, click **Cancel**.
 ### Read the Result
 
 While sending, the window says "Sending. This window will say what happened."
-The **Result** section then shows two lines:
+The **Result** section then shows two lines. **Submission** tells you whether
+the mail server took the message. **Copy in Sent** tells you whether a copy
+was put in your Sent folder.
 
-- **Submission**: did the mail server take the message?
-  - **Yes, accepted by the outgoing mail server** means it is on its way.
-  - If it failed, this line shows the reason, and the top of the window says
-    **Not sent.**
-- **Copy in Sent**: was a copy put in your Sent folder?
-  - **Yes, saved to ...** names the folder. Many mail servers do not keep a
-    copy of what you send. So GpgFrontend puts one in your Sent folder itself,
-    using the account's incoming (IMAP) server.
-  - **Yes, your mail server had already filed it in ...** means the server
-    kept a copy by itself, so GpgFrontend did not add a second one.
-  - If the account only sends, there is no mailbox, so no copy is kept. The
-    message was still sent.
+| Line             | What it says                                              | What it means                                                                                                                                                   |
+| :--------------- | :-------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Submission**   | **Yes, accepted by the outgoing mail server**             | The message is on its way.                                                                                                                                      |
+| **Submission**   | The reason it failed                                      | The message was not sent. The top of the window says **Not sent.**                                                                                              |
+| **Copy in Sent** | **Yes, saved to ...**, followed by the folder             | Many mail servers do not keep a copy of what you send. So GpgFrontend put one in your Sent folder itself, using the account's incoming (IMAP) server.           |
+| **Copy in Sent** | **Yes, your mail server had already filed it in ...**     | The server kept a copy by itself, so GpgFrontend did not add a second one.                                                                                      |
+
+If the account only sends, there is no mailbox, so no copy is kept. The
+message was still sent.
 
 Click **Details** to see more, or **Copy details** to copy them.
 
@@ -350,14 +350,11 @@ Sometimes the connection drops just after the message went out. Then the
 window says: "It is not known whether this was sent."
 
 This means the server may or may not have the message. Before you send it
-again:
-
-1. Look in your Sent folder.
-2. Or ask the person if they got it.
+again, look in your Sent folder, or ask the person if they got it.
 
 If you send it again without checking, they may get it twice.
 
-### Closing While Sending
+### If You Close the Window While Sending
 
 If you close the window while a message is still being sent, a **Still
 sending** window appears. The server may already have the message. If you
@@ -370,15 +367,11 @@ To stop a send on purpose, click **Stop** next to **Submission** instead.
 
 ## If Something Goes Wrong
 
-- **"No outgoing account is configured."** Add an account that can send, or
-  check **Use this account to send** on an existing one. Make sure the account
-  is not disabled.
-- **"No password is stored for this account..."** Open **Mail Accounts**, select
-  the account, type the password in the **Password** box, and click **OK**.
-- **The test says the password is wrong.** Check the username. If your provider
-  uses web sign-in, make an app password. See
-  [No Sign-In Through a Web Page](#no-sign-in-through-a-web-page).
-- **The test says the certificate is expired or not yet valid.** Check that the
-  clock on your computer is right.
+| What you see                                                 | What to do                                                                                                                                                       |
+| :----------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "No outgoing account is configured."                         | Add an account that can send, or check **Use this account to send** on an existing one. Make sure the account is not disabled.                                  |
+| "No password is stored for this account..."                  | Open **Mail Accounts**, select the account, type the password in the **Password** box, and click **OK**.                                                         |
+| The test says the password is wrong.                         | Check the username. If your provider uses web sign-in, make an app password. See [No Sign-In Through a Web Page](#no-sign-in-through-a-web-page).               |
+| The test says the certificate is expired or not yet valid.   | Check that the clock on your computer is right.                                                                                                                  |
 
 [img-1]: https://img.bktus.com/KEh8FBU6.webp

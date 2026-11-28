@@ -65,7 +65,7 @@ donations.
 The license lets other people share the code, even for a price. That may be
 legal, but you never need to pay anyone. The same app is always free on the
 official [Downloads](/overview/downloads/) page, and you can check your copy
-is real with [Code & Binary Verify](/appendix/code-binary-verify/).
+is real with [Verify Your Download](/appendix/code-binary-verify/).
 
 ## Want to Help Anyway?
 

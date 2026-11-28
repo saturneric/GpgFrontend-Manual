@@ -1,12 +1,12 @@
 ---
-title: Translate Interface
-description: "Help translate GpgFrontend into more languages with Qt Linguist; no cryptography expertise needed, just fluency in English and another language."
+title: Translate GpgFrontend
+description: "Help translate GpgFrontend into your language with Qt Linguist. You only need to know English and one other language well."
 sidebar:
   order: 6
   label: Translate
 ---
 
-import { Steps } from "@astrojs/starlight/components";
+import { FileTree, Steps } from "@astrojs/starlight/components";
 
 GpgFrontend speaks many languages, and the translations come from the
 community.
@@ -37,6 +37,24 @@ edited with [Qt Linguist][qt-linguist], a graphical tool. The basics:
    - Each integrated module keeps its own files under
      `modules/src/<module>/ts/`, for example
      `modules/src/m_email/ts/ModuleEMail.de_DE.ts`.
+
+   <FileTree>
+
+   - GpgFrontend/
+     - resource/lfs/locale/ts/
+       - GpgFrontend.de_DE.ts
+       - GpgFrontend.fr_FR.ts
+       - …
+     - modules/src/
+       - m_email/ts/
+         - ModuleEMail.de_DE.ts
+         - …
+       - m_im/ts/
+         - ModuleIM.de_DE.ts
+         - …
+       - …
+
+   </FileTree>
 3. Open the file in Qt Linguist, translate, and save. Updating an existing
    language this way is the most common contribution.
 
@@ -51,12 +69,12 @@ every module always share the same set of languages.
 
 The `.ts` files are not created by hand. The set of supported languages is
 defined in one place, `GPGFRONTEND_SUPPORTED_LOCALES` in
-[`cmake/Translations.cmake`][github-translations-cmake],
-and both the application and the modules derive their `.ts` file set from it.
+[`cmake/Translations.cmake`][github-translations-cmake]. Both the application
+and the modules build their set of `.ts` files from it.
 
 A helper script,
-[`scripts/update_translations.sh`][github-update-translations-sh],
-keeps them in sync. It creates any missing `.ts` files and pulls new or
+[`scripts/update_translations.sh`][github-update-translations-sh], keeps them
+in sync. It creates any missing `.ts` files and pulls new or
 changed interface strings into every language file, marking them as
 `type="unfinished"`. It covers the application and all modules at once, works
 offline, and does not translate anything itself.
@@ -80,19 +98,18 @@ personally, so every language stays reasonably complete.
 
 Those AI translations are only a temporary fix. They can be clumsy, too
 literal, or not in line with the usual terms. A human translation is always
-better,
-especially for security terms, OpenPGP concepts, and interface wording.
+better, especially for security terms, OpenPGP concepts, and interface
+wording.
 
 So if you see an awkward or wrong translation in your language, that is your
 invitation: edit the `.ts` file and send in the improved version.
 
-## Submitting Your Work
+## Send In Your Work
 
 There are two ways to send in your work:
 
-1. Open a pull request with the changed `.ts` file or files.
-2. Send the updated `.ts` file by email to
-   [eric@bktus.com][eric].
+- Open a pull request with the changed `.ts` file or files.
+- Send the updated `.ts` file by email to [eric@bktus.com][eric].
 
 When opening a pull request, keep the diff focused on your actual translation
 changes:

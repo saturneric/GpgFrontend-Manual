@@ -70,8 +70,8 @@ from the [Downloads](/overview/downloads/) page. See
 
 Only if you allow it. The update check is off unless you turn it on. You can
 do that on the last page of the **Welcome to GpgFrontend** window, which opens
-at the first start, or in **Settings** > **Updates** (**Preferences** on
-macOS).
+at the first start, or in **Settings** > **Updates** (on macOS,
+**Preferences**).
 
 When it is on, GpgFrontend checks quietly in the background when it starts, at
 most once a day. It never pops up a window. If a newer version exists, a small
@@ -104,7 +104,7 @@ Store deliver their updates.
 
 Not for stable v2.2.x releases. Qt is the toolkit GpgFrontend is built with.
 If your system needs Qt5, for example Windows 7, use a v2.1.x release. See
-[System Requirements](/appendix/system-requirement/#os).
+[System Requirements](/appendix/system-requirement/#operating-system).
 
 </details>
 
@@ -200,13 +200,13 @@ lost, your encrypted data cannot be recovered.
 </details>
 
 <details>
-<summary>Can GpgFrontend Lite use my existing GnuPG keyring?</summary>
+<summary>Can GpgFrontend Lite use the keys I have in GnuPG?</summary>
 
 No. GnuPG is not available or supported in GpgFrontend Lite, which uses
 rPGP. So it cannot directly use the keys you already have in GnuPG.
 
 To use a key from another OpenPGP app, export the key from that app and
-import it into GpgFrontend Lite. Be careful when you export secret keys, and
+import it into GpgFrontend Lite. Be careful when you export private keys, and
 keep your backups safe.
 
 </details>
@@ -347,7 +347,7 @@ engine instead. The app still starts and offers the basic OpenPGP features.
 
 To use the GnuPG engine, smart cards, or the keys you already have in GnuPG,
 install GnuPG.
-[Getting Started](/overview/getting-started/#step-1-choose-your-engine)
+[Getting Started](/overview/getting-started/#step-1-check-what-your-system-needs)
 shows how for each system. For the versions you need, see
 [System Requirements](/appendix/system-requirement/#gnupg).
 
@@ -381,7 +381,7 @@ GnuPG and import them. For GpgFrontend Lite, see the Lite questions above.
 
 You can also drag key files and drop them onto the **Key ToolBox**, the key
 list in the main window. See
-[Import and Export Keys](/guides/import-export-key-pair/).
+[Import & Export Key Pair](/guides/import-export-key-pair/).
 
 </details>
 
@@ -493,7 +493,7 @@ GpgFrontend comes in these languages:
 - Polish
 - Turkish
 
-To change the language, open **Settings** (**Preferences** on macOS),
+To change the language, open **Settings** (on macOS, **Preferences**),
 choose **General**, and pick your language under **Language**. Want to help
 translate? See the [translation guide](/appendix/translate-interface/).
 
@@ -649,8 +649,8 @@ It was removed in v2.2.2. GpgFrontend no longer verifies its own libraries
 while starting.
 
 It is still a good idea to check that your download is genuine. The best time
-to do that is before you install. See [Code & Binary
-Verify](/appendix/code-binary-verify/).
+to do that is before you install. See
+[Verify Your Download](/appendix/code-binary-verify/).
 
 </details>
 
@@ -688,13 +688,13 @@ With the **rPGP engine**, there are no such helper programs. So GpgFrontend
 asks for the passphrase itself and passes it to the rPGP engine. The engine
 keeps it in memory for a while, so you do not have to type it again for every
 task. It is never written to disk. You can set how long it is kept on the
-**rPGP** page in **Settings** (**Preferences** on macOS).
+**rPGP** page in **Settings** (on macOS, **Preferences**).
 
 For GpgFrontend's own encryption (for example a KeyPackage), passphrases and
 PINs are used only in memory and cleared right away. On the **Advanced** page
-in **Settings**, you can change **Secure Level**
-and **Application Key Protection**. See [Memory Security](/advanced/memory-security/) and
-[App Secure Key](/advanced/app-secure-key/).
+in **Settings**, you can change **Secure Level** and **Application Key
+Protection**. See [Memory Security](/advanced/memory-security/) and
+[Application Secure Key](/advanced/app-secure-key/).
 
 </details>
 
@@ -704,7 +704,7 @@ and **Application Key Protection**. See [Memory Security](/advanced/memory-secur
 No. Neither GpgFrontend nor the maintainer can recover a lost passphrase or
 private key. That is what keeps your data safe from everyone else. See
 [A Few Safety Rules](/guides/fundamental-concepts/#a-few-safety-rules) and
-[Import and Export Keys](/guides/import-export-key-pair/) to back up your key.
+[Import & Export Key Pair](/guides/import-export-key-pair/) to back up your key.
 
 </details>
 
@@ -982,8 +982,8 @@ restart it. Please report what you were doing when it happened. See
 Yes, it is completely free, and no, the project does not take donations. There
 is no paid version and no locked features. If someone asks you to pay for
 GpgFrontend, it is not from this project. See
-[Free & No Donations](/appendix/free-no-donation/) for the full story, and for
-ways to help that matter more than money.
+[Free of Charge, No Donations](/appendix/free-no-donation/) for the full
+story, and for ways to help that matter more than money.
 
 </details>
 

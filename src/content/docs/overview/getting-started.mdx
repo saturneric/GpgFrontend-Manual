@@ -1,6 +1,6 @@
 ---
 title: Getting Started
-description: "Get started with GpgFrontend: install the app, choose the GnuPG or rPGP engine, and prepare your OpenPGP environment on any platform."
+description: "Install GpgFrontend on your system, set up the encryption engine it needs, and open it for the first time."
 sidebar:
   label: Getting Started
   order: 2
@@ -18,11 +18,11 @@ import {
   Tabs,
 } from "@astrojs/starlight/components";
 
-This page takes you from nothing to a running GpgFrontend. You pick an
-engine, install the app, and open it for the first time. It takes a few
-minutes.
+This page takes you from nothing to a running GpgFrontend. You check what
+your system needs, install the app, and open it for the first time. It takes
+a few minutes.
 
-## Step 1: Choose Your Engine
+## Step 1: Check What Your System Needs
 
 GpgFrontend is the window you click in. The encryption work itself is done by
 a part called the **engine**. There are two engines:
@@ -33,12 +33,13 @@ a part called the **engine**. There are two engines:
 
 To learn how the two differ, see
 [Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
-Find your system in the table to see which engine to use:
+Find your system in the table to see which engine it uses, and what you
+need to do:
 
 | System           | Recommended Engine  | What you need to do                                                                    |
 | :--------------- | :------------------ | :------------------------------------------------------------------------------------- |
 | **Windows**      | **GnuPG** (bundled) | Nothing. GnuPG comes with GpgFrontend.                                                 |
-| **macOS**        | **GnuPG**           | Install GnuPG with Homebrew: `brew install gnupg`.                                     |
+| **macOS**        | **GnuPG**           | Install GnuPG with Homebrew (a package manager for macOS): `brew install gnupg`.       |
 | **macOS (Lite)** | **rPGP** (built-in) | Nothing. This is the Mac App Store version. GnuPG is not available or supported in it. |
 | **Linux**        | **GnuPG**           | Usually nothing. To check, run `gpg --version`.                                        |
 | **BSD**          | **GnuPG**           | Install GnuPG yourself with ports or pkg.                                              |
@@ -57,6 +58,12 @@ On Windows, if you ever need GnuPG on its own, you can download it from the
 Pick your system below. The steps use the direct download. To install from an
 app store or a package manager instead (for example WinGet or Flatpak), see
 the [Downloads](/overview/downloads/) page.
+
+<Aside type="note" title="Installed or portable?">
+  The **installed** version is the normal choice. The two versions do not
+  share settings or keys, so pick one before you start. See
+  [Portable Version](/overview/downloads/#portable-version).
+</Aside>
 
 <Tabs syncKey="os">
 <TabItem label="Windows">
@@ -91,14 +98,14 @@ the [Downloads](/overview/downloads/) page.
 
 <Steps>
 
-1. **Install GnuPG** with Homebrew: open the Terminal app and run
-   `brew install gnupg`.
+1. **Install GnuPG** with Homebrew, a package manager for macOS: open the
+   Terminal app and run `brew install gnupg`.
 2. **Download** the `.dmg` file from the [Downloads](/overview/downloads/)
    page.
 3. **Open** the `.dmg` file and drag **GpgFrontend** into your
    **Applications** folder.
 
-   ![Drag to Applications][img-1]
+   ![The disk image window, with an arrow from GpgFrontend to Applications][img-1]
 
 4. **Start** GpgFrontend from your **Applications** folder.
 
@@ -131,13 +138,7 @@ from source**. The build instructions are in the
 </TabItem>
 </Tabs>
 
-<Aside type="note" title="Installed or portable?">
-  The **installed** version is the normal choice. The two versions do not
-  share settings or keys, so pick one before you start. See
-  [Portable Version](/overview/downloads/#portable-version).
-</Aside>
-
-## Step 3: The First Time You Open It
+## Step 3: Open GpgFrontend for the First Time
 
 When GpgFrontend starts, a small **Starting GpgFrontend** window may appear. It
 shows a progress bar while your keys and modules load. Wait for it to finish.
@@ -169,14 +170,14 @@ Nothing in this window is permanent. You can close it at any point, and you
 can change everything it sets later in **Settings**. To see the window again,
 click **Help** > **Open Wizard**.
 
-## Step 4: Next Steps
+## Step 4: Choose What to Learn Next
 
 If you are new to OpenPGP, read
 [Fundamental Concepts](/guides/fundamental-concepts/) first. It explains what
 a key is and how encryption works, in plain words.
 
 To learn where things are in the main window, see
-[Interface Understanding](/guides/understand-interface/).
+[The Main Window](/guides/understand-interface/).
 
 ### Quick Links
 

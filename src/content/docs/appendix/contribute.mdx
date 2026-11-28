@@ -1,6 +1,6 @@
 ---
 title: Contributing to GpgFrontend
-description: "How to contribute to GpgFrontend: set up a development environment, build and test the project, and submit changes through GitHub pull requests or email patches."
+description: "Set up a development environment, build and test GpgFrontend, and send your changes as a GitHub pull request or an email patch."
 sidebar:
   order: 7
 ---
@@ -24,7 +24,7 @@ the project. An AI coding assistant pointed at the repository can also help
 you explore it and find the right place to start.
 
 If you want to write a module rather than change the application, start with
-[Write Modules](/advanced/write-modules/).
+[Write Your Own Module](/advanced/write-modules/).
 
 ## Technical Requirements
 
@@ -332,7 +332,7 @@ libraries. You only need them when you package a release:
   fails if it does not match what the platform needs.
 
 Modules you build outside the tree always need a binding. See
-[Write Modules](/advanced/write-modules/).
+[Write Your Own Module](/advanced/write-modules/).
 
 ## Run the Tests
 
@@ -440,9 +440,10 @@ released series has its own branch, `release/X.Y`, that gets its fix releases
 (`vX.Y.1`, `vX.Y.2`, …) and, before its first release, its release
 candidates: `release/2.2` for v2.2.x, and `release/2.1` for the older v2.1.x
 line (including its Qt5 builds). A fix release is mostly fixes; new features
-go to `main`. See [Version Policy](/appendix/version-policy/). Create a new
-branch from `main` for your work, implement your changes while following the
-technical requirements above, and run the tests before submitting.
+go to `main`. See [Version Numbering Policy](/appendix/version-policy/).
+Create a new branch from `main` for your work. Make your changes while
+following the technical requirements above, and run the tests before
+submitting.
 
 Commit messages follow the [Conventional
 Commits][conventionalcommits] style used throughout the

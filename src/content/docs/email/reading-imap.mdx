@@ -34,8 +34,8 @@ Disabled accounts are not listed in the IMAP Controller.
 
 <Steps>
 
-1. Click **Advanced** > **Open IMAP Controller**.
-2. The **IMAP Controller** window opens and connects to your account.
+1. Click **Advanced** > **Open IMAP Controller**. The **IMAP Controller**
+   window opens and connects to your account.
 
 </Steps>
 
@@ -68,12 +68,18 @@ At the top of the window:
   comes from a failed attempt, such as **the password was refused**, you can
   still pick the account. Click the refresh button to try again.
 - **Folder**: pick a folder, such as your inbox.
-- **Search subject or sender**: type a word to find matching messages. The
-  search runs on your mail server, so the server sees the words you search
-  for. Only plain ASCII text can be searched: English letters, digits and
-  common signs, without accents or other scripts.
+- **Search subject or sender**: type a word and press <kbd>Enter</kbd> to
+  find matching messages. The search runs on your mail server, so the server
+  sees the words you search for. Only plain ASCII text can be searched: English
+  letters, digits and common signs, without accents or other scripts.
 - The refresh button (**Reload this folder from the server**) fetches the
   folder again.
+
+You can also use the keyboard:
+
+- <kbd>Ctrl</kbd>+<kbd>F</kbd> (on macOS, <kbd>Cmd</kbd>+<kbd>F</kbd>) jumps to
+  the search box.
+- <kbd>F5</kbd> (on macOS, <kbd>Cmd</kbd>+<kbd>R</kbd>) reloads the folder.
 
 The message list shows the subject, the sender and the date. Click a message
 to see its details on the right: subject, sender, date, size, **Message-ID**
@@ -101,12 +107,10 @@ This list is kept in memory only. It is gone when you close GpgFrontend.
 <Steps>
 
 1. Select a message in the list.
-2. Click **Open**.
+2. Click **Open**, or double-click the message. The message is downloaded and
+   opens in a **new tab**. The window says **Opened in a new tab.**
 
 </Steps>
-
-The message is downloaded and opens in a **new tab**. The window says **Opened
-in a new tab.**
 
 From there you can check and decrypt it like any other message. See
 [Verify and Inspect a Message](/email/verify-inspect/). You can also save it as
@@ -120,7 +124,7 @@ While something is loading, the **Close** button turns into **Stop**. Click
 
 ### Very Large Messages
 
-A message larger than 64 MiB cannot be opened. If you select one, the details
+A message larger than 64 MB cannot be opened. If you select one, the details
 say: "This message is too large for this application to open, so it cannot be
 imported." Use your usual email app for such a message.
 
@@ -136,35 +140,32 @@ or **Collapse** to show only a summary.
 The **Signed** column tells you if a file is covered by the message's
 signature:
 
-- **signed**: covered, and the signature is good.
-- **signed, not checked**: covered, but the signature has not been checked yet.
-- **signed, could not be checked**: covered, but the check gave no answer.
-- **signature not good**: covered by a signature that failed. Do not trust it.
-- **unsigned**: not covered. Anyone could have added this file.
+| Signed column                     | What it means                                              |
+| :-------------------------------- | :--------------------------------------------------------- |
+| **signed**                        | Covered, and the signature is good.                        |
+| **signed, not checked**           | Covered, but the signature has not been checked yet.       |
+| **signed, could not be checked**  | Covered, but the check gave no answer.                     |
+| **signature not good**            | Covered by a signature that failed. Do not trust it.       |
+| **unsigned**                      | Not covered. Anyone could have added this file.            |
 
 ### Attachment Actions
 
 Click **Attachments** on the action row, or right-click a file in the list.
-Both menus have these:
+The two menus offer these actions:
 
-- **Open**: open the file with the app your computer uses for it. You can also
-  double-click the file. GpgFrontend first writes a copy of the file to a
-  temporary folder on your computer. For an encrypted message, this copy is
-  not encrypted. The folder is removed when you close the mail tab. If
-  GpgFrontend crashes, the copy may be left behind.
-- **Save...**: save the selected files to a folder.
-- **Remove**: take the selected files out of the message. This only works on a
-  message you can edit.
+| Action          | In the menu                | What it does                                                                                      |
+| :-------------- | :------------------------- | :------------------------------------------------------------------------------------------------ |
+| **Open**        | Both                       | Opens the file with the app your computer uses for it. You can also double-click the file.       |
+| **Save...**     | Both                       | Saves the selected files to a folder.                                                             |
+| **Remove**      | Both                       | Takes the selected files out of the message. This only works on a message you can edit.          |
+| **Save All...** | **Attachments** only       | Saves every attachment to a folder.                                                               |
+| **Import Key**  | Right-click only           | Imports the file into your key database. This shows only when the file is an OpenPGP key.        |
+| **Copy Name**   | Right-click only           | Copies the file name.                                                                             |
 
-Only the **Attachments** menu has:
-
-- **Save All...**: save every attachment to a folder.
-
-Only the right-click menu has:
-
-- **Import Key**: import the file into your key database. This shows only when
-  the file is an OpenPGP key.
-- **Copy Name**: copy the file name.
+To open a file, GpgFrontend first writes a copy of it to a temporary folder on
+your computer. For an encrypted message, this copy is not encrypted. The
+folder is removed when you close the mail tab. If GpgFrontend crashes, the
+copy may be left behind.
 
 With **Save All...**, a file never replaces one that is already in the folder.
 If a name is taken, GpgFrontend saves the file under a new name and tells you.
@@ -201,5 +202,5 @@ came from.
 
 ### Size Limit When Attaching
 
-When you add files to your own message, each file can be up to 48 MiB. See
+When you add files to your own message, each file can be up to 48 MB. See
 [Attach Files](/email/compose-protect/#attach-files).

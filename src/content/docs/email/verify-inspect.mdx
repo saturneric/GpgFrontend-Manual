@@ -60,15 +60,14 @@ A signature is not checked by itself when you open a message. To check it:
 
 <Steps>
 
-1. Click the badge.
-2. Click **Verify Signature**.
+1. Click the badge. The Security menu opens.
+2. Click **Verify Signature**. The badge changes to show the result.
 
 </Steps>
 
 For an encrypted and signed message, click **Decrypt and Verify** instead.
 
-The badge changes to show the result. The details also appear in the **Status
-Panel**.
+The details of the result also appear in the **Status Panel**.
 
 ![A signed message after Verify Signature][img-1]
 
@@ -149,28 +148,18 @@ Right-click a header to **Copy Value** or **Copy Whole Field**.
 
 These are the warnings you may see, in plain words:
 
-- **Signed part no longer in canonical form**: a program changed the message
-  after it was signed. Usually only the line endings changed. The signature
-  may fail even though nobody meant harm.
-- **Duplicate ... header**: a header that should appear once appears more than
-  once. Different email apps may show different values.
-- **Address may be disguised**: an address uses letters that can look like a
-  different, familiar address. Check it closely.
-- **Replies go somewhere else**: if you reply, your answer goes to a different
-  domain than the sender's.
-- **Malformed signed section** or **Malformed encrypted section**: the message
-  is not built the right way.
-- **Not everything is signed**: some parts are outside the signature. Anyone
-  could have added them.
-- **Signature covers the encrypted data only**: the signature shows who sent
-  the encrypted block, not who wrote what is inside. Anyone can sign a copy of
-  someone else's encrypted message.
-- **Public key attached**: the message carries a public key. A key in a message
-  proves nothing about who sent it. Anyone can make a key with any name.
-- **Detached signature attached**: the message carries a signature file for
-  something else. Opening the message does not check it.
-- **Blind recipients are visible**: the message has a Bcc header, so every
-  reader can see who got a secret copy.
+| Warning                                                         | What it means                                                                                                                                   |
+| :-------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Signed part no longer in canonical form**                     | A program changed the message after it was signed. Usually only the line endings changed. The signature may fail even though nobody meant harm. |
+| **Duplicate ... header**                                        | A header that should appear once appears more than once. Different email apps may show different values.                                        |
+| **Address may be disguised**                                    | An address uses letters that can look like a different, familiar address. Check it closely.                                                     |
+| **Replies go somewhere else**                                   | If you reply, your answer goes to a different domain than the sender's.                                                                         |
+| **Malformed signed section** or **Malformed encrypted section** | The message is not built the right way.                                                                                                         |
+| **Not everything is signed**                                    | Some parts are outside the signature. Anyone could have added them.                                                                             |
+| **Signature covers the encrypted data only**                    | The signature shows who sent the encrypted block, not who wrote what is inside. Anyone can sign a copy of someone else's encrypted message.     |
+| **Public key attached**                                         | The message carries a public key. A key in a message proves nothing about who sent it. Anyone can make a key with any name.                     |
+| **Detached signature attached**                                 | The message carries a signature file for something else. Opening the message does not check it.                                                 |
+| **Blind recipients are visible**                                | The message has a Bcc header, so every reader can see who got a secret copy.                                                                    |
 
 ## Check Before Exporting
 
@@ -194,7 +183,8 @@ You decide what to do:
 - Click **Save** to save the file anyway.
 - Click **Cancel** to go back and fix the message.
 
-**Cancel** is the default, so pressing <kbd>Enter</kbd> does not save by accident.
+**Cancel** is the default, so pressing <kbd>Enter</kbd> does not save by
+accident.
 
 ## HTML Messages Open as Source
 

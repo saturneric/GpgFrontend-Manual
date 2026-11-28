@@ -1,19 +1,18 @@
 ---
-title: Code & Binary Verify
-description: "How to check that your copy of GpgFrontend is genuine and untouched, from signed packages to building it yourself."
+title: Verify Your Download
+description: "Check that your copy of GpgFrontend is genuine and unchanged, from signed downloads to building it yourself."
 sidebar:
   order: 5
 ---
 
-import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 
 When you download software, one question matters: is this really the app the
 developer made, or did someone change it on the way to you?
 
 For a security tool, that question matters even more. This page shows how
 you can check your copy of GpgFrontend, and how far you can go. To learn how
-releases
-are built, signed and published, see
+releases are built, signed and published, see
 [How Releases and Updates Work](/appendix/release-updates/#build-and-release-pipeline).
 
 ## Which Check Do I Need?
@@ -58,6 +57,28 @@ repository, so you can compare the two.
 
 ### Step 2: Check the Signature
 
+You can check the signature in a GpgFrontend you already have, or with the
+`gpg` command.
+
+<Tabs>
+<TabItem label="With GpgFrontend">
+
+<Steps>
+
+1. Put your download and its `.sig` file in the same folder. Keep their names
+   unchanged.
+2. Open that folder in the **File Panel**, and select the `.sig` file.
+3. Click **Verify**.
+4. Read the result in the **Status Panel**. It should be green, and name the
+   key with the fingerprint above.
+
+</Steps>
+
+For more on this, see [Verify a File](/guides/file-operations/#verify-a-file).
+
+</TabItem>
+<TabItem label="Command Line">
+
 <Steps>
 
 1. Put your download and its `.sig` file in the same folder.
@@ -73,6 +94,9 @@ repository, so you can compare the two.
 
 </Steps>
 
+</TabItem>
+</Tabs>
+
 Any other result means the file is not the one that was published. Do not use
 it.
 
@@ -86,7 +110,7 @@ The stable installers are signed with a [Certum][certum] code signing
 certificate. Windows checks this signature itself. You can also look at it:
 right-click the file, open Properties, and look at Digital Signatures.
 
-![][img-1]
+![The Digital Signatures tab of the installer's Properties window, listing its signer][img-1]
 
 ### macOS
 
@@ -94,7 +118,7 @@ The app is signed with an Apple developer certificate and passes Apple's
 notarization check. macOS verifies both automatically the first time you open
 the app. If the app had been changed, macOS would refuse to start it.
 
-![][img-2]
+![macOS signature details: GpgFrontend signed with a Developer ID and notarized][img-2]
 
 ### Linux
 
@@ -103,7 +127,7 @@ GnuPG before you run the app, as shown in
 [Check a Stable Release](#check-a-stable-release). Flatpak and distribution
 packages are checked by their own tools when you install them.
 
-![][img-3]
+![GpgFrontend verifying an AppImage with its .sig file, the result in green][img-3]
 
 ## Check a Test Build
 

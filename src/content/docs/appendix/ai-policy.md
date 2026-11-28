@@ -114,8 +114,8 @@ explained does not go in.
 :::note[You do not have to take our word for any of this]
 Every line of source is public, and every official release is built in the open
 by GitHub Actions and then signed. You can check that the copy you downloaded
-matches the code it claims to come from. See [Code & Binary
-Verify](/appendix/code-binary-verify/).
+matches the code it claims to come from. See
+[Verify Your Download](/appendix/code-binary-verify/).
 :::
 
 ## If You Contribute

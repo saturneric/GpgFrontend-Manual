@@ -25,11 +25,11 @@ sign.
 
 | What                                                        | Limit                                                              | Where you see it                                                | More                                                                                   |
 | ----------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Expiry date of a new key, a new subkey or a certification   | At least 1 day from now                                            | **Generate Key**, **Add Subkey**, signing a UID                  | [Generate Key](/guides/generate-key/#step-3-validity--protection)                      |
+| Expiry date of a new key, a new subkey or a certification   | At least 1 day from now                                            | **Generate Key**, **Add Subkey**, signing a UID                  | [Generate Key Pair](/guides/generate-key/#step-3-validity--protection)                      |
 | New expiry date for an existing key or subkey               | At least 1 minute from now, at most 31 December 2099, 23:59        | **Modify Key Expiration Date** and **Modify Subkey Expiration Date** | [View Key Pair Details](/guides/view-keypair-info/#modify-expiration-datetime-primary-key) |
 | New expiry date for several keys at once                    | Not in the past, at most 1 January 2106                            | **Extend Expiry of Checked Keys**                               | [Manage Your Keys](/guides/key-management/)                                              |
 | Expiry date of a key made on a smart card                   | At least 2 years from today                                        | **Card Key Generation** window                                  | [OpenPGP Smart Cards](/guides/smart-card/)                                             |
-| Name in a user ID                                           | Required. Under 5 characters, GpgFrontend asks you to confirm      | Generate Key window, **New UID**                                | [Generate Key](/guides/generate-key/#step-1-identity)                                  |
+| Name in a user ID                                           | Required. Under 5 characters, GpgFrontend asks you to confirm      | Generate Key window, **New UID**                                | [Generate Key Pair](/guides/generate-key/#step-1-identity)                                  |
 | Name of a key group                                         | At least 5 characters                                              | **New Key Group** window                                        | [Key Groups](/guides/key-group/#create-a-key-group)                                    |
 | Name of a key category                                      | At most 64 characters                                              | Making or renaming a category                                   | [Key Categories](/guides/key-categories/#make-your-own)                                |
 | Name and description of a key generation profile            | Name at most 96 characters, description at most 200                | Settings, **Key Generation**, **Profiles** tab                  | [Settings](/guides/settings/#the-profiles-tab)                                         |
@@ -43,7 +43,7 @@ algorithm. It is not the same as an app [profile](/advanced/profiles/).
 | What                                         | Limit                                     | Where you see it                                                 | More                                                                            |
 | -------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Key file you import                          | At most 16 MB                             | Importing from a file, or dropping files on a key list           | [Import & Export Key Pair](/guides/import-export-key-pair/)                       |
-| File opened in the Text Editor               | At most 4 MB                              | Opening a file as text                                           | [Interface Understanding](/guides/understand-interface/)                       |
+| File opened in the Text Editor               | At most 4 MB                              | Opening a file as text                                           | [The Main Window](/guides/understand-interface/)                       |
 | Revocation certificate you import            | At most 1 MB                              | Importing a revocation certificate in the Key Details window     | [Key Revocation](/advanced/key-revocation/)                                     |
 | Text the OpenPGP Structure Inspector reads   | At most 16 MB in the current tab          | The menu item is greyed out above that                           | [OpenPGP Structure Inspector](/advanced/pgp-inspector/)                         |
 
@@ -85,8 +85,8 @@ A KeyPackage name also cannot start or end with a space, or end with a dot.
 
 | What                                         | Limit                                                        | Where you see it                                   | More                                                                                     |
 | -------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Number of key databases                      | At most 8. The built-in one counts when it is on             | **Maximum Key Database Limit Reached**             | [Key Database](/advanced/key-database/#limits-and-error-messages)                        |
-| Folder path of a GnuPG key database          | 86 bytes on Linux, 82 bytes on macOS. No limit on Windows    | A short link is made for you. If that fails: **Key Database Path Too Long** | [Key Database](/advanced/key-database/#long-folder-paths-with-gnupg) |
+| Number of key databases                      | At most 8. The built-in one counts when it is on             | **Maximum Key Database Limit Reached**             | [Key Databases](/advanced/key-database/#limits-and-error-messages)                        |
+| Folder path of a GnuPG key database          | 86 bytes on Linux, 82 bytes on macOS. No limit on Windows    | A short link is made for you. If that fails: **Key Database Path Too Long** | [Key Databases](/advanced/key-database/#long-folder-paths-with-gnupg) |
 
 The folder path is counted in bytes, not characters. English letters and
 digits take one byte each. A letter with an accent, or a letter from another
@@ -125,7 +125,7 @@ times count from the server's last sign of life, not from the start.
 | Each answer when you search, publish or refresh keys on a key server | 15 seconds | [Key Server Operations](/guides/key-server-operations/)          |
 | Checking a proxy (**Test Server Url Accessibility**) | 10 seconds  | [Settings](/guides/settings/#the-network-page)                                  |
 | Finding your mail servers when you add an account  | 4 seconds     | [Mail Accounts and Sending](/email/accounts-sending/#how-gpgfrontend-finds-your-servers) |
-| Reading mail: each answer from the IMAP server     | 30 seconds    | [Read Mail](/email/reading-imap/)                                              |
+| Reading mail: each answer from the IMAP server     | 30 seconds    | [Read Mail from Your Server](/email/reading-imap/)                              |
 | Testing the sending (SMTP) connection              | 30 seconds    | [Mail Accounts and Sending](/email/accounts-sending/#test-the-connection)            |
 | Sending a message: each answer from the SMTP server | 60 seconds   | [Mail Accounts and Sending](/email/accounts-sending/#send-a-message)                 |
 

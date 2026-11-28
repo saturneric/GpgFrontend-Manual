@@ -1,6 +1,6 @@
 ---
 title: How Releases and Updates Work
-description: "Technical reference for GpgFrontend's release pipeline: versioning, release lines, release candidates, CI staging, signing keys, the trust root, the signed update index and the in-app update check."
+description: "A technical reference for how GpgFrontend releases are built, signed and published, and how the in-app update check works."
 sidebar:
   label: Releases & Updates
   order: 9
@@ -39,7 +39,7 @@ mainly `release/`, `scripts/release/`, `.github/workflows/build.yml`,
 - **Every release file is signed.** Test builds have a signed list of
   checksums instead. The key for stable releases is never stored on a
   server. To check a download yourself, see
-  [Code & Binary Verify](/appendix/code-binary-verify/).
+  [Verify Your Download](/appendix/code-binary-verify/).
 - **What changed in each release** is on the
   [Release Notes](/overview/release-notes/) page.
 
@@ -281,7 +281,7 @@ No version number is written into the build files. CMake derives it from
 `git describe` (`cmake/GitVersion.cmake`). The version string is written and
 sorted by the rules of Semantic Versioning 2.0.0. Only the format follows
 those rules. What the numbers mean is a separate matter, explained in
-[Version Policy](/appendix/version-policy/).
+[Version Numbering Policy](/appendix/version-policy/).
 
 | Build                                          | Version                    |
 | :--------------------------------------------- | :------------------------- |
