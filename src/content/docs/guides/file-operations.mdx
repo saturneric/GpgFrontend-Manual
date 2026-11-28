@@ -22,24 +22,26 @@ There are two ways to open the File Panel.
 <Steps>
 
 1. In the main window toolbar, click **Open**. Or open the **File** menu and
-   choose **Open**.
+   choose **Open**. A small menu shows **File...** and **Directory...**.
 2. Choose **File...** to pick one file, or **Directory...** to pick a folder.
-3. Pick the file or folder you want.
+   Your system's window for opening files appears.
+3. Pick the file or folder you want, and confirm.
 4. The File Panel opens. If you picked a file, it is highlighted and ready. If
    you picked a folder, you see its contents and can choose files inside.
 
 </Steps>
 
-![][img-1]
+![The File Panel with one file selected and the Open button marked][img-1]
 
 **Using the Workspace button:**
 
 <Steps>
 
 1. In the main window toolbar, click **Workspace**. Or open the **File** menu
-   and choose **Workspace**.
+   and choose **Workspace**. A small menu shows the kinds of tab you can open.
 2. Choose **New File Panel**. The shortcut is <kbd>Ctrl</kbd>+<kbd>B</kbd>.
-3. A new **File Panel** tab opens. Click the file you want.
+   A new **File Panel** tab opens.
+3. Click the file you want. It is highlighted.
 
 </Steps>
 
@@ -52,9 +54,9 @@ Sandboxed builds hide that setting (see
 There, a window called **Select Default Path** asks you to pick a folder each
 time you open a new File Panel.
 
-![][img-2]
+![The Workspace menu open, with New File Panel marked][img-2]
 
-## Getting Around the File Panel
+## Get Around the File Panel
 
 The **path bar** across the top shows the folder you are in, one step at a
 time. Click any step to jump straight to it. There is a **Home** step at the
@@ -113,7 +115,7 @@ Right-click an item in the File Panel to see what you can do with it:
 
 ## Make or Rename Files and Folders
 
-### Make a new folder or file
+### Make a New Folder or File
 
 <Steps>
 
@@ -127,7 +129,7 @@ Right-click an item in the File Panel to see what you can do with it:
 
 </Steps>
 
-### Rename a file or folder
+### Rename a File or Folder
 
 <Steps>
 
@@ -139,18 +141,18 @@ Right-click an item in the File Panel to see what you can do with it:
 
 </Steps>
 
-### If the name is not accepted
+### If the Name Is Not Accepted
 
 The window checks the name as you type. The **Create** or **Rename** button
 stays greyed out, and a short message says why:
 
-- **Enter a folder name.** or **Enter a file name.**: the box is empty.
-- **The name must not contain path separators.**: remove any `/` or `\`.
-- **This name is reserved.** or **This name is reserved by the operating
-  system.**: pick another name.
-- **Enter a name different from the current one.**: when renaming, the name
-  is still the same.
-- **A file or folder with this name already exists.**: pick another name.
+| Message                                                                     | What to do                                        |
+| --------------------------------------------------------------------------- | ------------------------------------------------- |
+| **Enter a folder name.** or **Enter a file name.**                          | The box is empty. Type a name.                    |
+| **The name must not contain path separators.**                              | Remove any `/` or `\`.                            |
+| **This name is reserved.** or **This name is reserved by the operating system.** | Pick another name.                           |
+| **Enter a name different from the current one.**                            | When renaming, the name is still the same. Change it. |
+| **A file or folder with this name already exists.**                         | Pick another name.                                |
 
 If the name is fine but the item still cannot be made or renamed, for example
 because you are not allowed to write to that folder, a message says so. Its
@@ -190,13 +192,12 @@ instead. See [Choose ASCII or Binary Output](#choose-ascii-or-binary-output).
 Each button only works on certain items. If a button is greyed out, check
 what you selected:
 
-- **Encrypt**, **Encrypt & Sign** and **Sym. Encrypt**: files and folders.
-  Not files that end in `.gpg`, `.pgp`, `.asc` or `.sig`.
-- **Decrypt** and **Decrypt & Verify**: files that end in `.gpg`, `.pgp` or
-  `.asc`. Not folders.
-- **Sign**: files. Not folders, and not files that end in `.gpg`, `.pgp`,
-  `.asc` or `.sig`.
-- **Verify**: files that end in `.gpg`, `.pgp`, `.asc` or `.sig`.
+| Button                                              | Works on                                       | Does not work on                                          |
+| --------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
+| **Encrypt**, **Encrypt & Sign** and **Sym. Encrypt** | Files and folders                              | Files that end in `.gpg`, `.pgp`, `.asc` or `.sig`        |
+| **Decrypt** and **Decrypt & Verify**                | Files that end in `.gpg`, `.pgp` or `.asc`     | Folders                                                   |
+| **Sign**                                            | Files                                          | Folders, and files that end in `.gpg`, `.pgp`, `.asc` or `.sig` |
+| **Verify**                                          | Files that end in `.gpg`, `.pgp`, `.asc` or `.sig` | Other files, and folders                               |
 
 In [Batch Mode](#work-on-many-files-at-once-batch-mode), a button only works
 when every selected item fits its rule.
@@ -225,7 +226,7 @@ You need the **recipient's public key**.
 
 </Steps>
 
-![][img-3]
+![A file selected in the File Panel, Bob's key ticked, and Encrypt marked][img-3]
 
 <Aside type="caution" title="No key ticked?">
 
@@ -255,7 +256,7 @@ If the file was also signed, use **Decrypt & Verify** from the **Operations**
 menu to check the signature at the same time. If you added it to the toolbar,
 it is also in the **Decrypt** button's list.
 
-![][img-4]
+![The decrypted file in the File Panel, with a green report below][img-4]
 
 ### Sign a File
 
@@ -399,9 +400,9 @@ GpgFrontend checks for this since v2.2.5.
 
 </Aside>
 
-![][img-5]
+![The batch mode button marked at the right of the path bar][img-5]
 
-![][img-6]
+![Three files selected in Batch Mode, with Encrypt marked][img-6]
 
 ## Encrypt or Decrypt a Whole Folder
 
@@ -467,17 +468,17 @@ replaced. Now it is kept as `<name>.bak`.
 
 The ending of a file name tells you what kind of file it is:
 
-- **.asc**: ASCII output, also called ASCII-armored. The file holds only
-  normal text characters. It can be encrypted data or a signature.
-- **.gpg**: binary output. The file is encrypted, or encrypted and signed.
-  It is smaller than an ASCII file.
-- **.sig**: a binary signature file. It holds a signature only.
+| Ending   | What the file holds                                                                                              |
+| -------- | ---------------------------------------------------------------------------------------------------------------- |
+| **.asc** | ASCII output, also called ASCII-armored. Only normal text characters. It can be encrypted data or a signature.   |
+| **.gpg** | Binary output. The file is encrypted, or encrypted and signed. It is smaller than an ASCII file.                 |
+| **.sig** | A binary signature file. It holds a signature only.                                                              |
 
 ### Choose ASCII or Binary Output
 
-GpgFrontend saves files in **binary** by default (since version 2.0.4; older
-versions used ASCII). Binary files are smaller. Choose **ASCII** when you need
-a file that holds only normal text, for example to paste into an email.
+GpgFrontend saves files in **binary** by default. Binary files are smaller.
+Choose **ASCII** when you need a file that holds only normal text, for example
+to paste into an email.
 
 **Change it in Settings:**
 
@@ -489,7 +490,7 @@ a file that holds only normal text, for example to paste into an email.
 
 </Steps>
 
-![][img-7]
+![The General settings page, with Use Binary Mode for File Operations marked][img-7]
 
 **Or change it for one File Panel:**
 
@@ -506,7 +507,7 @@ This is faster than opening **Settings**. It changes only the File Panel tab
 you are in, and it is not saved. A new File Panel tab starts with the choice
 from **Settings**.
 
-![][img-8]
+![The File Panel options menu, with Use ASCII Armor marked][img-8]
 
 ## Large Files
 

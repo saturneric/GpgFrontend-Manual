@@ -6,7 +6,7 @@ sidebar:
   order: 1
 ---
 
-import { Aside, Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+import { Aside, Card, CardGrid } from "@astrojs/starlight/components";
 import EncryptSignFigure from "../../../components/figures/EncryptSignFigure.astro";
 import KeyStructureFigure from "../../../components/figures/KeyStructureFigure.astro";
 
@@ -105,43 +105,28 @@ person.
   changed.
 
 If you use **GpgFrontend Lite** (the Mac App Store edition), your keys live
-inside the app. Keys in any rPGP key database are also kept by GpgFrontend,
-not by GnuPG. Always export and back them up after you create or import them.
+inside the app. Keys in any rPGP
+[key database](/appendix/glossary/#key-database) are also kept by
+GpgFrontend, not by GnuPG. Always export and back them up after you create
+or import them.
 
 ## Where to Go Next
 
 You now know enough to begin. A good first path, in this order:
 
-<CardGrid>
-  <LinkCard
-    title="1. Install GpgFrontend"
-    href="/overview/getting-started/"
-    description="Install GpgFrontend for your platform."
-  />
-  <LinkCard
-    title="2. Generate your first key pair"
-    href="/guides/generate-key/"
-    description="Make your key pair, then back it up safely."
-  />
-  <LinkCard
-    title="3. Encrypt your first file"
-    href="/guides/file-operations/"
-    description="Lock a file so only the right person can open it."
-  />
-  <LinkCard
-    title="3. Or encrypt a text message"
-    href="/guides/text-operations/"
-    description="Lock a text message instead of a file."
-  />
-  <LinkCard
-    title="4. Import and export keys"
-    href="/guides/import-export-key-pair/"
-    description="Exchange public keys with others."
-  />
-</CardGrid>
+1. [Getting Started](/overview/getting-started/): install GpgFrontend for your
+   platform.
+2. [Generate Key Pair](/guides/generate-key/): make your key pair, then back
+   it up safely.
+3. Lock something so only the right person can open it. Use
+   [File Operations](/guides/file-operations/) for a file, or
+   [Text Operations](/guides/text-operations/) for a text message.
+4. [Import & Export Key Pair](/guides/import-export-key-pair/): exchange
+   public keys with others.
 
-If you ever feel stuck, the [FAQ](/overview/faq/) answers the most common
-questions from new users.
+If you ever feel stuck, the
+[Frequently Asked Questions (FAQ)](/overview/faq/) page answers the most
+common questions from new users.
 
 ---
 
@@ -247,4 +232,4 @@ Some things work with only one engine:
 Each key database opens with its own engine. You choose the engine of the
 built-in key database in **Settings** > **Key Databases**. Switching the
 engine never moves or deletes keys: the keys of the other engine are still
-there when you switch back. See [Key Database](/advanced/key-database/).
+there when you switch back. See [Key Databases](/advanced/key-database/).

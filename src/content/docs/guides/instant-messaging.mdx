@@ -44,12 +44,11 @@ Encrypt** now also works with a password when no key is ticked.
      GpgFrontend asks you for a password.
 
 3. Click **Operations** in the menu bar, then **IM Encrypt**. The shortcut is
-   <kbd>Ctrl</kbd>+<kbd>M</kbd>.
+   <kbd>Ctrl</kbd>+<kbd>M</kbd>. Your text is replaced by one long line.
+
+4. Copy the line and paste it into your chat app.
 
 </Steps>
-
-Your text is replaced by one long line. Copy the line and paste it into your
-chat app.
 
 If you also want the other person to know the message really came from you,
 choose **IM Encrypt & Sign** instead. The shortcut is
@@ -65,14 +64,13 @@ Sign** with no key ticked).
 After encrypting, the Status Panel shows the usual encryption result, plus an
 **Instant Messaging** card with these lines:
 
-- **Encoding**: how the line is written.
-- **Container Format**: the version of the message format.
-- **Message Book**: whether you use your own shared phrase or the built-in
-  default.
-- **Book Fingerprint**: a short code for your phrase, if you set one. Without a
-  phrase, the card shows **Set a Phrase** instead, with the place to set it.
-- **OpenPGP Payload**, **Token Length** and **Wire Overhead**: sizes, which you
-  can usually ignore.
+| Line                                                    | What it shows                                                                                                         |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Encoding**                                            | How the line is written.                                                                                              |
+| **Container Format**                                    | The version of the message format.                                                                                    |
+| **Message Book**                                        | Whether you use your own shared phrase or the built-in default.                                                       |
+| **Book Fingerprint**                                    | A short code for your phrase, if you set one. Without a phrase, the card shows **Set a Phrase** instead, with the place to set it. |
+| **OpenPGP Payload**, **Token Length** and **Wire Overhead** | Sizes, which you can usually ignore.                                                                              |
 
 ## Read a Message
 
@@ -80,7 +78,8 @@ After encrypting, the Status Panel shows the usual encryption result, plus an
 
 1. Paste the line into a Text Editor tab.
 
-2. Click **Decrypt**, exactly as you would for any other message.
+2. Click **Decrypt**, exactly as you would for any other message. The
+   readable text appears in the tab.
 
 </Steps>
 
@@ -140,11 +139,13 @@ The fingerprint is safe to say out loud or send anywhere. The phrase is not.
 
 The **Message Book Phrase** box has these buttons:
 
-- **Generate**: make a new random phrase.
-- **Show** / **Hide**: show or hide the phrase.
-- **Copy**: copy the phrase.
-- **Paste**: replace the phrase with the one you copied.
-- **Clear**: remove the phrase and go back to the built-in default.
+| Button              | What it does                                              |
+| ------------------- | --------------------------------------------------------- |
+| **Generate**        | Make a new random phrase.                                 |
+| **Show** / **Hide** | Show or hide the phrase.                                  |
+| **Copy**            | Copy the phrase.                                          |
+| **Paste**           | Replace the phrase with the one you copied.               |
+| **Clear**           | Remove the phrase and go back to the built-in default.    |
 
 <Aside type="caution" title="You must both use exactly the same phrase">
 

@@ -6,7 +6,14 @@ sidebar:
   order: 19
 ---
 
-import { Aside, Card, CardGrid, TabItem, Tabs } from "@astrojs/starlight/components";
+import {
+  Aside,
+  Card,
+  CardGrid,
+  Steps,
+  TabItem,
+  Tabs,
+} from "@astrojs/starlight/components";
 
 How you open the settings window depends on your system:
 
@@ -39,7 +46,7 @@ apps.
 
 </Aside>
 
-## Just Search
+## Search for a Setting
 
 The fastest way to find a setting is the search box at the top. It searches
 the page names and the settings on each page. So you do not have to guess
@@ -135,38 +142,28 @@ Sandboxed builds hide the whole **Base** box.
 
 ### Operation
 
-- **Default Workspace As:** choose whether GpgFrontend starts with the
-  **File Panel** or the **Text Editor**. The default is **File Panel**.
-- **File Panel Opens At:** the folder a new File Panel shows first. The
-  choices are **Profile Workspace**, **Home Folder** and **Working
-  Directory**. The default is **Home Folder**. **Profile Workspace** is only
-  listed when your profile has a workspace folder.
-- **Cache text editor contents.** keeps your open text tabs, including ones you
-  have not saved, so they come back the next time you start GpgFrontend. This
-  is **on** by default. See
-  [Unsaved Editor Tabs](/advanced/memory-security/#unsaved-editor-tabs).
-- **Import files dropped on the Key List without confirmation.** When this
-  box is ticked, GpgFrontend asks you before it imports something you drop
-  on the Key List. When it is not ticked, the import starts right away. It is
-  ticked at first. The question window has its own box, **Ask before
-  importing keys next time.** Untick it there to stop the question.
-  **Be careful:** the label says the opposite of what the box does. Ticked
-  means GpgFrontend asks first. Unticked means it imports without asking.
-- **Remember which keys are checked in the key list between restarts.** This
-  is **off** by default.
-- **Allow only one checked key in the key list.** When you tick a key, the
-  others are unticked. This stops a key from an earlier message from being
-  added to the next one by mistake. This is **off** by default.
-- **Ask before encrypting to more than one recipient.** GpgFrontend shows you
-  the list of recipients and asks you to confirm. This is **off** by default.
-- **Allow undoing encrypt, decrypt and other operations in the text editor.**
-  This is **off** by default. See
-  [Undo After an Operation](/advanced/memory-security/#undo-after-an-operation).
-- **Use Binary Mode for File Operations**: this is **on** by default. See
-  [Choose ASCII or Binary Output](/guides/file-operations/#choose-ascii-or-binary-output).
-- **Warn about keys expiring within:** how many days before its end date a
-  key is marked **Expiring Soon**. You can pick from 1 to 365 days. The
-  default is 30 days.
+| Option                                                                      | What it does                                                                                                                                                                              | Default         |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| **Default Workspace As:**                                                   | Whether GpgFrontend starts with the **File Panel** or the **Text Editor**.                                                                                                                | **File Panel**  |
+| **File Panel Opens At:**                                                    | The folder a new File Panel shows first: **Profile Workspace**, **Home Folder** or **Working Directory**. **Profile Workspace** is only listed when your profile has a workspace folder. | **Home Folder** |
+| **Cache text editor contents.**                                             | Keeps your open text tabs, including ones you have not saved, so they come back the next time you start GpgFrontend. See [Unsaved Editor Tabs](/advanced/memory-security/#unsaved-editor-tabs). | On              |
+| **Import files dropped on the Key List without confirmation.**              | Ticked: GpgFrontend asks you before it imports something you drop on the Key List. Not ticked: the import starts right away. See the caution below.                                      | Ticked          |
+| **Remember which keys are checked in the key list between restarts.**       | GpgFrontend ticks the same keys again each time it starts.                                                                                                                                | Off             |
+| **Allow only one checked key in the key list.**                             | When you tick a key, the others are unticked. This stops a key from an earlier message from being added to the next one by mistake.                                                      | Off             |
+| **Ask before encrypting to more than one recipient.**                       | GpgFrontend shows you the list of recipients and asks you to confirm.                                                                                                                     | Off             |
+| **Allow undoing encrypt, decrypt and other operations in the text editor.** | See [Undo After an Operation](/advanced/memory-security/#undo-after-an-operation).                                                                                                        | Off             |
+| **Use Binary Mode for File Operations**                                     | Saves files in binary instead of ASCII. See [Choose ASCII or Binary Output](/guides/file-operations/#choose-ascii-or-binary-output).                                                     | On              |
+| **Warn about keys expiring within:**                                        | How many days before its end date a key is marked **Expiring Soon**. You can pick from 1 to 365 days.                                                                                    | 30 days         |
+
+<Aside type="caution" title="This label says the opposite">
+
+**Import files dropped on the Key List without confirmation.** does the
+opposite of what it says. Ticked means GpgFrontend asks first. Not ticked
+means it imports without asking. The question window has its own box,
+**Ask before importing keys next time.** Untick it there to stop the
+question.
+
+</Aside>
 
 Sandboxed builds hide **Default Workspace As:** and **File Panel Opens At:**.
 They always start with the **Text Editor**, and ask for a folder each time you
@@ -198,7 +195,8 @@ system. Changing it reloads the window.
   module settings and trust decisions, key generation defaults, key groups
   and categories, and the saved text editor contents. Your list of key
   servers is kept, even though the question window says otherwise.
-  GpgFrontend asks first. See [App Data Storage](/advanced/app-data-storage/).
+  GpgFrontend asks first. See
+  [Application Data Storage](/advanced/app-data-storage/).
 
 Sandboxed builds hide the **Data** box.
 
@@ -266,13 +264,17 @@ greyed out.
 
 To test your proxy:
 
+<Steps>
+
 1. Fill in the **Proxy** box.
 2. In the **Operations** box, click **Apply Proxy Settings and Check Proxy
-   Connection**. This also saves the proxy settings.
-3. A window called **Test Server Url Accessibility** opens. Type the address
-   of a web site under **Server Url**, then click OK.
+   Connection**. This also saves the proxy settings. A window called **Test
+   Server Url Accessibility** opens.
+3. Type the address of a web site under **Server Url**, then click OK.
 4. GpgFrontend tries to reach that address through the proxy. It tells you
    **Success** or **Failed**.
+
+</Steps>
 
 ## The Updates Page
 
@@ -295,19 +297,15 @@ To check yourself, click **Help** > **Check for Updates**. If you have not
 turned the check on, the window does not check by itself. Click **Check now**
 to check once. The window then tells you one of these things:
 
-- **You're up to date**.
-- **GpgFrontend … is available**: a new version. Click **Download** to get
-  it.
-- **Updates are available**: more than one version is offered, for example a
-  fix for your series and the current release. Pick one under **Offered**,
-  then click **Download**. See
-  [Which Updates the App Offers](/appendix/version-policy/#which-updates-the-app-offers).
-- **This version has been withdrawn**: move to the version it names.
-- **This build isn't from the official repository**. This is expected if you
-  built GpgFrontend yourself.
-- **Couldn't reach the update server**: try **Check again** later.
-- **Update information couldn't be verified**: the answer from the server
-  did not pass the checks, so it was not used.
+| Message                                           | What it means and what to do                                                                                                                                                                                       |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **You're up to date**                             | Nothing to do.                                                                                                                                                                                                     |
+| **GpgFrontend … is available**                    | A new version. Click **Download** to get it.                                                                                                                                                                       |
+| **Updates are available**                         | More than one version is offered, for example a fix for your series and the current release. Pick one under **Offered**, then click **Download**. See [Which Updates the App Offers](/appendix/version-policy/#which-updates-the-app-offers). |
+| **This version has been withdrawn**               | Move to the version it names.                                                                                                                                                                                      |
+| **This build isn't from the official repository** | This is expected if you built GpgFrontend yourself.                                                                                                                                                                |
+| **Couldn't reach the update server**              | Try **Check again** later.                                                                                                                                                                                         |
+| **Update information couldn't be verified**       | The answer from the server did not pass the checks, so it was not used.                                                                                                                                            |
 
 Click **Details** to see each check the app made. For how the check works,
 see [How Releases and Updates Work](/appendix/release-updates/#update-checking).
@@ -345,7 +343,7 @@ databases and lets you add, edit and remove them. It has:
 Sandboxed builds hide the **Local Only** tab. See
 [Sandbox Builds](/advanced/key-database/#sandbox-builds-flatpak-and-mac-app-store).
 
-For everything on this page, see [Key Database](/advanced/key-database/).
+For everything on this page, see [Key Databases](/advanced/key-database/).
 
 ## The Key Generation Page
 
@@ -428,22 +426,26 @@ Sandboxed builds hide **Clear password cache on exit**.
 Use this box only if you want GpgFrontend to use a GnuPG you installed
 yourself.
 
+<Steps>
+
 1. Tick **Use Custom GnuPG**.
 2. Click **Select GnuPG Path**.
 3. Pick the folder that holds the `gpgconf` program, which is part of
    GnuPG.
 4. Click OK in the settings window (on macOS, close the window). A **Restart
-   Required** message appears. Click **Save and Restart**.
+   Required** message appears.
+5. Click **Save and Restart**. GpgFrontend restarts and uses your GnuPG.
+
+</Steps>
 
 If GpgFrontend cannot use the folder, an **Illegal GnuPG Path** message tells
 you why, and nothing changes. The message says one of these:
 
-- "Target GnuPG Path is not an exists readable directory.": the folder does
-  not exist, or GpgFrontend is not allowed to read it.
-- "Target GnuPG Path is not an absolute path.": the path does not start at
-  the top of the drive.
-- "Target GnuPG Path contains no "gpgconf" executable.": the folder does not
-  hold the `gpgconf` program. On Windows the file is `gpgconf.exe`.
+| Message                                                  | What it means                                                                          |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| "Target GnuPG Path is not an exists readable directory." | The folder does not exist, or GpgFrontend is not allowed to read it.                   |
+| "Target GnuPG Path is not an absolute path."             | The path does not start at the top of the drive.                                       |
+| "Target GnuPG Path contains no "gpgconf" executable."    | The folder does not hold the `gpgconf` program. On Windows the file is `gpgconf.exe`.  |
 
 ### Maintenance
 
@@ -499,17 +501,12 @@ Required** opens. If the passphrase you typed before was wrong, the window is
 called **Incorrect Passphrase** instead. It then says in red: "The passphrase
 you entered was incorrect. Please try again."
 
-- **Passphrase:**: type your passphrase here. Tick **Show** to see what you
-  type instead of dots.
-- **Strength:**: a bar and a word, from **Very weak** to **Strong**. It shows
-  how hard your new passphrase is to guess. It appears when you choose a new
-  passphrase.
-- **Confirm:**: type the new passphrase a second time. It appears when you
-  make a new key or subkey, change a key's passphrase, or encrypt with a
-  password only.
-- **Closing in**: a countdown at the bottom, for example `Closing in 0:59`.
-  When it reaches zero, the window closes and the task is cancelled. It is
-  not shown when **Passphrase Prompt Timeout (seconds):** is **Never**.
+| Part            | What it is                                                                                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Passphrase:** | Type your passphrase here. Tick **Show** to see what you type instead of dots.                                                                                                                   |
+| **Strength:**   | A bar and a word, from **Very weak** to **Strong**. It shows how hard your new passphrase is to guess. It appears when you choose a new passphrase.                                              |
+| **Confirm:**    | Type the new passphrase a second time. It appears when you make a new key or subkey, change a key's passphrase, or encrypt with a password only.                                                 |
+| **Closing in**  | A countdown at the bottom, for example `Closing in 0:59`. When it reaches zero, the window closes and the task is cancelled. It is not shown when **Passphrase Prompt Timeout (seconds):** is **Never**. |
 
 When the window asks you to confirm, two messages can stop you after you
 click **OK**:
@@ -540,7 +537,8 @@ a restart.
 - **Application Key Protection:** how the program's own key file is protected
   on disk. The choices are **No extra protection (default)**, **System
   keychain** and **PIN at startup**. **Change PIN…** next to it only works
-  with **PIN at startup**. See [App Secure Key](/advanced/app-secure-key/).
+  with **PIN at startup**. See
+  [Application Secure Key](/advanced/app-secure-key/).
 
 ### Diagnostics
 
@@ -603,22 +601,17 @@ shows a **Restart Required** message when you click OK. It names the pages
 with these changes. Click **Save and Restart** or **Save and Reload** to apply
 them, or **Cancel** to throw away every change you made in the window.
 
-These changes reload the window:
+These changes need a reload or a restart:
 
-- the language, on the **General** page;
-- the theme, on the **Appearance** page.
-
-These changes restart the program:
-
-- **Use Custom GnuPG**, the GnuPG path, and **Enable GpgME Debug Log**, on the
-  **GnuPG** page;
-- anything on the **Advanced** page.
+| Change                                                             | Page           | What happens                                                                                  |
+| ------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------------- |
+| The language                                                       | **General**    | The window reloads.                                                                           |
+| The theme                                                          | **Appearance** | The window reloads.                                                                           |
+| **Use Custom GnuPG**, the GnuPG path, **Enable GpgME Debug Log**   | **GnuPG**      | The program restarts.                                                                         |
+| Anything                                                           | **Advanced**   | The program restarts.                                                                         |
+| **Module Discovery**                                               | **General**    | Takes effect at the next start, but no message appears. Close and open GpgFrontend yourself. |
 
 A module's settings page may also ask for a restart.
-
-**Module Discovery** on the **General** page also takes effect only at the
-next start, but GpgFrontend does not show a message for it. Close and open
-GpgFrontend yourself.
 
 <Aside type="note" title="Changed in v2.2.3">
 
@@ -648,12 +641,20 @@ seeing your smart card. Sandboxed builds hide this section.
 - **Clear Password Cache**: make GnuPG forget every passphrase it remembers.
 - **Reload Components**: make GnuPG read its settings again.
 - **Restart Components**: stop and restart GnuPG's background programs.
-  GpgFrontend asks you to confirm first, in a window called **Confirm**.
-  Click **Yes** to go on.
 
-When a button is done, a window tells you how it went. It is called
-**Successful Operation** when it worked, and **Failed Operation** when it did
-not. The text in it depends on the button:
+<Steps>
+
+1. Open **Settings** and choose **GnuPG** (under **Keys & Engines**).
+2. In the **Maintenance** section, click the button you need.
+3. For **Restart Components** only: GpgFrontend asks you to confirm first, in
+   a window called **Confirm**. Click **Yes** to go on.
+4. When the button is done, a window tells you how it went. It is called
+   **Successful Operation** when it worked, and **Failed Operation** when it
+   did not.
+
+</Steps>
+
+The text in that window depends on the button:
 
 | Button                   | When it worked                                    | When it failed                                             |
 | ------------------------ | ------------------------------------------------- | ---------------------------------------------------------- |
@@ -665,7 +666,7 @@ These buttons act the moment you click them. Cancel does not undo them.
 Restarting interrupts anything GnuPG is doing, so do not use it during a
 large file operation.
 
-## Checking What Is Actually in Use
+## Check What Is Actually in Use
 
 When something looks wrong, it helps to see what GpgFrontend is using right
 now. Click **Help** > **About**, then open the **Status** tab.
@@ -690,18 +691,12 @@ page instead.
 
 The other tabs of the About window are also useful:
 
-- **About** has a **Resources** card with links to the website, the
-  documentation, the source code and the release notes.
-- **Build Information** lists the versions GpgFrontend was built with. Click
-  **Copy Build Information** to copy them.
-- **Translators** lists the people who translated GpgFrontend into other
-  languages. A link at the bottom leads to the
-  [translation guide](/appendix/translate-interface/).
-- **Rust Engine** only appears if your copy of GpgFrontend has the rPGP
-  engine. Its **rPGP Engine** card shows the engine's version and the Rust
-  compiler it was built with. The **Key Dependencies** card lists the main
-  parts the engine is built from, with their versions. Click **Copy Engine
-  Information** to copy all of it.
+| Tab                   | What it shows                                                                                                                                                                                                                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **About**             | A **Resources** card with links to the website, the documentation, the source code and the release notes.                                                                                                                                                                                                |
+| **Build Information** | The versions GpgFrontend was built with. Click **Copy Build Information** to copy them.                                                                                                                                                                                                                  |
+| **Translators**       | The people who translated GpgFrontend into other languages. A link at the bottom leads to the [translation guide](/appendix/translate-interface/).                                                                                                                                                        |
+| **Rust Engine**       | Only appears if your copy of GpgFrontend has the rPGP engine. Its **rPGP Engine** card shows the engine's version and the Rust compiler it was built with. The **Key Dependencies** card lists the main parts the engine is built from, with their versions. Click **Copy Engine Information** to copy all of it. |
 
 To see how GnuPG is set up, click **Help** > **GnuPG**. The window shows the
 GnuPG version at the top, and three tabs below it. You can only look here.

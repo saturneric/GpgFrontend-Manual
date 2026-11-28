@@ -1,6 +1,6 @@
 ---
 title: Text Operations
-description: "Encrypt, decrypt, sign, and verify text in GpgFrontend using OpenPGP public key cryptography with simple, intuitive workflows."
+description: "How to encrypt, decrypt, sign and verify a text message in a GpgFrontend Text Editor tab, step by step."
 sidebar:
   order: 4
 ---
@@ -11,7 +11,7 @@ GpgFrontend lets you do four things with text: **encrypt** it (hide it),
 **decrypt** it (read it), **sign** it (prove it came from you), and **verify** a
 signature (check it really did). This page walks through each one.
 
-![][img-1]
+![A decrypted message in a Text Editor tab, with a green report in the Status Panel][img-1]
 
 ## Before You Start
 
@@ -42,7 +42,9 @@ menu, or a keyboard shortcut. They all do the same thing:
 | Sign                         | **Sign**       | **Sign**             | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> |
 | Verify                       | **Verify**     | **Verify**           | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> |
 
-On macOS, press <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.
+On macOS, press <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>, and
+<kbd>Option</kbd> instead of <kbd>Alt</kbd>. For every shortcut, see
+[Keyboard Shortcuts](/guides/understand-interface/#keyboard-shortcuts).
 
 **Encrypt & Sign**, **Decrypt & Verify** and **Sym. Encrypt** have no toolbar
 button at first. You can add them in **Settings** > **Appearance**. They then
@@ -65,9 +67,12 @@ You need **their public key** in your key list.
 2. **Write your message.** Type it, or paste it in.
 3. **Pick the recipient.** In the **Key ToolBox**, tick the box in front of the
    person's public key. To send to several people, tick each of their keys.
-4. **Click Encrypt.** Or press <kbd>Ctrl</kbd>+<kbd>E</kbd>. If **Encrypt**
-   is greyed out, one of the ticked keys can't encrypt, for example because it
-   has expired. Hold the mouse over **Encrypt** to see which key it is.
+4. **Click Encrypt.** Or press <kbd>Ctrl</kbd>+<kbd>E</kbd>. GpgFrontend
+   starts to encrypt the text.
+
+   If **Encrypt** is greyed out, one of the ticked keys can't encrypt, for
+   example because it has expired. Hold the mouse over **Encrypt** to see
+   which key it is.
 5. **Answer any questions.** GpgFrontend may stop and ask you to confirm your
    recipients. See [Checks Before Encrypting](#checks-before-encrypting).
 6. **See the result.** The text in the tab is replaced by a block that starts
@@ -79,7 +84,7 @@ You need **their public key** in your key list.
 
 </Steps>
 
-![][img-2]
+![A message in a Text Editor tab, with Bob's key ticked and Encrypt marked][img-2]
 
 <Aside type="caution" title="No key ticked?">
 
@@ -105,7 +110,7 @@ it came from you, use [Encrypt and Sign](#encrypt-and-sign-at-once).
 
 A key can hold several subkeys. A subkey is a smaller key inside a key that
 does one job, such as encrypting. See
-[Generate and Use Subkey(s)](/guides/generate-use-subkey/).
+[Generate and Use Subkeys](/guides/generate-use-subkey/).
 
 Some people have more than one encryption subkey on their key. When that
 happens, GpgFrontend opens a window called **Select Encryption Key(s)** and
@@ -126,7 +131,7 @@ subkey.
 It also only appears when your key database uses the rPGP engine. The GnuPG
 engine picks the subkey by itself.
 
-### Sending to a Chat App
+### Send It to a Chat App
 
 A normal encrypted message is a large block of text, and chat apps often break
 it. For chat apps, GpgFrontend can make the encrypted message one short line
@@ -161,7 +166,7 @@ need **your private key**, the one that matches the public key the sender used.
 
 </Steps>
 
-![][img-3]
+![Decrypted text in the tab, and a green Decrypt report in the Status Panel][img-3]
 
 If it fails, the **Status Panel** turns red and says why. The most common
 reasons:
@@ -208,7 +213,7 @@ key**.
 
 </Steps>
 
-![][img-4]
+![Signed text between the BEGIN and END lines, with a green Sign report][img-4]
 
 <Aside type="note" title="Sign is greyed out?">
 
@@ -253,7 +258,7 @@ list.
 
 The text in the tab is not changed when you verify.
 
-![][img-5]
+![A signed message in the tab, and a green Verify report in the Status Panel][img-5]
 
 ### If the Sender's Key Is Missing
 

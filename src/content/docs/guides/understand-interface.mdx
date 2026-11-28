@@ -1,6 +1,6 @@
 ---
-title: Interface Understanding
-description: "Tour the GpgFrontend interface: the File Panel, Text Editor, and Mail Editor workspaces, and how to switch between tabs for your crypto tasks."
+title: The Main Window
+description: "A tour of the GpgFrontend main window: workspaces, toolbars, the Key ToolBox, the Status Panel, the status bar and keyboard shortcuts."
 sidebar:
   order: 2
 ---
@@ -211,10 +211,10 @@ standard file format for one email message, and most email apps can read it.
   out, and its tooltip says why.
 
 In an email tab, the Status Panel starts as a thin bar, so the message has more
-room. See [Making the Panel Smaller](#making-the-panel-smaller).
+room. See [Make the Panel Smaller](#make-the-panel-smaller).
 
 For everything you can do with email, see the
-[Email overview](/email/overview/).
+[Email Overview](/email/overview/).
 
 The Mail Editor comes from the **Email** module. If that module is turned off,
 **Mail Editor** is not in the **Workspace** menu. See
@@ -273,7 +273,7 @@ time, the key IDs, and the algorithms used.
 - **Red**: the task failed, or the result cannot be trusted.
 - **Grey**: nothing has happened yet.
 
-### Switching Views
+### Switch Views
 
 The panel has two views. Use the switch at the top of the panel to change
 between them:
@@ -283,7 +283,7 @@ between them:
 
 GpgFrontend remembers your choice.
 
-### Making the Panel Smaller
+### Make the Panel Smaller
 
 When you need more room, you can shrink the panel:
 
@@ -308,7 +308,7 @@ The Status Panel can now collapse to a thin bar.
 
 </Aside>
 
-### Reading the Report
+### Read the Report
 
 In the **Status** view, each result is shown as a small report page with the
 heading **SECURITY OPERATION REPORT**. The report has one short card for each
@@ -399,7 +399,7 @@ window of its own.
 - **Columns**: choose which columns to show, and reset their widths.
 - **New Key Group**: make a group from the keys you have ticked.
 - **Key database button**: switch between key databases. The button shows the
-  name of the one you are in. See [Key Database](/advanced/key-database/).
+  name of the one you are in. See [Key Databases](/advanced/key-database/).
 
 <Aside type="tip" title="Keep your ticks between sessions">
 
@@ -419,9 +419,9 @@ Right-click a key in the Key ToolBox to work with it straight away:
   and **Append Fingerprint to Editor**: add that detail to the text.
 - **Copy Email**, **Copy Default UID** and **Copy Key ID**: copy that detail to
   the clipboard.
-- **Set Owner Trust Level**: say how much you trust the key's owner. See
-  [Trust Management](/guides/openpgp-trust-manage/). This needs the GnuPG
-  engine.
+- **Set Owner Trust Level**: say how much you trust the key's owner. This
+  needs the GnuPG engine. See
+  [Trust Chain Management](/guides/openpgp-trust-manage/).
 - **Add To Category**: put the key in one of your categories.
 - **Show Key Details**: open the key's details window.
 
@@ -429,28 +429,37 @@ The KeyServerSync module adds **Publish Public Key to Key Server** and
 **Refresh Public Key From Key Server** to this menu. See
 [Key Server Operations](/guides/key-server-operations/).
 
-### Reading the Key ToolBox Table
+### Read the Key ToolBox Table
 
 The **Type**, **Usage** and **Status** columns use short codes. Here is what
 they mean.
 
-- **Type**:
-  - `pub`: a public key (for encryption or verification).
-  - `pub/sec`: a key pair with both a public and a private key.
-  - `pub/sec#`: a key pair whose primary private key is not on this
-    computer.
-  - `pub/sec^`: one or more parts of the key are stored on a smart card.
-    The `^` can follow `#`, as in `pub/sec#^`.
-  - `group`: a key group (several public keys used together as one recipient).
-- **Usage** (what the key can do):
-  - `C` (Certification): can sign other keys (usually primary keys only).
-  - `E` (Encryption): can encrypt data to this key.
-  - `S` (Signing): can create digital signatures.
-  - `A` (Authentication): can be used to log in (for example, SSH).
-- **Status** (whether the key is fit to use):
-  - `OK`: nothing wrong with it.
-  - `Expiring Soon`: still works, but will expire soon.
-  - `Expired`, `Revoked`, `Disabled`: cannot be used.
+**Type**:
+
+| Code       | Meaning                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| `pub`      | A public key (for encryption or verification).                                           |
+| `pub/sec`  | A key pair with both a public and a private key.                                         |
+| `pub/sec#` | A key pair whose primary private key is not on this computer.                            |
+| `pub/sec^` | One or more parts of the key are stored on a smart card. The `^` can follow `#`, as in `pub/sec#^`. |
+| `group`    | A key group (several public keys used together as one recipient).                        |
+
+**Usage** (what the key can do):
+
+| Code | Meaning                                                              |
+| ---- | -------------------------------------------------------------------- |
+| `C`  | Certification: can sign other keys (usually primary keys only).      |
+| `E`  | Encryption: can encrypt data to this key.                            |
+| `S`  | Signing: can create digital signatures.                              |
+| `A`  | Authentication: can be used to log in (for example, SSH).            |
+
+**Status** (whether the key is fit to use):
+
+| Code                               | Meaning                               |
+| ---------------------------------- | ------------------------------------- |
+| `OK`                               | Nothing wrong with it.                |
+| `Expiring Soon`                    | Still works, but will expire soon.    |
+| `Expired`, `Revoked`, `Disabled`   | Cannot be used.                       |
 
 Rows are tinted to match the Status column, so a problem key stands out at a
 glance.
@@ -465,18 +474,18 @@ The toolbars at the top hold buttons for the main tasks. There are three
 toolbars: **File**, **Operations** and **Keys**. Here are their buttons, from
 left to right:
 
-1. **Open**: open a file or folder in the File Panel.
-2. **Workspace**: open a new tab (File Panel, Text Editor or Mail Editor).
-3. **Save File**: save the file in the current tab.
-4. **Encrypt**: lock the selected files or text for the chosen recipients.
-5. **Decrypt**: unlock the selected files or text. You don't need to pick a
-   key. GpgFrontend finds the right private key for you.
-6. **Sign**: sign the selected files or text with your private key.
-7. **Verify**: check the signature on the selected files or text.
-8. **New Keypair**: make a new key pair. Press and hold the button, or
-   right-click it, for **Quick Generate**. That makes a key in one click.
-9. **Import**: add existing public or private keys.
-10. **Manage Keys**: open the **KeyPair Management** window.
+| Button          | What it does                                                                                                         |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Open**        | Open a file or folder in the File Panel.                                                                             |
+| **Workspace**   | Open a new tab (File Panel, Text Editor or Mail Editor).                                                             |
+| **Save File**   | Save the file in the current tab.                                                                                    |
+| **Encrypt**     | Lock the selected files or text for the chosen recipients.                                                           |
+| **Decrypt**     | Unlock the selected files or text. You don't need to pick a key. GpgFrontend finds the right private key for you.    |
+| **Sign**        | Sign the selected files or text with your private key.                                                               |
+| **Verify**      | Check the signature on the selected files or text.                                                                   |
+| **New Keypair** | Make a new key pair. Press and hold the button, or right-click it, for **Quick Generate**. That makes a key in one click. |
+| **Import**      | Add existing public or private keys.                                                                                 |
+| **Manage Keys** | Open the **KeyPair Management** window.                                                                              |
 
 ![The Operations toolbar at the top of the main window][img-4]
 
@@ -542,7 +551,7 @@ At first only **Encrypt**, **Decrypt**, **Sign** and **Verify** are ticked.
 
 One of the other actions is **Sym. Encrypt**. It encrypts with a password
 instead of a key. See
-[Symmetric Crypto](/guides/symmetric-encrypt-decrypt/).
+[Symmetric Encryption & Decryption](/guides/symmetric-encrypt-decrypt/).
 
 <Aside type="note" title="New in v2.2.3">
 

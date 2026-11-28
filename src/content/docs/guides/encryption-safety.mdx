@@ -1,6 +1,6 @@
 ---
 title: "Encryption Safety"
-description: "The checks GpgFrontend makes so you do not encrypt to the wrong person, trust a damaged message, or lose a file: what each warning means and what to do."
+description: "The checks that stop you from encrypting to the wrong person, trusting a damaged message or losing a file, and what each warning means."
 sidebar:
   order: 6
   label: Encryption Safety
@@ -35,7 +35,7 @@ different people and want to be sure each message goes to the right one.
 
 </Steps>
 
-### Allow only one checked key in the key list
+### Allow Only One Checked Key in the Key List
 
 With **Allow only one checked key in the key list.** ticked, only one key can
 be ticked at a time. When you tick a key in the key list, all the others are
@@ -44,7 +44,7 @@ by mistake.
 
 While this is on, the **Check All** button is hidden.
 
-### Ask before encrypting to more than one recipient
+### Ask Before Encrypting to More Than One Recipient
 
 With **Ask before encrypting to more than one recipient.** ticked, GpgFrontend
 stops when two or more keys are ticked. It shows a window called **Confirm
@@ -68,18 +68,13 @@ same reason.
 
 The reason is one of these:
 
-- **The key of ... has been revoked.** The owner has cancelled this key. Ask
-  them for their new one.
-- **The key of ... expired on ....** The key is past its end date. Ask the
-  owner to extend it, then
-  [refresh it](/guides/key-server-operations/) or import it again.
-- **The key of ... has no subkey that can encrypt.** This key can only sign.
-  Ask the owner for a key that can encrypt.
-- **The encryption subkey of ... expired on ....** The part of the key used for
-  encrypting has expired, even though the main key has not. Ask the owner to
-  extend it.
-- **The encryption subkey of ... has been revoked or disabled.** The part of
-  the key used for encrypting has been cancelled.
+| Message                                                        | What it means and what to do                                                                                                         |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **The key of ... has been revoked.**                           | The owner has cancelled this key. Ask them for their new one.                                                                        |
+| **The key of ... expired on ....**                             | The key is past its end date. Ask the owner to extend it, then [refresh it](/guides/key-server-operations/) or import it again.      |
+| **The key of ... has no subkey that can encrypt.**             | This key can only sign. Ask the owner for a key that can encrypt.                                                                    |
+| **The encryption subkey of ... expired on ....**               | The part of the key used for encrypting has expired, even though the main key has not. Ask the owner to extend it.                   |
+| **The encryption subkey of ... has been revoked or disabled.** | The part of the key used for encrypting has been cancelled.                                                                          |
 
 Dates are shown as year, month, day, for example `2026-03-08`.
 

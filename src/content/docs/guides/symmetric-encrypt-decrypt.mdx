@@ -37,7 +37,7 @@ password that you use nowhere else, and share it in a safe way. See
 2. GpgFrontend uses that password to **encrypt** the data.
 3. Anyone with the **same password** can **decrypt** it.
 
-## Encrypting Data Symmetrically
+## Encrypt With a Password
 
 The action is called **Sym. Encrypt**.
 
@@ -57,10 +57,11 @@ You can also put it on the toolbar:
 
 1. Open **Settings** and choose **Appearance**.
 2. Under **Toolbar**, in the **Actions** list, tick **Sym. Encrypt**.
+3. Click **OK**. On macOS, close the window instead.
 
 </Steps>
 
-![][img-1]
+![The Appearance settings page, with Sym. Encrypt ticked under Toolbar Actions][img-1]
 
 If you also ticked **Encrypt** or **Encrypt Sign** in that row, **Sym.
 Encrypt** joins the **Encrypt** button. To use it, right-click the **Encrypt**
@@ -71,7 +72,7 @@ If **Sym. Encrypt** is the only action ticked in the Encrypt row, it gets a
 plain button of its own. For more about such buttons, see
 [Buttons With More Than One Action](/guides/understand-interface/#buttons-with-more-than-one-action).
 
-![][img-2]
+![The main window toolbar, with the shared Encrypt button marked][img-2]
 
 <Aside type="note" title="Changed in v2.2.3">
 
@@ -80,25 +81,25 @@ shares the **Encrypt** button when another action in its row is ticked.
 
 </Aside>
 
-### Enter the Text or Select a File
-
-- For text: type or paste the text into a Text Editor tab.
-- For a file: select the file in the File Panel.
-
-### Symmetric Encryption
+### Encrypt Text or a File
 
 <Steps>
 
-1. Make sure no key is ticked in the Key ToolBox.
-2. Choose **Sym. Encrypt** from the **Operations** menu, or from the
-   **Encrypt** button's list.
-3. When asked, type a strong password that you use nowhere else.
-4. GpgFrontend encrypts the text or file with that password.
-5. Save the result, or send it to the other person.
+1. Get the data ready. For text, type or paste it into a Text Editor tab. For
+   a file, select it in the File Panel.
+2. Make sure no key is ticked in the Key ToolBox.
+3. Choose **Sym. Encrypt** from the **Operations** menu, or from the
+   **Encrypt** button's list. A window asks for a password.
+4. Type a strong password that you use nowhere else, and confirm.
+5. GpgFrontend encrypts the text or file with that password. Text in the tab
+   is replaced by a block that starts with `-----BEGIN PGP MESSAGE-----`. For
+   a file, a new encrypted file appears next to it, for example
+   `report.pdf.gpg`. The **Status Panel** shows whether it worked.
+6. Save the result, or send it to the other person.
 
 </Steps>
 
-![][img-3]
+![The Encrypt button's list open, with Sym. Encrypt marked][img-3]
 
 <Aside type="note" title="Same password">
 
@@ -106,7 +107,7 @@ The other person needs **exactly the same password** to decrypt the message.
 
 </Aside>
 
-## Decrypting Symmetric Encrypted Data
+## Decrypt With a Password
 
 To decrypt text that was encrypted with a password:
 
@@ -115,7 +116,8 @@ To decrypt text that was encrypted with a password:
 1. Paste the encrypted message into a Text Editor tab. It starts with
    `-----BEGIN PGP MESSAGE-----` and ends with `-----END PGP MESSAGE-----`.
 2. Click **Decrypt**.
-3. When asked, type the **same password** that was used to encrypt.
+3. When a window asks for the password, type the **same password** that was
+   used to encrypt.
 4. If the password is right, the readable text appears in the tab.
 
 </Steps>
@@ -196,7 +198,7 @@ choose the amount:
 3. In **Argon2 Parameters:**, pick one option:
    - **High memory, 2 GiB**: the default and the strongest choice.
    - **Low memory, 64 MiB**: pick this if your computer, or the computer of the
-     person who will open the message, cannot spare 2 GiB of memory.
+     person who will open the message, cannot spare 2 GB of memory.
 
 </Steps>
 
@@ -204,7 +206,7 @@ The choice applies only to messages you encrypt from now on.
 
 <Aside type="note" title="New in v2.2.3">
 
-The **Argon2 Parameters:** setting is new. Before, rPGP always used 2 GiB.
+The **Argon2 Parameters:** setting is new. Before, rPGP always used 2 GB.
 
 </Aside>
 
