@@ -68,18 +68,10 @@ the store or the package manager. Pick your system:
     </CardGrid>
 
     <Aside type="caution" title="About GpgFrontend Lite">
-      **GpgFrontend Lite** is the edition for the Mac App Store. GnuPG is not
-      available or supported in the Lite edition, which uses the **rPGP
-      engine**. It cannot use smart cards or
-      other hardware tokens. For those, install the regular desktop edition
-      with Homebrew or the download button above. To compare the two
-      editions, see the
-      [FAQ](/overview/faq/#gpgfrontend-lite-mac-app-store).
-
-      **Back up your keys right away.** Lite stores your keys inside an Apple
-      sandbox, a private storage area that belongs to the app. Removing the
-      app or resetting your system can erase them. Lost keys mean your data is
-      gone for good.
+      Lite has no GnuPG and no smart cards. For those, use Homebrew or the
+      download button above. If you use Lite, back up your keys right away:
+      removing the app can erase them. See
+      [Editions and Builds](/appendix/builds/#mac-app-store-gpgfrontend-lite).
     </Aside>
 
   </TabItem>
@@ -128,11 +120,8 @@ To learn how long a series gets fixes, see
 [When a Series Gets Old](/appendix/version-policy/#when-a-series-gets-old).
 
 <Aside type="note" title="Qt5 builds">
-  Qt is the toolkit GpgFrontend is built with. No stable release of the 2.2
-  series has a Qt5 build. Only the 2.2.0-beta.1 test build had one. Since
-  v2.2.3, the code needs Qt 6.5 or newer. The 2.1 series still has Qt5
-  builds, marked **Qt5 build** in its list above. If your system needs one,
-  for example Windows 7, take the 2.1 series.
+  Only the 2.1 series has Qt5 builds, marked **Qt5 build** in its list above.
+  See [System Requirements](/appendix/system-requirement/#os).
 </Aside>
 
 ## Test Versions

@@ -143,24 +143,11 @@ That's it. You now hold a post-quantum OpenPGP key.
 
 ## Encrypt to Post-Quantum and Classic Keys Together
 
-You may pick some recipients with post-quantum keys and some with classic keys
-in the same message. GpgFrontend then shows a warning called **Mixed Recipient
-Types**.
-
-Here is why. The message is locked once, and every recipient gets a copy of
-the same lock. If someone can break a classic recipient's key, they can read
-the whole message. So the post-quantum protection does not hold for that
-message.
-
-- Click **Cancel** to go back. Then encrypt one message for the post-quantum
-  recipients and a separate one for the others.
-- Click **Encrypt Anyway** if that risk is fine for you.
-
-<Aside type="note" title="New in v2.2.3">
-
-The **Mixed Recipient Types** warning is new.
-
-</Aside>
+If one message goes to recipients with post-quantum keys and recipients with
+classic keys, GpgFrontend shows a **Mixed Recipient Types** warning (new in
+v2.2.3). Anyone who can break a classic key can read the whole message, so it
+is safer to encrypt one message for each group. See
+[Mixing Post-Quantum and Classical Recipients](/guides/encryption-safety/#mixing-post-quantum-and-classical-recipients).
 
 <Aside type="caution" title="Experimental, by design">
 

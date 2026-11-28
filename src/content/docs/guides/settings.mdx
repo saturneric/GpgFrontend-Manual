@@ -19,7 +19,7 @@ Click **Edit** > **Settings**.
 <TabItem label="macOS">
 
 The window is called **Preferences**. You find it under the GpgFrontend
-menu.
+menu, or press <kbd>Cmd</kbd>+<kbd>,</kbd>.
 
 </TabItem>
 <TabItem label="Linux">
@@ -108,6 +108,9 @@ Some pages only show up when they apply to you:
   switched on. You can check that in
   [Module Controller](/advanced/module-controller/).
 
+For every option that sandboxed builds hide, see
+[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
+
 <Aside type="note" title="New in v2.2.3">
 
 The **Updates** and **Mail Accounts** pages are new. The **Network** page now
@@ -139,8 +142,9 @@ Sandboxed builds hide the whole **Base** box.
   Directory**. The default is **Home Folder**. **Profile Workspace** is only
   listed when your profile has a workspace folder.
 - **Cache text editor contents.** keeps your open text tabs, including ones you
-  have not saved, so they come back the next time you start GpgFrontend. They
-  are stored encrypted. This is **on** by default.
+  have not saved, so they come back the next time you start GpgFrontend. This
+  is **on** by default. See
+  [Unsaved Editor Tabs](/advanced/memory-security/#unsaved-editor-tabs).
 - **Import files dropped on the Key List without confirmation.** When this
   box is ticked, GpgFrontend asks you before it imports something you drop
   on the Key List. When it is not ticked, the import starts right away. It is
@@ -156,8 +160,8 @@ Sandboxed builds hide the whole **Base** box.
 - **Ask before encrypting to more than one recipient.** GpgFrontend shows you
   the list of recipients and asks you to confirm. This is **off** by default.
 - **Allow undoing encrypt, decrypt and other operations in the text editor.**
-  This is **off** by default. When it is on, the old text stays in memory so
-  you can undo. After you encrypt, that old text is your readable message.
+  This is **off** by default. See
+  [Undo After an Operation](/advanced/memory-security/#undo-after-an-operation).
 - **Use Binary Mode for File Operations**: this is **on** by default. See
   [Choose ASCII or Binary Output](/guides/file-operations/#choose-ascii-or-binary-output).
 - **Warn about keys expiring within:** how many days before its end date a
@@ -168,8 +172,8 @@ Sandboxed builds hide **Default Workspace As:** and **File Panel Opens At:**.
 They always start with the **Text Editor**, and ask for a folder each time you
 open a File Panel.
 
-For more about the two recipient checks and about undo, see
-[Encryption Safety](/guides/encryption-safety/).
+For more about the two recipient checks, see
+[Encryption Safety](/guides/encryption-safety/#turn-on-extra-checks).
 
 <Aside type="note" title="Changed in v2.2.3">
 
@@ -281,7 +285,8 @@ The **Updates** page has one box, **Update Checking**, with two checkboxes:
 - **Also offer beta versions**. When it is on, the check also offers betas
   (test builds of the next fix release) and release candidates (early test
   versions of the next feature release). It is off unless you tick it.
-  Nightly builds do not show it.
+  Nightly builds do not show it. See
+  [Stable, Beta, Release Candidate and Nightly](/appendix/version-policy/#stable-beta-release-candidate-and-nightly).
 
 GpgFrontend only checks after the first-run setup has asked you whether you
 want this.
@@ -324,35 +329,23 @@ Updates** window was redesigned.
 
 ## The Key Databases Page
 
-A key database is a folder where your keys are kept.
+A key database is a folder where your keys are kept. This page lists your key
+databases and lets you add, edit and remove them. It has:
 
-The **Key Databases** page lists your key databases and lets you add, edit and
-remove them. You can also pick which one is the default with **Use as
-Default**.
+- the **Built-in Key Database** box, where you pick the built-in database's
+  engine with **Key engine:**
+  ([Change the Built-in Database's Engine](/advanced/key-database/#change-the-built-in-databases-engine));
+- **Use as Default**, to pick the default database
+  ([Choose the Default Key Database](/advanced/key-database/#choose-the-default-key-database));
+- the tabs **In Profile**, **Recycle Bin** and **Local Only**, which list your
+  other key databases
+  ([Add a Key Database](/advanced/key-database/#add-a-key-database) and
+  [Restore or Delete a Removed Database](/advanced/key-database/#restore-or-delete-a-removed-database)).
 
-At the top is the **Built-in Key Database** box:
+Sandboxed builds hide the **Local Only** tab. See
+[Sandbox Builds](/advanced/key-database/#sandbox-builds-flatpak-and-mac-app-store).
 
-- **Key engine:** the engine the built-in database uses. It applies only to
-  the built-in database. Other databases always open with their own engine.
-- **Location:** the folder of the built-in database. Click **Copy** to copy
-  the full path.
-
-Below it, your other key databases are sorted into three tabs:
-
-| Tab             | What it holds                                                                        |
-| --------------- | ------------------------------------------------------------------------------------ |
-| **In Profile**  | Key databases kept inside your profile                                               |
-| **Recycle Bin** | Key databases you removed from **In Profile**. Their keys are still on this computer |
-| **Local Only**  | Key databases outside your profile, on this computer only                            |
-
-Right-click a key database for more actions, such as **Open** (show its
-folder) and **Copy Folder Path**.
-
-Sandboxed builds, such as Flatpak or the Mac App Store edition, hide the
-**Local Only** tab and the **Edit** action. There, the built-in database
-cannot be turned off.
-
-For the details, see [Key Database](/advanced/key-database/).
+For everything on this page, see [Key Database](/advanced/key-database/).
 
 ## The Key Generation Page
 
@@ -650,8 +643,7 @@ See [If GnuPG Stops Responding](#if-gnupg-stops-responding).
 
 The **GnuPG** page has a **Maintenance** section with three buttons. Try them
 first when GnuPG hangs, forgets your passphrase at the wrong moment, or stops
-seeing your smart card. Sandboxed builds, such as Flatpak, hide this section
-and the **Clear password cache on exit** option.
+seeing your smart card. Sandboxed builds hide this section.
 
 - **Clear Password Cache**: make GnuPG forget every passphrase it remembers.
 - **Reload Components**: make GnuPG read its settings again.

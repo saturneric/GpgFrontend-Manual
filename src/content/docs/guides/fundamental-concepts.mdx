@@ -97,16 +97,16 @@ person.
 - **Back up your private key** somewhere safe and offline. Back up its
   revocation certificate too (a file that lets you cancel the key). If you
   lose the private key, your encrypted data may be gone for good.
-- **Use a strong passphrase.**
+- **Use a strong passphrase, and don't forget it.** No one can recover a lost
+  passphrase or private key for you, not even the GpgFrontend maintainer.
 - **Revoke (cancel) a key right away** if it is lost or stolen, and tell your
   contacts.
 - **Check signatures** when you download software, to be sure the files weren't
   changed.
 
 If you use **GpgFrontend Lite** (the Mac App Store edition), your keys live
-inside the app. GnuPG is not available or supported in Lite, which uses rPGP.
-Keys in any rPGP key database are also kept by GpgFrontend, not by GnuPG.
-Always export and back them up after you create or import them.
+inside the app. Keys in any rPGP key database are also kept by GpgFrontend,
+not by GnuPG. Always export and back them up after you create or import them.
 
 ## Where to Go Next
 
@@ -214,18 +214,37 @@ GpgFrontend. GpgFrontend supports more than one engine:
 
 <CardGrid>
   <Card title="GnuPG" icon="approve-check">
-    The default, recommended engine for daily use. It works with the widest
-    range of other tools.
+    The default, main engine of the regular desktop edition, and the
+    recommended one for daily use. It works with the widest range of other
+    tools, with the keys you already have in GnuPG, and with smart cards.
   </Card>
   <Card title="rPGP" icon="rocket">
-    A newer engine built into GpgFrontend. It also supports newer OpenPGP
-    features, including OpenPGP v6 and some new post-quantum algorithms.
+    A newer engine, written in Rust and built into GpgFrontend. It also
+    supports newer OpenPGP features, including OpenPGP v6 and some new
+    post-quantum algorithms.
   </Card>
 </CardGrid>
 
 If you're new, use the **GnuPG engine** unless you want to try the newer
 features.
 
+rPGP does not replace GnuPG. Because it is built in, GpgFrontend can still
+do everyday OpenPGP tasks when GnuPG is not there:
+
+- If GnuPG is missing, or older than 2.1.0, GpgFrontend uses rPGP instead.
+  To install GnuPG, see [Getting Started](/overview/getting-started/).
+- In **GpgFrontend Lite** (the Mac App Store edition), rPGP is the only
+  engine. GnuPG is not available or supported there. See
+  [Editions and Builds](/appendix/builds/#mac-app-store-gpgfrontend-lite).
+
+Some things work with only one engine:
+
+- Smart cards and some other advanced GnuPG features need the GnuPG engine.
+  rPGP does not support them.
+- The two engines keep their keys apart. Some key types, data formats and
+  newer OpenPGP features do not work the same way in both.
+
 Each key database opens with its own engine. You choose the engine of the
-built-in key database in **Settings** > **Key Databases**. See
-[Key Database](/advanced/key-database/).
+built-in key database in **Settings** > **Key Databases**. Switching the
+engine never moves or deletes keys: the keys of the other engine are still
+there when you switch back. See [Key Database](/advanced/key-database/).

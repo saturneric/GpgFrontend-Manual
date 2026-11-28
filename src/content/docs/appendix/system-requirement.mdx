@@ -47,29 +47,30 @@ macOS 15 or later, on both Intel and Apple Silicon.
 
 <Aside type="note" title="Qt5 builds">
 
-No stable release of the 2.2 series has a Qt5 build. Only the 2.2.0-beta.1
-test build had one. Since v2.2.3, the code needs Qt 6.5 or newer. If your
-system needs Qt5, for example Windows 7, use a v2.1.x release. See
-[Downloads](/overview/downloads/).
+Qt is the toolkit GpgFrontend is built with. No stable release of the 2.2
+series has a Qt5 build. Only the 2.2.0-beta.1 test build had one. Since
+v2.2.3, the code needs Qt 6.5 or newer. If your system needs Qt5, for example
+Windows 7, use a v2.1.x release. Its Qt5 builds are marked **Qt5 build** in
+[Older Versions Still Supported](/overview/downloads/#older-versions-still-supported).
 
 </Aside>
 
 ## GnuPG
 
-- Minimum: 2.1.0. With an older GnuPG, GpgFrontend uses rPGP instead.
-- Many features, such as smart cards, need 2.2.0 or later. Some need a newer
-  version still.
+- Minimum: 2.1.0. If GnuPG is missing or older, GpgFrontend still starts and
+  works through its built-in rPGP engine. Features that need GnuPG, such as
+  smart cards, stay unavailable until a working GnuPG is found.
+- Many features need 2.2.0 or later. Some need a newer version still: smart
+  cards need a version newer than 2.3.0.
 - Recommended: 2.4.0 or later.
 - On Windows, the official packages already include a recent GnuPG, so there
   is nothing extra to install.
-- GnuPG is not available or supported in the Mac App Store version
-  (GpgFrontend Lite), which uses the built-in rPGP engine. You need nothing
-  extra.
+- The Mac App Store version (GpgFrontend Lite) uses only rPGP, so you need
+  nothing extra. See [Editions and Builds](/appendix/builds/).
 
-Since v2.2, the app also has a second, built-in engine (rPGP). If GnuPG is
-missing, or older than 2.1.0, GpgFrontend does not use it. The app still
-starts and works through rPGP. But the features that depend on GnuPG, such as
-smart cards, stay unavailable until a working GnuPG is found.
+To install GnuPG, see [Getting Started](/overview/getting-started/). For how
+the two engines differ, see
+[Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
 
 ## Optional on Linux
 

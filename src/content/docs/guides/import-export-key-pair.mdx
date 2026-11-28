@@ -74,8 +74,7 @@ search for the person, and double-click a result to import that key. This
 method imports **public keys only**. For the full steps, see
 [Key Server Operations](/guides/key-server-operations/).
 
-**Key Server** comes from the KeyServerSync module, which comes with
-GpgFrontend. If that module is turned off, **Key Server** is not in the menu.
+If the key server module is turned off, **Key Server** is not in the menu.
 See [Module Controller](/advanced/module-controller/).
 
 ### By Drag and Drop
@@ -257,7 +256,26 @@ The **Export Private Key** button offers two choices:
   </Card>
 </CardGrid>
 
-## Back Up Everything at Once
+## Back Up Your Keys
+
+A backup is a copy of your keys that you keep somewhere else. If you lose
+your private key, everything encrypted to it may be gone for good. Nobody can
+recover a lost private key or passphrase for you, not even the people who
+make GpgFrontend.
+
+Keep these things safe:
+
+- **Your private keys.** An exported private key file also holds the
+  matching public key.
+- **Your revocation certificates.** A revocation certificate is a file that
+  lets you cancel a key if it is lost or stolen. See
+  [Key Revocation](/advanced/key-revocation/).
+- **Your passphrase.** Remember it, or keep it somewhere safe. A backup of a
+  key does not replace it.
+
+Make a new backup each time you make, import or change a key.
+
+### Back Up Everything at Once
 
 Exporting keys one at a time is fine for sharing, but it is a poor way to make
 a backup. It is too easy to miss one.
@@ -275,15 +293,36 @@ You can save them all in one go:
 
 </Steps>
 
-<Aside type="tip" title="Back up your keys">
+A KeyPackage backup has two files, the package (`.gfpack`) and its key file
+(`.key`), plus the PIN you choose. You need all three to get your keys back,
+so keep the PIN safe too. To restore the keys, import the package as shown in
+[From a Key Package](#from-a-key-package). See
+[KeyPackage](/advanced/key-package/) for the details.
 
-Make that backup and keep it somewhere safe and offline, such as an encrypted
-drive. If you ever lose your keys, it is the only way to get them back.
+### Where to Keep It
 
-Back up your revocation certificates in the same place. See
-[Key Revocation](/advanced/key-revocation/).
+Keep the backup somewhere safe and offline, such as an encrypted drive. It
+holds your private keys, so treat it like the keys themselves. Keep your
+revocation certificates in the same place.
 
-</Aside>
+To copy a whole key database instead (all its keys, as files), see
+[Back Up Your Key Databases](/advanced/key-database/#back-up-your-key-databases).
+
+### When to Back Up First
+
+Make a backup before you do something that can lose a key:
+
+- **Before you delete a private key.** Deleting cannot be undone.
+- **Before you move a key onto a smart card.** The private key leaves your
+  computer. See
+  [Move an Existing Key to the Card](/guides/smart-card/#move-an-existing-key-to-the-card).
+- **Before you try a beta or a release candidate.** These test versions use
+  the same keys and settings as your normal GpgFrontend. See
+  [Version Numbering Policy](/appendix/version-policy/#stable-beta-release-candidate-and-nightly).
+- **Right after you make or import a key in GpgFrontend Lite** (the Mac App
+  Store edition). Lite keeps your keys inside its own storage, and removing
+  the app or resetting your system can erase them. See
+  [Editions and Builds](/appendix/builds/#mac-app-store-gpgfrontend-lite).
 
 [img-1]: https://img.bktus.com/ryki7JpQ.webp
 [img-2]: https://img.bktus.com/jN4TAie2.webp

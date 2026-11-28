@@ -5,7 +5,7 @@ sidebar:
   order: 11
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import KeyStructureFigure from "../../../components/figures/KeyStructureFigure.astro";
 
 A **subkey** is an extra key attached to your main key (the **primary key**).
@@ -157,7 +157,8 @@ Why do this? If your primary key sits on the same computer as your subkeys, a
 thief who gets the computer gets the primary key too. If the primary key is
 kept offline (or on a hardware device), a stolen laptop only exposes the
 subkeys. You can revoke and replace those. But if you lose the primary key,
-you lose control of your whole identity, so **back it up safely first**.
+you lose control of your whole identity, so **back it up safely first**. See
+[Back Up Your Keys](/guides/import-export-key-pair/#back-up-your-keys).
 
 The setup has three steps:
 
@@ -329,27 +330,10 @@ encrypt (such as Curve25519, X448, or ElGamal). For the primary key list, see
 [Generate Key Pair](/guides/generate-key/#supported-algorithms-for-the-primary-key).
 
 The algorithms you see depend on the engine, its version, and the key format.
-GnuPG is the recommended engine for the widest compatibility. rPGP adds
-experimental support for OpenPGP v6 and some post-quantum algorithms. In the
-table, "Auth" means authenticate (log in) and "PQC" means post-quantum. For
-more detail, see
-[Comparison of Cryptographic Algorithms](/extra/algorithms-comparison/).
-
-| Algorithm                       | Purpose                | Engine |
-| ------------------------------- | ---------------------- | ------ |
-| RSA                             | Encrypt / Sign / Auth  | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" /> (3072 bits or more) |
-| DSA                             | Sign / Auth            | <Badge text="GnuPG only" variant="note" /> |
-| ElGamal (`ELG-E`)               | Encrypt                | <Badge text="GnuPG" variant="note" /> |
-| Ed25519                         | Sign / Auth            | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| Ed448                           | Sign / Auth            | <Badge text="rPGP only" variant="tip" /> |
-| Curve25519 / CV25519            | Encrypt                | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| X448                            | Encrypt                | <Badge text="GnuPG 2.3+" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| NIST P-256 / P-384 / P-521      | Encrypt / Sign / Auth  | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| Brainpool P-256 / P-384 / P-512 | Encrypt / Sign / Auth  | <Badge text="GnuPG 2.3+" variant="note" /> |
-| secp256k1                       | Encrypt                | <Badge text="GnuPG 2.3+" variant="note" /> |
-| Kyber / ML-KEM hybrid variants  | Hybrid PQC Encrypt     | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| SLH-DSA-SHAKE variants          | PQC Sign / Auth        | <Badge text="rPGP only" variant="tip" /> |
-| ML-DSA hybrid variants          | Hybrid PQC Sign / Auth | <Badge text="rPGP only" variant="tip" /> |
+For which engine offers which algorithm, see
+[Comparison of Algorithms](/extra/algorithms-comparison/#at-a-glance). Two
+points matter for subkeys: an Ed448 signing subkey can only be made with rPGP,
+and secp256k1 is only offered for encryption subkeys.
 
 ### Compatibility Notes
 

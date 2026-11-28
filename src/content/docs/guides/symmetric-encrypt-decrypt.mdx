@@ -26,7 +26,8 @@ Symmetric encryption is:
 <Aside type="caution" title="Guard the password">
 
 Anyone who learns the password can read the data. So always use a strong
-password that you use nowhere else, and share it in a safe way.
+password that you use nowhere else, and share it in a safe way. See
+[A Few Safety Rules](/guides/fundamental-concepts/#a-few-safety-rules).
 
 </Aside>
 
@@ -35,13 +36,6 @@ password that you use nowhere else, and share it in a safe way.
 1. You choose a **strong password**.
 2. GpgFrontend uses that password to **encrypt** the data.
 3. Anyone with the **same password** can **decrypt** it.
-
-<Aside type="note" title="The password is everything">
-
-The safety of the data depends fully on the password: how strong it is, and
-how well you keep it secret.
-
-</Aside>
 
 ## Encrypting Data Symmetrically
 
@@ -151,8 +145,10 @@ symmetric cipher.
 
 </details>
 
-How this is done depends on the engine in use. It also
-decides which tools can decrypt the result.
+How this is done depends on the engine in use: GnuPG or rPGP. An engine is
+the program that does the encryption work. It also decides which tools can
+decrypt the result. See
+[Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
 
 | Aspect           | GnuPG engine                     | rPGP engine                                     |
 | ---------------- | -------------------------------- | ----------------------------------------------- |

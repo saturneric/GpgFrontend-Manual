@@ -31,6 +31,8 @@ a part called the **engine**. There are two engines:
   yourself.
 - **rPGP**: a newer engine that is built into GpgFrontend.
 
+To learn how the two differ, see
+[Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
 Find your system in the table to see which engine to use:
 
 | System           | Recommended Engine  | What you need to do                                                                    |
@@ -40,6 +42,9 @@ Find your system in the table to see which engine to use:
 | **macOS (Lite)** | **rPGP** (built-in) | Nothing. This is the Mac App Store version. GnuPG is not available or supported in it. |
 | **Linux**        | **GnuPG**           | Usually nothing. To check, run `gpg --version`.                                        |
 | **BSD**          | **GnuPG**           | Install GnuPG yourself with ports or pkg.                                              |
+
+On Windows, if you ever need GnuPG on its own, you can download it from the
+[official GnuPG website][gnupg-download].
 
 <Aside type="note" title="Which GnuPG version?">
   GpgFrontend works with GnuPG 2.1.0 or newer. Most features need GnuPG 2.2.0
@@ -127,12 +132,9 @@ from source**. The build instructions are in the
 </Tabs>
 
 <Aside type="note" title="Installed or portable?">
-  Most downloads come in two versions. The **installed** version is the normal
-  choice. The **portable** version keeps everything in its own folder, so you
-  can run it from a USB drive. The two do not share settings or keys, so pick
-  one before you start. See
-  [Portable Version](/overview/downloads/#portable-version) on the Downloads
-  page.
+  The **installed** version is the normal choice. The two versions do not
+  share settings or keys, so pick one before you start. See
+  [Portable Version](/overview/downloads/#portable-version).
 </Aside>
 
 ## Step 3: The First Time You Open It
@@ -156,7 +158,8 @@ also appears. It has three pages:
    - **Check for updates on startup**. It is off unless you tick it. If you
      tick it, GpgFrontend quietly checks for a new version at most once a
      day. See [Settings](/guides/settings/#the-updates-page). Sandboxed
-     builds, such as Flatpak, do not show this checkbox.
+     builds, such as Flatpak, do not show this checkbox. See
+     [Editions and Builds](/appendix/builds/).
    - **Don't show this setup wizard again**. It is already ticked. If you
      finish the window with it ticked, the window does not come back. If you
      untick it, or close the window early, the window opens again at the
@@ -210,3 +213,4 @@ work and one for home, use [Profiles](/advanced/profiles/).
 
 [img-1]: https://img.bktus.com/GpAYgxOG.webp
 [github-gpgfrontend]: https://github.com/saturneric/GpgFrontend
+[gnupg-download]: https://www.gnupg.org/download/

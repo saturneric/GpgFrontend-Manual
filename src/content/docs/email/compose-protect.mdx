@@ -378,8 +378,10 @@ You can skip this section.
 <summary>Show the technical details</summary>
 
 - GpgFrontend builds messages in the PGP/MIME format
-  ([RFC 3156][rfc3156]). The signing and encrypting are done by GnuPG, which
-  uses the OpenPGP format. That format was first set out in
+  ([RFC 3156][rfc3156]). The signing and encrypting are done by the engine of
+  your key database, GnuPG or rPGP (see
+  [Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility)).
+  Both use the OpenPGP format. That format was first set out in
   [RFC 4880][rfc4880], which [RFC 9580][rfc9580] has since replaced. The
   messages work with Thunderbird and other OpenPGP email apps.
 - It makes **PGP/MIME** messages, not inline PGP. A signed message has its

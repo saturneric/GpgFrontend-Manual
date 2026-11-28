@@ -83,13 +83,9 @@ the app, not at the paths above. For the Flatpak build that space is under
 `~/.var/app/com.bktus.gpgfrontend/`. For the Mac App Store build it is under
 `~/Library/Containers/`.
 
-<Aside type="tip" title="Nightly builds stay out of your way">
-
-Nightly and other test builds keep their files in a separate folder called
-`GpgFrontendTesting`, next to the `GpgFrontend` folder shown above. Trying a
-nightly version never touches the setup your installed version uses.
-
-</Aside>
+Nightly builds keep their files in a separate `GpgFrontendTesting` folder,
+next to the `GpgFrontend` folder shown above. See
+[Stable, Beta, Release Candidate and Nightly](/appendix/version-policy/#stable-beta-release-candidate-and-nightly).
 
 ## The Profiles Menu
 
@@ -135,8 +131,9 @@ shows **Never**.
 
 <Aside type="note" title="Not in the Mac App Store Lite edition">
 
-The Lite edition from the Mac App Store has no **Profiles** menu. Everything on
-this page needs the full edition.
+The Lite edition has no **Profiles** menu, so nothing on this page works
+there. See
+[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
 
 </Aside>
 
@@ -311,13 +308,9 @@ The list on the **Contents** step shows each part and its size:
 The list ends with a line that says what never goes in: **Never included:
 logs, modules, and keys kept elsewhere.**
 
-"Keys kept elsewhere" is the surprising one. Keys live outside the profile
-when the profile uses **This computer's built-in key database**, or when a
-key database is on the **Local Only** tab. Those keys stay where they are.
-When the profile is imported on another computer, the program says such a
-database **is unavailable** until you point it at a folder there.
-
-For the full list of which key databases go into the file, see
+"Keys kept elsewhere" is the surprising one. Keys in **This computer's
+built-in key database**, or in a key database on the **Local Only** tab, stay
+on this computer. For which key databases go into the file, see
 [What Travels in a Profile Package](/advanced/key-database/#what-travels-in-a-profile-package).
 
 Settings that only make sense on this computer also stay behind:

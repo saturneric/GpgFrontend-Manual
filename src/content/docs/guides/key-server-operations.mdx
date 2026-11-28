@@ -209,7 +209,7 @@ Good to know:
 <Aside type="note" title="Changed in v2.2.3">
 
 Publishing and refreshing many keys at once first came in v2.2.2. Since v2.2.3,
-the KeyServerSync module sends the keys as one batch.
+GpgFrontend sends the keys as one batch.
 
 </Aside>
 
@@ -277,9 +277,10 @@ default server you choose here.
 
 ## If the Key Server Items Are Missing
 
-All of these features come from the **KeyServerSync** module, which ships with
-GpgFrontend. If you cannot find **Key Server** in the **Import Key** menu, or
-the **Key Servers** settings page, the module is turned off. See
+All of these features come from the key server module, which comes with
+GpgFrontend. In the module list it is called **KeyServerSync**. If you cannot
+find **Key Server** in the **Import Key** menu, or the **Key Servers** settings
+page, the module is turned off. See
 [Module Controller](/advanced/module-controller/).
 
 ## Final Reminders
@@ -289,7 +290,8 @@ the **Key Servers** settings page, the module is turned off. See
 - Always check a key before you trust it. Ask its owner for the fingerprint
   and compare it with the one you see.
 - If your private key is stolen, revoke the key and publish it again, so
-  others learn that it is revoked.
+  others learn that it is revoked. See
+  [Key Revocation](/advanced/key-revocation/).
 - Never upload a private key to any server yourself.
 
 [img-1]: https://img.bktus.com/cbX9npaE.webp

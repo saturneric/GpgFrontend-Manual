@@ -57,14 +57,10 @@ Your settings and keys are kept, unless the
 [release notes](/overview/release-notes/) say otherwise. If you installed
 from an app store or a package manager, update there instead.
 
-The built-in update check offers newer fix releases of your own series (for
-example, 2.2.x). If your series is old, it also offers the current release
-and marks it **(recommended)**. If your series gets no more fixes, it only
-offers the current release. You choose what to download.
-
-The 2.1 series is different. Its update check only ever offers the newest
-stable release, never a 2.1 fix. To get a 2.1 fix, download it from the
-[Downloads](/overview/downloads/) page. See
+The built-in update check offers newer fix releases of your own series, and
+the current release when your series is old. You choose what to download. In
+the 2.1 series it only offers the newest stable release, so get 2.1 fixes
+from the [Downloads](/overview/downloads/) page. See
 [Which Updates the App Offers](/appendix/version-policy/#which-updates-the-app-offers).
 
 </details>
@@ -106,11 +102,9 @@ Store deliver their updates.
 <details>
 <summary>Is there still a Qt5 build?</summary>
 
-Not for v2.2.x. Qt is the toolkit GpgFrontend is built with, and v2.2.x needs
-Qt6. Qt5 builds were only made for the older v2.1.x line. If your system
-cannot run Qt6, for example Windows 7, you need a v2.1.x release. See
-[Older Versions Still Supported](/overview/downloads/#older-versions-still-supported)
-and [System Requirements](/appendix/system-requirement/).
+Not for stable v2.2.x releases. Qt is the toolkit GpgFrontend is built with.
+If your system needs Qt5, for example Windows 7, use a v2.1.x release. See
+[System Requirements](/appendix/system-requirement/#os).
 
 </details>
 
@@ -131,56 +125,27 @@ Today, when people say "PGP encryption", they almost always mean the OpenPGP
 standard. The tool they actually use is GnuPG (GPG) or another compatible
 app.
 
-GpgFrontend is an easy-to-use app for OpenPGP. It uses GnuPG as its main
-engine. Since the v2.2.x series, it also offers a second engine, rPGP.
+GpgFrontend is an easy-to-use app for OpenPGP. It works with GnuPG and, since
+v2.2, with a second engine, rPGP. The next question explains both.
 
 </details>
 
 <details>
-<summary>Which engines does GpgFrontend use?</summary>
+<summary>GnuPG or rPGP: which engine should I use?</summary>
 
-The engine is the part of GpgFrontend that does the encryption work.
-GpgFrontend has two:
+The engine is the part of GpgFrontend that does the encryption work. There
+are two:
 
-- **GnuPG** is the default and main engine in the regular desktop edition. It
-  is proven and widely used. It is the best choice if you need full
-  compatibility with an existing GnuPG setup.
-- **rPGP** is a second engine, written in Rust and built into GpgFrontend. It
-  supports newer OpenPGP features, including version 6 of the standard
-  (RFC 9580).
+- **GnuPG** is the default and main engine of the regular desktop edition.
+  Use it if you are new, or if you need smart cards or the keys you already
+  have in GnuPG.
+- **rPGP** is built into GpgFrontend. It supports newer OpenPGP features,
+  such as version 6 of the standard. It also works where GnuPG is missing,
+  as in the Mac App Store edition.
 
-</details>
-
-<details>
-<summary>What is the rPGP engine?</summary>
-
-rPGP is the second engine, next to GnuPG. It is built into GpgFrontend, so
-GpgFrontend can do everyday OpenPGP tasks even when GnuPG is not installed.
-See the question above for how the two engines compare.
-
-</details>
-
-<details>
-<summary>Does rPGP replace GnuPG in GpgFrontend?</summary>
-
-No. In the regular GpgFrontend desktop edition, GnuPG is still the default and
-main engine.
-
-The rPGP engine is an extra. It is used where GnuPG is not available, such as
-in the Mac App Store edition, and for newer OpenPGP features. Some advanced
-GnuPG features, such as smart cards, do not work with rPGP.
-
-</details>
-
-<details>
-<summary>Can I use the same keys with GnuPG and rPGP?</summary>
-
-Not always. In GpgFrontend, GnuPG and rPGP store their keys separately. Some
-key types, data formats, and newer OpenPGP features do not work the same way
-in both engines.
-
-If you need full compatibility with an existing GnuPG setup, use the regular
-GpgFrontend desktop edition with the GnuPG engine.
+rPGP does not replace GnuPG. The two keep their keys apart, so the same key
+does not always work in both. See
+[Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
 
 </details>
 
@@ -203,47 +168,21 @@ own keys. See
 ## GpgFrontend Lite (Mac App Store)
 
 <details>
-<summary>Is GpgFrontend available on the Mac App Store?</summary>
+<summary>Is GpgFrontend on the Mac App Store? Why is it called Lite?</summary>
 
-Yes, as **GpgFrontend Lite**. It is a lightweight edition that uses the rPGP
-engine. GnuPG is not available or supported in it.
-
-The regular GpgFrontend desktop edition is not on the Mac App Store. The next
-question explains why. If you need the regular edition, get it from the
-[Downloads](/overview/downloads/) page or with Homebrew.
-
-</details>
-
-<details>
-<summary>Why is there a separate GpgFrontend Lite edition?</summary>
+Yes, as **GpgFrontend Lite**. It uses only the rPGP engine. GnuPG is not
+available or supported in it.
 
 Every Mac App Store app must run in the macOS App Sandbox. A sandbox is a
-closed area that keeps an app away from the rest of your system.
+closed area that keeps an app away from the rest of your system. The regular
+edition is built around GnuPG, which does not fit inside the sandbox (see
+this [GnuPG mailing list thread][gnupg-sandbox-mail]). So Lite is a separate
+edition. It still handles the everyday tasks: encryption, decryption,
+signing, verification, and local key management.
 
-The regular GpgFrontend desktop edition is built around GnuPG. It offers
-advanced settings, works with a GnuPG setup you already have, and reaches
-your normal desktop environment. These things do not fit inside the sandbox.
-
-So GpgFrontend Lite is a separate edition, not a replacement for the regular
-one. It uses the rPGP engine and keeps its keys inside the sandbox storage
-that macOS manages for the app. It still handles the everyday OpenPGP tasks:
-encryption, decryption, signing, verification, and local key management.
-
-| Feature                    | Regular Desktop Edition     | Lite Edition (App Store)           |
-| :------------------------- | :-------------------------- | :--------------------------------- |
-| **Engine**                 | **GnuPG** (main) and rPGP   | **rPGP** only                      |
-| **Runs in the sandbox**    | No                          | Yes                                |
-| **Works with GnuPG**       | Yes                         | No. GnuPG is not available in Lite |
-| **Smart cards**            | Yes, with the GnuPG engine  | No                                 |
-
-<Aside type="note" title="Technical background">
-
-The sandbox-related challenges around bundling and integrating GnuPG in a
-movable macOS App Bundle have been discussed in the GnuPG development community.
-
-See also: [GnuPG and macOS App Sandbox][gnupg-sandbox-mail]
-
-</Aside>
+To get the regular edition instead, use the [Downloads](/overview/downloads/)
+page or Homebrew. For everything Lite leaves out, see
+[Editions and Builds](/appendix/builds/#mac-app-store-gpgfrontend-lite).
 
 </details>
 
@@ -403,33 +342,14 @@ from other GPG programs and from older PGP programs.
 <details>
 <summary>What if GnuPG is missing or too old?</summary>
 
-GpgFrontend works with GnuPG 2.1.0 or newer. Most features need GnuPG 2.2.0
-or newer. If GnuPG is missing, or older than 2.1.0, GpgFrontend uses the
-built-in rPGP engine instead. The app still starts and offers the basic
-OpenPGP features. See [Getting Started](/overview/getting-started/).
+If GnuPG is missing, or older than 2.1.0, GpgFrontend uses the built-in rPGP
+engine instead. The app still starts and offers the basic OpenPGP features.
 
-To use the GnuPG engine, the keys you already have in GnuPG, smart cards, or
-other GnuPG-only features, install GnuPG:
-
-<Tabs syncKey="os">
-<TabItem label="Windows">
-
-Recent regular desktop builds include GnuPG. If needed, you can also
-download GnuPG from the [official GnuPG website][gnupg-download].
-
-</TabItem>
-<TabItem label="macOS">
-
-Install GnuPG using Homebrew with `brew install gnupg`.
-
-</TabItem>
-<TabItem label="Linux">
-
-Install GnuPG via your package manager, for example `sudo apt install gpg`
-or `sudo dnf install gnupg`.
-
-</TabItem>
-</Tabs>
+To use the GnuPG engine, smart cards, or the keys you already have in GnuPG,
+install GnuPG.
+[Getting Started](/overview/getting-started/#step-1-choose-your-engine)
+shows how for each system. For the versions you need, see
+[System Requirements](/appendix/system-requirement/#gnupg).
 
 </details>
 
@@ -610,15 +530,13 @@ want a setup you can carry to another computer. See
 
 Yes. Open the **Profiles** menu and choose **Export This Profile...**. That
 writes your settings, saved state and the keys kept inside your profile into
-a single `.gfp` file, protected by a passphrase you choose. Key databases on
-the **Local Only** tab are not included. Neither is a built-in key database
-that lives outside the profile (shown as "This computer's built-in key
-database").
+a single `.gfp` file, protected by a passphrase you choose. Keys kept outside
+the profile are not included.
 
 On the other computer, open the **Profiles** menu and choose **Import Profile
-File...**. Double-clicking the `.gfp` file does not import it: it opens the
-profile from the file for that session only. See
-[Profiles](/advanced/profiles/).
+File...**. See
+[What Goes In, and What Does Not](/advanced/profiles/#what-goes-in-and-what-does-not)
+and [Profiles](/advanced/profiles/).
 
 The Mac App Store Lite edition has no **Profiles** menu. There, back up your
 keys with a [KeyPackage](/advanced/key-package/) instead.
@@ -774,7 +692,7 @@ task. It is never written to disk. You can set how long it is kept on the
 
 For GpgFrontend's own encryption (for example a KeyPackage), passphrases and
 PINs are used only in memory and cleared right away. On the **Advanced** page
-in **Settings** (**Preferences** on macOS), you can change **Secure Level**
+in **Settings**, you can change **Secure Level**
 and **Application Key Protection**. See [Memory Security](/advanced/memory-security/) and
 [App Secure Key](/advanced/app-secure-key/).
 
@@ -784,8 +702,9 @@ and **Application Key Protection**. See [Memory Security](/advanced/memory-secur
 <summary>Can lost passwords or keys be recovered?</summary>
 
 No. Neither GpgFrontend nor the maintainer can recover a lost passphrase or
-private key. That is what keeps your data safe from everyone else. So back up
-your private key and remember your passphrase.
+private key. That is what keeps your data safe from everyone else. See
+[A Few Safety Rules](/guides/fundamental-concepts/#a-few-safety-rules) and
+[Import and Export Keys](/guides/import-export-key-pair/) to back up your key.
 
 </details>
 
@@ -800,15 +719,6 @@ So make it soon after you create your key, and keep the `.rev` file somewhere
 safe, such as an offline or encrypted drive. Anyone who holds the file can
 revoke your key with it. See
 [Make a Revocation Certificate](/advanced/key-revocation/#make-a-revocation-certificate).
-
-</details>
-
-<details>
-<summary>How does GpgFrontend keep communication secure?</summary>
-
-It uses a proven OpenPGP engine (GnuPG by default, or the rPGP engine when
-chosen) with strong encryption algorithms. Only the intended recipients can
-decrypt your messages.
 
 </details>
 
@@ -1121,5 +1031,4 @@ your work.
 [github-issues]: https://github.com/saturneric/GpgFrontend/issues
 [gnupg-sandbox-mail]: https://lists.gnupg.org/pipermail/gnupg-devel/2022-May/035065.html
 [gnupg-faq]: https://gnupg.org/faq/gnupg-faq.html#successful_attacks
-[gnupg-download]: https://www.gnupg.org/download/
 [blog-version-model]: https://blog.bktus.com/en/archives/651hln/

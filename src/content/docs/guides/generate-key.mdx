@@ -138,7 +138,8 @@ your private key file can then sign and decrypt as you.
 
    ![The Review step, with the Generate button][img-4]
 
-3. If asked, type a strong **passphrase**, and type it again to confirm.
+3. If asked, type a strong **passphrase**, and type it again to confirm. See
+   [A Few Safety Rules](/guides/fundamental-concepts/#a-few-safety-rules).
 4. A **Key Generated** message shows your new key's fingerprint. Click **OK**.
 
 </Steps>
@@ -221,42 +222,20 @@ instead. See
 [Subkey Algorithms](/guides/generate-use-subkey/#subkey-algorithms).
 
 The algorithms you see depend on the engine, its version, and the key format.
-In the table, "Cert" means certify, "Auth" means authenticate (log in), and
-"PQC" means post-quantum.
+For which engine offers which algorithm, see
+[Comparison of Algorithms](/extra/algorithms-comparison/#at-a-glance).
 
-| Algorithm group                 | Purpose                      | Engine |
-| ------------------------------- | ---------------------------- | ------ |
-| RSA                             | Sign / Encrypt / Auth / Cert | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" /> (3072 bits or more) |
-| DSA                             | Sign / Auth / Cert           | <Badge text="GnuPG only" variant="note" /> |
-| Ed25519                         | Sign / Auth / Cert           | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| Ed448                           | Sign / Auth / Cert           | <Badge text="GnuPG 2.3+" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| NIST P-256 / P-384 / P-521      | Sign / Auth / Cert           | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| Brainpool P-256 / P-384 / P-512 | Sign / Auth / Cert           | <Badge text="GnuPG 2.3+" variant="note" /> |
-| secp256k1                       | Sign / Auth / Cert           | <Badge text="GnuPG 2.3+" variant="note" /> |
-| SLH-DSA-SHAKE variants          | PQC Sign / Auth              | <Badge text="rPGP only" variant="tip" /> |
-| ML-DSA hybrid variants          | Hybrid PQC Sign / Auth       | <Badge text="rPGP only" variant="tip" /> |
-
-<Aside type="note" title="Some old choices are gone on rPGP">
-
-The rPGP engine no longer makes weak keys. It follows the current OpenPGP
-standard (RFC 9580):
-
-- **DSA** cannot be made at all (since v2.2.2).
-- **RSA below 3072 bits** is no longer offered (RSA-1024 since v2.2.2,
-  RSA-2048 since v2.2.3).
-- **secp256k1** is no longer offered (since v2.2.3). The current OpenPGP
-  standard does not include this curve.
-
-This only affects new keys. You can still import and use old RSA-1024,
-RSA-2048, DSA, and secp256k1 keys. The GnuPG engine still offers all of them,
-so you can work with older setups.
-
-</Aside>
+The rPGP engine no longer makes some weak kinds of key. It follows the current
+OpenPGP standard (RFC 9580), so it does not offer **DSA** (since v2.2.2),
+**RSA below 3072 bits** (RSA-1024 since v2.2.2, RSA-2048 since v2.2.3) or
+**secp256k1** (since v2.2.3). This only affects new keys: you can still import
+and use old keys of these kinds, and the GnuPG engine still offers all of
+them.
 
 <Aside type="note" title="Changed in v2.2.3">
 
-The RSA-2048 and secp256k1 changes in the note above came with v2.2.3. Since
-this version, GpgFrontend also refuses to delete the last UID of a v4 key. See
+The RSA-2048 and secp256k1 changes above came with v2.2.3. Since this
+version, GpgFrontend also refuses to delete the last UID of a v4 key. See
 [UID Info](/guides/view-keypair-info/#uid-info).
 
 </Aside>
@@ -267,12 +246,10 @@ Some keys made by one engine can't be used by the other. Keep these points in
 mind before you share a key:
 
 - **rPGP 25519 keys are rPGP-only.** rPGP can import 25519 keys made by GnuPG,
-  but not the other way around. When rPGP makes an Ed25519 key, it uses the
-  newer RFC 9580 encoding, not the older encoding GnuPG uses. So GnuPG can't
-  read the key, even if you pick the v4 format.
-- **rPGP post-quantum keys are rPGP-only too.** ML-DSA, SLH-DSA, and hybrid KEM
-  keys made by rPGP always use the OpenPGP v6 format. They are meant for testing
-  and rPGP-based work, not for use with GnuPG.
+  but GnuPG can't read an Ed25519 key made by rPGP, even in the v4 format. See
+  [the 25519 compatibility catch](/extra/algorithms-comparison/#openpgp-v6-and-the-25519-compatibility-catch).
+- **rPGP post-quantum keys are rPGP-only too.** They always use the OpenPGP v6
+  format. See [Post-Quantum Cryptography](/guides/post-quantum/).
 - **GnuPG chooses its own key format.** With the GnuPG engine, GpgFrontend
   doesn't set the format, so the **Key format** choice is not shown. GnuPG
   makes **v4** keys, except for Ed448, X448 and post-quantum (ML-KEM) keys.

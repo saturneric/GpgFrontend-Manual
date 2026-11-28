@@ -6,7 +6,7 @@ sidebar:
   order: 4
 ---
 
-import { Aside, Card, CardGrid, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 A **key database** is a folder where GpgFrontend keeps your keys. Every key you
 make or import goes into one key database.
@@ -542,17 +542,10 @@ easiest way to avoid putting a key in the wrong place.
 
 Each key database uses exactly one engine:
 
-<CardGrid>
-  <Card title="GnuPG" icon="approve-check-circle">
-    The standard engine. Recommended for daily use. Keys are kept in a GnuPG
-    keyring, and the `gpg` command line can see them.
-  </Card>
-  <Card title="rPGP" icon="rocket">
-    A newer engine, built into GpgFrontend. Useful for newer OpenPGP features,
-    such as OpenPGP v6 or some post-quantum algorithms. Keys are kept in a file
-    named `gf_keydb.sqlite`.
-  </Card>
-</CardGrid>
+**GnuPG** is the standard engine, recommended for daily use. **rPGP** is a
+newer engine built into GpgFrontend, for newer OpenPGP features. For what each
+one does and how to pick, see
+[Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
 
 How the engine is chosen:
 
@@ -609,10 +602,15 @@ databases.
 ## What Travels in a Profile Package
 
 When you save your [profile](/advanced/profiles/) to a `.gfp` file to move it to
-another computer:
+another computer, these rules decide which key databases go with it. For
+everything else the file holds, see
+[What Goes In, and What Does Not](/advanced/profiles/#what-goes-in-and-what-does-not).
 
 - **In Profile** databases travel. Their keys go into the file.
 - **Local Only** databases never travel. Their keys stay on this computer.
+  When the file is imported on another computer, the **Profile Imported**
+  window says such a database **is unavailable**. Point it at a folder there
+  to use it.
 - Databases in the **Recycle Bin** are left out when you use **Export This
   Profile...**. When you work straight out of a profile file and save your
   changes back into it, they are kept in the file.
@@ -640,7 +638,9 @@ Store builds:
   is always on;
 - **Edit** is not in the right-click menu.
 
-The **Recycle Bin** tab works the same as in other builds.
+The **Recycle Bin** tab works the same as in other builds. For what else
+these builds hide, see
+[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
 
 ## Back Up Your Key Databases
 

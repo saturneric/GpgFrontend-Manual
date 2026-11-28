@@ -6,7 +6,7 @@ sidebar:
   order: 8
 ---
 
-import { Aside, Badge, FileTree, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+import { Aside, FileTree, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
 GpgFrontend keeps one key of its own. This key locks the data the program
 saves for you: settings, cached details, your list of key databases, and so
@@ -194,17 +194,9 @@ it.
 ## Secure Level
 
 On the same settings page, just above the key protection choices, you will
-find **Secure Level:**. It has four levels:
-
-| In the list                           | What it does                                        |
-| ------------------------------------- | --------------------------------------------------- |
-| **Standard (no extra hardening)**     | No extra hardening. <Badge text="Default" />        |
-| **Enhanced (wipe freed memory)**      | Wipes memory as soon as it is finished with it.     |
-| **Strong (also lock memory pages)**   | Also keeps sensitive memory out of the swap file.   |
-| **Maximum (also rotate keys weekly)** | Also changes the program's internal key every week. |
-
-The first three are about memory, and are explained on
-[Memory Security](/advanced/memory-security/).
+find **Secure Level:**. Its four levels are explained on
+[Memory Security](/advanced/memory-security/#the-levels). This section covers
+the highest one, **Maximum (also rotate keys weekly)**.
 
 **Maximum** is the only level that changes how the key is used. Every week,
 GpgFrontend makes a new key from the program's key, and saves new data with

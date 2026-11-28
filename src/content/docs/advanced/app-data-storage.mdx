@@ -72,7 +72,8 @@ settings, where you can restore it.
 
 </Aside>
 
-Sandboxed builds (Flatpak and Mac App Store) hide the **Data** box.
+Sandboxed builds (Flatpak and Mac App Store) hide the **Data** box. See
+[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
 
 ## How It Works
 
@@ -111,13 +112,12 @@ Below the **Maximum** [Secure Level](/advanced/memory-security/), the program
 uses one key all the time. You can move between those levels freely.
 
 At **Maximum**, GpgFrontend makes a new key every week and saves new data
-with it. It only switches to a new week's key when it starts. Old files stay
-readable, because each file records which key it was written with. A file
-moves to the new key the next time GpgFrontend saves it. You never see this
-happen.
+with it. Old files stay readable, because each file records which key it was
+written with. A file moves to the new key the next time GpgFrontend saves it.
+You never see this happen.
 
-If you lower the level from **Maximum**, data saved with those weekly keys can
-no longer be opened. GpgFrontend warns you first. See
+For how the weekly keys work, and what happens when you lower the level from
+**Maximum**, see
 [Application Secure Key](/advanced/app-secure-key/#secure-level).
 
 ## Files Whose Key Is Gone

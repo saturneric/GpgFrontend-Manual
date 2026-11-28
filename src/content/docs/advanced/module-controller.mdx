@@ -24,13 +24,9 @@ Click **Advanced** in the menu bar, then **Open Module Controller**.
 
 <Aside type="note" title="Flatpak and Mac App Store Lite">
 
-These versions run in a sandbox (a closed-off space the system gives the app).
-The Module Controller is not available there, and the **Module Discovery**
-setting is hidden.
-
-The Flatpak version shows the **Advanced** menu, with the items that modules
-add to it, but without **Open Module Controller**. The Mac App Store Lite
-version hides the whole menu.
+These builds have no Module Controller, and they hide the **Module
+Discovery** setting. See
+[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
 
 </Aside>
 
@@ -71,12 +67,8 @@ show HTML. Without it, an HTML email is shown as its source code. Only builds
 made with this module have it. The official downloads leave it out. See
 [Verify and Inspect](/email/verify-inspect/).
 
-Some versions leave modules out:
-
-- The Mac App Store Lite version does not include **VersionChecking** or
-  **GatherGnupgInfo**.
-- The Flatpak version does not include **VersionChecking**, because Flathub
-  delivers its updates.
+The Flatpak and Mac App Store Lite builds leave some of these modules out.
+See [Engines and Built-in Parts](/appendix/builds/#engines-and-built-in-parts).
 
 <Aside type="caution" title="Features leave with their module">
 

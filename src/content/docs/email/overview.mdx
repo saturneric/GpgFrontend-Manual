@@ -33,10 +33,9 @@ Every email you save is kept as an `.eml` file. This is a common email file
 format. Most email apps can open it and save it. So you can still move
 messages between GpgFrontend and your usual email app if you like.
 
-Mail tabs you have not saved are not files. If **Cache text editor contents.**
-is on (it is by default), GpgFrontend keeps a copy of them, so they come
-back the next time you start it. This copy includes text you decrypted. It is
-locked with the program's own key. See
+Mail tabs you have not saved are not files. While **Cache text editor
+contents.** is on (the default), GpgFrontend keeps a locked copy of them,
+decrypted text included, so they come back the next time you start it. See
 [Unsaved Editor Tabs](/advanced/memory-security/#unsaved-editor-tabs).
 
 All signing, encrypting, checking and decrypting happens on your own computer.
@@ -60,8 +59,9 @@ account. See [Mail Accounts and Sending](/email/accounts-sending/).
 
 <Aside type="note" title="Don't see Open IMAP Controller?">
 
-The **Advanced** menu is hidden in the Mac App Store edition. In that build,
-**Open IMAP Controller** is not available.
+The Mac App Store edition hides the **Advanced** menu, so it has no **Open
+IMAP Controller**. See
+[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
 
 If no account has receiving turned on, the app tells you to set one up in
 Settings first.

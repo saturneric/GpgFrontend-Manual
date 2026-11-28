@@ -35,8 +35,7 @@ mainly `release/`, `scripts/release/`, `.github/workflows/build.yml`,
   during setup, at most once a day, and sends no name or account. The server
   still sees your IP address, your system family (Windows, macOS or Linux)
   and the commit your app was built from, which tells it your version. To
-  change it, go to **Edit** > **Settings** > **Updates** (on macOS:
-  **Preferences**).
+  change it, see [The Updates Page](/guides/settings/#the-updates-page).
 - **Every release file is signed.** Test builds have a signed list of
   checksums instead. The key for stable releases is never stored on a
   server. To check a download yourself, see
@@ -204,12 +203,11 @@ Betas, release candidates and nightlies are not mirrored.
 
 ### Which Builds Are Separate Apps
 
-| Build                   | Built as | App name               | Keys and settings                       |
-| :---------------------- | :------- | :--------------------- | :-------------------------------------- |
-| Stable release          | release  | GpgFrontend            | the normal ones                         |
-| Beta (`release/X.Y`)    | release  | GpgFrontend            | the same as the stable release          |
-| Release candidate       | release  | GpgFrontend            | the same as the stable release          |
-| Nightly (`main`)        | nightly  | GpgFrontend Testing    | its own, kept apart                     |
+Stable releases, betas (`release/X.Y`) and release candidates are built as
+`release`. They run as **GpgFrontend** and share its keys and settings.
+Nightlies (`main`) are built as `nightly` and run as **GpgFrontend Testing**,
+with their own keys and settings. See
+[Stable, Beta, Release Candidate and Nightly](/appendix/version-policy/#stable-beta-release-candidate-and-nightly).
 
 A nightly is a separate product everywhere. On Windows it has its own
 UpgradeCode, install folder, registry key and shortcut, and installs beside a
@@ -377,8 +375,9 @@ only reads the status from the index:
   security fixes only, until …" to "The X series no longer gets fixes."
 - Fix releases of that series are no longer offered. Only the current release
   is, where it runs.
-- The app keeps working. Its keys and settings are not touched, nothing is
-  removed, and published files stay published.
+- The app keeps working, as described in
+  [When a Series Gets Old](/appendix/version-policy/#when-a-series-gets-old).
+  Published files stay published.
 
 ## Update Checking
 
@@ -457,6 +456,10 @@ Every build uses this index: stable releases, betas, release candidates and
 nightlies.
 
 ### What Gets Offered
+
+For the plain explanation, see
+[Which Updates the App Offers](/appendix/version-policy/#which-updates-the-app-offers).
+This table adds betas, release candidates and nightlies.
 
 | Build                                        | What it is offered                                                                                     |
 | :------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
@@ -540,7 +543,8 @@ choice of server is gone.
 ### Builds Without an Update Check
 
 - **Flatpak and Mac App Store:** the module is not built. Updates come from
-  the store, and the wizard does not show the option.
+  the store, and the wizard does not show the option. See
+  [Engines and Built-in Parts](/appendix/builds/#engines-and-built-in-parts).
 - **Android:** the Android app is built without modules, so there is no
   update check in the app. This is current tooling only. v2.2.5 has no
   Android build.
