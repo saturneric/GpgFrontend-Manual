@@ -1,6 +1,6 @@
 ---
 title: Key Groups
-description: "Create and use key groups in GpgFrontend to encrypt to multiple recipients at once, treating a collection of public keys as a single key."
+description: "Put several public keys in a key group, so you can encrypt a message or file to all of them at once."
 sidebar:
   label: Key Group
   order: 13
@@ -21,20 +21,20 @@ cannot encrypt to one.
 
 </Aside>
 
-## What is a Key Group?
+## What Is a Key Group?
 
-Think of a key group as a mailing list for encryption. You give the group a name
-and put public keys inside it. When you encrypt to the group, every person whose
-key is in the group can open the message.
+Think of a key group as a mailing list for encryption. You give the group a
+name and put public keys inside it. When you encrypt to the group, every
+person whose key is in the group can open the message.
 
 Without a group, you would have to pick each person's key one by one. With a
 group, you pick the group once and you are done.
 
-## What you should know
+## Learn the Basics
 
 - A group holds one or more public keys.
-- You can use a group anywhere you would use a single public key, such as when
-  you encrypt a file.
+- You can use a group anywhere you would use a single public key, such as
+  when you encrypt a file.
 - A group can hold other groups inside it. This helps you build bigger groups
   out of smaller ones.
 - You can add or remove keys from a group at any time.
@@ -51,7 +51,7 @@ group, you pick the group once and you are done.
 2. **Click the New Key Group button.** It is in the row of buttons above the
    key list.
 
-   ![][img-1]
+   ![Two keys ticked in the Key ToolBox, with the New Key Group button highlighted][img-1]
 
 3. **Fill in the details.** A window called **New Key Group** opens. Type a
    **Name** of at least five characters. The **Email** and **Comment** are
@@ -60,7 +60,7 @@ group, you pick the group once and you are done.
    **Create** stays greyed out and a short message says what to fix. Click
    **Create**.
 
-   ![][img-2]
+   ![The New Key Group window with Name, Email and Comment filled in][img-2]
 
 4. **Done.** Your new group shows up in the key list. Its **Type** is
    `group`. You can now use it just like a single public key.
@@ -69,7 +69,7 @@ group, you pick the group once and you are done.
 
 </Steps>
 
-## Edit a group
+## Edit a Group
 
 You can change a group whenever you want. Double-click the group in the key
 list to open the **Key Group Management** window.
@@ -79,7 +79,7 @@ If some keys in the group are no longer in your key database, a window called
 to remove them from the group. Click **Yes** to remove them, or **No** to keep
 the group as it is.
 
-![][img-3]
+![Key Group Management, with Members on the left and Available Keys on the right][img-3]
 
 <Aside type="note" title="Changed in v2.2.3">
 
@@ -93,12 +93,12 @@ The window has three parts:
 - **At the top**: the group's name, with two buttons:
   - **Edit…** changes the group's name, email, and comment.
   - **Delete Group…** deletes the group. The keys in it are not deleted.
-- **On the left, Members**: the keys and groups that are in this group now. A
-  group inside this group shows its own members below it. Type in the **Filter
-  members** box to find a member.
+- **On the left, Members**: the keys and groups that are in this group now.
+  A group inside this group shows its own members below it. Type in the
+  **Filter members** box to find a member.
 - **On the right, Available Keys**: keys and groups you can still add.
 
-### Add keys to the group
+### Add Keys to the Group
 
 <Steps>
 
@@ -109,7 +109,7 @@ The window has three parts:
 
 </Steps>
 
-### Remove keys from the group
+### Remove Keys from the Group
 
 <Steps>
 
@@ -119,17 +119,17 @@ The window has three parts:
 
 </Steps>
 
-### Right-click a member
+### Right-Click a Member
 
 Right-click a key or group in **Members** for these choices:
 
-- **Remove from Group**: take this member out of the group. This shows only for
-  direct members, not for keys inside a nested group.
+- **Remove from Group**: take this member out of the group. This shows only
+  for direct members, not for keys inside a nested group.
 - **Manage Group…**: open a nested group in its own **Key Group Management**
   window.
 - **Key Details…**: show the details of a key.
 
-### Change the name, email, or comment
+### Change the Name, Email, or Comment
 
 <Steps>
 
@@ -140,58 +140,59 @@ Right-click a key or group in **Members** for these choices:
 
 </Steps>
 
-These details only name the group. Changing them does not change which keys are
-in it.
+These details only name the group. Changing them does not change which keys
+are in it.
 
-## When to use Key Groups
+## When to Use Key Groups
 
-- **A whole team.** Encrypt a file once for your whole team. Everyone whose key
-  is in the group can open it.
+- **A whole team.** Encrypt a file once for your whole team. Everyone whose
+  key is in the group can open it.
 - **Roles.** Make groups like "Developers", "Managers", or "Auditors". To give
   or take away access, just change who is in the group.
-- **Groups inside groups.** Build a big group from smaller ones. For example, a
-  "Project A" group can hold a "Frontend Team" group and a "Backend Team" group.
+- **Groups inside groups.** Build a big group from smaller ones. For example,
+  a "Project A" group can hold a "Frontend Team" group and a "Backend Team"
+  group.
 
-## Things to keep in mind
+## Things to Keep in Mind
 
-Key groups are easy to use, but they follow a few rules. Read these so you know
-what to expect.
+Key groups are easy to use, but they follow a few rules. Read these so you
+know what to expect.
 
-### Setting trust for the whole group
+### Set Trust for the Whole Group
 
 Right-click a group in the Key ToolBox and choose **Set Owner Trust Level**.
-That trust level is then applied to every key in the group, including keys in
-any groups nested inside it. This is a fast way to set trust for many people at
-once.
+That trust level is then applied to every key in the group, including keys
+in any groups nested inside it. This is a fast way to set trust for many
+people at once.
 
 This choice is only there when the current key database uses GnuPG. With the
 **rPGP** engine, the menu does not show **Set Owner Trust Level**.
 
-### Only encryption keys can join
+### Only Encryption Keys Can Join
 
 You can only add a key that can encrypt (it has an `E` in its **Usage**
 column). A key that cannot encrypt is not listed under **Available Keys**.
 
-### Broken groups turn off by themselves
+### Broken Groups Turn Off by Themselves
 
-When you start GpgFrontend, it checks each group. If a key in a group is gone or
-can no longer encrypt, the group is turned off.
+When you start GpgFrontend, it checks each group. If a key in a group is gone
+or can no longer encrypt, the group is turned off.
 
 - A turned-off group does not show in the Key ToolBox.
 - You can still see and fix it in the **KeyPair Management** window. It is
   shown in red there, so you know something is wrong.
 - If a group inside another group breaks, the outer group is turned off too.
 
-### What groups can and cannot do
+### What Groups Can and Cannot Do
 
-A key group is only for encryption. You cannot use a group to sign, to decrypt,
-or to certify.
+A key group is only for encryption. You cannot use a group to sign, to
+decrypt, or to certify.
 
-### Groups stay inside GpgFrontend
+### Groups Stay Inside GpgFrontend
 
 Key groups live only inside GpgFrontend. They are not the same as GnuPG's
-"keygroup" feature and they are not saved in the `gpg.conf` file. Other OpenPGP
-tools will not see your groups.
+"keygroup" feature, and they are not saved in GnuPG's settings file
+(`gpg.conf`). Other OpenPGP tools will not see your groups.
 
 [img-1]: https://img.bktus.com/b3iBUJgv.webp
 [img-2]: https://img.bktus.com/sdUSWmjP.webp

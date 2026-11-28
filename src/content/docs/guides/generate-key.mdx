@@ -1,11 +1,17 @@
 ---
 title: Generate Key Pair
-description: "Create OpenPGP key pairs in GpgFrontend with the GnuPG or rPGP engine, from simple templates to advanced control over algorithm, key size, and expiry."
+description: "Make a new key pair in GpgFrontend: type your name, pick a key type and expiry date, and protect it with a passphrase."
 sidebar:
   order: 3
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import {
+  Aside,
+  Badge,
+  Steps,
+  TabItem,
+  Tabs,
+} from "@astrojs/starlight/components";
 
 A **key pair** is your public key and your private key together. This page
 shows how to make one. **If you're new, click New Keypair, type your name, and
@@ -14,19 +20,24 @@ for everything else.
 
 ## Open the Key Generation Window
 
-<Steps>
+<Tabs syncKey="window">
+<TabItem label="Main Window">
 
-1. In the main window, click **New Keypair** in the toolbar. You can also open
-   the **Keys** menu and choose **New Keypair**.
+Click **New Keypair** in the toolbar. You can also open the **Keys** menu and
+choose **New Keypair**.
 
-   In the **KeyPair Management** window, click **New Keypair** in the
-   toolbar, or open **Key** > **Generate Key** > **New Keypair**. The
-   shortcut there is <kbd>Ctrl</kbd>+<kbd>N</kbd>.
-2. The **Generate Key** window opens.
+</TabItem>
+<TabItem label="KeyPair Management">
 
-   ![][img-1]
+Click **New Keypair** in the toolbar, or open **Key** > **Generate Key** >
+**New Keypair**. The shortcut is <kbd>Ctrl</kbd>+<kbd>N</kbd>.
 
-</Steps>
+</TabItem>
+</Tabs>
+
+The **Generate Key** window opens on its first step, **Identity**.
+
+![The Identity step, with Name, Email, Comment and Fill In Anonymously][img-1]
 
 The window walks you through four steps: **Identity**, **Key Type**,
 **Validity & Protection** and **Review**. Click **Continue** to go to the next
@@ -50,10 +61,11 @@ passphrase fewer times.
 Type who the key is for. Others see this name and address when they look up
 your key.
 
-- **Name**: Required. Your full name.
-- **Email**: Optional. If you fill it in, it must be a valid email address.
-- **Comment**: Optional. Helps tell this key apart from others, for example
-  `Work`.
+| Field       | Needed?  | What to type                                               |
+| ----------- | -------- | ---------------------------------------------------------- |
+| **Name**    | Required | Your full name.                                            |
+| **Email**   | Optional | A valid email address, if you fill it in.                  |
+| **Comment** | Optional | A word that tells this key apart from others, like `Work`. |
 
 The **Fill In Anonymously** button makes up a name and an address that reach
 nobody. Use it for test keys, or when you don't want to link the key to a real
@@ -147,7 +159,8 @@ your private key file can then sign and decrypt as you.
 Sometimes the key is made, but its subkey is not. Then a **Subkey Not Added**
 message says so and gives the reason. The new key is already in your key
 list. Add a subkey to it from its Key Details window (see
-[Subkeys](/guides/generate-use-subkey/)), or delete it and start again.
+[Generate and Use Subkeys](/guides/generate-use-subkey/)), or delete it and
+start again.
 
 ## Make a Key in One Click
 
@@ -156,18 +169,25 @@ default profile and a made-up name and address, both from
 [Settings](/guides/settings/#the-key-generation-page). This is handy for test
 keys.
 
-To use it, open the **Keys** menu and choose **Quick Generate**. You can also
-hold down or right-click the **New Keypair** button and choose **Quick
-Generate** there.
+<Tabs syncKey="window">
+<TabItem label="Main Window">
 
-In the **KeyPair Management** window, you find **Quick Generate** in these
-places:
+Open the **Keys** menu and choose **Quick Generate**. You can also hold down
+or right-click the **New Keypair** button and choose **Quick Generate** there.
+
+</TabItem>
+<TabItem label="KeyPair Management">
+
+You find **Quick Generate** in these places:
 
 - **Key** > **Generate Key** > **Quick Generate**.
 - Under the **New Keypair** button in the toolbar: hold it down or
   right-click it.
 - In the menu you get when you right-click an empty part of the key list.
 - With the shortcut <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>.
+
+</TabItem>
+</Tabs>
 
 ![Quick Generate under the New Keypair button][img-5]
 
@@ -194,8 +214,9 @@ or 2. Step 2 then becomes **Key Details**, where you choose:
 - **Primary key**: the **Algorithm**, **Key length**, **Usage** (**Encrypt**,
   **Sign**, **Authenticate**) and when it **Expires**. For hybrid algorithms,
   **Paired with** and **Its key length** also appear.
-- **Key format** <Badge text="rPGP only" variant="caution" />: **v4
-  (Compatible)** or **v6 (Modern)**. This is only shown with the rPGP engine. Post-quantum algorithms always use v6.
+- **Key format** <Badge text="rPGP only" variant="tip" />: **v4
+  (Compatible)** or **v6 (Modern)**. This is only shown with the rPGP engine.
+  Post-quantum algorithms always use v6.
 - **Add a subkey**: tick it to add a second key under the primary one, usually
   for encryption. It gets the same choices as the primary key.
 
@@ -235,7 +256,8 @@ them.
 <Aside type="note" title="Changed in v2.2.3">
 
 The RSA-2048 and secp256k1 changes above came with v2.2.3. Since this
-version, GpgFrontend also refuses to delete the last UID of a v4 key. See
+version, GpgFrontend also refuses to delete the last user ID (UID) of a v4
+key. See
 [UID Info](/guides/view-keypair-info/#uid-info).
 
 </Aside>
@@ -257,9 +279,9 @@ mind before you share a key:
   or with many other OpenPGP tools. See
   [Key Format Version](/guides/view-keypair-info/#key-format-version).
 - **A v4 key always keeps at least one UID.** A v4 key stores its usage and
-  expiry with its UIDs (User IDs, the name and email on the key). So GpgFrontend
-  will not let you delete the last UID of a v4 key. Add a new UID first if you
-  want to replace it. v6 keys do not have this limit.
+  expiry with its UIDs (user IDs: the name and email on the key). So
+  GpgFrontend will not let you delete the last UID of a v4 key. Add a new UID
+  first if you want to replace it. v6 keys do not have this limit.
 
 <Aside type="caution" title="Check the format before sharing widely">
 

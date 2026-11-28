@@ -7,8 +7,8 @@ sidebar:
 
 import { Aside, Card, CardGrid, Steps } from "@astrojs/starlight/components";
 
-A **key server** is a place on the internet that stores public keys. Think of it
-as a public phone book for keys. You can use it to **find, share and update**
+A **key server** is a place on the internet that stores public keys. Think of
+it as a public phone book for keys. You can use it to **find, share and update**
 public keys.
 
 Key servers are handy when:
@@ -16,18 +16,18 @@ Key servers are handy when:
 - You want to encrypt a message but you do not have the other person's public
   key.
 - You want other people to be able to find your public key.
-- You want the newest copy of a key, for example to see if its owner has revoked
-  (cancelled) it.
+- You want the newest copy of a key, for example to see if its owner has
+  revoked (cancelled) it.
 
 GpgFrontend gives you simple buttons and windows for all of this. You do not
 need to type any commands.
 
 <Aside type="note" title="Changed in v2.2.3">
 
-You can now check whether a key is published. The old **Sync Public Key** button
-in the Key ToolBox was removed. The **Network Ability** option in **Settings**,
-**Network** was removed too. That option checked on its own whether your keys
-were published. Use **Refresh Public Key From Key Server** and **Check
+You can now check whether a key is published. The old **Sync Public Key**
+button in the Key ToolBox was removed. The **Network Ability** option in
+**Settings**, **Network** was removed too. That option checked on its own
+whether your keys were published. Use **Refresh Public Key From Key Server** and **Check
 Publication Status** instead.
 
 </Aside>
@@ -36,14 +36,14 @@ Publication Status** instead.
 
 <Steps>
 
-1. In the main window, click **Keys** in the menu bar, then **Import Key**, then
-   **Key Server**. You can also click the **Import** button in the toolbar and
-   choose **Key Server**.
+1. In the main window, click **Keys** in the menu bar, then **Import Key**,
+   then **Key Server**. You can also click the **Import** button in the
+   toolbar and choose **Key Server**.
 
-   ![][img-1]
+   ![The Keys menu open at Import Key, with an arrow at Key Server][img-1]
 
-2. The **Search Keys** window opens. Under **Key Server**, choose a server from
-   the list.
+2. The **Key Server** search window opens. Under **Key Server**, choose a
+   server from the list.
 3. Under **Search Type**, choose **By Key ID**, **By Email** or **By
    Fingerprint**.
 4. Type what you are looking for in the **Search Value** box.
@@ -51,7 +51,7 @@ Publication Status** instead.
    the table.
 6. Double-click a result to import that key.
 
-   ![][img-2]
+   ![The search window with an email address typed in and one matching key][img-2]
 
 </Steps>
 
@@ -66,17 +66,20 @@ exact email address or the full fingerprint.
 
 ### After You Import
 
-When a key comes in, the **Key Import Details** window opens. It sums up what
-was imported. If you already have that key, anything new is added to your
-copy.
+When a key comes in, the **Key Import Details** window opens. At the top it
+says how the import went. Below are the counts under **Summary**, and a list
+of the keys with their **Name**, **Email**, **Status** and **Fingerprint**.
+Click **OK** to close it.
+
+![Key Import Details showing Import Successful and one new public key][img-3]
+
+If you already have that key, anything new is added to your copy.
 
 You can then check the key in the key list:
 
 - when the key was made;
 - its user ID and key ID;
 - whether it is expired or revoked.
-
-![][img-3]
 
 ## Work With One Key
 
@@ -96,7 +99,7 @@ key server. To pick that server, see
      key.
    - **Check Publication Status**: ask the server whether it has this key.
 
-   ![][img-4]
+   ![The Key Server Operations menu open, with Publish Public Key highlighted][img-4]
 
 </Steps>
 
@@ -115,7 +118,8 @@ Publishing lets other people find your public key.
 **Publish Public Key to Key Server** works on any key in your list, also on
 keys that belong to other people. Only publish someone else's key if they
 asked you to. The whole public key is sent, including the certifications
-(signatures) that you or others made on it. Over HKP, this cannot be undone.
+(signatures) that you or others made on it. On an HKP server (see below), this
+cannot be undone.
 
 </Aside>
 
@@ -142,12 +146,12 @@ supports:
 
 ### Refresh a Key
 
-Refreshing downloads the newest copy of a key and adds it to your keys. Use it
-to see if someone has changed or revoked their key. It works for any key,
+Refreshing downloads the newest copy of a key and adds it to your keys. Use
+it to see if someone has changed or revoked their key. It works for any key,
 including your own.
 
-If the server does not have the key, the message says "The key server does not
-have this key."
+If the server does not have the key, the message says "The key server does
+not have this key."
 
 When the default server uses VKS, GpgFrontend keeps each answer for 5 minutes.
 If you ask about the same key again within that time, you get the saved copy,
@@ -162,8 +166,8 @@ one of these:
 - the key is not published on the server;
 - GpgFrontend could not ask the server, with the reason.
 
-GpgFrontend never checks this by itself. Each check tells the server which key
-you are interested in. So GpgFrontend only asks the server when you click.
+GpgFrontend never checks this by itself. Each check tells the server which
+key you are interested in. So GpgFrontend only asks the server when you click.
 
 <Aside type="note" title="New in v2.2.3">
 
@@ -173,13 +177,13 @@ you are interested in. So GpgFrontend only asks the server when you click.
 
 ## Work With Many Keys at Once
 
-You can publish or refresh many keys in one go. A set of keys handled together
-like this is called a batch.
+You can publish or refresh many keys in one go. A set of keys handled
+together like this is called a batch.
 
 <Steps>
 
-1. In a key list, tick the box next to each key you want. If you tick nothing,
-   GpgFrontend uses the keys you selected (clicked) instead.
+1. In a key list, tick the box next to each key you want. If you tick
+   nothing, GpgFrontend uses the keys you selected (clicked) instead.
 2. Choose one of these:
 
    - Right-click the keys, then choose **Publish Public Key to Key Server** or
@@ -189,8 +193,8 @@ like this is called a batch.
 
 </Steps>
 
-These items are greyed out when your choice includes a key group. A key group is
-not a key, so a key server cannot hold it.
+These items are greyed out when your choice includes a key group. A key group
+is not a key, so a key server cannot hold it.
 
 When the work is done, a **Key Publishing Finished** or **Key Refresh
 Finished** message sums it up. For example: "3 of 4 keys were published to the
@@ -208,8 +212,8 @@ Good to know:
 
 <Aside type="note" title="Changed in v2.2.3">
 
-Publishing and refreshing many keys at once first came in v2.2.2. Since v2.2.3,
-GpgFrontend sends the keys as one batch.
+Publishing and refreshing many keys at once first came in v2.2.2. Since
+v2.2.3, GpgFrontend sends the keys as one batch.
 
 </Aside>
 
@@ -242,8 +246,9 @@ GpgFrontend starts with two servers:
 
 </Steps>
 
-GpgFrontend tests the new server right away. If the server does not answer like
-a key server, GpgFrontend still adds it, marks it **Unverified**, and tells you.
+GpgFrontend tests the new server right away. If the server does not answer
+like a key server, GpgFrontend still adds it, marks it **Unverified**, and
+tells you.
 
 If the address starts with `http://` instead of `https://`, GpgFrontend warns
 you first. With `http://`, anyone on the network could see and change what you

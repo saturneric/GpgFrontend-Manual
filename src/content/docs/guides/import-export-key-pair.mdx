@@ -1,11 +1,19 @@
 ---
 title: Import & Export Key Pair
-description: "Import and export OpenPGP key pairs in GpgFrontend via file, editor, clipboard, or key server for easy backup and key sharing."
+description: "Bring keys into GpgFrontend from a file, the clipboard or a key server, and export or back up your own keys."
 sidebar:
   order: 9
 ---
 
-import { Aside, Badge, Card, CardGrid, Steps } from "@astrojs/starlight/components";
+import {
+  Aside,
+  Badge,
+  Card,
+  CardGrid,
+  Steps,
+  TabItem,
+  Tabs,
+} from "@astrojs/starlight/components";
 
 GpgFrontend gives you several ways to **import** keys (bring them in) and
 **export** keys (save or share them). You'll usually do this for two reasons: to
@@ -16,68 +24,58 @@ page covers each method.
 
 You can import a public or private key in a few ways.
 
+<Tabs syncKey="window">
+<TabItem label="Main Window">
+
 <Steps>
 
-1. Start in one of two places:
+1. Click the **Import** button in the toolbar, or open **Keys** > **Import
+   Key**.
 
-   - In the main window, click the **Import** button in the toolbar, or open
-     **Keys** > **Import Key**.
-   - In the **KeyPair Management** window, click the **Import Key** button in
-     the toolbar, or open **Key** > **Import Key**.
+   ![The main window with the Import button in the toolbar highlighted][img-1]
 
 2. Choose where the key comes from. The choices are explained below.
 
-   ![][img-1]
-
-   ![][img-2]
-
 </Steps>
 
-### From a File
-
-Choose **File**, then pick a public or private key file. The file window
-shows **Keyring files** only: files that end in `.asc` or `.gpg`. A key file
-can be at most 16 MB.
-
-In the **KeyPair Management** window, **File** > **Open** does the same. The
-shortcut is <kbd>Ctrl</kbd>+<kbd>O</kbd>.
-
-### By Pasting Into the Editor
-
-This choice is in the main window only.
+</TabItem>
+<TabItem label="KeyPair Management">
 
 <Steps>
 
-1. Paste the key into a text editor tab.
-2. Open **Keys** > **Import Key** (or click the **Import** toolbar button) and
-   choose **Editor**. GpgFrontend imports the key from the text in that tab.
+1. Click the **Import Key** button in the toolbar, or open **Key** >
+   **Import Key**.
+
+   ![The KeyPair Management window with the Import Key button highlighted][img-2]
+
+2. Choose where the key comes from. The choices are explained below.
 
 </Steps>
 
-### From the Clipboard
+</TabItem>
+</Tabs>
 
-Copy the key's text to your clipboard, then choose **Clipboard**.
+### Choose Where the Key Comes From
 
-In the **KeyPair Management** window you can also press
-<kbd>Ctrl</kbd>+<kbd>V</kbd>.
+| Choice          | Where you find it        | What it does                                                                                                                                                       |
+| --------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **File**        | Both windows             | Pick a public or private key file.                                                                                                                                 |
+| **Editor**      | Main window only         | Imports the key from the text in the current editor tab. Paste the key into a tab first.                                                                           |
+| **Clipboard**   | Both windows             | Imports the key text you copied to your clipboard. In the **KeyPair Management** window you can also press <kbd>Ctrl</kbd>+<kbd>V</kbd>.                           |
+| **Key Package** | KeyPair Management only  | Imports keys from a protected backup file. See [KeyPackage](/advanced/key-package/).                                                                               |
+| **Key Server**  | Both windows             | Search for the person, and double-click a result to import that key. **Public keys only.** See [Key Server Operations](/guides/key-server-operations/).           |
 
-### From a Key Package
+A few more details:
 
-This choice is in the **KeyPair Management** window only. Choose **Key
-Package** to import keys from a protected backup file. See
-[KeyPackage](/advanced/key-package/).
+- **File**: the file window shows **Keyring files** only: files that end in
+  `.asc` or `.gpg`. A key file can be at most 16 MB. In the **KeyPair
+  Management** window, **File** > **Open** does the same. The shortcut is
+  <kbd>Ctrl</kbd>+<kbd>O</kbd>.
+- **Key Server**: a key server is a website that stores public keys. If the
+  key server module is turned off, **Key Server** is not in the menu. See
+  [Module Controller](/advanced/module-controller/).
 
-### From a Key Server (public keys only)
-
-A key server is a website that stores public keys. Choose **Key Server**,
-search for the person, and double-click a result to import that key. This
-method imports **public keys only**. For the full steps, see
-[Key Server Operations](/guides/key-server-operations/).
-
-If the key server module is turned off, **Key Server** is not in the menu.
-See [Module Controller](/advanced/module-controller/).
-
-### By Drag and Drop
+### Drag and Drop Keys
 
 <Steps>
 
@@ -131,7 +129,7 @@ this secret).
 
 Your public key is safe to give to anyone. There are a few ways to export it.
 
-#### The Quick Way
+#### Export from the Key List
 
 <Steps>
 
@@ -152,7 +150,7 @@ Right-click a key in the Key ToolBox and choose **Append Public Key to Editor**.
 This adds the public key to the end of the text in the editor. You can copy it
 from there.
 
-#### Save to a File
+#### Export from the Key Details Window
 
 <Steps>
 
@@ -160,7 +158,7 @@ from there.
    [Key Pair Details](/guides/view-keypair-info/#operations).
 2. Click **Export Public Key**.
 
-   ![][img-3]
+   ![The Operations tab with the Export Public Key button highlighted][img-3]
 
 3. Pick where to save the file.
 
@@ -189,7 +187,7 @@ keys. To add the private keys too, tick **Include private keys** in the
 window that opens. That window has more options, such as the package name
 and a PIN. See [KeyPackage](/advanced/key-package/) for all of them.
 
-![][img-4]
+![Two keys ticked in KeyPair Management, with the Export Key button highlighted][img-4]
 
 #### Export for SSH
 
@@ -216,7 +214,7 @@ You can also export from the key's **Key Details** window:
 1. Go to the **Operations** tab.
 2. Click **Export Private Key** and pick one of the two choices below.
 
-   ![][img-5]
+   ![The Operations tab with the Export Private Key button highlighted][img-5]
 
 3. A warning window opens. Read it, then click **OK**.
 4. Choose where to save the file.
@@ -296,7 +294,7 @@ You can save them all in one go:
 A KeyPackage backup has two files, the package (`.gfpack`) and its key file
 (`.key`), plus the PIN you choose. You need all three to get your keys back,
 so keep the PIN safe too. To restore the keys, import the package as shown in
-[From a Key Package](#from-a-key-package). See
+[Choose Where the Key Comes From](#choose-where-the-key-comes-from). See
 [KeyPackage](/advanced/key-package/) for the details.
 
 ### Where to Keep It

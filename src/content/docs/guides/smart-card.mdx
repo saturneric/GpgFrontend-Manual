@@ -46,7 +46,7 @@ than 2.3.0 (so 2.3.1 or later). The rPGP engine cannot talk to a card.
 
 ## Before You Start
 
-### Two PINs, not one
+### Two PINs, Not One
 
 Your card has two codes, and they do different jobs.
 
@@ -63,7 +63,7 @@ Your card has two codes, and they do different jobs.
 
 Change both from their factory values before you start using the card for
 real work. See **Access Codes** under
-[Finding Your Way Around](#finding-your-way-around).
+[Find Your Way Around](#find-your-way-around).
 
 <Aside type="caution" title="Too many wrong tries locks the card">
 
@@ -73,16 +73,16 @@ is a factory reset. A factory reset erases every key on the card.
 
 </Aside>
 
-### The card holds private keys only
+### The Card Holds Private Keys Only
 
 Your public key is not stored on the card, and does not need to be. Share it
 the usual way. See
-[Import and Export Keys](/guides/import-export-key-pair/).
+[Import & Export Key Pair](/guides/import-export-key-pair/).
 
 You can store a **public key URL** on the card. It tells other software where
 to fetch your public key from. This is handy, but you do not have to do it.
 
-### Key stubs
+### Key Stubs
 
 A key that lives on a card still shows up in your key list. Your computer
 keeps a small placeholder for it, called a **stub**. The stub is not the key.
@@ -94,7 +94,7 @@ In the key list, the type of such a key ends with `^`, for example
 If you lose the card, the stub stays behind but is useless. Keep this in mind
 before you move your only copy of a key onto a card.
 
-## Finding Your Way Around
+## Find Your Way Around
 
 The window has three parts:
 
@@ -110,17 +110,14 @@ If no card is found, the window says **No OpenPGP Smart Card Found** instead.
 
 The buttons are:
 
-- **Cardholder**: choose **Change Name**, **Change Language**, **Change
-  Sex**, **Change Login Data** or **Change Public Key URL**.
-- **Access Codes**: choose **Change PIN**, **Change Admin PIN** or **Change
-  Reset Code**.
-- **Generate Card Keys**: make brand new keys on the card itself.
-- **Move Key to Card**: put a key you already have onto the card.
-- **Fetch**: download your public key from the **public key URL** stored on
-  the card, and import it into your key list. This needs an internet
-  connection, and a URL must be set on the card (**Cardholder** > **Change
-  Public Key URL**).
-- **Refresh**: reload what is shown in this window.
+| Button                 | What it does                                                                                                                                                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Cardholder**         | Choose **Change Name**, **Change Language**, **Change Sex**, **Change Login Data** or **Change Public Key URL**.                                                                                                   |
+| **Access Codes**       | Choose **Change PIN**, **Change Admin PIN** or **Change Reset Code**.                                                                                                                                              |
+| **Generate Card Keys** | Makes brand new keys on the card itself.                                                                                                                                                                            |
+| **Move Key to Card**   | Puts a key you already have onto the card.                                                                                                                                                                          |
+| **Fetch**              | Downloads your public key from the **public key URL** stored on the card, and imports it into your key list. This needs an internet connection, and a URL must be set on the card (**Cardholder** > **Change Public Key URL**). |
+| **Refresh**            | Reloads what is shown in this window.                                                                                                                                                                               |
 
 There is also a **More** button with two items:
 
@@ -177,9 +174,9 @@ a card.
 
 <Aside type="danger" title="This moves the key, it does not copy it">
 
-The private key is **removed from your computer**. Only a stub is left behind.
-Afterwards the key can only be used with the card in hand, and there is no way
-to undo it.
+The private key is **removed from your computer**. Only a stub is left
+behind. Afterwards the key can only be used with the card in hand, and there
+is no way to undo it.
 
 </Aside>
 
@@ -194,7 +191,7 @@ to undo it.
 
 3. Read the warning. Click **Yes** to go on.
 
-4. GpgFrontend asks if you want to back up the secret key. Click **Back Up
+4. GpgFrontend asks if you want to back up the private key. Click **Back Up
    First** and save the file somewhere safe. This backup is your only way back
    if the card fails.
 
@@ -217,13 +214,13 @@ card to use.
 
 ## Common Questions
 
-### How many keys fit on a card?
+### How Many Keys Fit on a Card?
 
 Most OpenPGP cards have three slots: one for signing, one for encryption, and
 one for authentication. Some cards differ, so check the maker's
 documentation.
 
-### My card is plugged in but nothing shows up
+### My Card Is Plugged In but Nothing Shows Up
 
 Try, in this order:
 
@@ -236,22 +233,22 @@ Try, in this order:
 
 </Steps>
 
-### I changed my default key database, and the card still uses the old one
+### I Changed My Default Key Database, and the Card Still Uses the Old One
 
 Smart cards stay with the previous default key database until GpgFrontend
 restarts. To switch them sooner, open the **Smart Card Controller** window,
 click **More**, then **Restart All Gpg-Agents**. See
-[Multi-Key Database](/advanced/key-database/).
+[Key Databases](/advanced/key-database/).
 
-### Can one device do more than OpenPGP?
+### Can One Device Do More Than OpenPGP?
 
 Yes. Devices like a YubiKey usually hold several separate applications at
 once. Examples are OpenPGP for GpgFrontend, FIDO2 for website logins without
 a password, and PIV for smart card logins at work.
 
 These applications do not affect each other. Making an OpenPGP key does not
-touch your passkeys, and each application has its own PINs. You need different
-software for each one.
+touch your passkeys, and each application has its own PINs. You need
+different software for each one.
 
 The device's total storage is shared, though, so each application has its own
 limits.

@@ -1,6 +1,6 @@
 ---
 title: View Key Pair Details
-description: "Inspect OpenPGP key pair details in GpgFrontend, including owner UIDs, primary key, subkeys, algorithms, and validity information."
+description: "Open the Key Details window to see who a key belongs to, its subkeys and signatures, and what you can do with it."
 sidebar:
   label: Key Pair Details
   order: 10
@@ -19,7 +19,7 @@ To open it:
    window and choose **Show Key Details**. You can also double-click the key.
 2. The **Key Details** window opens.
 
-   ![][img-1]
+   ![The KeyPair tab, with the Owner, Primary Key and Fingerprint boxes][img-1]
 
 </Steps>
 
@@ -53,7 +53,7 @@ You can change the owner. See [UID Info](#uid-info).
 
 </Steps>
 
-![][img-2]
+![The Owner box, with the name, email address and comment][img-2]
 
 ### Primary Key
 
@@ -65,31 +65,25 @@ A "missing" primary key means that only the _private part_ of the primary key
 is not there. The whole key is not gone. Remember: the primary key and every
 subkey each have a public part and a private part.
 
-![][img-3]
+![The Primary Key box, listing every field from Key ID to Primary Key Existence][img-3]
 
-#### Key ID
+The box shows these fields:
 
-A short ID for the key. It is set when the key is made and never changes.
-This is the primary key's ID. It is shorter and easier to read than the
-fingerprint.
+| Field                         | What it means                                                                                                                                                                                                                                                                                      |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Key ID**                    | A short ID for the key. It is set when the key is made and never changes. This is the primary key's ID. It is shorter and easier to read than the fingerprint. Click it to copy it. A small note, **Copied to clipboard**, confirms it.                                                            |
+| **Algorithm**                 | The algorithm (the math) the primary key was made with. It decides what the key can do. For example, RSA can encrypt and sign, while DSA can only sign. Newer elliptic-curve algorithms, such as ECDH (for encryption) and ECDSA (for signatures), are just as strong with much shorter keys. |
+| **Algorithm Detail**          | The key type and length together. It is sometimes more exact than **Algorithm**. For example, it names the curve, such as ED25519 or NISTP256.                                                                                                                                                    |
+| **Key Format Version**        | Which key format the primary key uses: `v4`, `v5` or `v6`. See [Key Format Version](#key-format-version) below.                                                                                                                                                                                 |
+| **Key Size**                  | The length of the primary key, in bits. Longer keys are harder to break but slower to use. For a new RSA key, use 3072 bits or more. Older 2048-bit RSA keys still work.                                                                                                                         |
+| **Usage**                     | What the key pair can do. This combines what the primary key and all subkeys can do. For example, if any subkey can sign, **Sign** is listed here. The values are **Certificate** (it can certify, or sign, other keys and its own subkeys), **Encrypt**, **Sign** and **Auth** (it can prove who you are, for example to log in). |
+| **Owner Trust Level**         | <Badge text="GnuPG only" variant="note" /> How much you trust this key's owner to check and certify other people's keys. See [Trust Chain Management](/guides/openpgp-trust-manage/). The rPGP engine has no owner trust, so the field is hidden.                                           |
+| **Create Date (Local Time)**  | When the primary key was made, shown in your local time.                                                                                                                                                                                                                                         |
+| **Expires on (Local Time)**   | When the primary key expires, or **Never Expire**. After that date the key can't be used, and its subkeys stop working too. You can change the date whenever you like, or set the key to never expire, as long as you have the primary key's private part.                                      |
+| **Last Update (Local Time)**  | When the key pair's content last changed. Adding a UID or subkey counts as a change. If this date is not known, it says **No Data**.                                                                                                                                                             |
+| **Primary Key Existence**     | Whether the primary key's private part is in this key database, shown as **Exists** (in green) or **Not Exists** (in red). For a key you only have the public part of, it always says **Not Exists**. See [Primary Key Existence](#primary-key-existence) below.                                 |
 
-Click the Key ID to copy it. A small note, **Copied to clipboard**, confirms
-it.
-
-#### Algorithm
-
-The algorithm (the math) the primary key was made with. It decides what the
-key can do. For example, RSA can encrypt and sign, while DSA can only sign.
-Newer elliptic-curve algorithms, such as ECDH (for encryption) and ECDSA (for
-signatures), are just as strong with much shorter keys.
-
-#### Algorithm Detail
-
-Shows the key type and length together. It is sometimes more exact than the
-**Algorithm** field. For example, it names the curve, such as ED25519 or
-NISTP256.
-
-![][img-4]
+![The Primary Key box with the Algorithm Detail field highlighted][img-4]
 
 #### Key Format Version
 
@@ -112,61 +106,16 @@ tools support only one of the two.
 rPGP follows RFC 9580 only. It cannot read a v5 key. If you import one into
 an rPGP key database, it is left out without a warning. If you work with v5
 keys, use a GnuPG key database for them. See
-[Multi-Key Database](/advanced/key-database/).
+[Key Databases](/advanced/key-database/).
 
 </Aside>
 
-#### Key Size
-
-The length of the primary key, in bits. Longer keys are harder to break but
-slower to use. For a new RSA key, use 3072 bits or more. Older 2048-bit RSA
-keys still work.
-
-#### Usage
-
-What the key pair can do. This combines what the primary key and all subkeys
-can do. For example, if any subkey can sign, **Sign** is listed here. The
-possible values are:
-
-- **Certificate**: it can certify (sign) other keys and its own subkeys.
-- **Encrypt**
-- **Sign**
-- **Auth**: it can prove who you are, for example to log in.
-
-#### Owner Trust Level
-
-How much you trust this key's owner to check and certify other people's keys.
-See [Trust Chain Management](/guides/openpgp-trust-manage/).
-
-<Badge text="GnuPG only" variant="note" /> This field is only shown with the
-GnuPG engine. The rPGP engine has no owner trust, so the
-field is hidden.
-
-#### Create Date (Local Time)
-
-When the primary key was made, shown in your local time.
-
-#### Expires on (Local Time)
-
-When the primary key expires, or **Never Expire**. After that date the key
-can't be used, and its subkeys stop working too. You can change the date
-whenever you like, or set the key to never expire, as long as you have the
-primary key's private part.
-
-#### Last Update (Local Time)
-
-When the key pair's content last changed. Adding a UID or subkey counts as a
-change. If this date is not known, it says **No Data**.
-
 #### Primary Key Existence
 
-Whether the primary key's private part is in this key database, shown as
-**Exists** (in green) or **Not Exists** (in red). For a key you only have the
-public part of, it always says **Not Exists**.
-
-If it is missing but the key pair still has usable private subkeys, you can
-keep using the key for normal tasks. You just can't change the key pair (for
-example, add UIDs or subkeys) or certify other keys with it. See
+If the primary key's private part is missing but the key pair still has
+usable private subkeys, you can keep using the key for normal tasks. You just
+can't change the key pair (for example, add UIDs or subkeys) or certify other
+keys with it. See
 [Keep Your Primary Key Offline](/guides/generate-use-subkey/#keep-your-primary-key-offline-optional).
 
 ### Warnings at the Bottom
@@ -181,7 +130,7 @@ of the **KeyPair** tab:
 
 ### Fingerprint
 
-![][img-5]
+![The Fingerprint box, with the fingerprint shown in groups][img-5]
 
 The fingerprint is a long code that is different for every key. People
 compare it to check that a key is the one they expect. This is the primary
@@ -262,10 +211,10 @@ can certify your UID with their key to say they checked it. Then they can
 share the certified key with others. The more people who do this, the more
 trustworthy the key looks. Uploading certifications to a public key server
 has drawbacks, so read
-[Signing UIDs](/guides/openpgp-trust-manage/#signing-uids-not-recommended)
+[Certify a UID](/guides/openpgp-trust-manage/#certify-a-uid-not-recommended)
 first.
 
-![][img-7]
+![Certifications of Selected User ID, listing the Key ID, name and email of each signer][img-7]
 
 You can also certify a UID with one of your own private keys. Right-click the
 UID and choose **Certify User ID...**. To take back a certification you made,
@@ -280,8 +229,8 @@ Certifications are a GnuPG feature. With the rPGP engine, the
 
 </Aside>
 
-Some certifications do not show the signer's name, as in the image above.
-This happens when you don't have the signer's key. The signer's **Key ID** is
+Some certifications do not show the signer's name. This happens when you
+don't have the signer's key. The signer's **Key ID** is
 still shown. Use it to find and import that key, for example from a key
 server.
 
@@ -312,7 +261,7 @@ part of the primary key and your OpenPGP engine can do the task.
 Click a row to see all its details below the list, such as its size, dates and
 fingerprint. Here, too, you can click the Key ID or the fingerprint to copy it.
 
-![][img-8]
+![The Keychain tab, with the primary key selected and its details below the list][img-8]
 
 ### Key in Smart Card
 
@@ -338,25 +287,14 @@ smart card. See [OpenPGP Smart Cards](/guides/smart-card/).
 Right-click a row in the list for actions that apply to just that key. The
 menu only opens when you have the private part of the primary key.
 
-- **Export**: save this subkey to a file. See
-  [Subkeys](/guides/generate-use-subkey/).
-- **Edit Expire Date**: give this subkey its own expiry date. The
-  **Modify Subkey Expiration Date** window opens. It works like the one for
-  the primary key. See
-  [Modify Expiration Datetime](#modify-expiration-datetime-primary-key).
-- **Change Passphrase**: set a new passphrase for this subkey alone. The
-  others keep theirs. New in v2.2.2.
-- **Move to Card** <Badge text="GnuPG only" variant="note" />: move this
-  key onto a smart card. This also works on the primary key row. See
-  [OpenPGP Smart Cards](/guides/smart-card/). This needs the GnuPG engine and
-  a GnuPG smart card service (`scdaemon`) that is new enough.
-- **Revoke**: mark this subkey as no longer to be used. A **Revoke Subkey**
-  window asks you to confirm. Then you pick a reason. See
-  [Give a Reason for a Revocation](#give-a-reason-for-a-revocation). This
-  cannot be undone.
-- **Delete**: remove this subkey from your key. A **Delete Subkey
-  Confirmation** window shows the subkey's Key ID. Click **Yes** to delete
-  it. This cannot be undone.
+| Menu item             | What it does                                                                                                                                                                                                                            |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Export**            | Saves this subkey to a file. See [Generate and Use Subkeys](/guides/generate-use-subkey/).                                                                                                                                             |
+| **Edit Expire Date**  | Gives this subkey its own expiry date. The **Modify Subkey Expiration Date** window opens. It works like the one for the primary key. See [Modify Expiration Datetime](#modify-expiration-datetime-primary-key).                      |
+| **Change Passphrase** | Sets a new passphrase for this subkey alone. The others keep theirs. New in v2.2.2.                                                                                                                                                     |
+| **Move to Card**      | <Badge text="GnuPG only" variant="note" /> Moves this key onto a smart card. This also works on the primary key row. See [OpenPGP Smart Cards](/guides/smart-card/). It needs the GnuPG engine, with a new enough GnuPG smart card service. |
+| **Revoke**            | Marks this subkey as no longer to be used. A **Revoke Subkey** window asks you to confirm. Then you pick a reason. See [Give a Reason for a Revocation](#give-a-reason-for-a-revocation). This cannot be undone.                      |
+| **Delete**            | Removes this subkey from your key. A **Delete Subkey Confirmation** window shows the subkey's Key ID. Click **Yes** to delete it. This cannot be undone.                                                                               |
 
 Items your OpenPGP engine cannot do are left out of the menu. Items that do
 not fit the row you clicked are greyed out.
@@ -377,18 +315,13 @@ whether you have only the public key, or the private key too.
 
 These are the actions available for a public key.
 
-![][img-9]
+![The Operations tab of a public key, with three buttons][img-9]
 
-#### Export Public Key
-
-Saves the public key to a file, ready to share with others, upload to a key
-server, or back up.
-
-#### Set Owner Trust Level
-
-Sets how much you trust this key's owner to check and certify other people's
-keys. This changes how much weight GnuPG gives to the certifications that
-owner makes. See [Trust Chain Management](/guides/openpgp-trust-manage/).
+| Button                    | What it does                                                                                                                                                                                                                     |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Export Public Key**     | Saves the public key to a file, ready to share with others, upload to a key server, or back up.                                                                                                                                  |
+| **Set Owner Trust Level** | Sets how much you trust this key's owner to check and certify other people's keys. This changes how much weight GnuPG gives to the certifications that owner makes. See [Trust Chain Management](/guides/openpgp-trust-manage/). |
+| **Key Server Operations** | A menu for working with key servers. See [Key Server Operations](#key-server-operations) below.                                                                                                                                 |
 
 <Aside type="note" title="Needs the GnuPG engine">
 
@@ -423,21 +356,20 @@ when you want to know.
 
 When the key pair includes a private key, you get more actions.
 
-The last three buttons below (**Modify Expiration Datetime (Primary Key)**,
-**Modify Password** and **Revoke Certificate Operation**) are only shown when
-the private part of the primary key is present.
+**Modify Expiration Datetime (Primary Key)**, **Modify Password** and
+**Revoke Certificate Operation** are only shown when the private part of the
+primary key is present.
 
-![][img-10]
+![The Operations tab of a private key, with six buttons][img-10]
 
-#### Export Public Key
-
-The same as for a public key. See above.
-
-#### Export Private Key
-
-A button with a menu. It has two choices: **Export Full Secret Key** and
-**Export Shortest Secret Key**. For what each one includes, see
-[Export a Private Key](/guides/import-export-key-pair/#export-a-private-key).
+| Button                                        | What it does                                                                                                                                                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Export Public Key**                         | The same as for a public key.                                                                                                                                                                                             |
+| **Export Private Key**                        | A menu with two choices: **Export Full Secret Key** and **Export Shortest Secret Key**. For what each one includes, see [Export a Private Key](/guides/import-export-key-pair/#export-a-private-key). |
+| **Modify Expiration Datetime (Primary Key)**  | Changes when the primary key expires. See [below](#modify-expiration-datetime-primary-key).                                                                                                                              |
+| **Modify Password**                           | Changes the passphrase that protects the private key. Do this if you think someone may know the current one.                                                                                                             |
+| **Revoke Certificate Operation**              | A menu to make or import a revocation certificate. See [below](#revoke-certificate-operation).                                                                                                                           |
+| **Key Server Operations**                     | The same key server menu as for a public key: publish, refresh, or check the public key on the key server.                                                                                                               |
 
 #### Modify Expiration Datetime (Primary Key)
 
@@ -479,11 +411,6 @@ If the change fails, a **Failure** message says "Failed to update the expire
 date of the key pair." and gives the reason. If you close the passphrase
 window instead of typing it, nothing changes and the window stays open.
 
-#### Modify Password
-
-Changes the passphrase that protects the private key. Do this if you think
-someone may know the current one.
-
 #### Revoke Certificate Operation
 
 A button with a menu. It has two choices:
@@ -497,11 +424,6 @@ A button with a menu. It has two choices:
 
 Revoke a key if it is lost, stolen, or no longer needed. See
 [Key Revocation](/advanced/key-revocation/).
-
-#### Key Server Operations
-
-The same key server menu as for a public key: publish, refresh, or check the
-public key on the key server.
 
 ## How a Key Shows Up in Results
 

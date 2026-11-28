@@ -1,22 +1,30 @@
 ---
-title: Best Practices for OpenPGP Trust Chain Management
+title: Trust Chain Management
 description: "Manage the OpenPGP web of trust in GpgFrontend: set Owner Trust levels, and certify other keys' UIDs only when you really need to."
 sidebar:
   order: 16
   label: Trust Chain Management
 ---
 
-import { Aside, Badge, Card, CardGrid, Steps } from "@astrojs/starlight/components";
+import {
+  Aside,
+  Badge,
+  Card,
+  CardGrid,
+  Steps,
+  TabItem,
+  Tabs,
+} from "@astrojs/starlight/components";
 import WebOfTrustFigure from "../../../components/figures/WebOfTrustFigure.astro";
 
-## What trust means here
+## Understand Trust
 
-When you get someone's public key, how do you know it really belongs to them? In
-OpenPGP, there is no central office that checks this for you. Instead, you decide
-who to trust. This is called the Web of Trust.
+When you get someone's public key, how do you know it really belongs to them?
+In OpenPGP, there is no central office that checks this for you. Instead, you
+decide who to trust. This is called the Web of Trust.
 
-This page shows how GpgFrontend helps you build that trust, and what it can and
-cannot do today.
+This page shows how GpgFrontend helps you build that trust, and what it can
+and cannot do today.
 
 Two words come up often on this page:
 
@@ -27,44 +35,45 @@ Two words come up often on this page:
 
 <Aside type="note" title="Needs the GnuPG engine">
 
-The trust features on this page (setting Owner Trust and certifying the UIDs of
-other keys) come from GnuPG. They only work when GnuPG is the active engine. The
-rPGP engine does not support them, so the related menus and dialogs are hidden
-when rPGP is on. Switch to GnuPG to manage your trust.
+The trust features on this page (setting Owner Trust and certifying the UIDs
+of other keys) come from GnuPG. They only work when GnuPG is the active
+engine. The rPGP engine does not support them, so the related menus and
+windows are hidden when rPGP is on. Switch to GnuPG to manage your trust.
 
 </Aside>
 
 ## Owner Trust
 
-Owner Trust is your answer to one question: **how much do I trust this person to
-vouch for other people's keys?** To vouch for a key means to confirm that it
-belongs to the right person.
+Owner Trust is your answer to one question: **how much do I trust this person
+to vouch for other people's keys?** To vouch for a key means to confirm that
+it belongs to the right person.
 
 First you check that a key really belongs to the right person, usually by
 comparing its fingerprint. Then you give the key an Owner Trust level.
 
 Owner Trust is **not** about whether the key itself is real. It only says how
-much you rely on the owner's checks of other keys. This lets you build your own
-Web of Trust without a central authority.
+much you rely on the owner's checks of other keys. This lets you build your
+own Web of Trust without a central authority.
 
-![][img-1]
+![KeyPair Management with the Trust column highlighted, showing Ultimate and Unknown][img-1]
 
 The trust levels are:
 
-- **Undefined:** You have not decided yet. (A key whose level you never set
-  shows **Unknown** in its details.)
-- **Never:** You do not trust this owner to vouch for other keys.
-- **Marginal:** You trust this owner a little.
-- **Full:** You trust this owner completely.
-- **Ultimate:** This is your own key. GnuPG gives this level to keys it
-  makes for you. GpgFrontend never changes a level by itself. If you import
-  one of your own keys from elsewhere, it starts as **Unknown**. Set it to
-  **Ultimate** yourself.
+| Level         | What it means                                                                                                                                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Undefined** | You have not decided yet. (A key whose level you never set shows **Unknown** in its details.)                                                                                                                             |
+| **Never**     | You do not trust this owner to vouch for other keys.                                                                                                                                                                       |
+| **Marginal**  | You trust this owner a little.                                                                                                                                                                                             |
+| **Full**      | You trust this owner completely.                                                                                                                                                                                           |
+| **Ultimate**  | This is your own key. GnuPG gives this level to keys it makes for you. GpgFrontend never changes a level by itself. If you import one of your own keys from elsewhere, it starts as **Unknown**. Set it to **Ultimate** yourself. |
 
-With Owner Trust, you stay in control of your trust network and you do not need
-constant updates from key servers.
+With Owner Trust, you stay in control of your trust network and you do not
+need constant updates from key servers.
 
-### How to set Owner Trust
+### Set Owner Trust
+
+<Tabs syncKey="window">
+<TabItem label="Main Window">
 
 <Steps>
 
@@ -73,21 +82,33 @@ constant updates from key servers.
 2. Right-click the key. A menu opens.
 3. Choose **Set Owner Trust Level**. The **Modify Owner Trust Level** window
    opens.
+
+   ![The Key ToolBox right-click menu, with an arrow at Set Owner Trust Level][img-2]
+
 4. Pick a level from the list (**Undefined**, **Never**, **Marginal**,
    **Full** or **Ultimate**) and click **OK**.
 
-   ![][img-2]
+</Steps>
+
+</TabItem>
+<TabItem label="KeyPair Management">
+
+<Steps>
+
+1. Right-click the key, open **Key Operations** and choose **Set Owner Trust
+   Level**. It is also in the **Operations** menu at the top of the window.
+   The **Modify Owner Trust Level** window opens.
+2. Pick a level from the list (**Undefined**, **Never**, **Marginal**,
+   **Full** or **Ultimate**) and click **OK**.
 
 </Steps>
 
-There are two more ways to reach the same window:
+</TabItem>
+</Tabs>
 
-- In the **KeyPair Management** window, right-click the key, open **Key
-  Operations** and choose **Set Owner Trust Level**. It is also in the
-  **Operations** menu at the top of that window.
-- Open the key's details, go to the **Operations** tab, and click **Set Owner
-  Trust Level**. This button is only there for keys you have no private key
-  for. For your own keys, use one of the other ways.
+You can also open the key's details, go to the **Operations** tab, and click
+**Set Owner Trust Level**. This button is only there for keys you have no
+private key for. For your own keys, use one of the other ways.
 
 <Aside type="tip" title="Several keys at once">
 
@@ -98,7 +119,7 @@ get the same level. See [Manage Your Keys](/guides/key-management/).
 
 </Aside>
 
-## How Owner Trust and signing work together
+## How Owner Trust and Signing Work Together
 
 Owner Trust and signing a UID answer two different questions:
 
@@ -134,10 +155,10 @@ trusted.
 
 </Aside>
 
-This is also why we suggest Owner Trust over signing for everyday use. It gives
-you the same result, and no signatures need to go to public key servers.
+This is also why we suggest Owner Trust over signing for everyday use. It
+gives you the same result, and no signatures need to go to public key servers.
 
-## Signing UIDs (not recommended)
+## Certify a UID (Not Recommended)
 
 You can sign (certify) the UID on someone else's public key to say "I checked
 this, and it is really them."
@@ -146,9 +167,9 @@ this, and it is really them."
 
 A normal UID signature is meant to be shared on key servers. That causes the
 problems described under
-[Why uploads are not automatic](#why-uploads-are-not-automatic). For your own
-trust decisions, you usually do not need it. Set **Owner Trust** to control how
-much you rely on someone. Only sign a UID when you truly need to confirm to
+[Why Uploads Are Not Automatic](#why-uploads-are-not-automatic). For your own
+trust decisions, you usually do not need it. Set **Owner Trust** to control
+how much you rely on someone. Only sign a UID when you truly need to confirm to
 others that a key belongs to a person.
 
 </Aside>
@@ -203,7 +224,7 @@ tick.
 
 </Aside>
 
-### Take back a certification
+### Take Back a Certification
 
 <Steps>
 
@@ -224,9 +245,9 @@ You need the private key that made the certification.
 
 </Aside>
 
-![][img-3]
+![The UIDs tab with the Certifications of Selected User ID list highlighted][img-3]
 
-### What happens now
+### What Happens to Your Certification
 
 GpgFrontend was not designed to send these signatures to key servers for you.
 
@@ -234,7 +255,7 @@ GpgFrontend was not designed to send these signatures to key servers for you.
 - If you do upload one, whether it is accepted depends on each key server's
   rules.
 
-### Why uploads are not automatic
+### Why Uploads Are Not Automatic
 
 A third-party signature is a signature on a key that someone other than the
 key's owner made. Your certification of another person's key is one.
@@ -254,22 +275,23 @@ key's owner made. Your certification of another person's key is one.
 
 - Most users check fingerprints by hand and rely on Owner Trust.
 
-## For organizations
+## Trust in Organizations
 
 In a big company, plain Owner Trust is often not enough. Larger groups usually
-use a Certificate Authority (CA) instead. A CA is one trusted office that signs
-everyone's key.
+use a Certificate Authority (CA) instead. A CA is one trusted office that
+signs everyone's key.
 
 - A trusted internal CA signs each member's key.
-- Members only need to trust the CA. They do not check every coworker's key one
-  by one.
-- This works like the X.509 certificate system. It is usually done with gpgsm,
-  the GnuPG tool for S/MIME.
+- Members only need to trust the CA. They do not check every coworker's key
+  one by one.
+- This works like the X.509 certificate system (the one behind website
+  certificates). It is usually done with gpgsm, the GnuPG tool for S/MIME
+  (email signed and encrypted with such certificates).
 
-GpgFrontend does not support gpgsm or CA management yet. It may be added later if
-users want it.
+GpgFrontend does not support gpgsm or CA management yet. It may be added later
+if users want it.
 
-## What might come later
+## Possible Future Features
 
 - An optional prompt after you sign a UID, asking if you want to upload the
   updated key.

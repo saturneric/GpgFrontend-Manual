@@ -1,6 +1,6 @@
 ---
 title: Post-Quantum Cryptography
-description: "Generate and use post-quantum OpenPGP keys in GpgFrontend, including ML-KEM (Kyber), ML-DSA, and SLH-DSA quantum-resistant algorithms."
+description: "Make OpenPGP keys in GpgFrontend that resist future quantum computers, and learn when they are worth using."
 sidebar:
   order: 18
   label: Post-Quantum Keys
@@ -14,20 +14,21 @@ means, why it might matter to you, and how to make your first one.
 
 ## Why You Might Need This
 
-Today's encryption is safe because breaking it would take even the fastest normal
-computer billions of years. The math is just too hard. Think of it as a lock that
-no machine on Earth can pick.
+Today's encryption is safe because breaking it would take even the fastest
+normal computer billions of years. The math is just too hard. Think of it as a
+lock that no machine on Earth can pick.
 
-**Quantum computers** are a new and very different kind of computer. A big enough
-one could do that hard math quickly, and pick today's locks. Machines that powerful
-don't exist yet. But there is a catch:
+**Quantum computers** are a new and very different kind of computer. A big
+enough one could do that hard math quickly, and pick today's locks. Machines
+that powerful don't exist yet. But there is a catch:
 
 > Someone can copy your locked messages **today**, save them, and wait. When a
-> strong quantum computer finally arrives, they unlock everything they saved, even
-> messages from years ago.
+> strong quantum computer finally arrives, they unlock everything they saved,
+> even messages from years ago.
 
-This is called **"harvest now, decrypt later."** So the real question isn't "can
-anyone read this today?" It's "does this need to stay secret for many years?"
+This is called **"harvest now, decrypt later."** So the real question isn't
+"can anyone read this today?" It's "does this need to stay secret for many
+years?"
 
 If the answer is yes, it makes sense to start using new, **quantum-proof**
 encryption now, before quantum computers catch up. This kind of encryption is
@@ -43,10 +44,10 @@ The rPGP engine now follows the finished standard for post-quantum OpenPGP
 
 <Aside type="tip" title="Do you actually need this?">
 
-- **Probably not yet, for everyday use.** If your secrets only matter for a short
-  while, today's normal keys are perfectly safe.
-- **Worth a head start** if you protect things that must stay private for a decade
-  or more, like medical, legal, or personal records.
+- **Probably not yet, for everyday use.** If your secrets only matter for a
+  short while, today's normal keys are perfectly safe.
+- **Worth a head start** if you protect things that must stay private for a
+  decade or more, like medical, legal, or personal records.
 - **Still experimental.** See the warning at the bottom of this page before you
   rely on these keys.
 
@@ -81,7 +82,8 @@ With the rPGP engine, all of them need the newer **version 6 (v6)** key
 format. GpgFrontend picks v6 for you when you choose a post-quantum option.
 
 The table below lists the exact options for reference. The last column shows
-which engine can make each one.
+which engine can make each one. **KEM** (key encapsulation mechanism) is the
+part that locks the one-time key of a message, so it is used for encryption.
 
 | Algorithm              | OpenPGP Type | Purpose    | Engine support |
 | ---------------------- | ------------ | ---------- | -------------- |
@@ -158,8 +160,8 @@ Post-quantum OpenPGP now has a finished standard, but support for it is still
 - Treat them as a way to **try out and prepare for** the quantum-safe future.
   Do not rely on them alone to protect critical secrets today.
 
-For long-term signing and identity that must work everywhere, keep using a classic
-key (such as Ed25519) alongside your post-quantum experiments.
+For long-term signing and identity that must work everywhere, keep using a
+classic key (such as Ed25519) alongside your post-quantum experiments.
 
 </Aside>
 

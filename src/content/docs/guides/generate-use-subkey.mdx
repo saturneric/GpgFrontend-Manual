@@ -1,11 +1,11 @@
 ---
-title: Generate and Use Subkey(s)
+title: Generate and Use Subkeys
 description: "Add and manage OpenPGP subkeys in GpgFrontend for signing, encryption, or authentication while keeping your primary key secure."
 sidebar:
   order: 11
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 import KeyStructureFigure from "../../../components/figures/KeyStructureFigure.astro";
 
 A **subkey** is an extra key attached to your main key (the **primary key**).
@@ -22,6 +22,9 @@ them.
 You can only add a subkey to one of your own key pairs, and only when its
 private primary key is in the key database.
 
+<Tabs syncKey="window">
+<TabItem label="Main Window">
+
 <Steps>
 
 1. Double-click the key pair in the **Key ToolBox** list. The **Key Details**
@@ -29,17 +32,27 @@ private primary key is in the key database.
 2. Open the **Keychain** tab.
 3. Click **New Subkey**. The **Add Subkey** window opens.
 
-   ![][img-1]
+   ![The Keychain tab with the New Subkey button highlighted][img-1]
 
 </Steps>
 
-You can also start from the **KeyPair Management** window. Select the key
-pair, then do one of these:
+</TabItem>
+<TabItem label="KeyPair Management">
 
-- Right-click it, open **Key Operations** and choose **New Subkey**.
-- Open the **Operations** menu and choose **New Subkey**.
-- Open **Key** > **Generate Key** > **New Subkey**.
-- Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>.
+<Steps>
+
+1. Select the key pair in the list.
+2. Do one of these. The **Add Subkey** window opens.
+
+   - Right-click it, open **Key Operations** and choose **New Subkey**.
+   - Open the **Operations** menu and choose **New Subkey**.
+   - Open **Key** > **Generate Key** > **New Subkey**.
+   - Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>.
+
+</Steps>
+
+</TabItem>
+</Tabs>
 
 ### Step 1: Choose What the Subkey Is For
 
@@ -50,6 +63,8 @@ Under **What is the subkey for?**, click one choice:
   safer.
 - **Authentication**: for logging in, for example over SSH. Skip it unless you
   need it.
+
+![The Add Subkey window, with Encryption picked and Expires set to 2 years][img-2]
 
 Each choice shows the algorithm it will use. GpgFrontend picks one that
 matches your primary key. A choice that does not fit your key says **Not
@@ -103,16 +118,14 @@ your primary key offline.
 3. A **Subkey Added** message appears. The new subkey is now in the list on
    the **Keychain** tab.
 
-   ![][img-2]
-
 </Steps>
 
 That's all you need to add a subkey.
 
 <Aside type="tip" title="Change one subkey's passphrase on its own">
 
-Since v2.2.2 you can give a single subkey a new passphrase without touching the
-others. On the **Keychain** tab, right-click the subkey and choose **Change
+Since v2.2.2 you can give a single subkey a new passphrase without touching
+the others. On the **Keychain** tab, right-click the subkey and choose **Change
 Passphrase**.
 
 GpgFrontend asks for the current passphrase first. Only after you enter it
@@ -168,10 +181,11 @@ The setup has three steps:
 
 <Aside type="note" title="Needs the GnuPG engine">
 
-Exporting a single subkey, and removing the primary key to leave only subkeys,
-works with the **GnuPG engine** only. With the rPGP engine the **Export Subkey**
-button is not shown on the **Keychain** tab, and **Export** is missing from a
-subkey's right-click menu. Use a GnuPG-backed key database for this.
+Exporting a single subkey, and removing the primary key to leave only
+subkeys, works with the **GnuPG engine** only. With the rPGP engine the
+**Export Subkey** button is not shown on the **Keychain** tab, and **Export**
+is missing from a subkey's right-click menu. Use a GnuPG-backed key database
+for this.
 
 </Aside>
 
@@ -195,7 +209,7 @@ subkey's right-click menu. Use a GnuPG-backed key database for this.
 5. **Save the file**: choose a safe folder and save the subkey as its own
    file.
 
-   ![][img-3]
+   ![The Keychain tab with a subkey selected and Export Subkey highlighted][img-3]
 
 </Steps>
 
@@ -205,7 +219,7 @@ subkey's right-click menu. Use a GnuPG-backed key database for this.
 
 1. **Pick the key database**: in the **Key ToolBox**, switch to the key
    database that should hold the subkey. See
-   [Key Database](/advanced/key-database/).
+   [Key Databases](/advanced/key-database/).
 
    ![Switch Key Database][img-4]
 
@@ -286,7 +300,7 @@ When you export only a subkey and import it elsewhere, you may notice that:
 
 This is not a bug. It is how OpenPGP and GnuPG describe keys.
 
-### Why does the full key structure show up?
+### Why Does the Full Key Structure Show Up?
 
 When you export only one subkey's private part, the file still holds the full
 public key (the certificate). Only some private parts are in it:
@@ -300,27 +314,27 @@ public key (the certificate). Only some private parts are in it:
 
 <Aside type="tip" title="Analogy">
 
-Exporting a subkey is like sending the contents of a letter but still including
-the envelope, address, and signature. The recipient (the app) needs all of these
-to know who sent it and to trust it.
+Exporting a subkey is like sending the contents of a letter but still
+including the envelope, address, and signature. The recipient (the app) needs
+all of these to know who sent it and to trust it.
 
 </Aside>
 
 Without the primary key's public part and its signatures, other OpenPGP tools
 would not trust the subkey.
 
-### Why is the Key ID still the primary key's?
+### Why Is the Key ID Still the Primary Key's?
 
 OpenPGP tools (GpgFrontend, Thunderbird, and others) name the whole key by the
 primary key's ID. This keeps things the same across tools. You can't make a
 subkey that stands alone with its own identity. A subkey only has value
 through its link to the primary key.
 
-### Can I use only a subkey for everything?
+### Can I Use Only a Subkey for Everything?
 
-Yes, as long as you made the subkeys you need for signing, encryption, and login.
-But some actions, like certifying other keys or adding user IDs, still need the
-primary key.
+Yes, as long as you made the subkeys you need for signing, encryption, and
+login. But some actions, like certifying other keys or adding user IDs, still
+need the primary key.
 
 ## Subkey Algorithms
 

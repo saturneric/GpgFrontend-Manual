@@ -6,14 +6,14 @@ sidebar:
   order: 14
 ---
 
-import { Steps, Aside } from "@astrojs/starlight/components";
+import { Aside, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
 When you have a lot of keys, it takes longer to find the right one. A
 **category** is a label you put on keys to tidy them up, such as `Work`,
 `Family`, or `Servers`.
 
-A category changes nothing about the keys themselves. It only changes what you
-see.
+A category changes nothing about the keys themselves. It only changes what
+you see.
 
 <Aside type="note" title="Not the same as a key group">
 
@@ -22,7 +22,7 @@ shows up in the key list, and you can pick it as a recipient.
 
 A **category** never does that. It is only a way of sorting the list. If you
 want to encrypt to several people at once, see
-[Key Group](/guides/key-group/).
+[Key Groups](/guides/key-group/).
 
 </Aside>
 
@@ -41,22 +41,21 @@ Click a category to show only the keys in it.
 
 ![Categories in the Key ToolBox of the main window][img-2]
 
-## The Ready-Made Ones
+## The Built-In Categories
 
 Some categories are built in. GpgFrontend fills them for you.
 
 The **KeyPair Management** window has these:
 
-- **All**: every key.
-- **Key Group**: your key groups.
-- **Only Public Key**: keys you have no private key for. These are other
-  people's keys.
-- **Has Private Key**: keys you own.
-- **Expiring Soon**: keys that expire soon. At first that means within the
-  next 30 days. You can change the number of days (see the tip below).
-- **No Primary Key**: keys where you do not have the private part of the
-  primary key. Keys you only have the public part of are listed here too.
-- **Revoked**, **Expired**, **Disabled**: keys with a problem.
+| Category                                 | What it shows                                                                                                                           |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **All**                                  | Every key.                                                                                                                              |
+| **Key Group**                            | Your key groups.                                                                                                                        |
+| **Only Public Key**                      | Keys you have no private key for. These are other people's keys.                                                                        |
+| **Has Private Key**                      | Keys you own.                                                                                                                           |
+| **Expiring Soon**                        | Keys that expire soon. At first that means within the next 30 days. You can change the number of days (see the tip below).            |
+| **No Primary Key**                       | Keys where you do not have the private part of the primary key. Keys you only have the public part of are listed here too.            |
+| **Revoked**, **Expired**, **Disabled**   | Keys with a problem.                                                                                                                    |
 
 **Only Public Key**, **Has Private Key** and **No Primary Key** leave out
 expired, revoked and disabled keys. You find those in **Revoked**,
@@ -106,13 +105,21 @@ within** to the number of days you want.
 
 You can also make a category and put keys in it in one go:
 
-- In the **KeyPair Management** window, select some keys and right-click
-  them. Open the **Category** submenu and choose **New Category...**. The
-  window then says how many of the selected keys will be added to the new
-  category.
-- In the main window, right-click a key in the Key ToolBox. Open the **Add To
-  Category** submenu and choose **New Category...**. This works for one key
-  at a time.
+<Tabs syncKey="window">
+<TabItem label="Main Window">
+
+Right-click a key in the Key ToolBox. Open the **Add To Category** submenu
+and choose **New Category...**. This works for one key at a time.
+
+</TabItem>
+<TabItem label="KeyPair Management">
+
+Select some keys and right-click them. Open the **Category** submenu and
+choose **New Category...**. The window then says how many of the selected
+keys will be added to the new category.
+
+</TabItem>
+</Tabs>
 
 <Aside type="note" title="Changed in v2.2.4">
 
@@ -124,10 +131,25 @@ separate small windows.
 
 ## Put Keys in a Category
 
+<Tabs syncKey="window">
+<TabItem label="Main Window">
+
 <Steps>
 
-1. Find the key in the key list of the **KeyPair Management** window. You
-   can select several keys at once.
+1. Find the key in the Key ToolBox. This works for one key at a time.
+
+2. Right-click the key and open the **Add To Category** submenu.
+
+3. Click the category you want. A tick appears beside it.
+
+</Steps>
+
+</TabItem>
+<TabItem label="KeyPair Management">
+
+<Steps>
+
+1. Find the key in the key list. You can select several keys at once.
 
 2. Right-click the key and open the **Category** submenu.
 
@@ -137,8 +159,8 @@ separate small windows.
 
 </Steps>
 
-In the Key ToolBox of the main window, the submenu is called **Add To
-Category**. It works the same way, for one key at a time.
+</TabItem>
+</Tabs>
 
 To take a key out again, open the submenu and click the ticked category once
 more. Or click that category in the category list, right-click the key, open
@@ -150,8 +172,8 @@ A key can be in as many categories as you like.
 
 Right-click a category in the **KeyPair Management** window to find:
 
-- **Set Colour...** and **Reset Colour**: change only the colour. These work on
-  the built-in categories too.
+- **Set Colour...** and **Reset Colour**: change only the colour. These work
+  on the built-in categories too.
 - **Edit Category...**: change the name and colour in the same window as
   above. Click **Save** when you are done. (Before v2.2.4 this was **Rename
   Category**.) Only for your own categories.
@@ -173,7 +195,7 @@ it.
 
 - Categories belong to one key database. If you use more than one key
   database, each has its own set of categories. See
-  [Multi-Key Database](/advanced/key-database/).
+  [Key Databases](/advanced/key-database/).
 - The search box only searches the category you are looking at.
 
 [img-1]: https://img.bktus.com/TZ8PtxpC.webp
