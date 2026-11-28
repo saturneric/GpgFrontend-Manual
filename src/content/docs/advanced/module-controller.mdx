@@ -35,31 +35,14 @@ Discovery** setting. See
 Each module adds menu items, buttons or settings pages. Here is the name you see
 in the module list, what the module does, and where its features appear.
 
-- **InstantMessaging**: short encrypted messages for chat apps. Adds **IM
-  Encrypt** and **IM Encrypt & Sign** to the **Operations** menu, and the
-  **Instant Messaging** settings page under **Features**. See
-  [Instant Messaging](/guides/instant-messaging/).
-- **PGPInspect**: a window that shows what is inside OpenPGP data. Adds **Open
-  OpenPGP Structure Inspector** to the **Advanced** menu and to the editor's
-  right-click menu. See [OpenPGP Structure Inspector](/advanced/pgp-inspector/).
-- **KeyServerSync**: finds, publishes and refreshes keys on key servers. See
-  [Key Server Operations](/guides/key-server-operations/). It adds:
-  - **Key Server** to the **Keys** > **Import Key** menu;
-  - the **Key Server Operations** button in the Key Details window;
-  - **Publish Public Key to Key Server** and **Refresh Public Key From Key
-    Server** to the key lists' right-click menus, and to the **Operations**
-    menu of the KeyPair Management window;
-  - the **Key Servers** settings page under **Keys & Engines**.
-
-  It also offers to fetch missing keys when you verify a signature.
-- **VersionChecking**: checks for a newer GpgFrontend. Adds **Check for
-  Updates** to the **Help** menu, and the **Updates** settings page under
-  **Application**.
-- **GatherGnupgInfo**: shows details about your GnuPG installation. Adds
-  **GnuPG** to the **Help** menu.
-- **Email**: writes, reads and protects email. Adds **Mail Editor** to the
-  **File** > **Workspace** menu, **Open IMAP Controller** to the **Advanced**
-  menu, and the **Mail Accounts** settings page under **Features**.
+| Module               | What it does                                                                                                                                                        | Where you find it                                                                                                                                                                                                                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **InstantMessaging** | Short encrypted messages for chat apps. See [Instant Messaging](/guides/instant-messaging/).                                                                        | **IM Encrypt** and **IM Encrypt & Sign** in the **Operations** menu. The **Instant Messaging** settings page under **Features**.                                                                                                                                                                                      |
+| **PGPInspect**       | A window that shows what is inside OpenPGP data. See [OpenPGP Structure Inspector](/advanced/pgp-inspector/).                                                       | **Open OpenPGP Structure Inspector** in the **Advanced** menu and in the editor's right-click menu.                                                                                                                                                                                                                  |
+| **KeyServerSync**    | Finds, publishes and refreshes keys on key servers. It also offers to fetch missing keys when you verify a signature. See [Key Server Operations](/guides/key-server-operations/). | **Key Server** in the **Keys** > **Import Key** menu. The **Key Server Operations** button in the Key Details window. **Publish Public Key to Key Server** and **Refresh Public Key From Key Server** in the key lists' right-click menus, and in the **Operations** menu of the KeyPair Management window. The **Key Servers** settings page under **Keys & Engines**. |
+| **VersionChecking**  | Checks for a newer GpgFrontend.                                                                                                                                     | **Check for Updates** in the **Help** menu. The **Updates** settings page under **Application**.                                                                                                                                                                                                                      |
+| **GatherGnupgInfo**  | Shows details about your GnuPG installation.                                                                                                                        | **GnuPG** in the **Help** menu.                                                                                                                                                                                                                                                                                        |
+| **Email**            | Writes, reads and protects email.                                                                                                                                   | **Mail Editor** in the **File** > **Workspace** menu. **Open IMAP Controller** in the **Advanced** menu. The **Mail Accounts** settings page under **Features**.                                                                                                                                                      |
 
 One more module, **WebEngine**, is optional. It shows HTML email with its
 formatting. It is needed on Linux, where GpgFrontend has no built-in way to
@@ -85,17 +68,15 @@ line counts them, for example "6 module(s) · 6 active".
 
 Each module has small labels under its name:
 
-- <Badge text="Integrated" />: comes with GpgFrontend.
-- <Badge text="External" />: a module you added.
-- <Badge text="Signed" variant="success" />: an external module whose package
-  signature was checked.
-- <Badge text="Unsigned" variant="caution" />: an external module with no
-  checked signature.
-- <Badge text="Auto" />: starts by itself when GpgFrontend opens.
-- <Badge text="Needs Approval" variant="caution" />: an external module that
-  waits for you to allow it.
-- <Badge text="Refused" variant="danger" />: GpgFrontend would not load this
-  module.
+| Label                                            | Meaning                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------ |
+| <Badge text="Integrated" />                      | Comes with GpgFrontend.                                      |
+| <Badge text="External" />                        | A module you added.                                          |
+| <Badge text="Signed" variant="success" />        | An external module whose package signature was checked.     |
+| <Badge text="Unsigned" variant="caution" />      | An external module with no checked signature.                |
+| <Badge text="Auto" />                            | Starts by itself when GpgFrontend opens.                     |
+| <Badge text="Needs Approval" variant="caution" /> | An external module that waits for you to allow it.          |
+| <Badge text="Refused" variant="danger" />        | GpgFrontend would not load this module.                      |
 
 To find a module, type in the search box (**Search modules...**). To show only
 some modules, use the drop-down beside it: **All**, **Active**, **Inactive**,
@@ -210,15 +191,13 @@ enable each module before it runs.
 When a module does not load, its details show **Status** and a reason. These are
 the reasons you are most likely to see:
 
-- "Waiting for you to trust the publisher key that signed it." Do step 6 above.
-- "Waiting for you to enable it." Do step 7 above, then restart.
-- "External modules are not supported on macOS: the system only loads code
-  signed with this application's own Team ID." See below.
-- "The module claims the ID ..., which belongs to a module that comes with
-  GpgFrontend." The module pretends to be a built-in one. Do not use it.
-- "The module declares the ID ... but is in a directory named ... instead of
-  ...". The folder was renamed. Copy the author's folder again without changing
-  its name.
+| Reason shown                                                                                                                  | What to do                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| "Waiting for you to trust the publisher key that signed it."                                                                  | Do step 6 above.                                                                 |
+| "Waiting for you to enable it."                                                                                               | Do step 7 above, then restart.                                                   |
+| "External modules are not supported on macOS: the system only loads code signed with this application's own Team ID."        | See [macOS Cannot Load Added Modules](#macos-cannot-load-added-modules) below.  |
+| "The module claims the ID ..., which belongs to a module that comes with GpgFrontend."                                        | The module pretends to be a built-in one. Do not use it.                         |
+| "The module declares the ID ... but is in a directory named ... instead of ...".                                              | The folder was renamed. Copy the author's folder again without changing its name. |
 
 Other reasons usually mean the package is damaged or was changed. Ask the
 module's author for a new copy.

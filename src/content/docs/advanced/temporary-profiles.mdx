@@ -1,6 +1,6 @@
 ---
 title: "Temporary Profiles"
-description: "Open a throwaway GpgFrontend setup in its own window. Use it for a quick test or on a borrowed computer, and everything in it is destroyed when you close it."
+description: "Open a throwaway GpgFrontend setup in its own window, for a quick test or a borrowed computer. Closing the window destroys it."
 sidebar:
   label: Temporary Profiles
   order: 2
@@ -36,27 +36,34 @@ window.
 There are three ways. Each one opens a **new window** for the temporary
 profile.
 
-### From the menu
+<Tabs>
+<TabItem label="Profiles Menu">
 
 <Steps>
 
 1. Open **Profiles** in the menu bar.
 
-2. Choose **New Temporary Profile**.
+2. Choose **New Temporary Profile**. A new window opens with the temporary
+   profile.
 
 </Steps>
 
-### From Manage Profiles
+</TabItem>
+<TabItem label="Manage Profiles">
 
 <Steps>
 
 1. Open **Profiles**, then **Manage Profiles...**.
 
-2. Click **New**, then **New Temporary Profile**.
+2. Click **New**, then **New Temporary Profile**. A new window opens with the
+   temporary profile.
 
 </Steps>
 
-### From a terminal
+</TabItem>
+<TabItem label="Terminal">
+
+Type this command:
 
 ```sh
 gpgfrontend --temp-profile
@@ -64,6 +71,9 @@ gpgfrontend --temp-profile
 
 For the other command line options, see
 [For Advanced Users](/advanced/profiles/#for-advanced-users).
+
+</TabItem>
+</Tabs>
 
 <Aside type="note" title="Not in the Mac App Store Lite edition">
 
@@ -75,8 +85,8 @@ profiles. See
 
 ## What It Starts With
 
-- **Keys**: none. The temporary profile has its own empty keyring. Import or
-  make the keys you need inside it.
+- **Keys**: none. The temporary profile has its own key list, and it starts
+  empty. Import or make the keys you need inside it.
 - **Settings**: when you start it from the menu or from **Manage Profiles**,
   it copies the settings of the window you started it from. It copies the same
   groups of settings that the **New Profile** window offers, and leaves out
@@ -130,7 +140,7 @@ Later you can open or import that file like any other profile file.
 
 ## Limits
 
-### Settings that need a restart
+### Settings That Need a Restart
 
 Some settings only take effect after GpgFrontend restarts. A restart starts a
 new copy of the program, and that would destroy the temporary profile. So the
@@ -160,7 +170,7 @@ throw away everything you changed in the settings window.
   </TabItem>
 </Tabs>
 
-### No key protection
+### No Key Protection
 
 A temporary profile's own key is made fresh, held in memory only, and
 destroyed with the window. There is nothing on disk to protect, so the
@@ -170,7 +180,7 @@ For the same reason, the weekly key change of the **Maximum**
 [Secure Level](/advanced/memory-security/) does not happen in a temporary
 profile.
 
-### Where it is kept
+### Where It Is Kept
 
 While it is open, the temporary profile is kept in the safest place this
 computer offers: memory, an encrypted folder, or an ordinary folder. This may

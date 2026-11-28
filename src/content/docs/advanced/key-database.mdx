@@ -1,8 +1,8 @@
 ---
-title: Multi-Key Database Support
-description: "Manage multiple isolated OpenPGP key databases in GpgFrontend with per-database engine selection for separate identities, projects, or teams."
+title: Key Databases
+description: "Keep separate sets of keys in GpgFrontend, such as work and personal keys, each in its own key database with its own engine."
 sidebar:
-  label: Multi-Key Database
+  label: Key Databases
   order: 4
 ---
 
@@ -57,13 +57,14 @@ The page has two parts:
 
 The **In Profile** and **Local Only** tabs show these columns:
 
-- **ID**: the number GpgFrontend uses for the database.
-- **Name**: the name you gave it.
-- **Engine**: **GnuPG** or **rPGP**.
-- **Status**: **Active** when the database is open and working, **Inactive**
-  when it could not be opened.
-- **Role**: shows **Default** for the default database.
-- **Folder**: where its keys are kept.
+| Column     | What it shows                                                                          |
+| ---------- | -------------------------------------------------------------------------------------- |
+| **ID**     | The number GpgFrontend uses for the database.                                          |
+| **Name**   | The name you gave it.                                                                  |
+| **Engine** | **GnuPG** or **rPGP**.                                                                 |
+| **Status** | **Active** when the database is open and working, **Inactive** when it could not open. |
+| **Role**   | **Default** for the default database.                                                  |
+| **Folder** | Where its keys are kept.                                                               |
 
 Most changes on this page are saved only when you click **OK**. If you click
 **Cancel**, they are thrown away. A few things happen at once, and **Cancel**
@@ -189,7 +190,7 @@ appear:
 restarts. To move them sooner, apply this change, then use "Restart All
 Gpg-Agents" in the Smart Card Controller."
 
-See [Smart Card](/guides/smart-card/) for the Smart Card Controller.
+See [OpenPGP Smart Cards](/guides/smart-card/) for the Smart Card Controller.
 
 </Aside>
 
@@ -569,24 +570,18 @@ backups, see [How Keys Are Stored](/advanced/key-storage/).
 
 ## Limits and Error Messages
 
-- You can have **up to 8 key databases**. The built-in one counts when it is
-  turned on. Adding a ninth shows **Maximum Key Database Limit Reached**.
-  Remove one first.
-- You need **at least one** key database. Trying to remove the last one, or to
-  turn off the built-in one when it is the only one, shows **Key Database
-  Required**.
-- Two key databases cannot use **the same folder**. Trying shows **Duplicate
-  Key Database Paths**.
-- When the folder you pick cannot be used, you see **Illegal GnuPG Key Database
-  Path**, **Invalid Key Database Paths**, or **Failed to Create Key Database
-  Directory**. Pick another folder.
-- If GpgFrontend cannot read your saved list of key databases, you see
-  **Unreadable Key Database Settings** when you click **OK**. Click **Save** to
-  replace it with the list on screen, or **Cancel** to keep it. The old list
-  cannot be brought back after you save.
-- At start, **Invalid Key Databases** lists any database that could not be
-  opened. On the **Key Databases** page, such a database shows **Inactive** in
-  the **Status** column. Edit it to point at the right folder, or remove it.
+You can have **up to 8 key databases**. The built-in one counts when it is
+turned on. You need **at least one**, and two key databases cannot use **the
+same folder**.
+
+| Message                                                                                                         | When you see it                                                                                 | What to do                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Maximum Key Database Limit Reached**                                                                          | You try to add a ninth key database.                                                            | Remove one first.                                                                                                            |
+| **Key Database Required**                                                                                       | You try to remove the last one, or to turn off the built-in one when it is the only one.       | Keep at least one key database.                                                                                              |
+| **Duplicate Key Database Paths**                                                                                | Two key databases point at the same folder.                                                     | Pick another folder for one of them.                                                                                         |
+| **Illegal GnuPG Key Database Path**, **Invalid Key Database Paths** or **Failed to Create Key Database Directory** | The folder you picked cannot be used.                                                           | Pick another folder.                                                                                                         |
+| **Unreadable Key Database Settings**                                                                            | You click **OK**, and GpgFrontend cannot read your saved list of key databases.                 | Click **Save** to replace it with the list on screen, or **Cancel** to keep it. The old list cannot be brought back after you save. |
+| **Invalid Key Databases**                                                                                       | At start, a database could not be opened. On the **Key Databases** page it shows **Inactive** in the **Status** column. | Edit it to point at the right folder, or remove it.                                                                          |
 
 ### Long Folder Paths With GnuPG
 

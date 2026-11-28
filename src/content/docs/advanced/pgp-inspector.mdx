@@ -53,7 +53,7 @@ It is also a good way to learn how OpenPGP works.
 </Steps>
 
 The menu item is greyed out when the current tab holds no OpenPGP data. It is
-also greyed out when the tab holds more than 16 MiB, because the inspector does
+also greyed out when the tab holds more than 16 MB, because the inspector does
 not read data that large.
 
 <Aside type="note" title="Mac App Store Lite">
@@ -95,18 +95,12 @@ Click a line to see its details on the right.
 Each tab is a table with a **Field** and a **Value** column. Tabs with nothing
 to show are hidden.
 
-- **Overview**: the main details of the packet. A **Problem** line comes
-  first, if there is one. A **Framing** group at the end gives the packet's
-  place in the list (**Position**) and its kind (**Packet Type**). It also
-  says where the packet starts (**Offset**), how it is wrapped (**Header**,
-  **Body**) and its **Size**.
-- **Subpackets**: the extra details inside a signature, such as who made it
-  and when.
-- **Key Material**, **Signature Material** or **Session Key Material**: the
-  numbers that make up the key, signature or locked message key. Each value
-  says how many bytes it has. Private key material is never shown, only that it
-  is there.
-- **Hex**: the raw bytes of the packet, with labels.
+| Tab                                                                  | What it shows                                                                                                                                                                                                                                                         |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Overview**                                                         | The main details of the packet. A **Problem** line comes first, if there is one. A **Framing** group at the end gives the packet's place in the list (**Position**) and its kind (**Packet Type**). It also says where the packet starts (**Offset**), how it is wrapped (**Header**, **Body**) and its **Size**. |
+| **Subpackets**                                                       | The extra details inside a signature, such as who made it and when.                                                                                                                                                                                                  |
+| **Key Material**, **Signature Material** or **Session Key Material** | The numbers that make up the key, signature or locked message key. Each value says how many bytes it has. Private key material is never shown, only that it is there.                                                                                               |
+| **Hex**                                                              | The raw bytes of the packet, with labels.                                                                                                                                                                                                                            |
 
 For keys, **Overview** also shows the **Public Key Algorithm**, the **Key
 Size** and, for keys based on elliptic curves, the **Curve**.

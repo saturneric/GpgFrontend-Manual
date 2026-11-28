@@ -1,24 +1,31 @@
 ---
 title: How Keys Are Stored (GnuPG vs rPGP)
-description: "Understand how GpgFrontend's GnuPG and rPGP engines store OpenPGP keys differently, and what it means for backups, security, and interoperability."
+description: "See where the GnuPG and rPGP engines keep your keys, what protects them on disk, and what you need to back up."
 sidebar:
   label: Key Storage
   order: 5
 ---
 
-import { Aside, CardGrid, FileTree, LinkCard } from "@astrojs/starlight/components";
+import {
+  Aside,
+  CardGrid,
+  FileTree,
+  LinkCard,
+  TabItem,
+  Tabs,
+} from "@astrojs/starlight/components";
 
 GpgFrontend can use two OpenPGP engines: **GnuPG** and **rPGP**. An engine is
 the part that does the actual OpenPGP work. The two engines store your keys in
 very different ways. That matters for three practical questions:
 
 - **What do I need to back up?**
-- **What protects my secret keys on disk?**
+- **What protects my private keys on disk?**
 - **Can other tools (like the `gpg` command line) see my keys?**
 
 This page answers those questions for each engine. To learn how to set up
 databases and pick an engine for each one, see
-[Multi-Key Database](/advanced/key-database/).
+[Key Databases](/advanced/key-database/).
 
 <Aside type="note" title="New in v2.2.2">
 
@@ -63,7 +70,7 @@ rPGP engine, look for the `gf_keydb.sqlite` file there.
 The **Automatic** and **Manual** choices are gone. What used to be
 **Automatic** is now the **In Profile** tab, and the folder is still
 `@profile/dbs/<Name>`. What used to be **Manual** is now the **Local Only**
-tab. See [Multi-Key Database](/advanced/key-database/).
+tab. See [Key Databases](/advanced/key-database/).
 
 </Aside>
 
@@ -72,13 +79,18 @@ tab. See [Multi-Key Database](/advanced/key-database/).
 | Aspect              | GnuPG engine                                                   | rPGP engine                                    |
 | ------------------- | -------------------------------------------------------------- | ---------------------------------------------- |
 | Who stores the keys | GnuPG, in its own home directory                               | GpgFrontend, in its own database file          |
-| Storage format      | GnuPG keyring (`pubring.kbx`) and `private-keys-v1.d/`         | A SQLite database, `gf_keydb.sqlite`           |
-| Secret key handling | Managed by `gpg-agent`                                         | Stored directly by GpgFrontend                 |
+| Storage format      | GnuPG public key file (`pubring.kbx`) and `private-keys-v1.d/` | A SQLite database, `gf_keydb.sqlite`           |
+| Private keys        | Managed by `gpg-agent`                                         | Stored directly by GpgFrontend                 |
 | Protection at rest  | GnuPG's own mechanisms plus passphrase                         | File permissions plus the key's own passphrase |
 | Other tools         | The `gpg` command line and other GnuPG tools see the same keys | Only GpgFrontend can use these keys            |
 | What to back up     | The GnuPG home directory                                       | The folder that contains `gf_keydb.sqlite`     |
 
-## GnuPG Engine
+## What Each Engine Stores
+
+Pick the engine your key database uses.
+
+<Tabs syncKey="engine">
+<TabItem label="GnuPG">
 
 With the GnuPG engine, GpgFrontend does not store your keys at all. It asks
 GnuPG to do the work (through the GPGME library), and GnuPG owns the keys.
@@ -89,15 +101,16 @@ GnuPG to do the work (through the GPGME library), and GnuPG owns the keys.
 
 - &lt;database-folder&gt;/ the GnuPG home directory of the database
   - pubring.kbx public keys
-  - private-keys-v1.d/ secret keys, held by `gpg-agent`
+  - private-keys-v1.d/ private keys, held by `gpg-agent`
 
 </FileTree>
 
-- **Public keys** are in the GnuPG keyring file (`pubring.kbx`) inside the
+- **Public keys** are in the GnuPG public key file (`pubring.kbx`) inside the
   GnuPG home directory of that database.
-- **Secret keys** are held by `gpg-agent` under `private-keys-v1.d/`. Every
-  operation that needs a private key (signing, decryption) goes through the
-  agent, and the agent also handles passphrase caching.
+- **Private keys** are held by `gpg-agent` under `private-keys-v1.d/`.
+  `gpg-agent` is a helper program that comes with GnuPG. Every operation that
+  needs a private key (signing, decryption) goes through the agent, and the
+  agent also handles passphrase caching.
 
 **What this means for you:**
 
@@ -110,7 +123,8 @@ GnuPG to do the work (through the GPGME library), and GnuPG owns the keys.
 **What to back up:** The GnuPG home directory of the database, plus your
 revocation certificates.
 
-## rPGP Engine
+</TabItem>
+<TabItem label="rPGP">
 
 With the rPGP engine, GpgFrontend stores and manages the keys itself. GnuPG
 and `gpg-agent` are not involved at all.
@@ -130,9 +144,9 @@ and `gpg-agent` are not involved at all.
   database folder. Next to it you may see helper files whose names end in
   `-wal` and `-shm`. They belong to the database too.
 - The file holds both the key details (fingerprints, key IDs, algorithms,
-  user IDs, subkeys) and the actual public and secret key blocks.
+  user IDs, subkeys) and the actual public and private key blocks.
 
-**What protects the secret keys:**
+**What protects the private keys:**
 
 The database file itself is **not encrypted**. Two things protect your keys:
 
@@ -141,23 +155,26 @@ The database file itself is **not encrypted**. Two things protect your keys:
    files to owner-only read and write (`0600`). This also happens when you
    picked the folder yourself on the Local Only tab. It keeps other users on
    the same computer out.
-2. **The key's own passphrase**: A secret key with a passphrase is stored
+2. **The key's own passphrase**: A private key with a passphrase is stored
    encrypted inside the database, just like in a normal OpenPGP key file.
 
-<Aside type="caution" title="Always set a passphrase for rPGP secret keys">
+<Aside type="caution" title="Always set a passphrase for rPGP private keys">
 
-A secret key created **without** a passphrase sits in the database with no
+A private key created **without** a passphrase sits in the database with no
 encryption of its own. File permissions are then its only protection. For any
-key you care about, set a passphrase, so the secret key stays encrypted even
+key you care about, set a passphrase, so the private key stays encrypted even
 if someone gets a copy of the database file.
 
 </Aside>
 
 **What to back up:** The whole database folder that contains
-`gf_keydb.sqlite`. Remember that this backup contains your secret keys, so
+`gf_keydb.sqlite`. Remember that this backup contains your private keys, so
 store it somewhere safe and encrypted.
 
-## Working with Other Tools
+</TabItem>
+</Tabs>
+
+## Working With Other Tools
 
 The two engines also differ in which keys they can use:
 
@@ -178,7 +195,7 @@ needs to use.
 
 <CardGrid>
   <LinkCard
-    title="Multi-Key Database"
+    title="Key Databases"
     href="/advanced/key-database/"
     description="Add key databases and pick an engine for each one."
   />

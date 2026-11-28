@@ -13,9 +13,10 @@ in the computer's memory. **Secure Level** decides how much effort the program
 puts into clearing them out again afterwards.
 
 The default is fine for most people. Raise it if you handle something you
-would not want recovered from a memory dump or a swap file.
+would not want recovered from a memory dump or a swap file. (A swap file is a
+file on your disk where the system parks memory it is short of.)
 
-## Change It
+## Change the Secure Level
 
 <Steps>
 
@@ -32,7 +33,7 @@ you.
 
 Each [profile](/advanced/profiles/) has its own Secure Level.
 
-### If the list is greyed out
+### If the List Is Greyed Out
 
 Whoever set up your computer can fix the Secure Level for a profile. They do
 this in the `profile.json` file in the profile's folder, with a
@@ -54,9 +55,16 @@ file next to the program. That file is no longer read. Use the settings page.
 
 The old level numbers are in brackets, in case you are used to them.
 
-### Standard (0)
+| Level            | In the list                           | What it does                                                         |
+| ---------------- | ------------------------------------- | -------------------------------------------------------------------- |
+| **Standard (0)** | **Standard (no extra hardening)**     | The default. Normal memory, with no extra work.                      |
+| **Enhanced (1)** | **Enhanced (wipe freed memory)**      | Puts sensitive data in memory that is wiped before and after use.   |
+| **Strong (2)**   | **Strong (also lock memory pages)**   | Also keeps sensitive memory out of the swap file.                    |
+| **Maximum (3)**  | **Maximum (also rotate keys weekly)** | Also uses a new key for the program's saved data every week.        |
 
-In the list: **Standard (no extra hardening)**.
+Each level is explained in more detail below.
+
+### Standard (0)
 
 The default. Normal memory, with no extra work.
 
@@ -72,16 +80,12 @@ Choose this if you want the best speed and the fewest surprises.
 
 ### Enhanced (1)
 
-In the list: **Enhanced (wipe freed memory)**.
-
 Everything sensitive goes into memory buffers that are wiped clean before use
 and wiped again after use.
 
 This costs almost nothing and is a sensible step up.
 
 ### Strong (2)
-
-In the list: **Strong (also lock memory pages)**.
 
 Everything from Enhanced, plus the memory holding your secrets is **locked**.
 Locked memory cannot be written to the swap file, so it does not end up on
@@ -95,8 +99,6 @@ no longer be read is removed sooner. See
 [Application Data Storage](/advanced/app-data-storage/).
 
 ### Maximum (3)
-
-In the list: **Maximum (also rotate keys weekly)**.
 
 Everything from Strong, including the stricter cleanup of saved data. It adds
 no further memory protection.

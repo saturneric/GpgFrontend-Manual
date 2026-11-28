@@ -1,12 +1,19 @@
 ---
 title: "Portable Mode"
-description: "Run GpgFrontend from a USB drive with a portable download, keeping your keys and settings next to the application instead of in the host computer's user folders."
+description: "Run GpgFrontend from a USB drive, with your keys and settings kept next to the program instead of on the computer."
 sidebar:
   label: Portable Mode
   order: 3
 ---
 
-import { Aside, Badge, Card, CardGrid, Steps } from "@astrojs/starlight/components";
+import {
+  Aside,
+  Badge,
+  Card,
+  CardGrid,
+  FileTree,
+  Steps,
+} from "@astrojs/starlight/components";
 
 A **portable** copy of GpgFrontend keeps your keys and settings in its own
 folder, right next to the program, not in the computer's user folders. It
@@ -84,6 +91,15 @@ The **Portable** profile has its own built-in key database, in a folder named
 so keys already on the computer do not show up, and your keys are not added
 there.
 
+<FileTree>
+
+- &lt;main folder&gt;/ the portable copy, for example on your USB drive
+  - bin/ the program
+  - db/ the built-in key database of the **Portable** profile
+  - …
+
+</FileTree>
+
 So whoever holds the drive holds your keys. Keep the drive somewhere safe, and
 use a strong passphrase on your private keys.
 
@@ -131,5 +147,5 @@ the program, not as a full path. The path keeps working even when the drive
 gets a different letter or mount point on the next computer. Keep those
 folders on the same drive as GpgFrontend.
 
-See [Multi-Key Database](/advanced/key-database/) for how to add and edit key
+See [Key Databases](/advanced/key-database/) for how to add and edit key
 databases.

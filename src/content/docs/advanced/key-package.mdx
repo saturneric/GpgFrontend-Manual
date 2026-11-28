@@ -1,6 +1,6 @@
 ---
-title: KeyPackage Functionality
-description: "Securely package and transfer OpenPGP public and private keys between devices with GpgFrontend's encrypted KeyPackage feature."
+title: Move Keys With a KeyPackage
+description: "Pack your keys into an encrypted KeyPackage file, move it to another computer, and import the keys there."
 sidebar:
   label: KeyPackage
   order: 6
@@ -83,7 +83,7 @@ next step, or **Back** to change something.
 
    Click **Continue**.
 
-   ![The Contents step][img-2]
+   ![The Contents step, with the private key boxes and the list of keys to export][img-2]
 
 4. **Location**: choose where to save the files.
 
@@ -98,7 +98,7 @@ next step, or **Back** to change something.
 
    Click **Continue**.
 
-   ![The Location step][img-4]
+   ![The Location step, with the package name, save folder and key file fields][img-4]
 
 5. **Protection**: type a **PIN** of at least 8 characters, and type it again
    under **Repeat**. Or click **Generate a strong PIN**. Pick a strong one and
@@ -108,7 +108,7 @@ next step, or **Back** to change something.
    If a file with the same name is already there, a **Replace File?** window
    asks first. The old file is only replaced if you click **Yes**.
 
-   ![The Protection step][img-5]
+   ![The Protection step, with the PIN fields, a summary and Export key package][img-5]
 
 6. The **Key Package Exported** window shows where both files were saved.
    Click **Show in Folder** to see them, or **Done** to close it.
@@ -161,7 +161,7 @@ On the target device:
    then says **Found beside the package.** If not, click **Browse...** next to
    **Key file** and choose the matching `.key` file. Click **Continue**.
 
-   A package larger than 32 MiB, or a key file larger than 1 MiB, cannot be
+   A package larger than 32 MB, or a key file larger than 1 MB, cannot be
    opened.
 
 4. **Unlock**: enter the **PIN** you set when you created the KeyPackage, then
@@ -225,7 +225,11 @@ your keys again with the new version after upgrading.
 ## How KeyPackages Are Protected (Background)
 
 You do not need this section to use the feature. It explains how the
-protection has improved over time:
+protection works, and how it has improved over time.
+
+<details>
+<summary>Show how KeyPackages are protected</summary>
+
 
 - **Before v2.1.9**: KeyPackages used AES-256-ECB, which could not detect
   tampering, and keys were generated with QRandom. Both are no longer
@@ -248,6 +252,8 @@ file.
 So the PIN does not encrypt the KeyPackage directly. It protects the key file,
 which in turn holds the actual encryption key. This is why the import needs
 both files and the PIN.
+
+</details>
 
 [img-1]: https://img.bktus.com/jAk3cR0b.webp
 [img-2]: https://img.bktus.com/MiayrUfG.webp

@@ -1,6 +1,6 @@
 ---
 title: Comparison of Cryptographic Algorithms
-description: "Compare OpenPGP cryptographic algorithms supported by GpgFrontend, including RSA, ECC, and post-quantum options, across the GnuPG and rPGP engines."
+description: "Compare the key algorithms GpgFrontend offers (RSA, elliptic curve and post-quantum) and see which engine supports each one."
 sidebar:
   label: Comparison of Algorithms
   order: 1
@@ -47,8 +47,8 @@ other tools yet.
 
 For the best mix of compatibility and speed, you can use **RSA** for the
 **primary key** (identity and signing other keys) and **Curve25519** for the
-**subkeys** (signing, encryption, or authentication). RSA keeps you compatible with
-older systems, while Curve25519 stays fast for everyday work.
+**subkeys** (signing, encryption, or authentication). RSA keeps you compatible
+with older systems, while Curve25519 stays fast for everyday work.
 
 ## At a Glance
 
@@ -62,8 +62,8 @@ older systems, while Curve25519 stays fast for everyday work.
 | ECDH (Curve25519 / X448) | Elliptic     | Encrypt        | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Modern default for encryption  |
 | Brainpool curves         | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" />                                     | Non-NIST alternative           |
 | secp256k1                | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" />                                     | Used in blockchain             |
-| ML-DSA                   | Post-Quantum | Sign           | <Badge text="rPGP only" variant="caution" />                                   | New; OpenPGP v6                |
-| SLH-DSA                  | Post-Quantum | Sign           | <Badge text="rPGP only" variant="caution" />                                   | New; large signatures          |
+| ML-DSA                   | Post-Quantum | Sign           | <Badge text="rPGP only" variant="tip" />                                   | New; OpenPGP v6                |
+| SLH-DSA                  | Post-Quantum | Sign           | <Badge text="rPGP only" variant="tip" />                                   | New; large signatures          |
 | Kyber / ML-KEM           | Post-Quantum | Encrypt        | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> | New; always hybrid             |
 
 Some rows have exceptions:
@@ -116,8 +116,8 @@ The smallest new RSA key on rPGP went up from 2048 to 3072 bits.
 
 ### ElGamal (ELG-E)
 
-- **What it is**: an encryption-only algorithm based on the Diffie-Hellman problem.
-  In OpenPGP it is used for encryption, not signing.
+- **What it is**: an encryption-only algorithm based on the Diffie-Hellman
+  problem. In OpenPGP it is used for encryption, not signing.
   ([more][wiki-elgamal])
 - **Key sizes**: usually 2048 bits or more.
 - **Strength**: it produces a different ciphertext each time, even for the same
@@ -215,7 +215,7 @@ v2.2.3; before, it followed a draft).
 GpgFrontend v2.2 adds PQC key generation through its multi-engine design,
 mainly via the Rust-based **rPGP** engine.
 
-### ML-DSA (signing)
+### ML-DSA (Signing)
 
 **ML-DSA** is a post-quantum signature algorithm derived from Dilithium, for
 signing and verification.
@@ -230,7 +230,7 @@ GnuPG-compatible signing key. Supported combinations:
 These keys are for trying out OpenPGP v6 with rPGP. Don't use them when you
 need GnuPG compatibility.
 
-### SLH-DSA (signing)
+### SLH-DSA (Signing)
 
 **SLH-DSA** is a stateless, hash-based post-quantum signature algorithm derived
 from SPHINCS+. Its signatures can be much larger than usual, which makes it less
@@ -243,9 +243,10 @@ variants:
 - **SLH-DSA-SHAKE-128F**
 - **SLH-DSA-SHAKE-256S**
 
-These are mainly for testing, research, and trying out future OpenPGP v6 workflows.
+These are mainly for testing, research, and trying out future OpenPGP v6
+workflows.
 
-### Kyber / ML-KEM (encryption)
+### Kyber / ML-KEM (Encryption)
 
 **Kyber**, now standardized as **ML-KEM**, is a post-quantum key-encapsulation
 mechanism used for encryption. In OpenPGP it is always used in **hybrid** form as

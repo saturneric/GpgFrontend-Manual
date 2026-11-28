@@ -13,7 +13,7 @@ saves for you: settings, cached details, your list of key databases, and so
 on.
 
 This is **not** one of your OpenPGP keys. It never touches your messages,
-your files, or your keyring. GpgFrontend makes it for you the first time it
+your files, or your key list. GpgFrontend makes it for you the first time it
 runs, and you never have to think about it.
 
 Most people can stop reading here. The rest of this page is for people who
@@ -24,7 +24,15 @@ want more protection than the default.
 Open **Settings**, go to **Advanced**, and look at **Application Key
 Protection:**. It is a list with three choices.
 
-### No extra protection
+| Choice                            | What it does                                                    | When to use it                                                |
+| --------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------- |
+| **No extra protection (default)** | Keeps the key in a file that only your user account can read.   | A computer only you use.                                      |
+| **System keychain**               | Keeps the key in the place where your computer keeps passwords. | You want more protection, with nothing to remember.           |
+| **PIN at startup**                | Asks for a PIN every time GpgFrontend opens.                    | You want the strongest protection, and can keep the PIN safe. |
+
+Each choice is explained below.
+
+### No Extra Protection
 
 The default. In the list it reads **No extra protection (default)**. The key
 sits in a file that only your user account can read.
@@ -33,7 +41,7 @@ This is fine for a computer only you use. Anyone who can read your files
 could also read the key, but someone with that much access could read most
 of your other things anyway.
 
-### System keychain
+### System Keychain
 
 GpgFrontend stores its key in the place where your computer already keeps
 passwords:
@@ -77,7 +85,7 @@ Unavailable** and sets the list back to **No extra protection (default)**.
 Click **Show Details...** in that window to see the reason your system gave.
 Start or unlock your password service, then try again.
 
-#### If the keychain is locked on Linux
+#### If the Keychain Is Locked on Linux
 
 On Linux, your password service may still be locked when GpgFrontend starts,
 for example right after you log in. GpgFrontend then asks the system to
@@ -88,7 +96,8 @@ unlock it.
 1. Your system shows its own unlock window. If you do not see it, look behind
    the GpgFrontend window and other open windows.
 
-2. Type the password for your keyring. This is often your login password.
+2. Type the password for your password service. This is often your login
+   password.
 
 </Steps>
 
@@ -128,7 +137,7 @@ shows the system's reason when it cannot read it.
 
 </Aside>
 
-#### If the keychain stops working
+#### If the Keychain Stops Working
 
 If you chose **System keychain** but GpgFrontend cannot use it when it starts,
 it shows **System Keychain Unavailable**. The program's key then stays without
@@ -136,7 +145,7 @@ extra protection, and the setting goes back to **No extra protection
 (default)**. You can choose **System keychain** again once your password
 service works.
 
-### PIN at startup
+### PIN at Startup
 
 You choose a PIN, and GpgFrontend asks for it every time it opens. Nothing it
 saved can be read until you type it. The PIN must be at least 8 characters
@@ -180,7 +189,7 @@ when an earlier change was cut off halfway. GpgFrontend turns the PIN setting
 off and leaves the key as it is. Choose **PIN at startup** again if you want
 it.
 
-### Profiles that have no choice
+### Profiles That Have No Choice
 
 - A profile **opened from a file** uses the file's passphrase to protect its
   key. The whole **Application Key Protection:** list and **Change PIN…** are

@@ -1,6 +1,6 @@
 ---
 title: Dependencies and Acknowledgements
-description: "Libraries and third-party dependencies used by GpgFrontend, with their licenses and acknowledgements, including OpenSSL and libsodium."
+description: "The libraries, tools, font and icons that GpgFrontend is built with, and where to find each project."
 sidebar:
   label: Dependencies
   order: 2
@@ -11,7 +11,7 @@ sidebar:
 GpgFrontend uses the libraries and tools below. Each has its own license. For
 details, or to get the source code, visit the homepage of each project. To see
 what your computer needs to run the app, see
-[System Requirement](/appendix/system-requirement/).
+[System Requirements](/appendix/system-requirement/).
 
 Some changes over time are worth knowing:
 
@@ -78,9 +78,9 @@ Some changes over time are worth knowing:
 ## Fonts
 
 GpgFrontend includes the **JetBrains Mono NL** 2.304 font, from the
-[JetBrains Mono][jetbrains-mono] project. It is the default font of the text editor
-and the Status Panel. The font is licensed under the SIL Open Font License 1.1
-(OFL-1.1), and the font files are included unchanged.
+[JetBrains Mono][jetbrains-mono] project. It is the default font of the text
+editor and the Status Panel. The font is licensed under the SIL Open Font
+License 1.1 (OFL-1.1), and the font files are included unchanged.
 
 ## Icons
 
