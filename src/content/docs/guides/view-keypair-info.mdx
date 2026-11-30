@@ -91,11 +91,14 @@ Which key format the primary key uses, shown as `v4`, `v5`, or `v6`. If
 GpgFrontend cannot tell the format, this field is not shown.
 
 - `v4` is the widely compatible default, from the older OpenPGP standard.
-- `v6` is the format from the current OpenPGP standard, RFC 9580. Post-quantum
-  keys need it.
+- `v6` is the format from the current OpenPGP standard, RFC 9580. rPGP makes
+  its post-quantum keys in this format.
 - `v5` is the format from **LibrePGP**, a separate standard that split off from
-  OpenPGP. GnuPG makes v5 keys only for the Ed448 and X448 curves and for
-  post-quantum (ML-KEM) keys. Other new GnuPG keys are v4.
+  OpenPGP. When GpgFrontend makes a key with GnuPG, it does not choose the
+  format. GnuPG then makes a v5 key only for the Ed448 and X448 curves and
+  for post-quantum (ML-KEM) keys, and a v4 key for everything else. A key made
+  outside GpgFrontend, for example with the `gpg` command, can be v5 with
+  other algorithms too.
 
 The two standards are not compatible with each other. A v5 key works with
 GnuPG and other LibrePGP tools, and a v6 key works with RFC 9580 tools. Many
