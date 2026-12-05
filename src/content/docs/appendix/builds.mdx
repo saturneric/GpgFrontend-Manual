@@ -77,9 +77,10 @@ See
 
 ### Builds You Make Yourself
 
-You can also build GpgFrontend from its source code. A build made in
-**Release** mode behaves like an official download. A build made in another
-mode, such as **Debug**, also shows tools for developers. See
+You can also build GpgFrontend from its source code. A build made in any
+mode except **Debug** (for example **Release** or **RelWithDebInfo**) behaves
+like an official download. A build made in **Debug** mode also shows tools for
+developers. See
 [Build Mode and Flavor](/appendix/contribute/#build-mode-and-flavor).
 
 ## What Differs Between Builds
@@ -153,16 +154,23 @@ these also change what you see:
 To check a test build's files, see
 [Check a Test Build](/appendix/code-binary-verify/#check-a-test-build).
 
-Builds that are not made in Release mode differ in two more ways:
+Builds made in **Debug** mode differ in two more ways:
 
 - The [Module Controller](/advanced/module-controller/#tabs-for-developers)
   shows three more tabs for developers: **Events**, **Module Status** and
   **Commands**.
-- When something unexpected goes wrong, a Release build shows a message
-  titled **Standard Exception Thrown** or **Unhandled Exception Thrown** and
-  keeps running. A build in another mode does not show this message.
+- When something unexpected goes wrong in the main window, other builds show
+  a message titled **Standard Exception Thrown** or **Unhandled Exception
+  Thrown** and keep running. A Debug build does not show this message.
 
 The official downloads are made in Release mode.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, only a build made in exactly the **Release** mode hid these
+developer tools. Builds in modes such as **RelWithDebInfo** showed them.
+
+</Aside>
 
 ### Differences by Operating System
 

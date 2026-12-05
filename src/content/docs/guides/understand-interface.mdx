@@ -38,6 +38,11 @@ The window has five main parts:
   using. A profile is one set of settings and keys. An engine is the program
   that does the encryption work, such as GnuPG.
 
+GpgFrontend remembers where each window was and how big it was. If you close
+a window while it is maximized, it opens maximized again next time.
+(Changed in v2.2.6. Before, windows moved down a little on each start, and a
+maximized window did not come back maximized.)
+
 The rest of this page explains each part.
 
 ## Workspaces
@@ -57,15 +62,74 @@ in **Settings** > **General** > **Default Workspace As:**. Pick **File Panel**
 always start with a Text Editor tab (see
 [Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds)).
 
-Right-click a tab's title for three choices:
+### Work With Many Tabs
 
-- **Close**: close the tab.
+<Aside type="note" title="Changed in v2.2.6">
+
+Tabs now stay in one row that you can scroll, and new ways to close and find
+tabs were added.
+
+</Aside>
+
+All tabs stay in one row at the top of the workspace. When there are more
+tabs than fit, the row scrolls:
+
+- Turn the mouse wheel, or swipe on the trackpad, over the row. The row moves,
+  but the tab you are in stays the same.
+- Point at a tab to see its full name, where its file is, and whether it has
+  unsaved changes.
+- If two tabs have the same name, GpgFrontend adds part of the folder name
+  after the title, so you can tell them apart.
+
+To close a tab, click the **X** on it, or click it with the middle mouse
+button. To open a new Text Editor tab, double-click the empty part of the row.
+
+Right-click a tab's title to see these choices:
+
+- **Close**: close this tab.
+- **Close Others**: close every tab except this one.
+- **Close to the Right** and **Close to the Left**: close the tabs on that
+  side of this one.
+- **Close Unmodified**: close every tab that has no unsaved changes.
+- **Close All**: close every tab.
+- **Copy Name**: copy the tab's name.
 - **Copy Path**: copy the path of the tab's file or folder.
 - **Reveal in File Browser**: show the file or folder in your system's file
   manager.
 
 **Copy Path** and **Reveal in File Browser** are greyed out for a tab that is
-not saved to a file yet.
+not saved to a file yet. When you close several tabs and some have unsaved
+changes, GpgFrontend asks only once. See
+[Unsaved Changes](#unsaved-changes).
+
+#### Find an Open Tab
+
+<Steps>
+
+1. Click **View** > **Show Open Tabs...**, or press
+   <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>. You can also click the
+   **Show Open Tabs** button at the end of the tab row.
+2. A list of all open tabs appears, with a **Search open tabs** box.
+3. Type part of a name to shorten the list.
+4. Click a tab in the list, or press <kbd>Enter</kbd>, to go to it. To close a
+   tab from the list, click the **X** at the end of its row, or press
+   <kbd>Ctrl</kbd>+<kbd>W</kbd>.
+
+</Steps>
+
+#### Switch Between Tabs With the Keyboard
+
+- <kbd>Ctrl</kbd>+<kbd>Tab</kbd> goes to the tab you used last. Keep
+  <kbd>Ctrl</kbd> held down and press <kbd>Tab</kbd> again to go further back
+  in the order you used them. Let go of <kbd>Ctrl</kbd> to stay on that tab.
+- <kbd>Ctrl</kbd>+<kbd>Page Down</kbd> and <kbd>Ctrl</kbd>+<kbd>Page Up</kbd>
+  go to the next or the previous tab in the row, from left to right.
+
+#### When No Tab Is Open
+
+If you close every tab, the workspace shows **No open documents**. Click
+**New Text** to start a new text, or **Open File...** to open a file. Some
+modules add more ways to start here, such as **Mail Editor**.
 
 ### File Panel
 
@@ -222,8 +286,14 @@ The Mail Editor comes from the **Email** module. If that module is turned off,
 
 ### Unsaved Changes
 
-A text or email tab with changes that are not saved yet has a `*` at the
-start of its title.
+A text or email tab with changes that are not saved yet shows a dot where
+its **X** would be. Point at the dot and it turns back into the **X**.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, an unsaved tab had a `*` at the start of its title.
+
+</Aside>
 
 #### Close a Tab With Changes
 
@@ -237,6 +307,12 @@ Pick one of the buttons:
   called **Don't Save**. Some Linux desktops call it **Close without
   Saving**.
 - **Cancel**: keep the tab open.
+
+If you close several tabs at once (for example with **Close Others** or
+**File** > **Close All Tabs**) and two or more have unsaved changes, the
+**Unsaved Files** window described below asks about all of them together.
+**Cancel** keeps every tab open. If a save does not work, that tab stays open
+with its text, and the other tabs still close.
 
 #### Quit With Unsaved Tabs
 
@@ -577,6 +653,8 @@ Instant messaging has no toolbar buttons. Its actions are in the
   opens first, so you can pick a printer.
 - **Close Tab**: close the current tab. If it has unsaved changes,
   GpgFrontend asks first. See [Unsaved Changes](#unsaved-changes).
+- **Close All Tabs**: close every tab, File Panel tabs too. GpgFrontend asks
+  once about any unsaved changes. (New in v2.2.6.)
 - **Quit**: close GpgFrontend.
 
 **Save File**, **Save As...**, **Print** and **Close Tab** are greyed out in
@@ -644,34 +722,37 @@ These keys work in the main window. On macOS, use <kbd>Cmd</kbd> where
 Windows and Linux use <kbd>Ctrl</kbd>, and <kbd>Option</kbd> where they use
 <kbd>Alt</kbd>.
 
-| Action | Windows and Linux | macOS |
-| --- | --- | --- |
-| New Text Editor | <kbd>Ctrl</kbd>+<kbd>N</kbd> or <kbd>Ctrl</kbd>+<kbd>T</kbd> | <kbd>Cmd</kbd>+<kbd>N</kbd> or <kbd>Cmd</kbd>+<kbd>T</kbd> |
-| New File Panel | <kbd>Ctrl</kbd>+<kbd>B</kbd> | <kbd>Cmd</kbd>+<kbd>B</kbd> |
-| Save File | <kbd>Ctrl</kbd>+<kbd>S</kbd> | <kbd>Cmd</kbd>+<kbd>S</kbd> |
-| Save As | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> |
-| Print | <kbd>Ctrl</kbd>+<kbd>P</kbd> | <kbd>Cmd</kbd>+<kbd>P</kbd> |
-| Close Tab | <kbd>Ctrl</kbd>+<kbd>W</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>F4</kbd>) | <kbd>Cmd</kbd>+<kbd>W</kbd> |
-| Quit | <kbd>Ctrl</kbd>+<kbd>Q</kbd> (Linux only) | <kbd>Cmd</kbd>+<kbd>Q</kbd> |
-| Next tab | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> | <kbd>Cmd</kbd>+<kbd>&#125;</kbd> |
-| Previous tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | <kbd>Cmd</kbd>+<kbd>&#123;</kbd> |
-| Undo | <kbd>Ctrl</kbd>+<kbd>Z</kbd> | <kbd>Cmd</kbd>+<kbd>Z</kbd> |
-| Redo | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>Y</kbd>) | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> |
-| Cut | <kbd>Ctrl</kbd>+<kbd>X</kbd> | <kbd>Cmd</kbd>+<kbd>X</kbd> |
-| Copy | <kbd>Ctrl</kbd>+<kbd>C</kbd> | <kbd>Cmd</kbd>+<kbd>C</kbd> |
-| Paste | <kbd>Ctrl</kbd>+<kbd>V</kbd> | <kbd>Cmd</kbd>+<kbd>V</kbd> |
-| Select All | <kbd>Ctrl</kbd>+<kbd>A</kbd> | <kbd>Cmd</kbd>+<kbd>A</kbd> |
-| Find | <kbd>Ctrl</kbd>+<kbd>F</kbd> | <kbd>Cmd</kbd>+<kbd>F</kbd> |
-| Zoom In | <kbd>Ctrl</kbd>+<kbd>+</kbd> | <kbd>Cmd</kbd>+<kbd>+</kbd> |
-| Zoom Out | <kbd>Ctrl</kbd>+<kbd>-</kbd> | <kbd>Cmd</kbd>+<kbd>-</kbd> |
-| Settings | none (KDE desktop: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd>) | <kbd>Cmd</kbd>+<kbd>,</kbd> |
-| Encrypt | <kbd>Ctrl</kbd>+<kbd>E</kbd> | <kbd>Cmd</kbd>+<kbd>E</kbd> |
-| Encrypt & Sign | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> |
-| Sym. Encrypt | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd> | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>E</kbd> |
-| Decrypt | <kbd>Ctrl</kbd>+<kbd>D</kbd> | <kbd>Cmd</kbd>+<kbd>D</kbd> |
-| Decrypt & Verify | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> |
-| Sign | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> |
-| Verify | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> |
+| Action                  | Windows and Linux                                                                          | macOS                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| New Text Editor         | <kbd>Ctrl</kbd>+<kbd>N</kbd> or <kbd>Ctrl</kbd>+<kbd>T</kbd>                               | <kbd>Cmd</kbd>+<kbd>N</kbd> or <kbd>Cmd</kbd>+<kbd>T</kbd> |
+| New File Panel          | <kbd>Ctrl</kbd>+<kbd>B</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>B</kbd>                                |
+| Save File               | <kbd>Ctrl</kbd>+<kbd>S</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>S</kbd>                                |
+| Save As                 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>               |
+| Print                   | <kbd>Ctrl</kbd>+<kbd>P</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>P</kbd>                                |
+| Close Tab               | <kbd>Ctrl</kbd>+<kbd>W</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>F4</kbd>)                 | <kbd>Cmd</kbd>+<kbd>W</kbd>                                |
+| Quit                    | <kbd>Ctrl</kbd>+<kbd>Q</kbd> (Linux only)                                                  | <kbd>Cmd</kbd>+<kbd>Q</kbd>                                |
+| Last used tab           | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>                                                             | <kbd>Cmd</kbd>+<kbd>&#125;</kbd>                           |
+| Back through used tabs  | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd>                                            | <kbd>Cmd</kbd>+<kbd>&#123;</kbd>                           |
+| Next tab in the row     | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>                                                       | <kbd>Cmd</kbd>+<kbd>Page Down</kbd>                        |
+| Previous tab in the row | <kbd>Ctrl</kbd>+<kbd>Page Up</kbd>                                                         | <kbd>Cmd</kbd>+<kbd>Page Up</kbd>                          |
+| Show Open Tabs          | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>               |
+| Undo                    | <kbd>Ctrl</kbd>+<kbd>Z</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>Z</kbd>                                |
+| Redo                    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>Y</kbd>) | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>               |
+| Cut                     | <kbd>Ctrl</kbd>+<kbd>X</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>X</kbd>                                |
+| Copy                    | <kbd>Ctrl</kbd>+<kbd>C</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>C</kbd>                                |
+| Paste                   | <kbd>Ctrl</kbd>+<kbd>V</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>V</kbd>                                |
+| Select All              | <kbd>Ctrl</kbd>+<kbd>A</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>A</kbd>                                |
+| Find                    | <kbd>Ctrl</kbd>+<kbd>F</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>F</kbd>                                |
+| Zoom In                 | <kbd>Ctrl</kbd>+<kbd>+</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>+</kbd>                                |
+| Zoom Out                | <kbd>Ctrl</kbd>+<kbd>-</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>-</kbd>                                |
+| Settings                | none (KDE desktop: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd>)                          | <kbd>Cmd</kbd>+<kbd>,</kbd>                                |
+| Encrypt                 | <kbd>Ctrl</kbd>+<kbd>E</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>E</kbd>                                |
+| Encrypt & Sign          | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>               |
+| Sym. Encrypt            | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>                                                | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>E</kbd>              |
+| Decrypt                 | <kbd>Ctrl</kbd>+<kbd>D</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>D</kbd>                                |
+| Decrypt & Verify        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>               |
+| Sign                    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>               |
+| Verify                  | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>               |
 
 A shortcut does nothing while its menu item is greyed out. For example,
 <kbd>Ctrl</kbd>+<kbd>W</kbd> does not close a File Panel tab.

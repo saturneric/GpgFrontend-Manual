@@ -222,9 +222,10 @@ You can ignore these tabs unless you build modules.
   the GnuPG paths found on your computer. Use the search box, **Expand All** and
   **Collapse All** to look around. This tab is in every version.
 - **Events**, **Module Status** and **Commands**
-  <Badge text="Not in Release builds" variant="note" />: tools for testing
-  modules. They only appear in builds that are not made in Release mode. The
-  official downloads are made in Release mode, so they hide these tabs.
+  <Badge text="Debug builds only" variant="note" />: tools for testing
+  modules. They only appear in builds made in Debug mode. The official
+  downloads are made in Release mode, so they hide these tabs. (Before
+  v2.2.6, builds in modes such as RelWithDebInfo showed them too.)
 
 To get a report about your modules without opening the window, start GpgFrontend
 from a terminal with `--module-status FILE`. It loads the modules, writes a JSON
