@@ -117,9 +117,8 @@ There are a few exceptions, where something is written to the computer:
   GpgFrontend makes a short link to the key database folder in one of the
   computer's temporary folders. Your keys stay on the drive.
 - A **Local** profile you make inside the portable copy can use **This
-  computer's built-in key database** or the **System keychain**. Then its
-  keys, or its secret, are kept on the computer. See
-  [What a Portable Copy Cannot Do](#what-a-portable-copy-cannot-do).
+  computer's built-in key database**. Then its keys are kept on the computer.
+  See [What a Portable Copy Cannot Do](#what-a-portable-copy-cannot-do).
 
 ## What a Portable Copy Cannot Do
 
@@ -128,12 +127,19 @@ its own key. That store belongs to one computer, and a portable copy has to
 work on any computer you plug it into.
 
 So the **System keychain** choice is greyed out in the **Portable** profile,
-and there is nothing you need to do. See
-[Application Secure Key](/advanced/app-secure-key/) if you want the details.
+and in every **Local** profile you make inside a portable copy. Those profiles
+are kept in the portable folder too, so they travel with it. There is nothing
+you need to do. See [Application Secure Key](/advanced/app-secure-key/) if
+you want the details.
 
-This only applies to the **Portable** profile itself. A **Local** profile you
-make inside a portable copy can choose **System keychain**. If you do, its
-saved data can only be read on the computer where you chose it.
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, a **Local** profile inside a portable copy could choose
+**System keychain**. Its saved data could then only be read on that one
+computer. If you set one up that way, choose **PIN at startup** or **No
+extra protection (default)** for it on that computer, so it works elsewhere.
+
+</Aside>
 
 ## Tip: Moving Between Computers
 

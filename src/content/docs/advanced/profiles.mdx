@@ -315,10 +315,24 @@ Settings that only make sense on this computer also stay behind:
 - the workspace folder;
 - how this profile's own key is protected, including whether the system's
   password store is used;
-- where this computer opens profile files.
+- where this computer opens profile files;
+- the user name and password of your proxy, if you saved them in the proxy
+  settings.
 
-All other settings go into the file. That includes a proxy user name and
-password, if you saved them in the proxy settings.
+All other settings go into the file.
+
+When you open or import a profile file, GpgFrontend also ignores any fixed
+settings that came with it (see
+[If the List Is Greyed Out](/advanced/memory-security/#if-the-list-is-greyed-out)),
+and any settings that only belong on the computer it was made on, such as a
+custom GnuPG path.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, the proxy user name and password went into the file, and a
+profile file could bring its own fixed settings and custom GnuPG path along.
+
+</Aside>
 
 <Aside type="tip" title="Check before you rely on it">
 
@@ -481,8 +495,10 @@ offers:
   the system's temporary folder, encrypted by Windows.
 - **An ordinary folder on this disk**: used only when neither of the above is
   possible. This is the system's temporary folder or, as a last resort, the
-  `profiles` folder. macOS has neither of the choices above, so it always
-  uses an ordinary folder.
+  `profiles` folder. On Linux and FreeBSD, the copy goes into a folder inside
+  the temporary folder that only your user account can open (new in v2.2.6).
+  macOS has neither of the choices above, so it always uses an ordinary
+  folder.
 
 To see which one is in use, point at the profile name in the status bar at
 the bottom right of the window. Or open **Help**, then **About**, then the
@@ -528,9 +544,10 @@ this computer's GnuPG home folder and in **Local Only** key databases.
 </Aside>
 
 You cannot delete the profile you are currently using, or one that is open in
-another window. The **Default** and **Portable** profiles can never be
-deleted, because GpgFrontend opens one of them by itself every time it
-starts.
+another window. A profile left behind by a copy of GpgFrontend that crashed
+can be deleted (before v2.2.6 it stayed blocked). The **Default** and
+**Portable** profiles can never be deleted, because GpgFrontend opens one of
+them by itself every time it starts.
 
 ## For Advanced Users
 

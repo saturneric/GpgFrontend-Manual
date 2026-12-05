@@ -162,7 +162,10 @@ was protecting then becomes unreadable forever. This includes your list of
 key databases, your key groups and your key categories.
 
 GpgFrontend offers that as **Forgot PIN? Reset…** after three wrong tries, and
-warns you twice before doing it.
+warns you twice before doing it. If you say no to the reset, GpgFrontend
+asks for the PIN again. (Changed in v2.2.6. Before, saying no could open the
+profile with a broken key, and a later **Change PIN…** could then lose the
+real key for good.)
 
 Your OpenPGP keys are not affected. Only the program's own saved data is.
 
