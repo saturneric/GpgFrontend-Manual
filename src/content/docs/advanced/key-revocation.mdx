@@ -81,6 +81,9 @@ The longer way goes through the key's own window:
 
 4. Choose where to save the file. A name is already filled in, in the form
    `Name<email>(key ID).rev`. On Windows it is `Name[email](key ID).rev`.
+   If you click **Cancel** here, nothing is written. (Before v2.2.6, the
+   certificate was still saved, under the filled-in name, in the folder
+   GpgFrontend was started from. Check that folder for a stray `.rev` file.)
 
 5. Keep the `.rev` file somewhere safe, such as an offline or encrypted
    drive.
@@ -144,13 +147,18 @@ primary key you have.
 ### If You No Longer Have the Private Key
 
 Without the private key, the **Revoke Certificate Operation** button is not
-shown. In a key database that uses the GnuPG engine, you can import the
-certificate like any other key instead. Open the `.rev` file in a text editor
-and copy all of its text. Then, in the **KeyPair Management** window, click
-**Import Key** and choose **Clipboard**. The **Key Import Details** window
-shows the result.
+shown. You can import the certificate like any other key instead. Open the
+`.rev` file in a text editor and copy all of its text. Then, in the **KeyPair
+Management** window, click **Import Key** and choose **Clipboard**. The **Key
+Import Details** window shows the result. It counts the revocation under
+**New Revocations**.
 
-This does not work in a key database that uses the rPGP engine.
+<Aside type="note" title="Changed in v2.2.6">
+
+This now also works in a key database that uses the rPGP engine. Before
+v2.2.6, rPGP said "No keys found to import".
+
+</Aside>
 
 ## Good Habits
 

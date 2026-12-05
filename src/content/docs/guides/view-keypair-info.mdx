@@ -121,15 +121,25 @@ can't change the key pair (for example, add UIDs or subkeys) or certify other
 keys with it. See
 [Keep Your Primary Key Offline](/guides/generate-use-subkey/#keep-your-primary-key-offline-optional).
 
-### Warnings at the Bottom
+### Notice Under the Fingerprint
 
-If something is wrong with the primary key, a warning appears at the bottom
-of the **KeyPair** tab:
+If something about the key needs your attention, a short line with a small
+icon appears right under the fingerprint on the **KeyPair** tab. Only one
+line shows at a time, the most serious one:
 
-- **Warning: The primary key has expired.**
-- **Warning: The primary key has been revoked.**
-- **Warning: The primary key is not exists.** You have some private
-  subkeys, but not the private part of the primary key.
+- **This key has been revoked and must not be used any more.** Shown in red.
+- **This key has expired.** Shown in amber. You can still give it a new
+  expiry date.
+- **The primary key's secret is not on this device. The subkeys can still
+  sign and decrypt, but this key cannot certify or be changed.** Shown in
+  grey. This is normal if you keep your primary key offline.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, these were warnings at the bottom of the tab, such as
+**Warning: The primary key is not exists.**
+
+</Aside>
 
 ### Fingerprint
 
@@ -257,12 +267,25 @@ are more than five, scroll the list. **Key Type** reads **Primary Key**,
 **Subkey**, or **ADSK** (see
 [Add a Decryption Subkey](/guides/generate-use-subkey/#add-a-decryption-subkey-adsk)).
 
-Below the list are two buttons: **New Subkey** adds a subkey, and
-**Add ADSK(s)** adds an ADSK. You only see them when you have the private
-part of the primary key and your OpenPGP engine can do the task.
+Below the list are three buttons:
+
+- **Add**: opens a small menu with **New Subkey...** (add a subkey) and
+  **Add ADSK(s)...** (add an ADSK). It is greyed out when you do not have the
+  private part of the primary key. An item is greyed out when your OpenPGP
+  engine cannot do it.
+- **Export...**: saves the selected subkeys to a file. See
+  [Export Subkeys](#export-subkeys).
+- **⋯** (**Actions for the selected keys**): opens the same menu as a
+  right-click on the list. See
+  [What You Can Do With Subkeys](#what-you-can-do-with-subkeys).
 
 Click a row to see all its details below the list, such as its size, dates and
 fingerprint. Here, too, you can click the Key ID or the fingerprint to copy it.
+
+To select more than one row, hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on macOS)
+and click each row, or hold <kbd>Shift</kbd> to select a range. The box below
+the list then shows how many keys you selected, for example
+**2 Keys Selected**, and the details fade.
 
 ![The Keychain tab, with the primary key selected and its details below the list][img-8]
 
@@ -285,22 +308,52 @@ smart card. See [OpenPGP Smart Cards](/guides/smart-card/).
 
 </Aside>
 
-### What You Can Do to a Single Subkey
+### What You Can Do With Subkeys
 
-Right-click a row in the list for actions that apply to just that key. The
-menu only opens when you have the private part of the primary key.
+<Aside type="note" title="Changed in v2.2.6">
 
-| Menu item             | What it does                                                                                                                                                                                                                            |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Export**            | Saves this subkey to a file. See [Generate and Use Subkeys](/guides/generate-use-subkey/).                                                                                                                                             |
-| **Edit Expire Date**  | Gives this subkey its own expiry date. The **Modify Subkey Expiration Date** window opens. It works like the one for the primary key. See [Modify Expiration Datetime](#modify-expiration-datetime-primary-key).                      |
-| **Change Passphrase** | Sets a new passphrase for this subkey alone. The others keep theirs. New in v2.2.2.                                                                                                                                                     |
+You can now select several subkeys and export, revoke, delete or set the
+expiry of all of them at once. The buttons were also renamed: **New Subkey**
+and **Add ADSK(s)** moved into the **Add** menu, **Export Subkey** is now
+**Export...**, and **Edit Expire Date** is now **Set Expiry...**.
+
+</Aside>
+
+Select one or more subkeys. Then right-click the list, or click the **⋯**
+button below it. These items act on every selected subkey:
+
+| Menu item         | What it does                              |
+| ----------------- | ----------------------------------------- |
+| **Set Expiry...** | Give the subkeys a new expiry date.       |
+| **Revoke...**     | Mark the subkeys as no longer to be used. |
+| **Delete...**     | Remove the subkeys from your key.         |
+
+What you see next:
+
+- **Set Expiry...** opens the **Modify Subkey Expiration Date** window. It
+  works like the one for the primary key. See
+  [Modify Expiration Datetime](#modify-expiration-datetime-primary-key). If
+  the subkeys now expire at different times, the window says so.
+- **Revoke...** opens a **Revoke Subkey** window. It lists their Key IDs and
+  asks you to confirm. Then you pick a reason. See
+  [Give a Reason for a Revocation](#give-a-reason-for-a-revocation). This
+  cannot be undone.
+- **Delete...** opens a **Delete Subkey Confirmation** window that lists their
+  Key IDs. Click **Yes** to delete them. This cannot be undone.
+
+These items work on one key at a time:
+
+| Menu item             | What it does                                                                                                                                                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Change Passphrase** | Sets a new passphrase for this subkey alone. The others keep theirs. New in v2.2.2.                                                                                                                                                         |
 | **Move to Card**      | <Badge text="GnuPG only" variant="note" /> Moves this key onto a smart card. This also works on the primary key row. See [OpenPGP Smart Cards](/guides/smart-card/). It needs the GnuPG engine, with a new enough GnuPG smart card service. |
-| **Revoke**            | Marks this subkey as no longer to be used. A **Revoke Subkey** window asks you to confirm. Then you pick a reason. See [Give a Reason for a Revocation](#give-a-reason-for-a-revocation). This cannot be undone.                      |
-| **Delete**            | Removes this subkey from your key. A **Delete Subkey Confirmation** window shows the subkey's Key ID. Click **Yes** to delete it. This cannot be undone.                                                                               |
 
-Items your OpenPGP engine cannot do are left out of the menu. Items that do
-not fit the row you clicked are greyed out.
+Items your OpenPGP engine cannot do are left out of the menu. An item is
+greyed out when it does not fit your selection, for example:
+
+- when the primary key row is selected (only **Move to Card** works on it);
+- when you do not have the private part of the primary key;
+- when a selected subkey has no private part in this key database.
 
 <Aside type="note" title="New in v2.2.2">
 
@@ -308,6 +361,22 @@ The rPGP engine can now change an expiry date, for both primary keys and
 subkeys. Before v2.2.2, this needed the GnuPG engine.
 
 </Aside>
+
+### Export Subkeys
+
+**Export...** saves the private parts of the selected subkeys to a file,
+without the private part of the primary key. Whoever has the file can sign
+and decrypt with those subkeys, but cannot certify other keys or change your
+key. For when and why to do this, see
+[Keep Your Primary Key Offline](/guides/generate-use-subkey/#keep-your-primary-key-offline-optional).
+
+**Export...** is greyed out when:
+
+- the primary key row is selected;
+- you have only the public key;
+- a selected subkey has no private part here, or is an ADSK;
+- the key is a version 6 key and the key database uses the rPGP engine.
+  Point at the button to read why.
 
 ## Operations
 

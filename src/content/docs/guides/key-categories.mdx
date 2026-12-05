@@ -28,12 +28,15 @@ want to encrypt to several people at once, see
 
 ## Where to Find Them
 
-Categories appear in two places:
+Categories appear in three places:
 
 - **KeyPair Management** window: a list down the left side. This is where you
   create and change categories.
 - **Key ToolBox** in the main window: a thin coloured strip. You can switch
   between categories here, but not edit them.
+- The **Select Encryption Key(s)** and **Select Signing Key(s)** windows: the
+  same thin strip, beside the list of keys. (New in v2.2.6.) See
+  [Pick Keys in a Selection Window](#pick-keys-in-a-selection-window).
 
 Click a category to show only the keys in it.
 
@@ -70,6 +73,21 @@ The **Key ToolBox** has a shorter list, made for picking keys:
   Management window.
 
 You cannot rename or delete the built-in categories.
+
+### Pick Keys in a Selection Window
+
+Some tasks open a window where you tick keys, such as **Select Encryption
+Key(s)** or **Select Signing Key(s)**. The category strip there works like
+the one in the Key ToolBox:
+
+- **Select Encryption Key(s)** offers **Default**, **Only Public Key** and
+  **Has Private Key**, then your own categories.
+- **Select Signing Key(s)** offers **Default**, then your own categories.
+  The other two are left out, because every signing key is one of your own.
+
+Clicking a category only changes which keys you see. Keys you ticked in one
+category stay ticked when you switch to another. A category that holds a
+ticked key shows a dot. If a category has no keys, the window says so.
 
 <Aside type="tip" title='Change what "soon" means'>
 

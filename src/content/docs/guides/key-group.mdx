@@ -182,6 +182,11 @@ or can no longer encrypt, the group is turned off.
 - You can still see and fix it in the **KeyPair Management** window. It is
   shown in red there, so you know something is wrong.
 - If a group inside another group breaks, the outer group is turned off too.
+- GpgFrontend never encrypts to a turned-off group. If one is picked, for
+  example in the Email module, it refuses and the message says "The key
+  group ... holds a key that is missing or cannot be encrypted to." See
+  [When Encryption Is Not Possible](/guides/encryption-safety/#when-encryption-is-not-possible).
+  (Changed in v2.2.6. Before, the broken key was left out without a word.)
 
 ### What Groups Can and Cannot Do
 

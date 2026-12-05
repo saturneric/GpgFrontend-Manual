@@ -108,11 +108,35 @@ says how it went:
 
 - **Import Successful**: new keys or new parts of keys were added.
 - **Nothing to Import**: you already had all of these keys, unchanged.
-- **Import Completed with Issues**: some keys could not be imported.
+- **Import Completed with Issues**: some keys could not be imported. With the
+  rPGP engine, this also shows when a key carried more signatures than
+  GpgFrontend checks. The extra signatures were left out, but the key itself
+  was imported.
 
 Under **Summary** you see counts, such as **Imported**, **Unchanged** and
-**Not Imported**. Below that is a list of the keys, with their **Name**,
-**Email**, **Status** and **Fingerprint**. Click **OK** to close the window.
+**Not Imported**. A count of zero is hidden, except **Considered** (how many
+keys GpgFrontend looked at). Two counts only show in some cases:
+
+- **New Revocations**: how many revocations (notes that cancel a key) were
+  added. Importing only a revocation certificate counts as a change, so the
+  window says **Import Successful**.
+- **Signature Check Limit Reached**: how many keys had signatures left out
+  for this reason. rPGP checks only a limited number of signatures per key,
+  to keep a crafted key from slowing GpgFrontend down. See
+  [Limits](/appendix/limits/).
+
+Below that is a list of every key, failed ones too, with their **Name**,
+**Email**, **Status** and **Fingerprint**. A key that failed shows **Not
+Imported**. Point at it to see why. Click **OK** to close the window.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+The list now includes keys that failed, and a key that comes only with a
+revocation counts as imported. With the rPGP engine, imported keys are
+checked more strictly, and a private key file made by GnuPG that holds only
+placeholders (no real secret) is stored as a public key.
+
+</Aside>
 
 If GpgFrontend found no key at all, you only see the message "No keys found
 to import".
@@ -233,6 +257,10 @@ Which warning you see depends on what you export:
 
 To stop, click **Cancel**. Nothing is saved.
 
+If the export comes back empty, an **Export Error** message says "Nothing was
+exported, so no file was saved." GpgFrontend never writes an empty key file
+that you might keep as a backup by mistake.
+
 <Aside type="caution" title="Never share your private key">
 
 The private key file must stay secret. If someone else gets it, they can read
@@ -285,7 +313,9 @@ You can save them all in one go:
 1. In the **KeyPair Management** window, open **Operations** > **Bulk** and
    choose **Back Up All Private Keys...**. This puts every private key in the
    key database into one protected file, called a
-   [KeyPackage](/advanced/key-package/).
+   [KeyPackage](/advanced/key-package/). Keys whose private parts are all on
+   a smart card, or that hold no real private part here, are left out: such a
+   backup could not sign or decrypt anything. (Changed in v2.2.6.)
 2. The same three-step window opens as for any KeyPackage, with all private
    keys already included.
 

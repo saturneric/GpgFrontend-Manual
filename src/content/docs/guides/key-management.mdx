@@ -116,7 +116,7 @@ These are in the **Key Operations** submenu.
   the Key Details window. See
   [Modify Expiration Datetime](/guides/view-keypair-info/#modify-expiration-datetime-primary-key).
   To change a subkey, see
-  [View Key Pair Details](/guides/view-keypair-info/#what-you-can-do-to-a-single-subkey).
+  [View Key Pair Details](/guides/view-keypair-info/#what-you-can-do-with-subkeys).
 - **New Subkey**: add a subkey to your key. See
   [Generate and Use Subkeys](/guides/generate-use-subkey/).
 - **Set Owner Trust Level**: say how much you trust the key's owner to check
@@ -139,10 +139,29 @@ under the **Key Operations** button in the toolbar.
   to confirm first. To delete the ticked keys instead, use **Key** >
   **Delete** > **Delete Checked Keys**.
 
-When you delete keys, a **Deleting Keys** window lists the name and email of
-each key. Click **Yes** to delete them, or **No** to keep them. If some keys
-could not be deleted, a second message says "Not every selected key could be
-deleted. The key list shows the ones that are still there."
+When you delete keys, a **Deleting Keys** window asks "Delete this key?" (or
+"Delete these 3 keys?") and lists every key you picked. Below the list it says
+what you lose:
+
+- If any of them are your own keys, the window shows a red sign and says
+  their private (secret) keys are deleted too. Without them you can no
+  longer read messages encrypted to them or sign with them.
+- Otherwise it says you can no longer encrypt to these keys or check their
+  signatures until you import them again.
+- If you picked only key groups, it says the keys in them stay.
+
+Click **Yes** to delete them, or **No** to keep them. **No** is the default.
+If some keys could not be deleted, a second message says "Not every selected
+key could be deleted. The key list shows the ones that are still there."
+
+<Aside type="note" title="Changed in v2.2.6">
+
+The **Deleting Keys** window now lists every key you picked and says clearly
+when private keys go with them. **Set Expiry...**, **New Subkey** and
+**Generate Revocation Certificate...** are now greyed out for revoked keys
+and for keys whose primary key is not here.
+
+</Aside>
 
 <Aside type="danger" title="Deleting is permanent">
 
@@ -285,18 +304,25 @@ If a menu item is greyed out, hover over it. The tooltip says why.
 
 The usual reasons are simple:
 
-| Tooltip                                                    | What it means                                                                                     |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| "Select a key first."                                      | Nothing is selected.                                                                              |
-| "Select exactly one key for this."                         | The action only works on one key at a time.                                                       |
-| "Only available for a key, not a key group."               | You selected a key group.                                                                         |
-| "Only available for a key you own the private half of."    | You cannot change someone else's key.                                                             |
-| "This key carries no email address."                       | There is nothing to copy.                                                                         |
-| "You need a private key to certify with."                  | Certifying uses one of your private keys, and you have none.                                      |
-| "Check or select at least one key first."                  | Tick or select a key.                                                                             |
-| "Tick the box beside at least one key first."              | **Delete Checked Keys** only works on ticked keys.                                                |
-| "Expiry can only be changed on keys you own."              | None of the keys you picked for **Extend Expiry of Checked Keys...** has a private key.           |
-| "This keyring holds no private keys."                      | **Back Up All Private Keys...** has nothing to save.                                              |
+| Tooltip                                                                                | What it means                                                                           |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| "Select a key first."                                                                  | Nothing is selected.                                                                    |
+| "Select exactly one key for this."                                                     | The action only works on one key at a time.                                             |
+| "Only available for a key, not a key group."                                           | You selected a key group.                                                               |
+| "Only available for a key you own the private half of."                                | You cannot change someone else's key.                                                   |
+| "The secret of this key's primary key is not here, so the key cannot be changed here." | Only the subkeys are here. Exporting still works.                                       |
+| "This key has been revoked and is changed no more."                                    | A revoked key cannot be changed.                                                        |
+| "This key carries no email address."                                                   | There is nothing to copy.                                                               |
+| "You need a private key to certify with."                                              | Certifying uses one of your private keys, and you have none.                            |
+| "Check or select at least one key first."                                              | Tick or select a key.                                                                   |
+| "Tick the box beside at least one key first."                                          | **Delete Checked Keys** only works on ticked keys.                                      |
+| "Expiry can only be changed on keys you own."                                          | None of the keys you picked for **Extend Expiry of Checked Keys...** has a private key. |
+| "This keyring holds no private keys."                                                  | **Back Up All Private Keys...** has nothing to save.                                    |
+
+If only the subkeys of a key are on this device, **Set Expiry...**, **New
+Subkey** and **Generate Revocation Certificate...** are greyed out. They need
+the primary key. A revoked key cannot get a new expiry date, subkey or
+revocation certificate.
 
 Some actions are missing from every menu. These are actions your OpenPGP
 engine cannot do at all. So a short menu usually means you are on the rPGP

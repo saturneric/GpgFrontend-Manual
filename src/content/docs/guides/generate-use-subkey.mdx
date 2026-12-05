@@ -30,7 +30,8 @@ private primary key is in the key database.
 1. Double-click the key pair in the **Key ToolBox** list. The **Key Details**
    window opens.
 2. Open the **Keychain** tab.
-3. Click **New Subkey**. The **Add Subkey** window opens.
+3. Click **Add** below the list, then **New Subkey...**. The **Add Subkey**
+   window opens.
 
    ![The Keychain tab with the New Subkey button highlighted][img-1]
 
@@ -179,17 +180,15 @@ The setup has three steps:
 2. Import that file into another key database.
 3. Remove the primary key, and use the subkeys on their own.
 
-<Aside type="note" title="Needs the GnuPG engine">
+<Aside type="note" title="Changed in v2.2.6">
 
-Exporting a single subkey, and removing the primary key to leave only
-subkeys, works with the **GnuPG engine** only. With the rPGP engine the
-**Export Subkey** button is not shown on the **Keychain** tab, and **Export**
-is missing from a subkey's right-click menu. Use a GnuPG-backed key database
-for this.
+Exporting subkeys without the primary key now works with the rPGP engine too,
+except for version 6 keys. Before v2.2.6, it needed the GnuPG engine. You can
+also export several subkeys into one file.
 
 </Aside>
 
-### Step 1: Export a Subkey
+### Step 1: Export Your Subkeys
 
 <Steps>
 
@@ -197,17 +196,20 @@ for this.
    **Key Details** window opens.
 2. **Open the Keychain tab**: here you see the primary key (first row) and all
    its subkeys.
-3. **Select a subkey**: click the subkey you want. Its details (such as **Key
-   ID**, **Algorithm**, **Key Size** and **Usage**) appear in the lower half
-   of the window.
-4. **Export it**: click **Export Subkey** on the right. (If the selected row
-   is the primary key, the button says **Export Primary Key** and is greyed
-   out.) GpgFrontend asks you to confirm. Click **Yes**.
+3. **Select the subkeys**: click the subkey you want. Its details (such as
+   **Key ID**, **Algorithm**, **Key Size** and **Usage**) appear in the lower
+   half of the window. To export more than one, for example your signing and
+   your encryption subkey, hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on macOS) and
+   click each of them.
+4. **Export them**: click **Export...** below the list. A window called
+   **Export Subkeys** asks you to confirm and reminds you that the primary
+   key's secret is left out. Click **Yes**.
 
-   The button is also greyed out when you have only the public part of the
-   key, or when the private part of this subkey is not in the key database.
-5. **Save the file**: choose a safe folder and save the subkey as its own
-   file.
+   **Export...** is greyed out when the primary key row is selected, when you
+   have only the public part of the key, or when the private part of a
+   selected subkey is not in the key database. See
+   [Export Subkeys](/guides/view-keypair-info/#export-subkeys).
+5. **Save the file**: choose a safe folder and save the file.
 
    ![The Keychain tab with a subkey selected and Export Subkey highlighted][img-3]
 
@@ -251,7 +253,8 @@ for daily use.
 ![Meaning of '#' Symbol][img-7]
 
 To confirm, open the key's **Key Details**. On the **KeyPair** tab, the
-**Primary Key Existence** field should say **Not Exists**.
+**Primary Key Existence** field should say **Not Exists**, and a grey line
+under the fingerprint says **The primary key's secret is not on this device.**
 
 ![Primary Key Not Exists][img-8]
 
@@ -274,16 +277,17 @@ All of these tasks need the private primary key.
 
 ## Add a Decryption Subkey (ADSK)
 
-The **Keychain** tab also has an **Add ADSK(s)** button. ADSK is short for
+The **Add** button on the **Keychain** tab also has an **Add ADSK(s)...**
+item. ADSK is short for
 Additional Decryption Subkey. It attaches another key's encryption subkey to
 your key. Messages encrypted to you can then also be read by the owner of that
 other key (for example, your organization's backup key).
 
 <Aside type="note" title="Needs the GnuPG engine">
 
-ADSK needs the **GnuPG engine** (GnuPG 2.4.1 or later). The button is only
-shown for your own key pair, when its private primary key is present. It is
-hidden when the key database uses an engine or a GnuPG version that doesn't
+ADSK needs the **GnuPG engine** (GnuPG 2.4.1 or later). The item only works
+for your own key pair, when its private primary key is present. It is greyed
+out when the key database uses an engine or a GnuPG version that doesn't
 support ADSK.
 
 </Aside>

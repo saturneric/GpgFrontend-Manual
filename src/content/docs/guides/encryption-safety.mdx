@@ -68,15 +68,26 @@ same reason.
 
 The reason is one of these:
 
-| Message                                                        | What it means and what to do                                                                                                         |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **The key of ... has been revoked.**                           | The owner has cancelled this key. Ask them for their new one.                                                                        |
-| **The key of ... expired on ....**                             | The key is past its end date. Ask the owner to extend it, then [refresh it](/guides/key-server-operations/) or import it again.      |
-| **The key of ... has no subkey that can encrypt.**             | This key can only sign. Ask the owner for a key that can encrypt.                                                                    |
-| **The encryption subkey of ... expired on ....**               | The part of the key used for encrypting has expired, even though the main key has not. Ask the owner to extend it.                   |
-| **The encryption subkey of ... has been revoked or disabled.** | The part of the key used for encrypting has been cancelled.                                                                          |
+| Message                                                                                        | What it means and what to do                                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **The key of ... has been revoked.**                                                           | The owner has cancelled this key. Ask them for their new one.                                                                   |
+| **The key of ... expired on ....**                                                             | The key is past its end date. Ask the owner to extend it, then [refresh it](/guides/key-server-operations/) or import it again. |
+| **The key of ... has no subkey that can encrypt.**                                             | This key can only sign. Ask the owner for a key that can encrypt.                                                               |
+| **The encryption subkey of ... expired on ....**                                               | The part of the key used for encrypting has expired, even though the main key has not. Ask the owner to extend it.              |
+| **The encryption subkey of ... has been revoked or disabled.**                                 | The part of the key used for encrypting has been cancelled.                                                                     |
+| **The key group ... holds a key that is missing or cannot be encrypted to.**                   | A key in this [key group](/guides/key-group/) is gone or cannot encrypt. Fix or remove it in the group.                         |
+| **The key of ... is DSA or RSA under 2048 bits, which this engine refuses to use (RFC 9580).** | rPGP only. Ask for a newer key, or use a GnuPG key database.                                                                    |
+| **The encryption subkey of ... is ElGamal or Brainpool, which this engine cannot encrypt to.** | rPGP only. Use a GnuPG key database.                                                                                            |
 
 Dates are shown as year, month, day, for example `2026-03-08`.
+
+<Aside type="note" title="New in v2.2.6">
+
+The last three reasons are new. Before v2.2.6, a key group with a broken key
+could still be picked, and the broken key was left out without a word. Keys
+that rPGP refuses were only said to have no subkey that can encrypt.
+
+</Aside>
 
 ## If the Key Database Changes Before a Task Starts
 
