@@ -74,8 +74,9 @@ the list. The **Add Mail Account** window opens. It has four steps:
    or changing anything. The check starts by itself. When everything works,
    click **Continue**.
 4. **Review**: check the details. Turn on **Use as the default account** if you
-   want this account to be offered first when you send. Your first account
-   always becomes the default.
+   want this account to be offered first when you send. (When you send, the
+   account that matches the **From** address comes first. The default is used
+   when none matches.) Your first account always becomes the default.
 5. Click **Add Account**. The window closes, and the account appears in the
    list.
 6. Click **OK** at the bottom of the Settings window to save.
@@ -120,6 +121,20 @@ The **Source** line under **Server settings** says where the servers came
 from: built-in settings for your provider, found in DNS, guessed, or
 **Entered by you**. If it says the servers were guessed, check them with your
 provider's help pages.
+
+Sometimes DNS points to a server in another domain. Then the **Source** line
+says "Found in DNS for" your domain, "pointing to a server in another domain",
+and names it. It adds: "Continue only if that is your mail provider." If you
+do not know that server, click **Edit** and enter your provider's servers
+yourself. A DNS answer can be faked, and a fake server could catch your
+password.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, a server in another domain found in DNS was shown like any
+other DNS result, with no warning.
+
+</Aside>
 
 ### If the Check Fails
 
@@ -239,6 +254,31 @@ refused. Click **Test Connection** again to confirm it works.
 Even a trusted certificate is refused when it has expired, is not valid yet,
 or was made for a different server name.
 
+### How Certificates Are Checked
+
+Each time GpgFrontend connects to a mail server, it checks the server's whole
+certificate chain and the server name. Your system decides whether the chain
+is trusted:
+
+- On Windows and macOS, the system's own checker is asked. It knows about
+  certificates that were revoked or marked "never trust". While it checks,
+  it may contact the authority that issued the certificate, or Microsoft, for
+  example to download a missing certificate. These requests use your
+  system's network settings, not anything set in GpgFrontend.
+- On Linux, the certificate must lead to one of the system's trusted root
+  certificates.
+
+If your system says a certificate was revoked or must not be trusted, the
+connection is refused with **The server's certificate has been distrusted**.
+You cannot trust such a certificate here. Contact your mail provider.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Mail server certificates are now checked in full. A server whose certificate
+cannot be checked is refused, even if v2.2.5 connected to it.
+
+</Aside>
+
 Under **Advanced**, the account then says **Receiving server** or **Sending
 server**, followed by **Trusting one certificate** and the fingerprint. Click
 **Stop trusting it** to undo this.
@@ -289,8 +329,13 @@ names, and the fingerprint of a certificate you chose to trust.
    [Write and Protect a Message](/email/compose-protect/).
 2. Sign or encrypt it if you like.
 3. Click **Send...** (or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>;
-   <kbd>Cmd</kbd>+<kbd>Enter</kbd> on a Mac). The **Send message** window
-   opens. Nothing is sent yet.
+   <kbd>Cmd</kbd>+<kbd>Enter</kbd> on a Mac).
+4. If something about the message looks risky, a **Check before sending**
+   window opens first. It says "Something about this message is worth
+   checking before you send it." and lists what it found. Click **Continue to
+   Send** to go on, or **Cancel** to go back and fix it. See
+   [Check Before Exporting](/email/verify-inspect/#check-before-exporting).
+5. The **Send message** window opens. Nothing is sent yet.
 
 </Steps>
 
@@ -302,18 +347,28 @@ The **Send message** window lets you check everything before the message
 leaves. At the top it says: "Ready to send. Nothing has left this computer
 yet."
 
-- **Send using**: pick the account to send from. Below it you see the server,
-  the port and the connection type.
+- **Send using**: the account to send from. GpgFrontend picks the account
+  whose address matches **From**. If none matches, it picks your default
+  account. You can choose another. Below it you see the server, the port and
+  the connection type.
 - **Message**: a summary of what you are sending:
   - **From** and **To**.
   - **Blind copies**: your Bcc people, if any. These addresses go to the mail
     server only. They are not written in the message, so no other reader can
     see them.
   - **Contains**: the size, and how many attachments.
+  - **Protection**: **Encrypted**, **Signed, not encrypted** or **Not
+    encrypted or signed**. The last one is shown in a warning colour. A
+    message that is both encrypted and signed shows **Encrypted**.
 
-This window does not show whether the message is signed or encrypted. Check
-the status button on the message before you click **Send...**. See
-[Read the Security Badge](/email/verify-inspect/#read-the-security-badge).
+<Aside type="note" title="Changed in v2.2.6">
+
+The **Protection** line is new. Before v2.2.6, this window did not say whether
+the message was signed or encrypted, and the default account was always
+picked first. The Bcc header is now also left out of the message that is
+sent, even when you send a message you opened from a file.
+
+</Aside>
 
 When you are ready, click **Send**. To stop, click **Cancel**.
 
@@ -324,12 +379,13 @@ The **Result** section then shows two lines. **Submission** tells you whether
 the mail server took the message. **Copy in Sent** tells you whether a copy
 was put in your Sent folder.
 
-| Line             | What it says                                              | What it means                                                                                                                                                   |
-| :--------------- | :-------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Submission**   | **Yes, accepted by the outgoing mail server**             | The message is on its way.                                                                                                                                      |
-| **Submission**   | The reason it failed                                      | The message was not sent. The top of the window says **Not sent.**                                                                                              |
-| **Copy in Sent** | **Yes, saved to ...**, followed by the folder             | Many mail servers do not keep a copy of what you send. So GpgFrontend put one in your Sent folder itself, using the account's incoming (IMAP) server.           |
-| **Copy in Sent** | **Yes, your mail server had already filed it in ...**     | The server kept a copy by itself, so GpgFrontend did not add a second one.                                                                                      |
+| Line             | What it says                                               | What it means                                                                                                                                         |
+| :--------------- | :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Submission**   | **Yes, accepted by the outgoing mail server**              | The message is on its way.                                                                                                                            |
+| **Submission**   | The reason it failed                                       | The message was not sent. The top of the window says **Not sent.**                                                                                    |
+| **Copy in Sent** | **Yes, saved to ...**, followed by the folder              | Many mail servers do not keep a copy of what you send. So GpgFrontend put one in your Sent folder itself, using the account's incoming (IMAP) server. |
+| **Copy in Sent** | **Yes, your mail server had already filed it in ...**      | The server kept a copy by itself, so GpgFrontend did not add a second one.                                                                            |
+| **Copy in Sent** | "...the server failed before it could be looked up there." | The copy is most likely there. Look before you add another.                                                                                           |
 
 If the account only sends, there is no mailbox, so no copy is kept. The
 message was still sent.
@@ -356,9 +412,10 @@ If you send it again without checking, they may get it twice.
 
 ### If You Close the Window While Sending
 
-If you close the window while a message is still being sent, a **Still
-sending** window appears. The server may already have the message. If you
-close now, you will not find out if it was sent.
+If you close the window, press <kbd>Esc</kbd> or click **Close** while a
+message is still being sent, a **Still sending** window appears. The server
+may already have the message. If you close now, you will not find out if it
+was sent.
 
 - Click **Keep Waiting** to stay and see the result. This is the safe choice.
 - Click **Close Anyway** to close the window.
@@ -367,11 +424,12 @@ To stop a send on purpose, click **Stop** next to **Submission** instead.
 
 ## If Something Goes Wrong
 
-| What you see                                                 | What to do                                                                                                                                                       |
-| :----------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "No outgoing account is configured."                         | Add an account that can send, or check **Use this account to send** on an existing one. Make sure the account is not disabled.                                  |
-| "No password is stored for this account..."                  | Open **Mail Accounts**, select the account, type the password in the **Password** box, and click **OK**.                                                         |
-| The test says the password is wrong.                         | Check the username. If your provider uses web sign-in, make an app password. See [No Sign-In Through a Web Page](#no-sign-in-through-a-web-page).               |
-| The test says the certificate is expired or not yet valid.   | Check that the clock on your computer is right.                                                                                                                  |
+| What you see                                               | What to do                                                                                                                                        |
+| :--------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| "No outgoing account is configured."                       | Add an account that can send, or check **Use this account to send** on an existing one. Make sure the account is not disabled.                    |
+| "No password is stored for this account..."                | Open **Mail Accounts**, select the account, type the password in the **Password** box, and click **OK**.                                          |
+| The test says the password is wrong.                       | Check the username. If your provider uses web sign-in, make an app password. See [No Sign-In Through a Web Page](#no-sign-in-through-a-web-page). |
+| The test says the certificate is expired or not yet valid. | Check that the clock on your computer is right.                                                                                                   |
+| **The server's certificate has been distrusted**           | Contact your mail provider. See [How Certificates Are Checked](#how-certificates-are-checked).                                                    |
 
 [img-1]: https://img.bktus.com/KEh8FBU6.webp

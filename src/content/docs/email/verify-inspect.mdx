@@ -45,6 +45,7 @@ menu.
 | **Signature not checked**            | The message has a signature, but it has not been checked yet. This says nothing good or bad so far.                                                                          |
 | **Encrypted, signature not checked** | The same, for an encrypted message.                                                                                                                                          |
 | **Signature verified**               | The signature is good: the message was not changed since it was signed. It also shows when the key is not fully trusted, so it does not prove the key belongs to the sender. |
+| **Only partly signed**               | The signatures are good, but some parts are not signed.                                                                                                                      |
 | **Encrypted, signature verified**    | The same, for an encrypted message.                                                                                                                                          |
 | **Signed by a different address**    | The signature is good, but the key belongs to a different address than the one in **From**. Be careful.                                                                      |
 | **Signature or key expired**         | The signature matches, but the signature or the key has expired.                                                                                                             |
@@ -53,6 +54,22 @@ menu.
 | **Signing key not authorized**       | The signature is correct, but the key that made it is not allowed to sign. Do not trust it.                                                                                  |
 | **Bad signature**                    | The signature does not match the message, or the key was revoked. The message may have been changed. Do not trust it.                                                        |
 | **Malformed OpenPGP structure**      | The message says it uses OpenPGP, but it is not built the right way. It may not verify or decrypt.                                                                           |
+
+**Signature verified** means every part of the message is covered by a good
+signature. **Only partly signed** means some parts are outside every
+signature. Anyone could have added or changed those parts, and the text you
+see may be one of them. The Security tab shows which parts are signed.
+
+A message with more than 8 signed parts keeps **Signature not checked** even
+after a check, because not all of its parts were checked.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+**Only partly signed** is new. Before v2.2.6, a message with good signatures
+showed **Signature verified** even when some of its parts were not signed, or
+when not every signed part had been checked.
+
+</Aside>
 
 ### Check the Signature
 
@@ -131,7 +148,8 @@ This tab lists every part, with its **Name**, **Size** and **Encoding**.
 
 The **Covered by** column says which signature protects each part. **not
 covered** means that part is outside the signature. Anyone could have added or
-changed it.
+changed it. The column shows where a signature sits, not whether it is good.
+The Security tab tells you that.
 
 Right-click a part to **Save Part...**, **Import This Key** (if it is a key),
 **Copy Content-Type**, **Copy Name** or **Copy SHA-256**.
@@ -168,19 +186,26 @@ If it finds a real risk, a **Check before exporting** window opens. It says:
 "Something about this message is worth checking before you save it." and lists
 what it found.
 
+The same check runs when you click **Send...**. The window is then called
+**Check before sending**, and its button to go on is **Continue to Send**.
+
 It can warn you about:
 
-- **Bcc header present**: the message has a Bcc header. Sending it would tell
-  every reader who got a secret copy.
+- **Bcc header present** (only when you save): the message has a Bcc header.
+  Sending the file with another app would tell every reader who got a secret
+  copy. When you send from GpgFrontend, the Bcc header is left out.
 - **Recipient may be disguised**: an address uses letters that can look like a
   different address. Check it before sending.
+- **Blind recipients may be identifiable** (only when you send): the message
+  is encrypted and has Bcc people. Every reader can see the key IDs it was
+  encrypted to, so they may tell who got a secret copy.
 
 The same window also has a details button. Click it to see smaller notes, such
 as **Some parts are not signed** or **No recipients**.
 
 You decide what to do:
 
-- Click **Save** to save the file anyway.
+- Click **Save** (or **Continue to Send**) to go on anyway.
 - Click **Cancel** to go back and fix the message.
 
 **Cancel** is the default, so pressing <kbd>Enter</kbd> does not save by

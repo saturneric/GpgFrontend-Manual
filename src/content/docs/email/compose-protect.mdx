@@ -97,6 +97,9 @@ Everyone who gets an encrypted message can see the key IDs it was encrypted
 to. A key ID is a short code that names a key. So the other readers can see
 the Bcc person's key ID, and may work out who got a secret copy.
 
+When you send an encrypted message with Bcc people, GpgFrontend warns you
+about this with **Blind recipients may be identifiable** (new in v2.2.6).
+
 </Aside>
 
 <Aside type="note" title="New in v2.2.3">
@@ -142,6 +145,12 @@ When you open a message you received, the action row shows three buttons:
 
 Each one opens a **new tab** with a new message. The original message is not
 changed.
+
+The new message is sent from your own mail account that the original was
+sent to. If none of your accounts was addressed, your default account is
+used. When you reply to a message you sent yourself, the reply goes to the
+people you sent it to. (Changed in v2.2.6. Before, a reply could start out
+from someone else's address.)
 
 On a message you are still writing, these buttons are not on the row. You find
 **Send...** and **Attach File...** there instead. Other actions are under
@@ -299,6 +308,10 @@ is.
 
 </Aside>
 
+If the message holds another signature inside, for example a signed message
+you forward, that inner signature is kept, as long as you send without
+editing first.
+
 ### Lock a Message Yourself
 
 You can also lock a message you received, so nobody changes it by accident.
@@ -326,9 +339,13 @@ You have two choices:
   **File** > **Save As...**. Then open or import that file in your usual email
   app and send it from there.
 
-Before the file is saved, GpgFrontend takes a last look at the message. If
-something looks risky, it shows a **Check before exporting** window. See
+Before the file is saved or the message is sent, GpgFrontend takes a last
+look at it. If something looks risky, it shows a **Check before exporting**
+window (or **Check before sending**). See
 [Check Before Exporting](/email/verify-inspect/#check-before-exporting).
+
+If the message has no subject, or a subject with no letters or digits (an
+encrypted subject often shows as "..."), the file is named `untitled.eml`.
 
 ## Understand the Results
 
@@ -343,11 +360,18 @@ result as a set of cards:
     value, the signed part is the same in both.
   - **Declared Signature Hash (micalg)**: the hash method the message says its
     signature uses. This is only what the message claims.
-- **Attachments**: each file in the message. It also says when a file is an
-  OpenPGP key, or when it is **not covered by the signature**.
-- **Recipient Check**: for encrypted mail, whether each person in the headers
-  can really read it. A warning here means someone was addressed but not
-  encrypted to, so they cannot open it.
+- **Attachments**: one **File** line for each file, with its name. A note
+  gives its type and size, and says when it is an OpenPGP key or not covered
+  by the signature.
+- **Recipient Check**: for encrypted mail, whether each person can really
+  read it:
+  - **Encrypted to**: this address can read the message.
+  - **Not encrypted to**: this person was addressed but cannot read the
+    message.
+  - **Encrypted to**, marked "not listed in the headers": the message was
+    also encrypted to a key whose owner is not named in the message headers.
+    If you do not have that key, only its key ID is shown.
+  - **Hidden recipient**: the sender hid which key this copy was for.
 - **Encryption Recipient**: who each copy was encrypted to, shown as the key's
   name and **Key ID**.
 
@@ -369,6 +393,10 @@ result as a set of cards:
   tabs do not decrypt or verify it. Copy that text, paste it into a text tab
   (**File** > **Workspace** > **New Text Editor**), and decrypt or verify it
   there. See [Decrypt Text](/guides/text-operations/#decrypt-text).
+- **Save says Cannot Save.** The message could not be put together from what
+  is in the window, most often because an attachment could not be read.
+  Nothing was saved, and your changes are still there. Check the attachments
+  and try again.
 - **Keep private keys safe.** Never upload them to an email provider.
 
 ## Good to Know (Technical Details)

@@ -116,6 +116,9 @@ From there you can check and decrypt it like any other message. See
 [Verify and Inspect a Message](/email/verify-inspect/). You can also save it as
 an `.eml` file.
 
+Text written in other character sets, such as Latin-1 or Shift_JIS (used for
+Japanese), now shows correctly (changed in v2.2.6).
+
 Right-click a message for more: **Open**, **Copy Subject**, **Copy Sender** and
 **Copy Message-ID**.
 
@@ -147,6 +150,13 @@ signature:
 | **signed, could not be checked**  | Covered, but the check gave no answer.                     |
 | **signature not good**            | Covered by a signature that failed. Do not trust it.       |
 | **unsigned**                      | Not covered. Anyone could have added this file.            |
+
+In a message that is **Only partly signed**, the covered files still show
+**signed**. **signed, not checked** also shows when the message had too many
+signed parts to check them all.
+
+File names lose hidden control characters. Such characters can make a name
+like `invoice.exe` look like `invoice.pdf` on screen (new in v2.2.6).
 
 ### Attachment Actions
 
