@@ -40,9 +40,10 @@ this in the `profile.json` file in the profile's folder, with a
 `"deployment"` section such as `"deployment": { "SecureLevel": 2 }`. Then
 **Secure Level:** is greyed out, and you cannot change it in **Settings**.
 
-The note on the page then says the setting is fixed by an `ENV.ini` file.
-The value really comes from `profile.json`. To change it, edit or remove the
-`SecureLevel` line there, then restart GpgFrontend.
+A note on the page says some settings are fixed by the profile's
+`profile.json`. Point at the greyed-out list, and the tooltip says "Fixed by
+this profile's profile.json and cannot be changed here." To change it, edit
+or remove the `SecureLevel` line there, then restart GpgFrontend.
 
 <Aside type="note" title="Changed in v2.2.2">
 
@@ -104,9 +105,9 @@ Everything from Strong, including the stricter cleanup of saved data. It adds
 no further memory protection.
 
 Instead, it makes GpgFrontend use a new key for its saved data every week.
-That is about the data the program saves, not about memory. It has a catch,
-so read [Application Secure Key](/advanced/app-secure-key/#secure-level)
-before you turn it on.
+That is about the data the program saves, not about memory. Read
+[Application Secure Key](/advanced/app-secure-key/#secure-level) to learn how
+it works and what to back up before you turn it on.
 
 The weekly key change does not happen in a
 [temporary profile](/advanced/temporary-profiles/), or in a profile you

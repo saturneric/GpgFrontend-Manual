@@ -262,17 +262,30 @@ The **Proxy** box:
 With **System Default**, the address, port, user name and password fields are
 greyed out.
 
+The user name and password stay on this computer. They are not put into an
+exported [profile](/advanced/profiles/) package.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+**System Default** now really uses your system's proxy. Before v2.2.6, it
+made GpgFrontend connect directly, without any proxy. Also, unticking
+**Enable Proxy** no longer takes effect before you click OK.
+
+</Aside>
+
 To test your proxy:
 
 <Steps>
 
 1. Fill in the **Proxy** box.
 2. In the **Operations** box, click **Apply Proxy Settings and Check Proxy
-   Connection**. This also saves the proxy settings. A window called **Test
-   Server Url Accessibility** opens.
+   Connection**. This uses the proxy in the box for the whole program while
+   you test. A window called **Test Server Url Accessibility** opens.
 3. Type the address of a web site under **Server Url**, then click OK.
 4. GpgFrontend tries to reach that address through the proxy. It tells you
    **Success** or **Failed**.
+5. Click OK in the settings window to keep the proxy settings. If you click
+   **Cancel** instead, GpgFrontend goes back to the proxy it used before.
 
 </Steps>
 
@@ -572,6 +585,11 @@ gpgfrontend --log-level trace
 The short form is `-l`. The values are `trace`, `debug`, `info`, `warn` and
 `error`.
 
+A level given this way is only for that run. It is not saved, even if you
+click OK in the settings window. Only the settings you change on the
+**Advanced** page are saved. (Changed in v2.2.6. Before, clicking OK saved
+every value shown on the page, including a level given with `--log-level`.)
+
 <Aside type="caution" title="Trace logs can hold private details">
 
 Logs at **Trace** or **Debug** level can contain details about your keys,
@@ -603,13 +621,16 @@ them, or **Cancel** to throw away every change you made in the window.
 
 These changes need a reload or a restart:
 
-| Change                                                             | Page           | What happens                                                                                  |
-| ------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------------- |
-| The language                                                       | **General**    | The window reloads.                                                                           |
-| The theme                                                          | **Appearance** | The window reloads.                                                                           |
-| **Use Custom GnuPG**, the GnuPG path, **Enable GpgME Debug Log**   | **GnuPG**      | The program restarts.                                                                         |
-| Anything                                                           | **Advanced**   | The program restarts.                                                                         |
-| **Module Discovery**                                               | **General**    | Takes effect at the next start, but no message appears. Close and open GpgFrontend yourself. |
+| Change                                                           | Page           | What happens          |
+| ---------------------------------------------------------------- | -------------- | --------------------- |
+| The language                                                     | **General**    | The window reloads.   |
+| The theme                                                        | **Appearance** | The window reloads.   |
+| **Use Custom GnuPG**, the GnuPG path, **Enable GpgME Debug Log** | **GnuPG**      | The program restarts. |
+| Anything                                                         | **Advanced**   | The program restarts. |
+| **Module Discovery**                                             | **General**    | The program restarts. |
+
+Before v2.2.6, changing **Module Discovery** showed no message, and you had to
+close and open GpgFrontend yourself.
 
 A module's settings page may also ask for a restart.
 
@@ -650,7 +671,9 @@ seeing your smart card. Sandboxed builds hide this section.
    a window called **Confirm**. Click **Yes** to go on.
 4. When the button is done, a window tells you how it went. It is called
    **Successful Operation** when it worked, and **Failed Operation** when it
-   did not.
+   did not. If no open key database uses GnuPG, a window called **Nothing To
+   Do** says "No open key database uses GnuPG, so there was nothing to do."
+   (New in v2.2.6. Before, it said **Successful Operation** anyway.)
 
 </Steps>
 

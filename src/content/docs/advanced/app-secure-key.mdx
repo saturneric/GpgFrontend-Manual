@@ -220,26 +220,29 @@ Weekly keys help little while the program's key has **No extra protection**.
 The settings page says so when you pick both, and suggests **System keychain**
 or **PIN at startup**.
 
-<Aside type="danger" title="Turning Maximum back off">
-
-While Maximum is on, your data is saved with keys that keep changing. If you
-lower the level, the program stops loading those keys, and anything saved
-while Maximum was on can no longer be read. GpgFrontend moves it aside after
-7 days and deletes it 30 days later. If you lower the level to
-**Strong (also lock memory pages)**, it is 3 days and 7 days.
-
-GpgFrontend asks you to confirm this before it happens. The message is called
-**Turn Off Weekly Key Rotation?** and ends with **Lower the level anyway?**.
-Click **Yes** to go ahead, or **No** to keep Maximum.
-
-</Aside>
-
 Secure Level and the log settings on the **Advanced** page only take effect
 after GpgFrontend restarts. GpgFrontend offers to restart for you.
 
 Key protection is different. When you change it and click **OK**, the key is
 locked the new way at once, and any PIN window opens then. **Change PIN…**
 also works at once.
+
+### Turn Maximum Back Off
+
+You can lower the level at any time. Data saved while Maximum was on stays
+readable: GpgFrontend still loads every weekly key file it finds in the
+`secure` folder, at every level. It just stops making new ones. Keep those
+files. If one is deleted, the data saved with that week's key can no longer be
+read.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, lowering the level stopped loading the weekly keys, so data
+saved while Maximum was on became unreadable and was later deleted. A message
+called **Turn Off Weekly Key Rotation?** warned about this. That message is
+gone, because nothing is lost any more.
+
+</Aside>
 
 ## Where the Key Is Kept
 

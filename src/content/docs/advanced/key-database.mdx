@@ -202,6 +202,28 @@ it.
 
 </Aside>
 
+### If the Default Cannot Be Opened
+
+Sometimes the default database cannot be opened when GpgFrontend starts, for
+example because its folder was moved or deleted. GpgFrontend still starts:
+
+1. It uses the built-in database as the default for this run. If that does
+   not open either, it tries the other databases in list order.
+2. An **Invalid Key Databases** message lists the database that could not be
+   opened. On the **Key Databases** page it shows **Inactive**.
+3. Your choice of default is not changed. Fix the database (or pick another
+   default) in **Settings** > **Key Databases**. The next start uses your
+   choice again once it opens.
+
+GpgFrontend only refuses to start if no key database can be opened at all.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, GpgFrontend could not start when the default key database
+failed to open, so the settings that could fix it were out of reach.
+
+</Aside>
+
 ## Add a Key Database
 
 You can add a key database in two places. Choose by where the keys should live.
@@ -468,7 +490,11 @@ The status bar at the bottom of the main window then says how it went:
 
 - **Key databases updated.** Everything worked.
 - **Key databases updated, with problems.** A **Key Database Changes** window
-  tells you which databases could not be opened.
+  tells you which databases could not be opened. If the new default could not
+  be opened, the window also says "Your key database settings were put back
+  to match the key databases in use." Your saved list is then the same as the
+  one GpgFrontend runs with, so the next start does not fail. (New in
+  v2.2.6.)
 - **Key database changes were not applied.** The key databases in use stay as
   they were.
 
