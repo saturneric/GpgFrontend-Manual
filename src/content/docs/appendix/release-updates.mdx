@@ -71,12 +71,12 @@ The maintainer explains the reasons in more detail in
 
 The rest of this page is for experts.
 
-<Aside type="note" title="Current tooling, newer than v2.2.5">
+<Aside type="note" title="Current tooling, newer than v2.2.6">
 
 Some parts below describe the release tooling as it is now on the
-development branch, which is newer than v2.2.5: the GitHub Releases mirror
+development branch, which is newer than v2.2.6: the GitHub Releases mirror
 (`github-release.yml`), the Android builds and their Google Play uploads. The
-v2.2.5 source has none of these.
+v2.2.6 source has none of these.
 
 </Aside>
 
@@ -186,7 +186,7 @@ Rules:
 
 GitHub Releases is a mirror, filled after a release is published, never
 before. The workflow `.github/workflows/github-release.yml` runs every hour
-(and by hand). It is part of the current tooling and is not in the v2.2.5
+(and by hand). It is part of the current tooling and is not in the v2.2.6
 source:
 
 - It reads the signed update index from the public servers, the same way the
@@ -546,7 +546,7 @@ choice of server is gone.
   the store, and the wizard does not show the option. See
   [Engines and Built-in Parts](/appendix/builds/#engines-and-built-in-parts).
 - **Android:** the Android app is built without modules, so there is no
-  update check in the app. This is current tooling only. v2.2.5 has no
+  update check in the app. This is current tooling only. v2.2.6 has no
   Android build.
 - **Builds without the trust files:** a build made without `release/root` and
   `release/index-keys` cannot verify anything. The dialog says **Updates
