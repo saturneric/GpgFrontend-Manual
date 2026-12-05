@@ -146,13 +146,16 @@ Right-click an item in the File Panel to see what you can do with it:
 The window checks the name as you type. The **Create** or **Rename** button
 stays greyed out, and a short message says why:
 
-| Message                                                                     | What to do                                        |
-| --------------------------------------------------------------------------- | ------------------------------------------------- |
-| **Enter a folder name.** or **Enter a file name.**                          | The box is empty. Type a name.                    |
-| **The name must not contain path separators.**                              | Remove any `/` or `\`.                            |
-| **This name is reserved.** or **This name is reserved by the operating system.** | Pick another name.                           |
-| **Enter a name different from the current one.**                            | When renaming, the name is still the same. Change it. |
-| **A file or folder with this name already exists.**                         | Pick another name.                                |
+| Message                                                                          | What to do                                                        |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **Enter a folder name.** or **Enter a file name.**                               | The box is empty. Type a name.                                    |
+| **The name must not contain path separators.**                                   | Remove any `/` or `\`.                                            |
+| **This name is reserved.** or **This name is reserved by the operating system.** | Pick another name.                                                |
+| **The name must not contain < > : " \| ? \* or end in a dot or a space.**        | Windows only. Remove those signs, or the dot or space at the end. |
+| **Enter a name different from the current one.**                                 | When renaming, the name is still the same. Change it.             |
+| **A file or folder with this name already exists.**                              | Pick another name.                                                |
+
+The Windows rule about signs and a dot or space at the end is new in v2.2.6.
 
 If the name is fine but the item still cannot be made or renamed, for example
 because you are not allowed to write to that folder, a message says so. Its
@@ -390,6 +393,15 @@ to work on several files at once.
 
 </Steps>
 
+If one file fails, the files that worked still keep their new files. An
+empty result from a failed task is never saved. The report in the **Status
+Panel** says what happened to each file. (Changed in v2.2.6. Before, one
+failed file could throw away the results of all the others.)
+
+With **Sym. Encrypt**, GpgFrontend asks for the password once for the whole
+batch. See
+[Encrypt Several Files at Once](/guides/symmetric-encrypt-decrypt/#encrypt-several-files-at-once).
+
 Two selected files may lead to the same new file name. For example,
 `notes.gpg` and `notes.asc` would both decrypt to `notes`. Then an **Error**
 message lists them, and nothing is done. Process those files one at a time.
@@ -436,6 +448,23 @@ other file. GpgFrontend does two things:
    the endings: `photos.tar.gpg` becomes the folder `photos`.
 
 You don't need to unpack anything by hand.
+
+GpgFrontend only unpacks what stays inside that folder. An archive someone
+sent you cannot write files anywhere else on your computer:
+
+- A shortcut (a link) in the archive that points outside the folder stops
+  the unpacking, and the task fails.
+- On Windows, names that Windows cannot store, such as `CON` or a name that
+  ends in a dot, are refused.
+- A damaged or cut-off archive is reported as a failure, not as a complete
+  folder.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+These checks are stricter since v2.2.6. A crafted archive can no longer use
+up memory or write outside the chosen folder.
+
+</Aside>
 
 A file that ends in `.tar.pgp` is not unpacked. Decrypting it gives you a
 plain `.tar` archive, which you can unpack with another program.
@@ -525,6 +554,15 @@ result to its final place once the whole task has worked.
 - If a file with the new name already exists, GpgFrontend asks before it
   continues. The old file is only replaced after the task has worked.
 - Your original file is never changed.
+- If the disk fills up while the result is written, the task is reported as
+  failed. (Before v2.2.6, the GnuPG engine could report a cut-off file as a
+  success.)
+
+In the rare case that the result cannot be moved into place and the old file
+cannot be put back either, the old file is not lost. The report says it is
+kept in the same folder under a hidden name: its own name with a dot before
+it, and `.gpgfrontend.backup.` and a random suffix after it. Rename it back
+by hand.
 
 [img-1]: https://img.bktus.com/Wt3OZ0wb.webp
 [img-2]: https://img.bktus.com/gQUdDxUg.webp

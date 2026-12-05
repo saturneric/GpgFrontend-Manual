@@ -260,6 +260,28 @@ The text in the tab is not changed when you verify.
 
 ![A signed message in the tab, and a green Verify report in the Status Panel][img-5]
 
+A few more things the report can tell you:
+
+- Several signatures: every signature is listed, each with its own status.
+  A bad one does not hide the others.
+- A key that expired later: if the signing key expired after the message was
+  signed, the report says "The signature was valid when it was made, but the
+  signing key has expired since."
+- **Unsupported Algorithm**: the signature uses a method GpgFrontend cannot
+  check, so it is not accepted. This is different from **Weak Hash
+  Algorithm**, which means the method is known but too weak to trust.
+- A signature dated in the future (rPGP engine only): a signature dated more
+  than 30 minutes ahead of your computer's clock is not accepted. Check that
+  the clocks on both computers are right.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, the report stopped at the first bad signature. A key that
+expired after signing was reported as "not fully trusted", and the rPGP
+engine accepted signatures dated in the future.
+
+</Aside>
+
 ### If the Sender's Key Is Missing
 
 If you don't have the sender's public key, a window called **Missing Keys**
@@ -270,8 +292,8 @@ key.
 This window needs the KeyServerSync module. If that module is turned off, the
 window does not appear.
 
-- Click **Yes** to search the key server for the key. If more than one key
-  is missing, only one of them is searched for. Import the others yourself.
+- Click **Yes** to search the key server for the keys. Each missing key is
+  searched for. (Before v2.2.6, only the first one was.)
 - Click **No** to stop. A message called **Verification Incomplete** reminds
   you that you can import the keys later. Then
   [import the key](/guides/import-export-key-pair/) yourself and verify again.

@@ -101,6 +101,23 @@ shares the **Encrypt** button when another action in its row is ticked.
 
 ![The Encrypt button's list open, with Sym. Encrypt marked][img-3]
 
+### Encrypt Several Files at Once
+
+In the File Panel, turn on Batch Mode and select several files or folders
+(see
+[Work on Many Files at Once](/guides/file-operations/#work-on-many-files-at-once-batch-mode)).
+Then choose **Sym. Encrypt** as above. GpgFrontend asks for the password only
+once, before it starts. The window says how many items it will encrypt. Type
+the password, confirm it, and every item is encrypted with it. If you cancel,
+nothing is encrypted.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, GpgFrontend asked for the password once for every file or
+folder.
+
+</Aside>
+
 <Aside type="note" title="Same password">
 
 The other person needs **exactly the same password** to decrypt the message.
