@@ -75,6 +75,30 @@ Click **OK** to close it.
 
 If you already have that key, anything new is added to your copy.
 
+### Only the Keys You Asked For
+
+GpgFrontend imports only the key you picked or asked about, never anything
+else the server sends back:
+
+- If the server's answer holds other keys too, they are left out. The result
+  says the server "also sent" keys "that were not asked for; they were not
+  imported".
+- If the answer does not hold the key you picked, nothing is imported. When
+  you search, the window says "The key server did not return the key that was
+  picked, or it can only be named by a short key ID. Nothing was imported."
+  When you refresh, a **Key Update Failed** message says the server "did not
+  return the requested key".
+- If the answer is not a key at all, for example a log-in page from a hotel
+  network, the message says "The key server's reply was not a key."
+- An answer larger than 16 MB is stopped. The message says "The key server's
+  reply was too large."
+
+<Aside type="note" title="Changed in v2.2.6">
+
+Before v2.2.6, GpgFrontend imported whatever keys the server sent back.
+
+</Aside>
+
 You can then check the key in the key list:
 
 - when the key was made;

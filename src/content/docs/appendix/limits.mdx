@@ -40,13 +40,14 @@ algorithm. It is not the same as an app [profile](/advanced/profiles/).
 
 ## Files and Imports
 
-| What                                        | Limit                                  | Where you see it                                             | More                                                                         |
-| ------------------------------------------- | -------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| Key file you import                         | At most 16 MB                          | Importing from a file, or dropping files on a key list       | [Import & Export Key Pair](/guides/import-export-key-pair/)                  |
-| File opened in the Text Editor              | At most 4 MB                           | Opening a file as text                                       | [The Main Window](/guides/understand-interface/)                             |
-| Revocation certificate you import           | At most 1 MB                           | Importing a revocation certificate in the Key Details window | [Key Revocation](/advanced/key-revocation/)                                  |
-| Text the OpenPGP Structure Inspector reads  | At most 16 MB in the current tab       | The menu item is greyed out above that                       | [OpenPGP Structure Inspector](/advanced/pgp-inspector/)                      |
-| Signatures checked per key on import (rPGP) | At most 4,096. Extra ones are left out | **Key Import Details** window                                | [Import & Export Key Pair](/guides/import-export-key-pair/#check-the-result) |
+| What                                        | Limit                                  | Where you see it                                             | More                                                                                |
+| ------------------------------------------- | -------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Key file you import                         | At most 16 MB                          | Importing from a file, or dropping files on a key list       | [Import & Export Key Pair](/guides/import-export-key-pair/)                         |
+| File opened in the Text Editor              | At most 4 MB                           | Opening a file as text                                       | [The Main Window](/guides/understand-interface/)                                    |
+| Revocation certificate you import           | At most 1 MB                           | Importing a revocation certificate in the Key Details window | [Key Revocation](/advanced/key-revocation/)                                         |
+| Text the OpenPGP Structure Inspector reads  | At most 16 MB in the current tab       | The menu item is greyed out above that                       | [OpenPGP Structure Inspector](/advanced/pgp-inspector/)                             |
+| Answer from a key server                    | At most 16 MB                          | Searching or refreshing a key                                | [Key Server Operations](/guides/key-server-operations/#only-the-keys-you-asked-for) |
+| Signatures checked per key on import (rPGP) | At most 4,096. Extra ones are left out | **Key Import Details** window                                | [Import & Export Key Pair](/guides/import-export-key-pair/#check-the-result)        |
 
 A key file that is too large shows "The target file is too large for a
 keyring." A dropped file that is too large is skipped, and a message lists

@@ -136,6 +136,17 @@ everyone else.
 </Steps>
 
 The fingerprint is safe to say out loud or send anywhere. The phrase is not.
+If the box shows **Could not be calculated**, GpgFrontend could not turn the
+phrase into a book, for example because the computer ran low on memory.
+GpgFrontend then refuses to send or read IM messages with that phrase. It
+never quietly uses the built-in phrase instead.
+
+<Aside type="note" title="Changed in v2.2.6">
+
+**Copy** now clears the phrase from the clipboard after a minute. A phrase
+you paste stays hidden until you click **Show**.
+
+</Aside>
 
 The **Message Book Phrase** box has these buttons:
 
@@ -146,6 +157,10 @@ The **Message Book Phrase** box has these buttons:
 | **Copy**            | Copy the phrase.                                          |
 | **Paste**           | Replace the phrase with the one you copied.               |
 | **Clear**           | Remove the phrase and go back to the built-in default.    |
+
+A copied phrase is cleared from the clipboard after a minute, unless you
+copied something else meanwhile. Clipboard history tools are asked not to
+keep it.
 
 <Aside type="caution" title="You must both use exactly the same phrase">
 

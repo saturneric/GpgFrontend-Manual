@@ -102,13 +102,16 @@ package manifest is made from it.
 | `translation_context` | The context for the module's translated strings.                                                                                                                          |
 | `min_host_version`    | Optional. The oldest GpgFrontend version the module needs. Defaults to the version it was built against.                                                                  |
 
+An external module cannot use an `id` in `com.bktus.gpgfrontend`,
+`org.gpgfrontend` or `core`, or below them (since v2.2.6).
+
 The build checks these fields when CMake configures the project. A typo in a
 capability name fails the build with a list of the valid names.
 
 ## Capabilities
 
 `capabilities` decides what the module can reach. The names below are the full
-list in v2.2.5.
+list in v2.2.6.
 
 **Granted and enforced.** When the module activates, GpgFrontend gives it only
 the API groups it declared. A call into a group it did not declare does nothing,
@@ -138,8 +141,11 @@ cannot enforce it. A module reaches the network through Qt directly. Declare it
 honestly when your module goes online.
 
 Buffers, memory, logging, event subscription and translations are always
-available and are not declared. Do not declare capabilities you do not use:
-users see the list before they decide to trust a module.
+available and are not declared. So is asking the system's certificate
+verifier whether a server's certificate chain is trusted (`GFSDKTls.h`, new in
+v2.2.6). Where GpgFrontend has no verifier, the answer is "not trusted". Do
+not declare capabilities you do not use: users see the list before they
+decide to trust a module.
 
 ## Signed Packages
 
@@ -273,6 +279,9 @@ ui.action { id = "context", anchor = ui.anchor("editor.context"), command = open
 | `state.host(key)`                             | Read a few shared host keys on an allow list. Needs `storage`.                                                   |
 | `theme.color(role)`                           | A theme colour as `0xAARRGGBB`.                                                                                  |
 
+A module's `state` values are its own. No module can read another module's
+values (since v2.2.6).
+
 `ui.action`, `ui.mount` and `ui.subscribe` only work while the script loads. The
 UI events are `document.activated`, `document.state_changed`, `document.saved`,
 `key_database.refreshed` and `app.ui_ready`.
@@ -338,5 +347,5 @@ subscription it made is rolled back.
   small. `m_key_server_sync` shows commands with arguments, a dialog, a settings
   page and key details buttons.
 
-[modules-readme]: https://github.com/saturneric/GpgFrontend-Modules/blob/e83d0efc6ba1af756eb82e8d199c9c34e4ebc96b/README.md
-[sdk-readme]: https://github.com/saturneric/GpgFrontend/blob/v2.2.5/src/sdk/README.md
+[modules-readme]: https://github.com/saturneric/GpgFrontend-Modules/blob/2203993306f4d545988558bdc046a231198afe62/README.md
+[sdk-readme]: https://github.com/saturneric/GpgFrontend/blob/v2.2.6/src/sdk/README.md
