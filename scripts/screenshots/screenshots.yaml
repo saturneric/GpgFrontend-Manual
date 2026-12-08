@@ -8,8 +8,8 @@ defaults:
   platform: windows11
   locale: en_US
   theme: light
-  size: 1280x960
-  fonts: ["Noto Sans", "Noto Sans CJK SC"]
+  size: 1300x1000
+  fonts: ["system"]
   clock: "2026-01-15T10:00:00Z"
   timeout_ms: 30000
   frame: {radius: 8, shadow: 12, padding: 24}
@@ -26,7 +26,7 @@ entries:
     doc: src/content/docs/guides/understand-interface.mdx
     ref: img-1  # the window tour at the top of the page
     scenario: main-window
-    size: 1280x960
+    size: 1300x1000
     sources:
       - src/ui/main_window/
       - src/ui/widgets/
@@ -45,7 +45,7 @@ entries:
     doc: src/content/docs/guides/text-operations.mdx
     ref: img-1  # page header image; img-3/img-5 are animated GIFs
     scenario: text-decrypt-verify-result
-    size: 1280x960
+    size: 1300x1000
     sources:
       - src/ui/main_window/
       - src/ui/widgets/
@@ -55,7 +55,7 @@ entries:
     doc: src/content/docs/guides/key-server-operations.mdx
     ref: img-1  # "click Keys in the menu bar, then Import Key"
     scenario: main-window-menu-popup
-    size: 1280x960
+    size: 1300x1000
     sources:
       - src/ui/main_window/
     highlight: {name: importKeyFromKeyServer, style: arrow}
@@ -141,7 +141,7 @@ entries:
     doc: src/content/docs/guides/openpgp-trust-manage.mdx
     ref: img-1  # "Owner Trust": the Trust column in KeyPair Management
     scenario: key-management-window
-    size: 1200x760
+    size: 1280x960
     highlight: trustColumn
     sources: [src/ui/main_window/, src/core/model/GpgKeyTableModel.cpp]
 
@@ -187,14 +187,14 @@ entries:
     doc: src/content/docs/guides/key-management.mdx
     ref: img-1  # the KeyPair Management window
     scenario: key-management-window
-    size: 1200x760
+    size: 1280x960
     sources: [src/ui/main_window/, src/ui/widgets/]
 
   - id: key-categories
     doc: src/content/docs/guides/key-categories.mdx
     ref: img-1  # "Where to Find Them"
     scenario: key-management-window
-    size: 1200x760
+    size: 1280x960
     highlight: KeyCategoryList
     sources: [src/ui/main_window/, src/ui/widgets/]
 
@@ -209,7 +209,7 @@ entries:
     doc: src/content/docs/guides/import-export-key-pair.mdx
     ref: img-2  # Import Key in KeyPair Management
     scenario: key-management-window
-    size: 1200x760
+    size: 1280x960
     highlight: importKeyButton
     sources: [src/ui/main_window/, src/ui/widgets/]
 
@@ -225,7 +225,7 @@ entries:
     doc: src/content/docs/guides/import-export-key-pair.mdx
     ref: img-4  # "Export Several at Once"
     scenario: key-management-checked
-    size: 1200x760
+    size: 1280x960
     highlight: [checkColumn, exportKeyButton]
     sources: [src/ui/main_window/, src/ui/widgets/]
 
@@ -449,7 +449,7 @@ entries:
     doc: src/content/docs/advanced/key-package.mdx
     ref: img-1  # Export Key > Export As Key Package
     scenario: key-package-export-menu
-    size: 1200x760
+    size: 1280x960
     highlight: exportKeyPackage
     sources: [src/ui/main_window/]
 
@@ -466,7 +466,7 @@ entries:
     doc: src/content/docs/advanced/key-package.mdx
     ref: img-3  # Import Key > Key Package
     scenario: key-package-import-menu
-    size: 1200x760
+    size: 1280x960
     highlight: importKeyPackage
     sources: [src/ui/main_window/]
 
@@ -574,7 +574,7 @@ entries:
     doc: src/content/docs/guides/generate-key.mdx
     ref: img-5  # "Make a Key in One Click"
     scenario: quick-generate-menu
-    size: 1280x960
+    size: 1300x1000
     sources: [src/ui/main_window/]
     highlight: {name: quickGenerate, style: arrow}
 
@@ -598,7 +598,7 @@ entries:
     doc: src/content/docs/guides/openpgp-trust-manage.mdx
     ref: img-4  # certify step 1: Key Operations > Certify Key...
     scenario: key-popup-certify
-    size: 1200x760
+    size: 1280x960
     sources: [src/ui/main_window/KeyMgmt.cpp]
     highlight: {name: certifyKey, style: arrow}
 
@@ -613,14 +613,14 @@ entries:
     doc: src/content/docs/guides/key-management.mdx
     ref: img-2  # "Right-Click a Key"
     scenario: key-popup-certify
-    size: 1200x760
+    size: 1280x960
     sources: [src/ui/main_window/KeyMgmt.cpp]
 
   - id: key-management-bulk-menu
     doc: src/content/docs/guides/key-management.mdx
     ref: img-3  # "Work on Several Keys at Once"
     scenario: key-management-bulk-menu
-    size: 1200x760
+    size: 1280x960
     sources: [src/ui/main_window/KeyMgmt.cpp]
     highlight: bulkMenu
 
@@ -635,7 +635,7 @@ entries:
     doc: src/content/docs/guides/key-categories.mdx
     ref: img-4  # "Put Keys in a Category"
     scenario: key-popup-category
-    size: 1200x760
+    size: 1280x960
     sources: [src/ui/main_window/KeyMgmt.cpp]
     highlight: categoryMenu
 
@@ -700,7 +700,7 @@ entries:
     doc: src/content/docs/email/compose-protect.mdx
     ref: img-1  # "Sign or Encrypt the Message": the Security menu
     scenario: email-security-menu
-    size: 1280x960
+    size: 1300x1000
     sources: [modules/src/m_email/]
     highlight: {name: sign, style: arrow}
 
@@ -708,7 +708,7 @@ entries:
     doc: src/content/docs/email/verify-inspect.mdx
     ref: img-1  # "Check the Signature": the badge after Verify
     scenario: email-verified
-    size: 1280x960
+    size: 1300x1000
     sources: [modules/src/m_email/]
     highlight: securityBadge
 
@@ -723,7 +723,7 @@ entries:
     doc: src/content/docs/email/verify-inspect.mdx
     ref: img-3  # "HTML Messages Open as Source"
     scenario: email-html-notice
-    size: 1280x960
+    size: 1300x1000
     sources: [modules/src/m_email/]
 
   # Made by hand: windows the screenshot mode cannot render.

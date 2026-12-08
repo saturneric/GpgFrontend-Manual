@@ -47,7 +47,7 @@ data would fail the footprint check. It stops when the clone lacks the demo
 secret keys or the mock key server's keys (`resource/shot/keyserver`),
 which the decrypt, sign and key server scenarios need. On Windows it stops
 when the largest selected fixed size, plus the title bar, does not fit the
-primary display's work area at 2x (1280x960 needs about 2592x2016 px, so a
+primary display's work area at 2x (1300x1000 needs about 2632x2096 px, so a
 4K display at 200%); a window the platform shrinks would fail the size check
 only after it was rendered. `shoot.py` is not part of `inputs_hash`.
 The exit code is `run.py`'s; 2 also covers a setup step that failed.
@@ -109,8 +109,8 @@ defaults:
   platform: windows11 # the only reference platform
   locale: en_US
   theme: light # light | dark
-  size: 1280x960 # logical size, or "auto" for a dialog's natural size
-  fonts: ["Noto Sans", "Noto Sans CJK SC"]
+  size: 1300x1000 # logical size, or "auto" for the scenario's own size
+  fonts: ["system"] # the platform's UI font, as the CI renders use
   clock: "2026-01-15T10:00:00Z"
   timeout_ms: 30000
   frame: { radius: 8, shadow: 12, padding: 24 } # logical px, scaled by DPR 2
