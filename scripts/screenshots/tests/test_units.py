@@ -171,14 +171,9 @@ class RendererTest(World):
         import os
         if os.name == "nt":
             self.skipTest("Unix socket budget only")
-        import shotrun
-        from unittest import mock
         r = Renderer(RenderConfig(self.binary, self.gf, self.tmp / ("x" * 60)))
-        # The socket lives under the session base, which is the work root
-        # only where there is no /dev/shm.
-        with mock.patch.object(shotrun, "SHM_DIR", self.tmp / "no-shm"):
-            with self.assertRaises(shotrun.UsageError):
-                r.runner.session_base()
+        with self.assertRaises(UsageError):
+            r._new_workdir()
 
     def test_env_hash_crosscheck_failure_is_reported(self) -> None:
         import envhash
