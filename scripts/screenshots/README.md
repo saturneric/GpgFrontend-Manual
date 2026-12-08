@@ -166,7 +166,7 @@ entries array.
 ## run.py
 
 ```
-python run.py --gpgfrontend <repo> --binary <exe> [--only id,...] [--force]
+python run.py --gpgfrontend <repo> (--binary <exe> | --from-renders DIR) [--only id,...] [--force]
               [--accept-baseline id,...] [--force-replace id,...]
               [--allow-dirty] [--apply | --upload] [--repeat N]
               [--work-root DIR] [--keep-work]
@@ -295,6 +295,33 @@ of every listed family plus the system UI font. Qt does not say which file it
 used for each glyph, so a fallback to a font outside that list cannot be seen.
 The binary's gate requires every listed family to resolve, which keeps that
 risk small.
+
+## Import CI renders
+
+GpgFrontend's `render-screenshots.yml` workflow renders every scenario on
+windows-2025 (Windows 11 look, system font) and uploads the set as the
+`screenshots-windows` artifact. `run.py --from-renders` takes the images from
+it instead of running a binary:
+
+```bash
+gh run download <run id> -R saturneric/GpgFrontend -n screenshots-windows -D /tmp/shots
+python run.py --gpgfrontend ../../../GpgFrontend --from-renders /tmp/shots/windows --force
+python run.py --gpgfrontend ../../../GpgFrontend --from-renders /tmp/shots/windows --force --upload
+```
+
+`--from-renders` names the folder that holds `report.json`. It excludes
+`--binary` and `--repeat`. Everything after the render is the same:
+post-processing, diff, transactions, upload and doc rewrite.
+
+- The lock records the commit CI built (`commit` in `report.json`), not
+  the local HEAD, so `check.py` measures `outdated` from it.
+- Uncommitted local changes do not refuse an import: they are not in it.
+- Each entry's look must be the set's: theme (light), locale, clock, fonts,
+  title bar and size. Otherwise, or when the CI render of its scenario failed,
+  the entry is `failed:not-in-artifact`.
+- The font files were on the runner, so their hashes are unknown here. The
+  lock's `font_files` carry `sha256: null` and `source: "ci"`; the env hash
+  then covers the font names, not the files.
 
 ## Windows 11 checklist (reference renders)
 

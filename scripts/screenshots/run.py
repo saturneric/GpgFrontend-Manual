@@ -4,6 +4,8 @@ Default is a dry run: previews, cache and last-run.json only.
   --apply   local lock, doc and cache writes; no network
   --upload  implies --apply and allows the CDN upload
   --recover completes pending transactions without rendering or network
+  --from-renders DIR  takes the images from a CI render set (artifact.py)
+                      instead of running a binary
 
 Exit codes: 0 all fine, 1 refused/failed/baseline-unavailable, 2 usage,
 3 a conflict, upload-unknown or artifact-corrupt is pending.
@@ -24,6 +26,7 @@ import gitutil
 import txn as txnmod
 import upload
 from apply import Conflict, apply_doc, apply_lock, doc_sha256, read_lock
+from artifact import ArtifactRenderer
 from check import (DIRTY_SOURCES, ORPHAN, PLATFORM_MISMATCH, STALE, CheckContext, entry_row)
 from common import (DEFAULT_CACHE, DEFAULT_LOCK, DEFAULT_MANIFEST, MANUAL_ROOT, PipelineError,
                     UsageError, atomic_write_json, dedupe, split_ids, utc_now_iso)
@@ -52,6 +55,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Render and publish manual screenshots.")
     p.add_argument("--gpgfrontend", type=Path, help="GpgFrontend repository")
     p.add_argument("--binary", type=Path, help="screenshot-mode binary (else $GF_SCREENSHOT_BINARY)")
+    p.add_argument("--from-renders", type=Path, metavar="DIR",
+                   help="an extracted CI render set (report.json): import its images, render nothing")
     p.add_argument("--only", help="comma separated entry ids (default: every renderable entry)")
     p.add_argument("--force", action="store_true", help="select every candidate, stale or not")
     p.add_argument("--accept-baseline", default="", help="ids whose baseline is unavailable: replace anyway")
@@ -86,6 +91,10 @@ def validate_flags(args: argparse.Namespace) -> None:
             raise UsageError("--resolve needs --recover")
         if not args.gpgfrontend:
             raise UsageError("--gpgfrontend is required")
+        if args.from_renders and args.binary:
+            raise UsageError("--from-renders and --binary exclude each other")
+        if args.from_renders and args.repeat is not None:
+            raise UsageError("--from-renders cannot be combined with --repeat: nothing is rendered")
     if (args.url or args.retry_upload) and not args.resolve:
         raise UsageError("--url and --retry-upload need --resolve")
     if args.resolve and bool(args.url) == bool(args.retry_upload):
@@ -133,7 +142,7 @@ def validate_overrides(args: argparse.Namespace, selected: set[str], lock: dict[
 
 
 class Runner:
-    def __init__(self, args: argparse.Namespace, manifest: Manifest, renderer: Renderer,
+    def __init__(self, args: argparse.Namespace, manifest: Manifest, renderer: Renderer | ArtifactRenderer,
                  creds: Optional[upload.Credentials]) -> None:
         self.args = args
         self.manifest = manifest
@@ -144,7 +153,9 @@ class Runner:
         self.paths = txnmod.Paths(Path(args.manual_root), Path(args.lock), self.cache)
         self.warnings: list[str] = []
         self.stop_txn = False
-        self.head = gitutil.head(args.gpgfrontend)
+        # Imported renders are of the commit CI built, not of this checkout.
+        self.imported = isinstance(renderer, ArtifactRenderer)
+        self.head = renderer.commit if self.imported else gitutil.head(args.gpgfrontend)
         self.processing = processing_descriptor()
 
     # Rendering -------------------------------------------------------------
@@ -191,7 +202,8 @@ class Runner:
             res.status = "unchanged"
             res.details["note"] = "not stale; not rendered"
             return res
-        dirty = DIRTY_SOURCES in row.statuses
+        # A local tree's uncommitted changes never reach an imported render.
+        dirty = DIRTY_SOURCES in row.statuses and not self.imported
         if dirty and not self.args.allow_dirty:
             res.status = "refused-dirty"
             res.details["dirty_files"] = row.details.get("dirty_files")
@@ -207,8 +219,9 @@ class Runner:
                 res.details["pending"] = [t.id for t in pending]
                 res.details["hint"] = "run run.py --recover first"
                 return res
-        self.warnings.extend(freshness_warnings(self.renderer.binary, self.args.gpgfrontend,
-                                                self.manifest.relevant_sources(entry)))
+        if not self.imported:
+            self.warnings.extend(freshness_warnings(self.renderer.binary, self.args.gpgfrontend,
+                                                    self.manifest.relevant_sources(entry)))
         outcome, failure = self.render_repeated(entry)
         if failure:
             res.status = failure
@@ -388,17 +401,23 @@ def write_last_run(cache: Path, argv: list[str], results: list[EntryResult], war
 def do_run(args: argparse.Namespace, argv: list[str]) -> int:
     manifest = load_manifest(args.manifest)
     cands = candidates(manifest, args.only)
-    binary = args.binary or (Path(os.environ["GF_SCREENSHOT_BINARY"]) if os.environ.get("GF_SCREENSHOT_BINARY") else None)
-    if not binary:
-        raise UsageError("--binary or GF_SCREENSHOT_BINARY is required to render")
     creds = upload.credentials_from_env() if args.upload else None
-    renderer = Renderer(RenderConfig(binary, args.gpgfrontend, args.work_root, args.keep_work))
+    renderer: Renderer | ArtifactRenderer
+    if args.from_renders:
+        renderer = ArtifactRenderer(args.from_renders, args.gpgfrontend)
+    else:
+        binary = args.binary or (Path(os.environ["GF_SCREENSHOT_BINARY"])
+                                 if os.environ.get("GF_SCREENSHOT_BINARY") else None)
+        if not binary:
+            raise UsageError("--binary, GF_SCREENSHOT_BINARY or --from-renders is required")
+        renderer = Renderer(RenderConfig(binary, args.gpgfrontend, args.work_root, args.keep_work))
     # A manifest naming a scenario this binary does not have is a usage error,
     # found before anything is rendered rather than as one failed render.
     known = renderer.list_scenarios()
     unknown = sorted({e.scenario for e in cands if e.scenario} - set(known))
     if unknown:
-        raise UsageError(f"scenario(s) not in this binary's --screenshot-list: {', '.join(unknown)}")
+        raise UsageError("scenario(s) not in the binary's --screenshot-list or the render set: "
+                         + ", ".join(unknown))
     lock = read_lock(args.lock)
     ctx = CheckContext(manifest, lock, args.manual_root, args.gpgfrontend, renderer)
     pages = {p.doc: p for p in docrefs.scan_docs(args.manual_root)}
