@@ -25,6 +25,19 @@ if str(PIPELINE_DIR) not in sys.path:
 
 FAKE_SCRIPT = Path(__file__).resolve().parent / "fakegf.py"
 
+# The shared runner, frame and mock key server come from a real GpgFrontend
+# clone: the fake clones the tests build carry only data. The same clone
+# shoot.py uses, by default the one next to this repository.
+SHOT_LIBRARY = Path(os.environ.get("GF_SHOTS_GPGFRONTEND")
+                    or PIPELINE_DIR.parents[2] / "GpgFrontend") / "scripts" / "shot"
+if (SHOT_LIBRARY / "shotrun.py").is_file():
+    os.environ.setdefault("GF_SHOTS_LIBRARY", str(SHOT_LIBRARY))
+    if str(SHOT_LIBRARY) not in sys.path:
+        sys.path.insert(0, str(SHOT_LIBRARY))
+else:
+    print(f"warning: no GpgFrontend clone with scripts/shot/shotrun.py at {SHOT_LIBRARY.parents[1]}; "
+          "set GF_SHOTS_GPGFRONTEND", file=sys.stderr)
+
 PAGE_A = """---
 title: Page A
 ---

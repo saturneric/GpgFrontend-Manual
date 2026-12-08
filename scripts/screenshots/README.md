@@ -74,6 +74,12 @@ You also need `git` on PATH. On Linux you need `xvfb-run` and `fc-match`.
 `oxipng` is optional. When it is on PATH it is used and its version is part of
 `inputs_hash`; otherwise `none` is recorded.
 
+The runner itself (command line, throwaway environment, record checks, the
+mock key server) and the frame come from the GpgFrontend clone's
+`scripts/shot/` (`shotrun.py`, `shotframe.py`, `hkpmock.py`), which the CI
+renders use too. The tests load them from `GF_SHOTS_GPGFRONTEND`, else the
+`GpgFrontend` clone next to this repository.
+
 You need a GpgFrontend binary built with `GPGFRONTEND_BUILD_SCREENSHOT_MODE=ON`.
 Pass it with `--binary`, set `GF_SCREENSHOT_BINARY`, or extract the portable
 bundle to `GpgFrontend Portable` next to this repository.

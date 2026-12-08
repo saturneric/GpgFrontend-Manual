@@ -148,6 +148,7 @@ class DemoDataTest(unittest.TestCase):
         write(base / "demo-gnupghome" / "private-keys-v1.d" / "A.key", "x")
         write(base / "fixtures" / "decrypt-verify.asc", "x")
         write(base / "keyserver" / "listing.colons", "x")
+        write(self.tmp / "scripts" / "shot" / "shotrun.py", "x")
         self.base = base
 
     def test_complete_demo_data_passes(self) -> None:
@@ -158,6 +159,11 @@ class DemoDataTest(unittest.TestCase):
         shutil.rmtree(self.base / "demo-gnupghome" / "private-keys-v1.d")
         (self.base / "demo-gnupghome" / "private-keys-v1.d").mkdir()  # present but empty
         with self.assertRaisesRegex(shoot.ShootError, "demo secret keys"):
+            shoot.check_demo_data(self.tmp)
+
+    def test_missing_shared_runner_is_named(self) -> None:
+        (self.tmp / "scripts" / "shot" / "shotrun.py").unlink()
+        with self.assertRaisesRegex(shoot.ShootError, "shared screenshot runner"):
             shoot.check_demo_data(self.tmp)
 
     def test_missing_key_server_data_is_named(self) -> None:

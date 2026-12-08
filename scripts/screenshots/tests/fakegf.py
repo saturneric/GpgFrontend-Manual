@@ -119,7 +119,7 @@ def main() -> int:
     p.add_argument("--temp-profile", action="store_true")
     p.add_argument("--screenshot")
     p.add_argument("--screenshot-env", action="store_true")
-    for opt in ("locale", "theme", "size", "font-family", "clock", "demo-gnupghome", "fixtures", "out", "timeout"):
+    for opt in ("locale", "theme", "size", "font-family", "caption", "clock", "demo-gnupghome", "fixtures", "out", "timeout"):
         p.add_argument(f"--{opt}")
     args = p.parse_args()
     if not args.temp_profile:

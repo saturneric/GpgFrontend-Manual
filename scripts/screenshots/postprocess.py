@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import PIL
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, features
+from PIL import Image, ImageDraw, features
 
 from common import PipelineError, atomic_write_bytes, sha256_bytes, sha256_file
 from manifest import Entry, Highlight
@@ -29,8 +29,6 @@ ARROW_LENGTH = 40
 ARROW_HEAD = 10
 ARROW_WIDTH = 3
 ARROW_GAP = 4
-SHADOW_OPACITY = 0.30
-SHADOW_OFFSET_Y = 4
 
 
 class PostprocessError(PipelineError):
@@ -153,27 +151,14 @@ def apply_crop(image: Image.Image, geometry: dict[str, Any], crop: str | None) -
 
 
 def apply_frame(image: Image.Image, frame: dict[str, Any], dpr: int) -> Image.Image:
-    radius = int(frame["radius"]) * dpr
-    blur = int(frame["shadow"]) * dpr
-    pad = int(frame["padding"]) * dpr
-    w, h = image.size
-    if radius:
-        mask = Image.new("L", image.size, 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=radius, fill=255)
-        image = image.copy()
-        image.putalpha(ImageChops.multiply(image.getchannel("A"), mask))
-    canvas = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
-    if blur:
-        alpha = image.getchannel("A").point(lambda v: int(v * SHADOW_OPACITY))
-        shadow_alpha = Image.new("L", canvas.size, 0)
-        shadow_alpha.paste(alpha, (pad, pad + SHADOW_OFFSET_Y * dpr))
-        shadow_alpha = shadow_alpha.filter(ImageFilter.GaussianBlur(blur / 2))
-        shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-        shadow.putalpha(shadow_alpha)
-        canvas = Image.alpha_composite(canvas, shadow)
-    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    layer.paste(image, (pad, pad))
-    return Image.alpha_composite(canvas, layer)
+    """The shared frame (GpgFrontend scripts/shot/shotframe.py, which the CI
+    renders draw too), with the entry's radius, shadow and padding."""
+    try:
+        import shotframe
+    except ImportError as exc:
+        raise PostprocessError("no-shot-library", "load the GpgFrontend clone's scripts/shot first") from exc
+    return shotframe.apply_frame(image, int(frame["radius"]), int(frame["shadow"]),
+                                 int(frame["padding"]), dpr)
 
 
 def _encode_png(image: Image.Image, path: Path) -> None:

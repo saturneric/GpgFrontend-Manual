@@ -6,6 +6,7 @@ import errno
 import hashlib
 import json
 import os
+import sys
 import tempfile
 import time
 from datetime import datetime, timezone
@@ -31,6 +32,32 @@ class PipelineError(Exception):
 
 class UsageError(PipelineError):
     """Bad command line or manifest; maps to exit code 2."""
+
+
+# The screenshot runner, the mock key server and the frame live in the
+# GpgFrontend repository (scripts/shot), beside the binary whose contract they
+# implement and the demo data they serve; the CI renders use them too. They
+# come from the clone the pipeline reads, or from this directory when set
+# (the tests' fake clones carry no code).
+SHOT_LIBRARY_ENV = "GF_SHOTS_LIBRARY"
+SHOT_LIBRARY_SUBDIR = Path("scripts") / "shot"
+
+
+def shot_library_dir(gpgfrontend: Path) -> Path:
+    override = os.environ.get(SHOT_LIBRARY_ENV)
+    return Path(override) if override else Path(gpgfrontend) / SHOT_LIBRARY_SUBDIR
+
+
+def load_shot_library(gpgfrontend: Path) -> Path:
+    """Make shotrun, shotframe and hkpmock importable from the GpgFrontend
+    clone @p gpgfrontend. The first clone loaded stays for the process."""
+    directory = shot_library_dir(gpgfrontend).resolve()
+    if not (directory / "shotrun.py").is_file():
+        raise UsageError(f"{directory} has no shotrun.py: update the GpgFrontend clone to a "
+                         "commit with the shared screenshot runner (scripts/shot/shotrun.py)")
+    if str(directory) not in sys.path:
+        sys.path.insert(0, str(directory))
+    return directory
 
 
 def sha256_bytes(data: bytes) -> str:

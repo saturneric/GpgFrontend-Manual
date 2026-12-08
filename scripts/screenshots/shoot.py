@@ -65,9 +65,11 @@ PORTABLE_DIR_NAME = "GpgFrontend Portable"
 
 _FONTS_KEY = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
 
-# What render.py hands the binary from the clone, relative to its root. A
-# directory must hold at least one file.
+# What render.py takes from the clone, relative to its root: the shared
+# runner, and the demo data it hands the binary. A directory must hold at
+# least one file.
 DEMO_DATA = (
+    ("scripts/shot/shotrun.py", "the shared screenshot runner"),
     ("resource/shot/demo-gnupghome/pubring.kbx", "the demo keyring"),
     ("resource/shot/demo-gnupghome/private-keys-v1.d", "the demo secret keys"),
     ("resource/shot/fixtures", "the demo fixtures"),
