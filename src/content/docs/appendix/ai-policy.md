@@ -1,42 +1,48 @@
 ---
 title: AI Policy
-description: "How AI coding tools are used to develop GpgFrontend, what they are not allowed to do, and how every change is checked before it reaches you."
+description: "How AI coding tools help build GpgFrontend, what stays with the maintainer, what the tools are not allowed to do, and how every change is checked before it reaches you."
 sidebar:
   label: AI Policy
   order: 10
 ---
 
-AI coding tools help build GpgFrontend. They never touch your keys, and they do
-not write the encryption. Every change is planned and checked by a person before
-it reaches you.
-
-This page explains how that works, so you can judge it for yourself.
+Since spring 2026, AI coding tools have written much of GpgFrontend's code.
+This page explains what they do, what stays with a person, and how every change
+is checked, so you can judge it for yourself.
 
 ## The Short Answer
 
 If you only read one thing, read this table.
 
-| Your question                         | Answer                                                                |
-| :------------------------------------ | :-------------------------------------------------------------------- |
-| Is there AI inside the app?           | **No.** There is no AI feature of any kind.                           |
-| Does anything I do get sent to an AI? | **No.** There is no AI service in the app to send it to.              |
-| Did AI write the encryption?          | **No.** GnuPG and rPGP do it. The app invents no encryption of its own. |
-| Was this app designed by AI?          | **No.** It has been built by hand since 2021.                         |
-| Is AI used at all, then?              | **Yes.** It helps write ordinary code, tests and documentation.       |
+| Your question                   | Answer                                  |
+| :------------------------------ | :-------------------------------------- |
+| Is there AI in the app?         | **No.** There is no AI feature at all.  |
+| Is anything I do sent to an AI? | **No.** There is no AI service to use.  |
+| Did AI write the encryption?    | **No.** GnuPG and rPGP do it.           |
+| Did AI design the app?          | **No.** A person designs it.            |
+| Is AI used at all, then?        | **Yes.** It writes much of the code.    |
+| Does AI decide what goes in?    | **No.** A person approves every change. |
+
+The sections below explain each answer.
 
 ## The Project Came First
 
 GpgFrontend was not made by asking a machine for an app.
 
-Work started in **May 2021**. About two thirds of all changes were written
-before any AI tool touched the project, and so was the whole design. The parts
-that keep the app safe were designed and written by hand:
+Work started in **May 2021**, five years before AI tools joined it. The design
+came first, and it came from a person:
 
-| When     | What                                                                                                |
-| :------- | :-------------------------------------------------------------------------------------------------- |
-| **2021** | The core was thrown away and rewritten from scratch. This is why the version number jumped to 2.    |
-| **2023** | The module system, which lets parts of the app be built and loaded separately.                      |
-| **2025** | A full security overhaul in v2.1.9, covering how keys are stored, protected in memory, and rotated. |
+| When     | What                           |
+| :------- | :----------------------------- |
+| **2021** | The core is rewritten.         |
+| **2023** | The module system arrives.     |
+| **2025** | A full security overhaul.      |
+| **2026** | AI coding tools join the work. |
+
+In 2021, the core was thrown away and rewritten from scratch. This is why the
+version number jumped to 2. The module system of 2023 lets parts of the app be
+built and loaded separately. The security overhaul came in v2.1.9 and changed
+how keys are stored, protected in memory, and rotated.
 
 That work came from years of reading and studying, as described in the
 maintainer's article ["The Past and Present of
@@ -51,10 +57,15 @@ That background includes knowing how these AI models work and where they fail.
 They are treated as what they are: fast, tireless, and confident even when they
 are wrong.
 
-## What the Tools Actually Do
+## What the AI Tools Do
 
-They are an assistant. They write ordinary code, tests, interface work and
-documentation, and they help review changes for mistakes.
+The tools used are AI coding agents. An agent is an AI tool that can read the
+source code, make changes and run the tests when it is asked to. It works on a
+task that a person describes.
+
+Agents now write most of the new code: features, fixes, tests, interface work
+and documentation. They also help track down bugs and look over changes for
+mistakes.
 
 The first reason for using them is speed. The maintainer estimates that work now
 goes more than five times faster than before.
@@ -63,15 +74,61 @@ The more important change is what gets done at all. Two kinds of work used to be
 put off:
 
 - **Tests.** Writing them is slow and dull, and it was easy to keep postponing.
-  The app now has more than four thousand automated tests, around 75,000
-  lines of them.
+  Now there are thousands, of many kinds. Some check small pieces of code or
+  single windows. Some run whole tasks from start to finish, the way you
+  would. Others repeat the same work many times, watch how memory is used, or
+  feed in random, broken input to look for crashes.
 - **Interface code.** The repetitive part of building windows, dialogs and
-  settings pages. There are dozens of those, and about 87,000 lines of
-  interface code, most of it the same patterns over and over.
+  settings pages. There are dozens of those, most of them built from the same
+  patterns over and over.
 
-That is the trade. The tools do the slow, repetitive work. The maintainer keeps
-the work that needs judgment: designing how the app fits together, and trying
-out new ideas.
+The tools have also become much better. Early AI code needed so much fixing
+that it was hardly worth the trouble. Today, a change is often right on the
+first or second try. As the tools improve, the work one person can cover keeps
+growing.
+
+That matters, because GpgFrontend is maintained by one person, and its code has
+grown to hundreds of thousands of lines. No person can keep all of that in
+their head. An agent can keep far more of it in view at once, and follow how a
+change in one place affects the others.
+
+Some useful features were wanted for a long time, but there was never the time
+or energy to build them. With these tools, they can be built, tested and kept
+working. Without them, some of those features would not exist.
+
+There is a second reason. Everyone has these tools now, including people who
+look for weaknesses in software and in encryption. A security tool that refuses
+them would fall behind the people it has to keep up with. The maintainer's
+article ["Only Machines Can Beat Machines"][blog-machines] explains this view
+in full.
+
+## What the Maintainer Keeps
+
+Whether AI was used does not decide how good a project is. What matters is the
+person who stands behind it. Agents write code, but they do not run the
+project. These parts stay with the maintainer:
+
+- **The design.** Every design, idea and problem passes through the
+  maintainer, who thinks it through and decides. An agent does not always make
+  the right call, so it does not make the calls.
+- **Knowing the field.** Years of feedback from real users, and of odd cases
+  found along the way, show which designs hold up and which cause trouble
+  later. That experience is what judges an agent's work.
+- **Choices.** What to support, when to support it, and what to leave out.
+- **Discipline.** Written rules say what code is acceptable and what style
+  must be kept. Agents must reuse the code that already exists, match the code
+  around them, and add or update tests with every change. The app's privacy
+  policy must stay true. The design grows step by step, without a big rewrite
+  every few weeks. Tidying up used to be put off like tests were; now it gets
+  done, so the structure stays clean and problems are fixed while they are
+  small.
+- **Checking the work.** One agent may check another's work, but the last word
+  is always a person's. Bug reports are read and answered by a person, not
+  handed to an agent to deal with alone.
+
+AI tools can get most of the way to a working program very quickly. The last
+part, the part that makes software worth trusting, still takes experience and
+care.
 
 ## What They Are Not Allowed to Do
 
@@ -99,14 +156,18 @@ Your keys stay on your computer, so no AI tool has any route to them.
 
 ## How Every Change Is Checked
 
-Using an assistant does not lower the bar. Every change clears the same checks:
+Using AI tools does not lower the bar. Every change clears the same checks:
 
-| Check                      | What it means                                                                                                            |
-| :------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
-| **A person directed it**   | What the change should do is decided first. The result is then checked against that, and rewritten if it does not match. |
-| **It builds**              | It compiles on Windows, macOS and Linux.                                                                                 |
-| **It passes the tests**    | More than four thousand automated tests, around 75,000 lines of them, run against the code.                              |
-| **It still interoperates** | Separate tests check that keys and messages still work with GnuPG and follow the OpenPGP standard.                       |
+| Check                      | What it means                            |
+| :------------------------- | :--------------------------------------- |
+| **A person directed it**   | The maintainer set its goal first.       |
+| **It builds**              | It compiles on Windows, macOS and Linux. |
+| **It passes the tests**    | Thousands of automated tests pass.       |
+| **It still interoperates** | It still works with GnuPG and OpenPGP.   |
+
+A change that does not match its goal is redone. The interoperability tests
+check that keys and messages still work with GnuPG and follow the OpenPGP
+standard.
 
 Nothing is accepted just because a tool produced it. A change that cannot be
 explained does not go in.
@@ -145,7 +206,8 @@ This manual is a different case. The maintainer's first language is Chinese, and
 the manual is written in English, so AI tools help turn rough notes into clear
 English. Every page is read and checked by a person before it goes out. These
 tools are better at wording than at facts, so the facts here are checked against
-the source code and the release notes.
+the source code and the release notes. The maintainer's blog works the same
+way, as its own [AI Policy][blog-ai-policy] describes.
 
 Mistakes still get through. If you find one, please report it. Every page has an
 "Edit page" link, or you can write to the address on the
@@ -161,9 +223,12 @@ being asked to trust it on faith. This page says plainly what the tools are used
 for, what they are kept away from, and how every change is checked. That is a
 better basis for trust than silence.
 
-Being open about using these tools is not the same as being built by them. The
-design, the security decisions, and the responsibility for this app stay with the
-person who has been maintaining it since 2021.
+People choose encryption software because they trust it. That trust does not
+come from who typed the code. It comes from years of steady work, real users,
+source code anyone can read, and a person who answers for the app. Here, that
+is the person who has been maintaining it since 2021.
 
 [blog-history]: https://blog.bktus.com/en/archives/u8hywl/
 [blog-about-me]: https://blog.bktus.com/en/about-me/
+[blog-machines]: https://blog.bktus.com/en/archives/wuoafy/
+[blog-ai-policy]: https://blog.bktus.com/en/ai-policy/
