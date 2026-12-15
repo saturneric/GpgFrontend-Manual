@@ -1,13 +1,13 @@
 ---
 title: AI Policy
-description: "How AI coding tools help build GpgFrontend, what stays with the maintainer, what the tools are not allowed to do, and how every change is checked before it reaches you."
+description: "How AI coding tools help build GpgFrontend, the rules for using them, what they are not allowed to do, and how every change is checked before it reaches you."
 sidebar:
   label: AI Policy
   order: 10
 ---
 
 Since spring 2026, AI coding tools have written much of GpgFrontend's code.
-This page explains what they do, what stays with a person, and how every change
+This page explains what they do, the rules they work under, and how every change
 is checked, so you can judge it for yourself.
 
 ## The Short Answer
@@ -102,29 +102,46 @@ them would fall behind the people it has to keep up with. The maintainer's
 article ["Only Machines Can Beat Machines"][blog-machines] explains this view
 in full.
 
-## What the Maintainer Keeps
+## The Rules
 
 Whether AI was used does not decide how good a project is. What matters is the
 person who stands behind it. Agents write code, but they do not run the
-project. These parts stay with the maintainer:
+project. These rules say how that works.
 
-- **The design.** Every design, idea and problem passes through the
-  maintainer, who thinks it through and decides. An agent does not always make
-  the right call, so it does not make the calls.
-- **Knowing the field.** Years of feedback from real users, and of odd cases
-  found along the way, show which designs hold up and which cause trouble
-  later. That experience is what judges an agent's work.
-- **Choices.** What to support, when to support it, and what to leave out.
-- **Discipline.** Written rules say what code is acceptable and what style
-  must be kept. Agents must reuse the code that already exists, match the code
-  around them, and add or update tests with every change. The app's privacy
-  policy must stay true. The design grows step by step, without a big rewrite
-  every few weeks. Tidying up used to be put off like tests were; now it gets
-  done, so the structure stays clean and problems are fixed while they are
-  small.
-- **Checking the work.** One agent may check another's work, but the last word
-  is always a person's. Bug reports are read and answered by a person, not
-  handed to an agent to deal with alone.
+### Using AI Tools
+
+1. **A person sets the task.** Every piece of work starts with the maintainer
+   deciding what should be done, and why. The tools do not choose their own
+   work.
+2. **A person makes the decisions.** The design, what to support, when to
+   support it, and what to leave out are decided by the maintainer. An agent
+   does not always make the right call, so it does not make the calls.
+3. **Nothing goes in unread.** Every change is read and understood before it is
+   accepted. It is judged against years of feedback from real users, and of odd
+   cases found along the way. One agent may check another's work, but the last
+   word is always a person's.
+4. **People talk to people.** Bug reports and messages are read and answered by
+   a person, not handed to an agent to deal with alone.
+5. **Writing stays right and safe.** In writing, such as this manual, AI tools
+   may draft and edit the text. What they write must be correct and safe to
+   follow. Facts are checked against the source code, and nothing made up is
+   allowed to stay.
+6. **The responsibility stays with a person.** "The AI did it" is never an
+   excuse. A mistake in GpgFrontend is the maintainer's mistake.
+
+### Discipline in the Code
+
+1. **Reuse what exists.** New work uses the code and tools already in the
+   project, rather than inventing new ones.
+2. **Match the code around it.** New code follows the same style, naming and
+   structure as the code next to it.
+3. **Every change comes with tests.** Tests are added or updated with each
+   change, and they must pass.
+4. **Grow step by step.** The design changes in small, steady steps, never by a
+   big rewrite every few weeks. Tidying up is done along the way, so the
+   structure stays clean and problems are fixed while they are small.
+5. **The privacy policy stays true.** A change that affects your privacy
+   updates the app's privacy policy in the same step.
 
 AI tools can get most of the way to a working program very quickly. The last
 part, the part that makes software worth trusting, still takes experience and
@@ -204,10 +221,10 @@ any tool, check anything important against the code itself.
 
 This manual is a different case. The maintainer's first language is Chinese, and
 the manual is written in English, so AI tools help turn rough notes into clear
-English. Every page is read and checked by a person before it goes out. These
-tools are better at wording than at facts, so the facts here are checked against
-the source code and the release notes. The maintainer's blog works the same
-way, as its own [AI Policy][blog-ai-policy] describes.
+English. These tools are better at wording than at facts, so every page is read
+by a person and its facts are checked against the source code and the release
+notes. The maintainer's blog works the same way, as its own
+[AI Policy][blog-ai-policy] describes.
 
 Mistakes still get through. If you find one, please report it. Every page has an
 "Edit page" link, or you can write to the address on the
