@@ -7,7 +7,8 @@
 // a status from the release policy, its newest release (latest), and the
 // test builds offered for it (beta, rc). Older indexes have no per-series
 // rc and keep the newest beta and release candidate at the top level only;
-// both shapes are read.
+// both shapes are read. Of all of these, only the newest test release is
+// offered, next to the nightly.
 
 import { UAParser } from "ua-parser-js";
 import { isAppleSilicon } from "ua-parser-js/device-detection";
@@ -158,8 +159,8 @@ export function offers(index: unknown): Offers {
     if (o) older.push(o);
   }
 
-  // Test builds: release candidates, then betas, newest series first, then
-  // the nightly. Older indexes name only one of each at the top level.
+  // Test builds: the one newest release candidate or beta, then the
+  // nightly. Older indexes name only one of each at the top level.
   const rcs = keys
     .map((k) => make("rc", series[k].rc, series[k].rc?.version))
     .filter((o): o is Offer => !!o);
@@ -176,16 +177,20 @@ export function offers(index: unknown): Offers {
   }
   const nightly = make("nightly", ix.nightly, ix.nightly?.version);
 
+  // The newest series wins. Within a series the release candidate wins
+  // over the beta: the sort is stable and release candidates come first.
+  const next = [...rcs.filter((o) => RC.test(o.version)), ...betas].sort(
+    (x, y) => newestFirst(x.series, y.series),
+  )[0];
+
   const seen = new Set<string>();
-  const testing = [
-    ...rcs.filter((o) => RC.test(o.version)),
-    ...betas,
-    ...(nightly ? [nightly] : []),
-  ].filter((o) => {
-    if (seen.has(o.descriptor)) return false;
-    seen.add(o.descriptor);
-    return true;
-  });
+  const testing = [next, nightly]
+    .filter((o): o is Offer => !!o)
+    .filter((o) => {
+      if (seen.has(o.descriptor)) return false;
+      seen.add(o.descriptor);
+      return true;
+    });
 
   return { current, older, testing };
 }
