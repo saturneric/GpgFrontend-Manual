@@ -1,0 +1,297 @@
+---
+title: Encrypted Notes
+description: "Write notes with formatting, tables and images in GpgFrontend, and encrypt them so only the people you choose can read them."
+sidebar:
+  order: 6
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+An **encrypted note** is a document you write inside GpgFrontend. It can hold
+headings, lists, checklists, tables, links and pictures. When you are done,
+you encrypt it. Then only the people you chose can open it.
+
+Each note is a file on your computer. You keep it, copy it or send it like any
+other file.
+
+<Aside type="note" title="New in v2.3.0">
+
+Encrypted notes are new in GpgFrontend v2.3.0.
+
+</Aside>
+
+<Aside type="tip" title="On a Mac">
+
+Press <kbd>Cmd</kbd> where this page says <kbd>Ctrl</kbd>, and
+<kbd>Option</kbd> where it says <kbd>Alt</kbd>.
+
+</Aside>
+
+## What a Note File Is
+
+A note is saved in the **TextPack** format. A TextPack is one file that holds
+everything in the note: the text (written as Markdown, a simple way to mark
+headings, lists and so on) and the pictures. TextPack is a public, standard
+format (see the [TextBundle specification][textbundle]), so other Markdown
+apps can open it too.
+
+A note file ends in one of two ways:
+
+- `.textpack.gpg`: the note is encrypted. Only the people it is encrypted for
+  can read it.
+- `.textpack`: the note is **not** encrypted. Anyone who gets the file can
+  read it.
+
+An encrypted note is standard OpenPGP data. If you ever cannot use
+GpgFrontend, any OpenPGP tool can decrypt it, and you get the `.textpack`
+file back.
+
+## Before You Start: The Note Editor
+
+The note editor shows web content, so it needs a web view:
+
+- **Windows** and **macOS**: the note editor works. On Windows, the WebView2
+  Runtime must be installed.
+- **Linux**: the note editor needs an extra part, the **WebEngine** module.
+  The official Linux downloads do not include it yet.
+
+Without it, a note tab shows this message instead of the editor:
+
+> The note editor needs the web engine component, which is not available. The
+> note itself is standard OpenPGP and can still be decrypted with any OpenPGP
+> tool.
+
+For details, see
+[HTML Email and the Note Editor](/appendix/builds/#html-email-and-the-note-editor).
+
+## Write a New Note
+
+<Steps>
+
+1. Open the **File** menu, then **Workspace**, and choose **Note Editor**. A
+   new tab named **Untitled Note** opens with an empty page.
+
+2. Click in the page and start typing. Use the toolbar at the top of the page
+   to format your text (see [Format Your Text](#format-your-text)).
+
+</Steps>
+
+While you write, the top left corner of the note says **Unsaved changes**.
+The top right corner has the **status button**. For a new note it says
+**Not encrypted**.
+
+A new note is not encrypted until you encrypt it. See
+[Encrypt a Note](#encrypt-a-note).
+
+### Format Your Text
+
+The toolbar sits above the page. Point at a button to see its name and
+shortcut.
+
+- **Text style** (the first button, which shows the current style): choose
+  **Normal text**, **Heading 1** to **Heading 6**, or **Code block**.
+- **Bold**, **Italic**, **Strikethrough**, **Inline code** and **Link**.
+  **Link** works when some text is selected.
+- **Bulleted list**, **Numbered list** and **Checklist**.
+- **Quote**, **Divider** and **Table**. A new table has 3 rows and 3 columns.
+- Inside a table, more buttons appear: **Add row below**, **Add column to the
+  right**, **Delete row**, **Delete column** and **Delete table**.
+- On the right: **Undo**, **Redo** and **Find**. **Find**
+  (<kbd>Ctrl</kbd>+<kbd>F</kbd>) opens a search box (**Find in note**).
+
+When the tab is narrow, some buttons move into the **More** menu.
+
+Some common shortcuts:
+
+| Shortcut                                        | Does                 |
+| ----------------------------------------------- | -------------------- |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd>                    | Bold                 |
+| <kbd>Ctrl</kbd>+<kbd>I</kbd>                    | Italic               |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd>                    | Link                 |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>     | Heading 1            |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>     | Normal text          |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd>   | Bulleted list        |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>9</kbd>   | Checklist            |
+
+A link in a note only opens after you agree. GpgFrontend asks
+**Open Link?** and shows the address first. A link can only be a web or email
+address.
+
+### Add Pictures
+
+To add a picture, paste it (<kbd>Ctrl</kbd>+<kbd>V</kbd>) or drag it into the
+page. A picture must be a PNG, JPEG, GIF or WebP image.
+
+GpgFrontend stores a fresh copy of the picture's pixels. Hidden details that
+picture files often carry, such as the place where a photo was taken, are left
+out.
+
+A picture can be up to 20 MB and 40 million pixels. A whole note, with all
+its pictures, can be up to 256 MB. A picture that is too big is not added,
+and the status button says so. See [Limits](/appendix/limits/).
+
+## Encrypt a Note
+
+You choose who can read the note in the **Key ToolBox**, the key list on the
+right of the main window (see
+[Understand the Interface](/guides/understand-interface/#key-toolbox)).
+
+<Steps>
+
+1. Choose who may read the note:
+
+   - To encrypt for people, tick their keys in the Key ToolBox. Also tick one
+     of your own keys, or you cannot open the note yourself later.
+   - To lock the note with a password instead, leave every key unticked.
+
+2. Click **Encrypt** in the toolbar, or choose **Encrypt** in the
+   **Operations** menu. If no key is ticked, GpgFrontend asks you for a
+   password.
+
+3. The status button now says **Encrypted**.
+
+4. Save the note: open the **File** menu and choose **Save File**, or press
+   <kbd>Ctrl</kbd>+<kbd>S</kbd>. The first time, the **Save Encrypted Note**
+   window asks where to save it. The file name ends in `.textpack.gpg`.
+
+</Steps>
+
+**Encrypt** does not write the file. It makes an encrypted version of the note
+as it is now. **Save** then writes that encrypted version.
+
+In a note tab, GpgFrontend offers only **Encrypt** and **Decrypt**. The other
+operations, such as **Sign**, are greyed out.
+
+### If You Cannot Decrypt It Yourself
+
+If none of the ticked keys is one of your own (with its private key in your
+key database), a warning appears: **You Cannot Decrypt This Note**. It says
+that once the note is saved, only the holders of those keys can open it.
+
+- Click **Cancel**, tick one of your own keys as well, and click **Encrypt**
+  again. This is usually what you want.
+- Click **Encrypt Anyway** only if you really want to give the note away.
+
+A key that is expired, revoked or disabled cannot be used. If you tick one,
+the status button says **Encryption failed**. Point at it to see which key is
+the problem.
+
+### Change the Note After Encrypting
+
+If you edit the note after you encrypted it, the encrypted version is older
+than your text. The status button then says **Encryption out of date**.
+
+Click **Encrypt** again to include your changes. If you save without doing
+that, GpgFrontend saves the older encrypted version, and your latest changes
+are not in the file. The status button says **Saved older encrypted version**
+for a moment.
+
+If you close the tab in this state, a window titled **Encrypted Version Is
+Older** asks first. Click **Cancel**, then **Encrypt**, and close the tab
+again. Or click **Save Older Version and Close** to keep only the older,
+encrypted version.
+
+### See Who Can Read the Note
+
+Click the status button while it says **Encrypted**. Point at **Can Be Read
+By** to see the keys the note is encrypted for. For a note locked with a
+password, it says "Anyone who knows the password".
+
+To tick exactly those keys in the Key ToolBox again, choose **Check These Keys
+in the Key ToolBox**.
+
+Point at the status button (without clicking) to read what its state means for
+saving.
+
+## Open an Encrypted Note
+
+<Steps>
+
+1. Open the `.textpack.gpg` file in GpgFrontend. For example, find it in the
+   [File Panel](/guides/file-operations/) and double-click it.
+
+2. The note opens in a tab of its own, still locked. The tab shows the note's
+   name, its size and when it was changed. A list below shows who the note is
+   encrypted for. Keys that are yours are in bold.
+
+   ![An encrypted note open in a tab, before it is decrypted, with a lock and the list of keys it is encrypted for][img-1]
+
+3. Click **Decrypt** in the toolbar. If the note has a password, enter it.
+   The note opens in the editor.
+
+</Steps>
+
+In the list of keys, **Hidden** means the file does not say whose key it is.
+**Password** means the note also opens with its password.
+
+If the note does not open, the locked tab says why. For example, "None of
+your keys can open this note." means it is not encrypted for any key you hold.
+
+A `.textpack` file (not encrypted) opens straight in the editor.
+
+### Keep the Note Encrypted After Editing
+
+A decrypted note is plain text again. GpgFrontend does not encrypt it again
+by itself. After you change it:
+
+<Steps>
+
+1. Tick the keys again in the Key ToolBox (or none, for a password).
+2. Click **Encrypt**.
+3. Save the note.
+
+</Steps>
+
+If you save without encrypting first, GpgFrontend warns you: a window titled
+**Save Without Encryption?** says that saving writes the note without
+encryption, as a `.textpack` file. Click **Cancel** and then **Encrypt** to
+keep it encrypted. Click **Save Unencrypted** only if you want a plain copy.
+GpgFrontend never writes the plain note over the encrypted file: it asks for a
+new name, in the **Save Note (Not Encrypted)** window.
+
+## Remove the Encryption
+
+While the note is open and encrypted, click **Decrypt**. This takes the
+encryption off. Your text stays exactly as it is, and the status button says
+**Not encrypted**. The next save writes a `.textpack` file. If the note's file
+is encrypted, the **Save Without Encryption?** warning appears first (see
+[Keep the Note Encrypted After Editing](#keep-the-note-encrypted-after-editing)).
+
+Click **Encrypt** to encrypt it again.
+
+## Save and Close
+
+- **Save File** (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes the note: the encrypted
+  version if there is one, otherwise a plain `.textpack` file.
+- **Save As...** always asks for a new file name.
+- After saving, the top left corner says **Saved** and the time. Point at it
+  to see where the file went, and whether it is encrypted.
+
+When you save a note encrypted that was saved without encryption before, the
+old plain file is still on your disk. A window titled **Unencrypted Copy**
+asks whether to delete it. Click **Yes** so that only the encrypted note
+remains.
+
+If you close a tab with changes that are not saved, a window titled
+**Unsaved Note** asks whether to save them first.
+
+### After a Crash
+
+GpgFrontend keeps unsaved notes like other unsaved tabs, and brings them back
+after a crash. See
+[Unsaved Editor Tabs](/advanced/memory-security/#unsaved-editor-tabs).
+
+A note that was encrypted before GpgFrontend ended comes back **not**
+encrypted. The status button says **Encrypt again**, and the keys it was
+encrypted for are ticked again in the Key ToolBox. Click **Encrypt**, then
+save. If you try to save first, the **Save Without Encryption?** warning
+appears.
+
+## If Note Editor Is Missing
+
+Encrypted notes come from the **EncryptedNotes** module, which comes with
+GpgFrontend. If **Note Editor** is not in the **Workspace** menu, the module
+may be turned off. See [Module Controller](/advanced/module-controller/).
+
+[textbundle]: https://textbundle.org/spec/
+[img-1]: https://img.bktus.com/flKhi5HZ.webp

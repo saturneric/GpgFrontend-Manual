@@ -94,6 +94,7 @@ export default defineConfig({
               items: [
                 "guides/text-operations",
                 "guides/file-operations",
+                "guides/encrypted-notes",
                 "guides/encryption-safety",
                 "guides/symmetric-encrypt-decrypt",
                 "guides/instant-messaging",

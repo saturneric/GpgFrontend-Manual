@@ -3,7 +3,7 @@ title: "Write Your Own Module"
 description: "For module authors: how a GpgFrontend module is described, signed, published and loaded, and what its Lua UI script can do."
 sidebar:
   label: Write Your Own Module
-  order: 12
+  order: 13
 ---
 
 import { Aside, FileTree, Steps } from "@astrojs/starlight/components";
@@ -46,6 +46,7 @@ Each module folder holds:
     - … the C++ sources
     - ui/
       - main.lua the UI script, if the module has a user interface
+    - web/ an editable web page, if the module has one (see below)
     - ts/ translation files
 
 </FileTree>
@@ -64,6 +65,12 @@ gf_add_module(
 identity header, wires up translations, and builds and signs the `.gfmodule`
 package. `LUA_SCRIPTS` needs the `ui` capability. The script is embedded in the
 module and covered by its signature.
+
+`WEB_ASSETS <dir>` embeds a web page and everything it loads (the folder must
+not be empty) under `:/gf_module/<id>/web`. It needs the `web.editor`
+capability. Like the script, the page is part of the signed library: it is
+never fetched, and never read from disk at run time. `m_notes` uses
+`WEB_ASSETS web/dist`.
 
 The module must match the Qt major version of the GpgFrontend build it runs in,
 and needs Qt 6.5 or later.
@@ -111,23 +118,25 @@ capability name fails the build with a list of the valid names.
 ## Capabilities
 
 `capabilities` decides what the module can reach. The names below are the full
-list in v2.2.6.
+list in v2.3.0.
 
 **Granted and enforced.** When the module activates, GpgFrontend gives it only
 the API groups it declared. A call into a group it did not declare does nothing,
 returns its failure value and logs one line that names the missing capability.
 
-| Name            | Gives access to                                                                           |
-| --------------- | ----------------------------------------------------------------------------------------- |
-| `gpg`           | Signing, encryption, decryption, verification, keys, key lists, result analysis           |
-| `pgp`           | OpenPGP packet structure inspection, with no keyring or engine                            |
-| `ui`            | A Lua UI script, commands, theme colours by role                                          |
-| `ui.custom`     | The module's own native widgets, mounted by the script. Requires `ui`                     |
-| `html.view`     | A read-only HTML view inside one of the module's own widgets. Requires `ui.custom`        |
-| `html.provider` | The renderer behind HTML views. Requires `ui.custom`. The library stays loaded until exit |
-| `editor`        | Reading the document the user has open                                                    |
-| `storage`       | Settings, caches, the shared runtime register table                                       |
-| `process`       | Running an external program                                                               |
+| Name                  | Gives access to                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| `gpg`                 | Signing, encryption, decryption, verification, keys, key lists, result analysis           |
+| `pgp`                 | OpenPGP packet structure inspection, with no keyring or engine                            |
+| `ui`                  | A Lua UI script, theme colours by role, the default folder for user files                 |
+| `ui.custom`           | The module's own native widgets, mounted by the script. Requires `ui`                     |
+| `html.view`           | A read-only HTML view inside one of the module's own widgets. Requires `ui.custom`        |
+| `html.provider`       | The renderer behind HTML views. Requires `ui.custom`. The library stays loaded until exit |
+| `web.editor`          | An editable page of the module's own inside one of its widgets. Requires `ui.custom`      |
+| `web.editor.provider` | The engine behind web editors. Requires `ui.custom`. The library stays loaded until exit  |
+| `editor`              | Reading the document the user has open                                                    |
+| `storage`             | Settings, caches, the shared runtime register table                                       |
+| `process`             | Running an external program                                                               |
 
 `html.view` and `html.provider` are new in v2.2.4. With `html.view`, call
 `gf::ui::HtmlViewAvailability()` and, when it returns `kOK`, create a
@@ -136,6 +145,21 @@ rules: no network, no scripts, and a prompt before any link opens. Without a
 renderer every call answers Unavailable, so keep a plain-text fallback. The
 email module uses this for its HTML preview.
 
+`web.editor` and `web.editor.provider` are new in v2.3.0. Unlike an HTML view,
+a web editor runs script, but only the module's own: the page comes from its
+`WEB_ASSETS`, under a Content-Security-Policy that GpgFrontend puts first in
+`index.html` (no network, no `eval`, no inline script). Images the module puts
+are served from memory. The page and the module talk in JSON objects only,
+each with a string `type`, and GpgFrontend checks every message before the
+module hears it. With `web.editor`, call `gf::ui::WebEditorAvailability()`
+and, when it returns `kOK`, create a `gf::ui::WebEditor` (see
+`GFModuleWebEditor.h` and `GFSDKWebEditor.h`). Without an engine it answers
+`kUNAVAILABLE`, so keep another way to show the document. GpgFrontend has its
+own engine on macOS (WKWebView) and on Windows builds made with the WebView2
+SDK, and it outranks any provider. Elsewhere, such as on Linux, the engine
+comes from a module: the bundled **WebEngine** (`m_web_engine`), which the
+official downloads leave out. `m_notes` is the example consumer.
+
 **Recorded only.** `network` is signed and shown to the user, but GpgFrontend
 cannot enforce it. A module reaches the network through Qt directly. Declare it
 honestly when your module goes online.
@@ -143,8 +167,20 @@ honestly when your module goes online.
 Buffers, memory, logging, event subscription and translations are always
 available and are not declared. So is asking the system's certificate
 verifier whether a server's certificate chain is trusted (`GFSDKTls.h`, new in
-v2.2.6). Where GpgFrontend has no verifier, the answer is "not trusted". Do
-not declare capabilities you do not use: users see the list before they
+v2.2.6). Where GpgFrontend has no verifier, the answer is "not trusted".
+
+Two more groups are always granted:
+
+- `archive` (`GFSDKArchive.h`, new in v2.3.0): ZIP archives in memory.
+  Writing stores the entries without compression. Reading applies GpgFrontend's extraction
+  policy (no path traversal, no absolute paths, no links, no duplicate or
+  case-colliding names, UTF-8 names only) with size budgets the caller sets.
+  Nothing is written to disk.
+- `command`: registering, invoking, cancelling and describing typed
+  commands. Each command states the capabilities its caller must hold, and
+  GpgFrontend checks them on every call.
+
+Do not declare capabilities you do not use: users see the list before they
 decide to trust a module.
 
 ## Signed Packages
@@ -262,6 +298,12 @@ ui.mount {
 
 ui.action { id = "menu", anchor = ui.anchor("main.menu.advanced"), command = open }
 ui.action { id = "context", anchor = ui.anchor("editor.context"), command = open }
+
+ui.action {
+  id = "file",
+  anchor = ui.anchor("file.context"),
+  command = commands.get("com.bktus.gpgfrontend.module.pgp_inspect.inspect_file"),
+}
 ```
 
 ### Lua UI API v1
@@ -272,7 +314,7 @@ ui.action { id = "context", anchor = ui.anchor("editor.context"), command = open
 | `commands.state(cmd)`                         | Read `enabled`, `visible` and `checked`.                                                                         |
 | `commands.invoke(cmd, args[, fn])`            | Run a command. Only inside handlers and continuations.                                                           |
 | `ui.action{...}`                              | Place a command on an anchor, with `id`, `anchor`, `command` and optional `order`, `icon`, `shortcut`, `update`. |
-| `ui.mount{...}`                               | Mount a native widget on a settings, editor or dialog anchor. Needs `ui.custom`.                                 |
+| `ui.mount{...}`                               | Mount a native widget on a settings, editor, dialog or page anchor. Needs `ui.custom`.                           |
 | `ui.subscribe{...}`                           | React to a UI event.                                                                                             |
 | `native.widget(name)`, `native.factory(name)` | Refer to a native widget the module registered. Needs `ui.custom`.                                               |
 | `state.get`, `state.set`                      | Read and write the module's own settings group. Needs `storage`.                                                 |
@@ -306,9 +348,13 @@ something.
 | `key.details.actions`         | Buttons in the key details dialog, grouped by command category |
 | `key.list.context`            | The key lists' right-click menus                               |
 | `key.manager.menu.operations` | The key management window's **Operations** menu                |
+| `file.context`                | The file browser's right-click menu, for one file              |
 | `settings`                    | A settings page                                                |
 | `editor`                      | The view of a document type, and the files it opens            |
 | `dialog`                      | A dialog                                                       |
+| `page`                        | A page in the main window's tab area                           |
+
+`file.context` and `page` are new in v2.3.0 (anchor catalog v4).
 
 Settings pages go in one of four sections: `application`, `keys_engines`,
 `features` or `system`. Use them as
@@ -317,9 +363,68 @@ Settings pages go in one of four sections: `application`, `keys_engines`,
 For `key.list.context` and `key.manager.menu.operations`, `ctx.keys` holds the
 checked keys when any are checked, otherwise the selected ones.
 
+For `file.context`, `ctx.file` is the one readable regular file the user
+right-clicked or selected. For a folder or several items it is `nil`. The
+script sees only the file's `name` and `size`. The command gets the path in
+`CommandContext::file` and reads the file itself, because it may have changed
+or gone since the menu opened.
+
+### Editors, Pages and Native Widgets
+
+A native widget implements one of four protocols:
+
+| Class                    | Mounted on                 | Used for                                       |
+| ------------------------ | -------------------------- | ---------------------------------------------- |
+| `gf::ui::DocumentWidget` | `ui.anchor.editor{...}`    | The view of one document tab                   |
+| `gf::ui::SettingsWidget` | `ui.anchor.settings{...}`  | A settings page                                |
+| `gf::ui::DialogWidget`   | `ui.anchor.dialog{}`       | A dialog, opened with `view.open`              |
+| `gf::ui::PageWidget`     | `ui.anchor.page{...}`      | A tab that is not a document (new in v2.3.0)   |
+
+`ui.anchor.editor{document_type, extensions, compact_status?, persistence?}`
+mounts the view of a document type. GpgFrontend opens files with the listed
+`extensions` as that type. Since v2.3.0 an extension may be compound, such as
+`"textpack.gpg"`: up to three lower-case parts, matched against the end of
+the file name, longest first.
+
+`persistence` is `"host"` (the default) or `"module"`. With `"module"`, only
+the module reads and writes the document's file. GpgFrontend never reads it:
+it hands the view the path (`OpenPath`), never runs its own crypto on it, and
+passes Save, Save As, closing, Find, Encrypt and Decrypt to the view. Unsaved
+work is still recovered like any other tab's: GpgFrontend caches what `Save`
+returns and gives it back to `Load` after a crash. `m_notes` is the example.
+
+`ui.anchor.page{crypto_type?, compact_status?}` puts a widget in the main
+window's tab area, opened with `view.open` like a dialog: one per mount,
+raised when already open. A page is not a document. GpgFrontend never saves
+or recovers it. With `crypto_type`, the **Operations** menu and toolbar act,
+read-only, on the one thing the page shows (its crypto subject), through that
+document type's handlers. `crypto_type` must be a type the same script
+mounted an editor for. The Mailbox of `m_email` is the example.
+
 **Shortcuts** are allowed only on `main.menu.*` anchors. A key sequence that
 GpgFrontend or an earlier module already uses is dropped, with a warning in the
 log.
+
+### Host Commands
+
+A module calls GpgFrontend through host commands (types in
+`GFSDKHostCommands.hpp`). These are new in v2.3.0:
+
+| Command                             | What it does                                         |
+| ----------------------------------- | ---------------------------------------------------- |
+| `org.gpgfrontend.document.focus`    | Show a document's tab                                |
+| `org.gpgfrontend.keys.checked`      | Read the keys checked in the Key ToolBox             |
+| `org.gpgfrontend.keys.set_checked`  | Check keys in the Key ToolBox                        |
+| `org.gpgfrontend.keys.pick`         | Let the user choose keys in GpgFrontend's key picker |
+| `org.gpgfrontend.keys.show_details` | Open the details window of a key or subkey           |
+
+The full list, with arguments, is in the [SDK README][sdk-readme].
+
+New SDK calls in v2.3.0 include `GFGpgEncryptSymmetric` (a passphrase that
+GpgFrontend asks for), `GFGpgDecryptVerify`, `GFGpgKeyBriefOf` (one key by
+ID or fingerprint), `GFUICopySensitiveText` (a secret on the clipboard,
+cleared after a time or at quit) and the `GF_UI_MIME_NAMED_FILES` drag format
+for files a module holds in memory.
 
 ### Sandbox Limits
 
@@ -345,7 +450,9 @@ subscription it made is rolled back.
   anchor catalog, native widget protocols, and the teardown order.
 - The bundled modules in `modules/src` are complete examples. `m_pgp_inspect` is
   small. `m_key_server_sync` shows commands with arguments, a dialog, a settings
-  page and key details buttons.
+  page and key details buttons. `m_notes` shows a module-persisted editor and a
+  web editor with `WEB_ASSETS`. `m_email` shows an editor, a page with a
+  crypto subject and an HTML view.
 
-[modules-readme]: https://github.com/saturneric/GpgFrontend-Modules/blob/2203993306f4d545988558bdc046a231198afe62/README.md
-[sdk-readme]: https://github.com/saturneric/GpgFrontend/blob/v2.2.6/src/sdk/README.md
+[modules-readme]: https://github.com/saturneric/GpgFrontend-Modules/blob/main/README.md
+[sdk-readme]: https://github.com/saturneric/GpgFrontend/blob/main/src/sdk/README.md

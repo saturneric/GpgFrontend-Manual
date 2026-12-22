@@ -50,13 +50,17 @@ Some changes over time are worth knowing:
   settings pages.
 - **VMime** (GPL-3.0): [https://www.vmime.org][vmime]. Used by the email
   module to read, build and send email messages.
+- **Tiptap** (MIT): [https://tiptap.dev][tiptap]. The editor for encrypted
+  notes.
+- **Marked** (MIT): [https://marked.js.org][marked]. Reads the Markdown of a
+  note.
 
 ### Windows
 
 - **MSYS2**: [https://www.msys2.org][msys2]
 - **mingw-w64**: [https://www.mingw-w64.org][mingw-w64]
 - **Microsoft Edge WebView2**: [https://developer.microsoft.com/microsoft-edge/webview2/][webview2].
-  Shows HTML email formatted.
+  Shows HTML email formatted, and the note editor.
 
 ### Linux
 
@@ -67,13 +71,13 @@ Some changes over time are worth knowing:
 
 - **macOS Application Bundles**: [About Bundles (Apple)][apple-aboutbundles]
 - **Xcode Command Line Tools**: [https://developer.apple.com/xcode/][apple-xcode]
-- **WebKit**: part of macOS. Shows HTML email formatted.
+- **WebKit**: part of macOS. Shows HTML email formatted, and the note editor.
 
 ### Optional
 
 - **Qt WebEngine**: [https://doc.qt.io/qt-6/qtwebengine-index.html][qt-webengine].
-  Used only by the optional WebEngine module, which shows HTML email formatted
-  on Linux. The official downloads leave it out.
+  Used only by the optional WebEngine module, which shows HTML email formatted,
+  and the note editor, on Linux. The official downloads leave it out.
 
 ## Fonts
 
@@ -102,6 +106,8 @@ icon library.
 [apple-xcode]: https://developer.apple.com/xcode/
 [iconfont]: https://www.iconfont.cn/
 [lua]: https://www.lua.org
+[tiptap]: https://tiptap.dev
+[marked]: https://marked.js.org
 [vmime]: https://www.vmime.org
 [jetbrains-mono]: https://github.com/JetBrains/JetBrainsMono
 [rpgp]: https://github.com/rpgp/rpgp

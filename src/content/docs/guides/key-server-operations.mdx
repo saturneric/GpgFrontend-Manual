@@ -64,12 +64,30 @@ Type the full value, not a part of it:
 Some servers, such as `keys.openpgp.org`, only find a key when you type the
 exact email address or the full fingerprint.
 
+### Search a Server That Is Not in the List
+
+You can also type a server address into the **Key Server** box yourself. It
+is used for this search only, and it is not added to your list.
+
+If that address starts with `http://` instead of `https://`, a window titled
+**Insecure Key Server Address** asks first. It says the server "uses plain
+HTTP, so anyone on the network can see and change what you look up." Click
+**OK** to search anyway, or **Cancel** to stop.
+
+<Aside type="note" title="New in v2.3.0">
+
+GpgFrontend now warns you before it searches a typed-in `http://` server. So
+does v2.2.7.
+
+</Aside>
+
 ### After You Import
 
 When a key comes in, the **Key Import Details** window opens. At the top it
-says how the import went. Below are the counts under **Summary**, and a list
-of the keys with their **Name**, **Email**, **Status** and **Fingerprint**.
-Click **OK** to close it.
+says how the import went. Below are the counts, and a list of the keys with
+their **Name**, **Email**, **Key ID** and **Status**. See
+[Check the Result](/guides/import-export-key-pair/#check-the-result). Click
+**OK** to close it.
 
 ![Key Import Details showing Import Successful and one new public key][img-3]
 
@@ -186,9 +204,25 @@ not a new one from the server.
 Click **Check Publication Status**. A **Publication Status** message tells you
 one of these:
 
-- the key is published on the server;
-- the key is not published on the server;
-- GpgFrontend could not ask the server, with the reason.
+- The server has the key. On an HKP server, the message says "The public key
+  has been published on" the server.
+- The key is not on the server: "The public key is not published on" the
+  server.
+- GpgFrontend could not ask the server. The message gives the reason.
+
+A VKS server, such as `keys.openpgp.org`, only shows the email addresses you
+have confirmed. So when it has the key, the message also says whether people
+can find the key by an email address:
+
+- how many confirmed email addresses the key has there, "by which the key can
+  be found";
+- "none of its email addresses has been confirmed there, so the key cannot be
+  found by an address";
+- or that this is "not known here", when GpgFrontend cannot count the
+  addresses.
+
+To confirm an address, ask for verification on the key server's website. See
+[Publish Your Key](#publish-your-key).
 
 GpgFrontend never checks this by itself. Each check tells the server which
 key you are interested in. So GpgFrontend only asks the server when you click.
@@ -196,6 +230,13 @@ key you are interested in. So GpgFrontend only asks the server when you click.
 <Aside type="note" title="New in v2.2.3">
 
 **Check Publication Status** is new in v2.2.3.
+
+</Aside>
+
+<Aside type="note" title="Changed in v2.3.0">
+
+Before v2.3.0, a VKS server that had the key was always reported as
+"published", even when nobody could find the key by its email addresses.
 
 </Aside>
 
@@ -323,7 +364,7 @@ page, the module is turned off. See
   [Key Revocation](/advanced/key-revocation/).
 - Never upload a private key to any server yourself.
 
-[img-1]: https://img.bktus.com/vulOeqMY.webp
-[img-2]: https://img.bktus.com/jkvPvgDw.webp
+[img-1]: https://img.bktus.com/VV8yEhCR.webp
+[img-2]: https://img.bktus.com/U74eRUCr.webp
 [img-3]: https://img.bktus.com/ZxPnFj2s.webp
-[img-4]: https://img.bktus.com/bOxeNWd2.webp
+[img-4]: https://img.bktus.com/MNpeC5WU.webp

@@ -59,6 +59,18 @@ A menu item is greyed out in two cases: the current tab is not a normal text
 tab, or GpgFrontend cannot encrypt right now (for example, **IM Encrypt &
 Sign** with no key ticked).
 
+If GpgFrontend still cannot encrypt your text, a window titled **IM Encrypt**
+says "The message could not be encrypted." The reason follows, when
+GpgFrontend knows it. The window has the same title for **IM Encrypt &
+Sign**.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+Before v2.3.0, nothing happened in this case, so the menu item seemed to do
+nothing.
+
+</Aside>
+
 ### What the Status Panel Shows
 
 After encrypting, the Status Panel shows the usual encryption result, plus an
@@ -158,9 +170,9 @@ The **Message Book Phrase** box has these buttons:
 | **Paste**           | Replace the phrase with the one you copied.               |
 | **Clear**           | Remove the phrase and go back to the built-in default.    |
 
-A copied phrase is cleared from the clipboard after a minute, unless you
-copied something else meanwhile. Clipboard history tools are asked not to
-keep it.
+A copied phrase is cleared from the clipboard after a minute, or when you quit
+GpgFrontend, unless you copied something else meanwhile. Clipboard history
+tools are asked not to keep it.
 
 <Aside type="caution" title="You must both use exactly the same phrase">
 

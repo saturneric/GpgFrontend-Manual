@@ -3,7 +3,7 @@ title: "OpenPGP Structure Inspector"
 description: "Look inside an encrypted message, signature or key to see what it is made of, without decrypting anything."
 sidebar:
   label: OpenPGP Structure Inspector
-  order: 13
+  order: 14
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
@@ -36,6 +36,10 @@ It is also a good way to learn how OpenPGP works.
 
 ## Open the Inspector
 
+You can inspect text in an editor tab, or a file in the File Panel.
+
+### Inspect Text in a Tab
+
 <Steps>
 
 1. Put the OpenPGP data in a tab of the Text Editor. For example, paste an
@@ -56,11 +60,42 @@ The menu item is greyed out when the current tab holds no OpenPGP data. It is
 also greyed out when the tab holds more than 16 MB, because the inspector does
 not read data that large.
 
-<Aside type="note" title="Mac App Store Lite">
+<Aside type="note" title="Changed in v2.3.0">
 
-This version hides the **Advanced** menu. Use the right-click menu in the Text
-Editor instead. See
-[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
+The **Advanced** menu now appears in every build, also in the Mac App Store
+Lite. Before v2.3.0, that version hid it, and you had to use the right-click
+menu in the Text Editor.
+
+</Aside>
+
+### Inspect a File
+
+Some OpenPGP files are not text. A `.gpg` or `.sig` file is often binary, so
+no editor tab can show it. You can still look inside it from the File Panel:
+
+<Steps>
+
+1. Open the folder with the file in the File Panel. See
+   [File Operations](/guides/file-operations/).
+
+2. Right-click the file, then choose **Inspect OpenPGP Structure**.
+
+   The **OpenPGP Structure** window opens. The summary line at the bottom
+   starts with the file's name.
+
+</Steps>
+
+**Inspect OpenPGP Structure** is greyed out unless the file starts like
+OpenPGP data: binary OpenPGP packets, or a text block with a
+`-----BEGIN PGP ...` line. It is also greyed out for a file larger than 16 MB.
+See [Limits](/appendix/limits/).
+
+If the window is already open, it switches to the new text or file.
+
+<Aside type="note" title="New in v2.3.0">
+
+You can now inspect a file from the File Panel's right-click menu, including
+binary `.gpg` and `.sig` files.
 
 </Aside>
 
@@ -107,6 +142,11 @@ Size** and, for keys based on elliptic curves, the **Curve**.
 
 When you click from one packet to the next, the tab you picked stays open.
 
+To copy a value, such as a fingerprint, click its line and press
+<kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>Cmd</kbd>+<kbd>C</kbd> on macOS). Or
+right-click the line and choose **Copy Value**. You can select more than one
+line. Each value then goes on its own line.
+
 Here is what some common words mean:
 
 | Word                                                     | Meaning                                                                                              |
@@ -122,8 +162,14 @@ Here is what some common words mean:
 | **Secret Key**, **Secret Subkey**                        | A private key and its subkeys.                                                                       |
 | **User ID**                                              | A name and email address on a key.                                                                   |
 | **Armor Type**                                           | The kind of text block, taken from its `-----BEGIN PGP ...` line.                                    |
-| **CRC24**                                                | A checksum of a text block. `ok` means it matches. `mismatch` means the text was changed or damaged. |
+| **CRC24**                                                | A checksum of a text block. See below.                                                               |
 | **Problem**                                              | Something is wrong with this part. The value says what.                                              |
+
+**CRC24** shows one of three values:
+
+- **Matches**: the text block is whole.
+- **Does not match**: the text was changed or damaged.
+- **None**: the block has no checksum. That is not a problem.
 
 A line is coloured only when something is wrong with it. A block whose
 checksum does not match is shown in red. Other problems are shown in a warning
@@ -134,8 +180,14 @@ big they are, but not what they say.
 
 ### The Summary Line
 
-The line at the bottom gives the format, the size, and the number of packets. If
-something could not be read, the reason follows.
+The line at the bottom gives the format, the size, and the number of packets.
+The format is one of these:
+
+- **Armored**: a text block that starts with `-----BEGIN PGP ...`.
+- **Binary**: raw OpenPGP bytes, as in many `.gpg` and `.sig` files.
+- **Cleartext signed**: readable text with a signature below it.
+
+If something could not be read, the reason follows.
 
 If the window says "The current tab holds no OpenPGP data.", the tab has nothing
 the inspector can read.
@@ -149,5 +201,6 @@ in bold. Clear the box to see everything again.
 ## If the Menu Item Is Missing
 
 The inspector comes from a module that ships with GpgFrontend. If you cannot
-find **Open OpenPGP Structure Inspector**, the module may be turned off. See
+find **Open OpenPGP Structure Inspector** or **Inspect OpenPGP Structure**, the
+module may be turned off. See
 [Module Controller](/advanced/module-controller/).
