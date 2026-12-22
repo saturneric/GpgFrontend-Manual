@@ -9,8 +9,8 @@ sidebar:
 import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components";
 
 GpgFrontend has its own email tools. With them you can write a message, sign
-it, encrypt it, and send it. You can also read messages from your mail server
-and check them.
+it, encrypt it, and send it. You can also read the mail on your mail server in
+the Mailbox, and check it.
 
 <Aside type="note" title="New in v2.2.3">
 
@@ -26,11 +26,13 @@ sending and receiving.
 - **Sign** it, so the reader can tell it came from you and was not changed.
 - **Encrypt** it, so only the people you choose can read it.
 - **Send** it through your own mail account.
-- **Read** messages from your mail server.
+- **Read** your mail in the **Mailbox**: browse folders, search, mark, move
+  and delete messages on your mail server.
 - **Check** a message you received: is the signature good, and can you open it?
+- **Save a draft** in the Drafts folder on your mail server, or as a file.
 
-Every email you save is kept as an `.eml` file. This is a common email file
-format. Most email apps can open it and save it. So you can still move
+A message you save as a file is kept as an `.eml` file. This is a common email
+file format. Most email apps can open it and save it. So you can still move
 messages between GpgFrontend and your usual email app if you like.
 
 Mail tabs you have not saved are not files. While **Cache text editor
@@ -43,37 +45,37 @@ Your private keys never leave it.
 
 ## Where to Find It
 
-There are two ways in:
+There are two ways in, both in the **File** > **Workspace** menu:
 
 - **To write a new message:** click **File** > **Workspace** > **Mail Editor**.
   A new tab opens with an empty message.
-- **To read messages from your mail server:** click **Advanced** > **Open IMAP
-  Controller**. A window opens where you can browse your folders.
+- **To read your mail:** click **File** > **Workspace** > **Mailbox** (or press
+  <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>; on a Mac,
+  <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>M</kbd>). The Mailbox opens as a tab,
+  with your folders and messages.
 
 You can also open an `.eml` file you already have, for example from the
 [File Panel](/guides/understand-interface/#file-panel). It opens in a mail tab,
 the same kind of tab as a new message.
 
 Before you can send or read mail from a server, you need to add your mail
-account. See [Mail Accounts and Sending](/email/accounts-sending/).
+account. See [Mail Accounts and Sending](/email/accounts-sending/). If you
+open the Mailbox without one, it offers **Add Account...**.
 
-<Aside type="note" title="Don't see Open IMAP Controller?">
+<Aside type="note" title="Changed in v2.3.0">
 
-The Mac App Store edition hides the **Advanced** menu, so it has no **Open
-IMAP Controller**. See
-[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
-
-If no account has receiving turned on, the app tells you to set one up in
-Settings first.
+The Mailbox replaces the **IMAP Controller**, which was under **Advanced** >
+**Open IMAP Controller**. Mail reading is no longer in the **Advanced** menu.
+See [Read Mail in the Mailbox](/email/mailbox/).
 
 </Aside>
 
 ## The Status Panel in Mail Tabs
 
-In a mail tab, the **Status Panel** at the bottom starts small, as a thin bar.
-This leaves more room for the message, its headers and its attachments. The
-panel opens by itself when there is a new result to show, for example after
-you sign or verify a message.
+In a mail tab and in the Mailbox, the **Status Panel** at the bottom starts
+small, as a thin bar. This leaves more room for the message, its headers and
+its attachments. The panel opens by itself when there is a new result to show,
+for example after you sign or verify a message.
 
 ## Which Page Do I Need?
 
@@ -96,8 +98,8 @@ Pick the card that matches what you want to do.
     href="/email/accounts-sending/"
   />
   <LinkCard
-    title="Read Mail from Your Server"
+    title="Read Mail in the Mailbox"
     description="I want to read messages from my mail server, or work with attachments."
-    href="/email/reading-imap/"
+    href="/email/mailbox/"
   />
 </CardGrid>

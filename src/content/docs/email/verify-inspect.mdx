@@ -18,7 +18,8 @@ This page shows where GpgFrontend answers these questions.
 
 <Aside type="tip" title="On a Mac">
 
-Press <kbd>Cmd</kbd> where this page says <kbd>Ctrl</kbd>.
+Press <kbd>Cmd</kbd> where this page says <kbd>Ctrl</kbd>, and
+<kbd>Option</kbd> where it says <kbd>Alt</kbd>.
 
 </Aside>
 
@@ -28,15 +29,15 @@ Open the message in a mail tab. You can:
 
 - open an `.eml` file, for example from the
   [File Panel](/guides/understand-interface/#file-panel), or
-- fetch it from your mail server. See
-  [Read Mail from Your Server](/email/reading-imap/).
+- open it from the [Mailbox](/email/mailbox/). The Mailbox also shows, for
+  each message, whether it is signed or encrypted and what checking found.
 
 ## Read the Security Badge
 
 The action row is the row of buttons above the message body. At its right end
 there is a status button. We call it the **badge**. It tells you, in a few
 words, what kind of message this is. Click the badge to open the Security
-menu.
+menu, which shows the details.
 
 | Badge                                | What it means                                                                                                                                                                |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -73,16 +74,28 @@ when not every signed part had been checked.
 
 ### Check the Signature
 
-A signature is not checked by itself when you open a message. To check it:
+A signature is not checked by itself when you open a file. To check it:
 
 <Steps>
 
-1. Click the badge. The Security menu opens.
-2. Click **Verify Signature**. The badge changes to show the result.
+1. Click **Operations** > **Verify** (or press
+   <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>). The badge changes to show
+   the result.
 
 </Steps>
 
-For an encrypted and signed message, click **Decrypt and Verify** instead.
+For an encrypted and signed message, click **Operations** > **Decrypt &
+Verify** instead.
+
+A message you open from the Mailbox was usually checked there already. Its
+tab then shows that result at once.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+**Verify Signature**, **Decrypt** and **Decrypt and Verify** are no longer in
+the badge's menu. They are in the **Operations** menu.
+
+</Aside>
 
 The details of the result also appear in the **Status Panel**.
 
@@ -102,7 +115,8 @@ signed**). Below it, GpgFrontend tells you what it knows:
 - Sometimes GpgFrontend cannot tell. Some senders hide who the message is
   for. Then the only way to know is to try.
 
-To open the message, click **Decrypt** on the panel.
+To open the message, click **Operations** > **Decrypt**. The panel reminds
+you: **Press Ctrl+D to decrypt it (Operations menu).**
 
 ## The Message Details Window
 
@@ -110,8 +124,7 @@ The **Message Details** window shows everything GpgFrontend knows about a
 message. To open it, do one of these:
 
 - Click **More** > **Details...**.
-- Press <kbd>Alt</kbd>+<kbd>3</kbd>. When the message is not encrypted,
-  <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> works too.
+- Press <kbd>Alt</kbd>+<kbd>3</kbd>.
 - Click the badge, then a details item, such as **Signature Details...** or
   **Encryption Details...**.
 
@@ -139,7 +152,6 @@ Right-click a row for more actions:
 - **Copy Value**, **Copy Fingerprint**, **Copy Address**.
 - **Import the Key in This Message**: when you have no key for an address, but
   the message carries one.
-- **Verify Signatures** (or **Verify Again**): check the signatures now.
 
 ### Structure
 
@@ -199,6 +211,16 @@ It can warn you about:
 - **Blind recipients may be identifiable** (only when you send): the message
   is encrypted and has Bcc people. Every reader can see the key IDs it was
   encrypted to, so they may tell who got a secret copy.
+- **Not encrypted** (only when you send): the message answers or forwards
+  encrypted mail, but is not encrypted itself. Encrypt it first.
+- **Not checked** (only when you send): the message is too large, or has too
+  many parts, to be checked before it goes.
+
+<Aside type="note" title="New in v2.3.0">
+
+The **Not encrypted** and **Not checked** warnings are new.
+
+</Aside>
 
 The same window also has a details button. Click it to see smaller notes, such
 as **Some parts are not signed** or **No recipients**.
@@ -273,14 +295,14 @@ signature result of open messages when:
 - you switch or reload your [key databases](/advanced/key-database/).
 
 The check is not run again by itself. The badge goes back to **Signature not
-checked** (or **Encrypted, signature not checked**). Click the badge, then
-**Verify Signature** to check again.
+checked** (or **Encrypted, signature not checked**). Click **Operations** >
+**Verify** to check again.
 
 For example, a message that said **Signed by an unknown key** can show
 **Signature verified** once you import the sender's key and check again.
 
 The panel that says whether you can open an encrypted message is updated by
-itself.
+itself. So is the [Mailbox](/email/mailbox/): it checks its messages again.
 
 <Aside type="note" title="New in v2.2.3">
 
@@ -289,6 +311,6 @@ are reloaded.
 
 </Aside>
 
-[img-1]: https://img.bktus.com/v14evFce.webp
+[img-1]: https://img.bktus.com/VxtyZM0Y.webp
 [img-2]: https://img.bktus.com/c0jtxDj6.webp
-[img-3]: https://img.bktus.com/47kfJcMJ.webp
+[img-3]: https://img.bktus.com/kT5tA5iD.webp

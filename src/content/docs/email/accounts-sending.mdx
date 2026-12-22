@@ -8,8 +8,9 @@ sidebar:
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-To send email, or to read it from your mail server, GpgFrontend needs to know
-your mail account. This page shows how to add one and how to send a message.
+To send email, or to read it from your mail server in the
+[Mailbox](/email/mailbox/), GpgFrontend needs to know your mail account. This
+page shows how to add one and how to send a message.
 
 You only need an account to send and fetch mail. Everything else in GpgFrontend
 works without one.
@@ -86,6 +87,11 @@ the list. The **Add Mail Account** window opens. It has four steps:
 Nothing is saved until you click **OK**. If you click **Cancel**, your changes
 are thrown away.
 
+You can also add an account from the Mailbox, with **Add Account...** (see
+[Read Mail in the Mailbox](/email/mailbox/)). The same window opens. There,
+the **Review** step says "The account is saved when you press Add Account.",
+and no **OK** is needed.
+
 <Aside type="note" title="On a Mac">
 
 The Settings window is called **Preferences** and has no **OK** button.
@@ -124,15 +130,25 @@ provider's help pages.
 
 Sometimes DNS points to a server in another domain. Then the **Source** line
 says "Found in DNS for" your domain, "pointing to a server in another domain",
-and names it. It adds: "Continue only if that is your mail provider." If you
-do not know that server, click **Edit** and enter your provider's servers
-yourself. A DNS answer can be faked, and a fake server could catch your
-password.
+and names it. It adds: "Continue only if that is your mail provider." A box
+below it says **I know** (the server) **and it belongs to my mail provider**.
+**Continue** stays grayed out until you tick it.
+
+If you do not know that server, do not tick the box. Click **Edit** and enter
+your provider's servers yourself. A DNS answer can be faked, and a fake server
+could catch your password.
 
 <Aside type="note" title="Changed in v2.2.6">
 
 Before v2.2.6, a server in another domain found in DNS was shown like any
 other DNS result, with no warning.
+
+</Aside>
+
+<Aside type="note" title="Changed in v2.3.0">
+
+You now have to tick **I know ... and it belongs to my mail provider** before
+GpgFrontend sends your password to such a server.
 
 </Aside>
 
@@ -157,7 +173,10 @@ click **Yes**, the check runs again for that server right away.
 
 Click an account in the list to see its details. They are in three parts:
 
-- **Account**: **Display name**, **Email address** and **Password**.
+- **Account**: **Display name**, **Email address**, **Password** and **Also
+  encrypt to my own key**. The email address is shown as text, with an
+  **Addresses...** button next to it. See
+  [Addresses an Account Sends As](#addresses-an-account-sends-as).
 - **Servers**: for receiving and for sending, a **Use this account to
   receive** or **Use this account to send** box, the **Server**, and the
   **Connection** type.
@@ -172,6 +191,72 @@ Click an account in the list to see its details. They are in three parts:
 
 You can turn on receiving, sending, or both. An account that does neither
 cannot be used.
+
+### Also Encrypt to Your Own Key
+
+When you encrypt a message, only the people you send it to can read it. That
+can include you only if you encrypt to your own key too.
+
+Tick **Also encrypt to my own key** to do this for every message you send from
+this account. Then you can still read what you sent, and your saved drafts.
+It is off at first.
+
+When you encrypt, the results then show **Also encrypted to your key**. If
+none of your keys can be used for it, they show **Not encrypted to your own
+key** and the reason. See
+[Write and Protect a Message](/email/compose-protect/).
+
+<Aside type="note" title="New in v2.3.0">
+
+**Also encrypt to my own key** is new.
+
+</Aside>
+
+### Addresses an Account Sends As
+
+Many people send from more than one address through the same account, for
+example an alias that your provider gives you. You can list those addresses,
+and choose the key each one signs with.
+
+<Steps>
+
+1. Click **Addresses...** next to the email address. The **Addresses** window
+   opens. It shows a table with the columns **Address**, **Name** and **Signs
+   with**.
+   - The first row is the account's own address, marked **(main)**.
+   - Under **Signs with**, a row with no key chosen says **Its own key** (the
+     main address) or **The account's key** (another address).
+2. To add an address, click **Add Address...**. Type the **Email address:**
+   and, if you like, a **Display name:**. Click **Add**.
+3. To change a row, select it and click the **⋯** button (or right-click the
+   row). Choose one of these:
+   - **Edit...**: change the address or its name. You can also double-click
+     the row.
+   - **Signing Key...**: choose the key this address signs with. Tick it in
+     the **Select Signing Key(s)** window and click **Confirm**.
+   - **Clear Signing Key**: go back to the default key.
+   - **Remove**: remove the address. The main address cannot be removed.
+4. Click **OK** to close the window. Then click **OK** in the Settings window
+   to save.
+
+</Steps>
+
+If an address cannot be added, the window says why. For example: "This
+account already sends as this address."
+
+Under the email address, the account then says how many other addresses it
+sends as. A warning sign next to it means a chosen key cannot be used
+for signing. Hover over it to see why.
+
+When you write a message, the **From** field offers all these addresses. See
+[Write and Protect a Message](/email/compose-protect/).
+
+<Aside type="note" title="New in v2.3.0">
+
+An account can now send as more than one address. Before, the **Email
+address** was a box you typed in, and you changed it there.
+
+</Aside>
 
 ### Connection Choices
 
@@ -202,9 +287,9 @@ clear.
 
 Type the password for your mail account in the **Password** box.
 
-When you come back later, the box is empty and shows **Leave blank to keep the
-stored one**. Leave it empty to keep your saved password. Type a new one only
-to change it.
+When you come back later, the box is empty and shows **Unchanged if left
+blank**. Leave it empty to keep your saved password. Type a new one only to
+change it.
 
 ### No Sign-In Through a Web Page
 
@@ -344,22 +429,34 @@ If **Send...** is grayed out, hover over it to see what is missing.
 ### The Send Message Window
 
 The **Send message** window lets you check everything before the message
-leaves. At the top it says: "Ready to send. Nothing has left this computer
-yet."
+leaves. At the top it shows the subject. Below it says: "Ready to send.
+Nothing has left this computer yet."
 
-- **Send using**: the account to send from. GpgFrontend picks the account
-  whose address matches **From**. If none matches, it picks your default
+- **From:** and **To:**: who the message is from and who gets it.
+- **Blind copies:**: your Bcc people, if any. These addresses go to the mail
+  server only. They are not written in the message, so no other reader can
+  see them.
+- **Size:**: the size, and how many attachments.
+- **Protection:**: **Encrypted**, **Signed, not encrypted** or **Not
+  encrypted or signed**. The last one is shown in a warning colour. A message
+  that is both encrypted and signed shows **Encrypted**.
+- **Send using:**: the account to send from. GpgFrontend picks the account
+  that sends as the **From** address. If none does, it picks your default
   account. You can choose another. Below it you see the server, the port and
   the connection type.
-- **Message**: a summary of what you are sending:
-  - **From** and **To**.
-  - **Blind copies**: your Bcc people, if any. These addresses go to the mail
-    server only. They are not written in the message, so no other reader can
-    see them.
-  - **Contains**: the size, and how many attachments.
-  - **Protection**: **Encrypted**, **Signed, not encrypted** or **Not
-    encrypted or signed**. The last one is shown in a warning colour. A
-    message that is both encrypted and signed shows **Encrypted**.
+
+If the **From** address is not one the account sends as, a warning below
+**Send using:** says so: "... is not this account's address: the server may
+refuse it, or the recipient may take it for forged." Choose another account,
+or add the address to this one. See
+[Addresses an Account Sends As](#addresses-an-account-sends-as).
+
+<Aside type="note" title="Changed in v2.3.0">
+
+The window is laid out as one list. The **Contains** line is now called
+**Size:**.
+
+</Aside>
 
 <Aside type="note" title="Changed in v2.2.6">
 
@@ -375,30 +472,42 @@ When you are ready, click **Send**. To stop, click **Cancel**.
 ### Read the Result
 
 While sending, the window says "Sending. This window will say what happened."
-The **Result** section then shows two lines. **Submission** tells you whether
-the mail server took the message. **Copy in Sent** tells you whether a copy
-was put in your Sent folder.
+It then shows two lines. **Submission:** tells you whether the mail server
+took the message. **Copy in Sent:** tells you whether a copy was put in your
+Sent folder.
 
-| Line             | What it says                                               | What it means                                                                                                                                         |
-| :--------------- | :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Submission**   | **Yes, accepted by the outgoing mail server**              | The message is on its way.                                                                                                                            |
-| **Submission**   | The reason it failed                                       | The message was not sent. The top of the window says **Not sent.**                                                                                    |
-| **Copy in Sent** | **Yes, saved to ...**, followed by the folder              | Many mail servers do not keep a copy of what you send. So GpgFrontend put one in your Sent folder itself, using the account's incoming (IMAP) server. |
-| **Copy in Sent** | **Yes, your mail server had already filed it in ...**      | The server kept a copy by itself, so GpgFrontend did not add a second one.                                                                            |
-| **Copy in Sent** | "...the server failed before it could be looked up there." | The copy is most likely there. Look before you add another.                                                                                           |
+| Line              | What it says                                               | What it means                                                                                                                                         |
+| :---------------- | :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Submission:**   | **Yes, accepted by the outgoing mail server**              | The message is on its way.                                                                                                                            |
+| **Submission:**   | The reason it failed                                       | The message was not sent. The top of the window says **Not sent.**                                                                                    |
+| **Copy in Sent:** | **Yes, saved to ...**, followed by the folder              | Many mail servers do not keep a copy of what you send. So GpgFrontend put one in your Sent folder itself, using the account's incoming (IMAP) server. |
+| **Copy in Sent:** | **Yes, your mail server had already filed it in ...**      | The server kept a copy by itself, so GpgFrontend did not add a second one.                                                                            |
+| **Copy in Sent:** | "...the server failed before it could be looked up there." | The copy is most likely there. Look before you add another.                                                                                           |
 
 If the account only sends, there is no mailbox, so no copy is kept. The
-message was still sent.
+message was still sent. If the message was not sent, **Copy in Sent:** says
+**Nothing to save: it was not sent**.
 
 Click **Details** to see more, or **Copy details** to copy them.
 
 While the copy is being saved, a **Stop** button shows next to **Copy in
-Sent**. Click it to skip the copy. The line then says **Stopped: no copy was
+Sent:**. Click it to skip the copy. The line then says **Stopped: no copy was
 kept. The message was still sent.**
 
-When all went well, the window closes by itself after three seconds. The
-**Close** button counts down. Click anywhere in the window to stop the
-countdown and keep the window open.
+When all went well, the window closes by itself at once. "All went well"
+means the copy was found in your Sent folder, or the account only sends. A
+band at the top of the message tab then says, for example, **Sent at 10:42 ·
+copy in Sent** (or just **Sent at 10:42**). If the Mailbox shows that account,
+it says the same.
+
+In every other case, the window stays open so you can read what happened. If
+you click in the window or press a key while it sends, it also stays open.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+The window no longer counts down for three seconds before it closes.
+
+</Aside>
 
 ### When the Result Is Unknown
 
@@ -420,7 +529,7 @@ was sent.
 - Click **Keep Waiting** to stay and see the result. This is the safe choice.
 - Click **Close Anyway** to close the window.
 
-To stop a send on purpose, click **Stop** next to **Submission** instead.
+To stop a send on purpose, click **Stop** next to **Submission:** instead.
 
 ## If Something Goes Wrong
 
@@ -432,4 +541,4 @@ To stop a send on purpose, click **Stop** next to **Submission** instead.
 | The test says the certificate is expired or not yet valid. | Check that the clock on your computer is right.                                                                                                   |
 | **The server's certificate has been distrusted**           | Contact your mail provider. See [How Certificates Are Checked](#how-certificates-are-checked).                                                    |
 
-[img-1]: https://img.bktus.com/dzrKgmZJ.webp
+[img-1]: https://img.bktus.com/7UHiZ6yr.webp
