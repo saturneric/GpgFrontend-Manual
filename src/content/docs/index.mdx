@@ -1,12 +1,12 @@
 ---
 title: GpgFrontend
-description: "GpgFrontend is a free OpenPGP app for Windows, macOS and Linux. Encrypt, sign and manage your keys with GnuPG or the built-in rPGP engine."
+description: "GpgFrontend is a free OpenPGP app for Windows, macOS, Linux and Android. Encrypt, sign and manage your keys with GnuPG or the built-in rPGP engine."
 template: splash
 hero:
   tagline: >
-    Free, easy OpenPGP encryption for Windows, macOS, and Linux. Lock your files
-    and messages so only the right people can read them, with the trusted GnuPG
-    engine or a modern, memory-safe Rust rPGP one.
+    Free, easy OpenPGP encryption for Windows, macOS, Linux, and Android. Lock
+    your files and messages so only the right people can read them, with the
+    trusted GnuPG engine or a modern, memory-safe Rust rPGP one.
   image:
     file: ../../assets/icon.png
   actions:
@@ -38,16 +38,22 @@ import { Card, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components";
   </Card>
   <Card title="Everything in One Place" icon="setting">
     Protect files, text, and email, and manage all your keys, from a single app.
-    You do not need separate tools.
+    You do not need separate tools. Read your encrypted mail in the
+    [Mailbox](/email/mailbox/), write [encrypted notes](/guides/encrypted-notes/),
+    and work on
+    [every file in a folder](/guides/file-operations/#work-on-each-file-in-a-folder)
+    at once.
   </Card>
   <Card title="Truly Private" icon="seti:lock">
-    Everything runs on your own computer. No account, no cloud, no tracking. Your
+    Everything runs on your own device. No account, no cloud, no tracking. Your
     data stays on your machine, except when you use a network feature yourself:
     key servers, email, or the update check.
   </Card>
-  <Card title="Windows, macOS, and Linux" icon="laptop">
-    Use it on all three systems. On Windows and Linux, you can also carry it on
-    a USB drive, with your keys and settings kept next to the app.
+  <Card title="Windows, macOS, Linux, and Android" icon="laptop">
+    Use it on all three desktop systems, and on
+    [Android phones](/android/getting-started/). On Windows and Linux, you can
+    also carry it on a USB drive, with your keys and settings kept next to the
+    app.
   </Card>
   <Card title="Free and Open Source" icon="open-book">
     Always free, with no hidden costs. Anyone can check the code, and it is built
@@ -85,7 +91,8 @@ Never used encryption before? You can be up and running in a few minutes:
 
 <Steps>
 
-1. [Install GpgFrontend](/overview/getting-started/) for your system.
+1. [Install GpgFrontend](/overview/getting-started/) for your system, or
+   [on your Android phone](/android/getting-started/).
 2. [Make your first key](/guides/generate-key/), then back it up somewhere safe.
 3. [Encrypt a file](/guides/file-operations/) or
    [some text](/guides/text-operations/).
@@ -130,6 +137,11 @@ Already know OpenPGP? Jump straight to what makes GpgFrontend different:
     title="Portable Mode"
     description="Run from a USB drive on Windows or Linux, with your keys and settings kept next to the app."
     href="/advanced/portable-mode/"
+  />
+  <LinkCard
+    title="gfpipe for Git and Scripts"
+    description="Sign git commits, or encrypt and decrypt in scripts, with the keys of a key package."
+    href="/advanced/gfpipe/"
   />
 </CardGrid>
 

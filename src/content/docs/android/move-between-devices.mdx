@@ -1,0 +1,148 @@
+---
+title: Move Between Computer and Phone
+description: "Carry your profile or your keys from your computer to the GpgFrontend app on your phone, and back, with a profile file or a key package."
+sidebar:
+  label: Move Between Devices
+  order: 3
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+You can use the same keys on your computer and on your phone. There are two
+ways to carry them across:
+
+| File                    | What it carries                   | Phone opens it | Phone makes it |
+| ----------------------- | --------------------------------- | -------------- | -------------- |
+| Profile file (`.gfp`)   | Your whole setup: keys, settings. | Yes            | Yes            |
+| Key package (`.gfpack`) | Only the keys you pick.           | Yes            | No             |
+
+The phone uses only the rPGP engine. Keep this in mind when your keys on the
+computer are in GnuPG. See [Keys Kept in GnuPG](#keys-kept-in-gnupg) below.
+
+Move the files in a safe way, such as over a USB cable. Do not send a
+passphrase or PIN the same way as the file.
+
+## From Your Computer to Your Phone
+
+### Bring Your Whole Profile
+
+<Steps>
+
+1. On the computer, save your profile to a file. See
+   [Save a Profile to a File](/advanced/profiles/#save-a-profile-to-a-file).
+
+2. Copy the `.gfp` file to your phone.
+
+3. In the app, open **Settings**. Under **Profile**, tap **Profiles**.
+
+4. Tap **Import a profile** and pick the file.
+
+5. **Open the profile file** asks for the passphrase the file was sealed
+   with. Type it and tap **Import**.
+
+6. **Name the imported profile** asks what to call it on the phone. Keep the
+   name or type another, and tap **Import**.
+
+7. A message says the profile is imported. Tap **Open** to switch to it.
+   GpgFrontend starts again and opens it.
+
+</Steps>
+
+The imported profile is added beside the one you had. Nothing is replaced.
+Before you switch, save anything you need: text on the **Text** tab, files
+you have not saved and running operations are lost.
+
+### Bring Only Some Keys
+
+<Steps>
+
+1. On the computer, export the keys as a key package, and choose to move them
+   to another device. See
+   [Export a Key Package](/advanced/key-package/#export-a-key-package).
+
+2. Copy the package (`.gfpack`) and its key file to your phone.
+
+3. In the app, open the **Keys** tab. Tap **+**, then **Import keys**, then
+   **From a key package**.
+
+4. **Import a key package** opens. Tap **Key package** and pick both files at
+   once, or one after the other. Tap **Next**.
+
+5. Type the PIN you chose when you exported the package. Tap **Open**.
+
+6. The keys in the package are listed. Untick any you do not want, and tap
+   **Import**. Then tap **Done**.
+
+</Steps>
+
+A package of public keys only needs no key file and no PIN. A package for git,
+scripts or CI asks for its plain key (it starts with `gfkp3:`) instead of a
+PIN. If you picked its `.gfkey` file too, that file opens it, and you need not
+type the key.
+
+You can also add the package and its key file on the **Files** tab. Then tap
+the three dots on the package's row, and tap **Import keys**.
+
+If the private keys in the package have no passphrase, the app warns you. Set
+one afterwards, on each key's page.
+
+### Keys Kept in GnuPG
+
+A profile file carries the key databases kept inside the profile. The phone
+can only open the ones that use rPGP. A key database that uses GnuPG is
+still listed on the phone, under **Key database**, but you cannot choose it.
+GpgFrontend keeps it as it is, for the desktop.
+
+Keys in your computer's own GnuPG key database do not go into a profile file
+at all. Neither do the keys of a **Local Only** key database. After the
+import, the app then says that this database is unavailable: "It pointed at
+keys kept outside the profile, which stay on the other device." See
+[What Travels in a Profile Package](/advanced/key-database/#what-travels-in-a-profile-package).
+
+To bring keys like these to your phone, send them in a key package.
+
+## From Your Phone to Your Computer
+
+### Take Your Whole Profile
+
+<Steps>
+
+1. In the app, open **Settings**. Under **Profile**, tap **Profiles**.
+
+2. Tap **Export this profile**.
+
+3. Type a passphrase of at least 8 characters, and type it again under
+   **Repeat the passphrase**. Tap **Choose where**.
+
+   <Aside type="caution" title="The passphrase cannot be recovered">
+
+   Without the passphrase, nobody can open the file, including you. Write it
+   down and keep it safe.
+
+   </Aside>
+
+4. Pick a place and a name in Android's file dialog. The app says **The
+   profile is exported. Keep the passphrase safe.**
+
+5. Copy the `.gfp` file to your computer, and open it there. See
+   [Open a Profile File on Another Computer](/advanced/profiles/#open-a-profile-file-on-another-computer).
+
+</Steps>
+
+If the computer uses GnuPG, the keys from your phone show up there as a key
+database of their own, named **rPGP**. Switch to it to see them. See
+[Switch Between Key Databases in the Main Window](/advanced/key-database/#switch-between-key-databases-in-the-main-window).
+
+### Take Single Keys
+
+The phone cannot make key packages. To take single keys to your computer,
+export them from each key's page instead:
+
+- For a public key, open the key, tap **Share public key**, then **Share as
+  a file**, **Save as file** or **Copy the key as text**.
+- For your own key pair, open the key, tap **Back up secret key**, then
+  **Save as file**. The file holds the public and the secret part, still
+  protected by the key's passphrase.
+
+Import the file on your computer as usual. See
+[Import & Export Key Pair](/guides/import-export-key-pair/).

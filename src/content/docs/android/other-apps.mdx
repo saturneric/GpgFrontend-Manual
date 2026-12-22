@@ -1,0 +1,105 @@
+---
+title: Let Other Apps Use Your Keys
+description: "Connect a mail app on your phone, such as Thunderbird for Android or FairEmail, to GpgFrontend, so it can encrypt, decrypt and sign with your keys."
+sidebar:
+  label: Other Apps
+  order: 4
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+A mail app on your phone can use the keys you keep in GpgFrontend. It can
+then encrypt, decrypt and sign your mail, without its own copy of your keys.
+Mail apps that support an "OpenPGP app", such as Thunderbird for Android and
+FairEmail, can do this.
+
+Your keys never leave GpgFrontend. The mail app sends the message to
+GpgFrontend, and gets the result back. GpgFrontend asks you before any app
+may use your keys, and before a key with a passphrase is used.
+
+## Check That It Is On
+
+1. In GpgFrontend, open **Settings**.
+2. Under **Security**, tap **Other apps**. The row says **Off**, or how many
+   apps you allowed.
+3. Make sure **Let other apps use your keys** is on. It is on by default.
+
+When it is off, every mail app is turned away. It sees the message
+**GpgFrontend does not let other apps use your keys. Turn it on in
+GpgFrontend's settings.**
+
+## Connect a Mail App
+
+<Steps>
+
+1. In your mail app's settings, find its OpenPGP or encryption options, and
+   choose **GpgFrontend** as its OpenPGP app. Where this is depends on the
+   mail app.
+
+2. The first time, GpgFrontend asks **Allow ... to use your keys?**, with the
+   name of the mail app. The message also names its package (the app's ID on
+   Android), and says the app will be able to encrypt, decrypt and sign with
+   your keys.
+
+3. Check that it is the app you installed, and tap **Allow**. Tap **Don't
+   allow** to turn it away.
+
+</Steps>
+
+If GpgFrontend is not running, it opens first. Once your profile is open,
+the mail app goes on by itself.
+
+<Aside type="caution" title="If an allowed app asks again">
+
+GpgFrontend remembers each app with the certificate it is signed with. If an
+app you allowed comes back signed by someone else, GpgFrontend asks again,
+and says so. This can mean that another app took its name. Allow it only if
+you installed that version yourself.
+
+</Aside>
+
+## What GpgFrontend Asks While You Write and Read Mail
+
+GpgFrontend asks you in Android's own dialogs, over the mail app:
+
+- **Choose your key**: which of your keys the mail app signs with. Tap
+  **Use this key**.
+- **Choose the keys to encrypt to**: when an address has more than one key.
+  Tick the ones to use and tap **Encrypt**.
+- **Unlock the key**: the passphrase of your key. The dialog names the app
+  and what it wants, such as "... asks to decrypt a message". Type the
+  passphrase and tap **Unlock**.
+
+If you saved the key's passphrase for biometric unlock in GpgFrontend, your
+fingerprint or face is asked instead. Tap **Use passphrase** to type it. See
+[Unlock Keys With Your Fingerprint or Face](/android/getting-started/#unlock-keys-with-your-fingerprint-or-face).
+
+## How the Mail App Finds Keys
+
+When you type an address, the mail app can ask GpgFrontend whether there is a
+key for it. GpgFrontend looks only at the keys you have, and only at keys
+that can be used to encrypt. If you encrypt to an address that has no such
+key, the mail app is told **No usable key for:** and the address.
+
+So import the keys of the people you write to first, on the **Keys** tab. See
+[Import Keys](/android/everyday-use/#import-keys).
+
+Keys that a mail app finds in incoming mail are not added to your keys.
+Nothing goes into your key list unless you put it there.
+
+## Remove an App
+
+<Steps>
+
+1. In GpgFrontend, open **Settings**, then under **Security** tap **Other
+   apps**.
+
+2. Under **Allowed apps**, each app shows its name, its package and when you
+   allowed it. Tap the app, or the **X** next to it.
+
+3. A dialog asks whether to remove it. Tap **Remove**.
+
+</Steps>
+
+The app can no longer use your keys. If it asks again later, GpgFrontend asks
+you again.

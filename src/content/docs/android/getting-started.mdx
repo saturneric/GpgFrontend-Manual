@@ -1,0 +1,163 @@
+---
+title: Getting Started on Android
+description: "What the GpgFrontend app for Android can do, what your phone needs, how to install it, and what you see the first time you open it."
+sidebar:
+  label: Getting Started
+  order: 1
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+GpgFrontend also runs on Android phones. The Android app has its own screens,
+made for touch, but underneath it runs the same core as the desktop app. Your
+keys and messages are handled by the same code.
+
+<Aside type="note" title="New in v2.3.0">
+
+The Android app is new in v2.3.0.
+
+</Aside>
+
+## What the App Can Do
+
+With the app you can:
+
+- create, import and manage your keys;
+- encrypt, decrypt, sign and verify text and files;
+- work on files and text that other apps share with GpgFrontend;
+- move your profile or a key package between your computer and your phone;
+- let a mail app on the phone, such as Thunderbird for Android or FairEmail,
+  use your keys.
+
+The app is smaller than the desktop app:
+
+- It uses only the built-in **rPGP** engine. There is no GnuPG, and no smart
+  card support. To learn what an engine is, see
+  [Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
+- It has no modules. So the Mailbox, encrypted notes and the update check of
+  the desktop app are not in it.
+- It cannot make key packages or run gfpipe.
+
+For the full list of differences, see
+[Editions and Builds](/appendix/builds/#android).
+
+## Check What Your Phone Needs
+
+- Android 9 or later.
+- A 64-bit ARM processor (`arm64-v8a`, as in most phones), or an `x86_64`
+  processor.
+
+See [System Requirements](/appendix/system-requirement/).
+
+## Install the App
+
+The app comes as an `.apk` file, with the other files of each release.
+
+<Steps>
+
+1. Open the [Downloads](/overview/downloads/) page. Pick the file whose name
+   ends in `-android-arm64-v8a.apk` (most phones) or `-android-x86_64.apk`.
+
+2. Check that the file is genuine with its `.sig` file, on your computer. See
+   [Verify Your Download](/appendix/code-binary-verify/#android).
+
+3. Copy the `.apk` file to your phone, and tap it there.
+
+4. Android asks whether to install the app. Allow it. If this is the first
+   app you install from a file, Android may ask you first to allow installing
+   apps from that source.
+
+5. When the app is installed, open **GpgFrontend** from your app list.
+
+</Steps>
+
+A newer version installs over the older one in the same way. Your keys and
+settings stay.
+
+## Open the App for the First Time
+
+When the app starts, it shows **GpgFrontend** with a progress bar. A line
+under it says what it is doing, such as **Starting the OpenPGP engine…** or
+**Opening your profile…**.
+
+The first time, GpgFrontend makes a **profile** for you. A profile is your
+own set of keys and settings. You do not need to set anything up. Then the
+main screen opens, with the **Text** tab.
+
+The profile's saved data is locked with a key of its own (see
+[Application Secure Key](/advanced/app-secure-key/)). On the phone, that key
+is kept in the phone's secure storage. You never have to type anything for
+it.
+
+### If the App Asks You to Unlock Your Device
+
+The phone's secure storage can only be used while the phone is unlocked. If
+it is locked, or the storage does not answer, the app shows **Unlock your
+device** or **Storage not responding**. Nothing has been lost:
+
+1. Unlock your phone, or wait a moment.
+2. Tap **Retry**.
+
+Tap **Quit** to close the app and try again later.
+
+### If the App Asks for a PIN
+
+A profile can also be protected by a PIN. Then the app shows **Enter your
+PIN** each time it starts:
+
+1. Type the PIN.
+2. To use your fingerprint or face next time, tick **Unlock with biometrics
+   next time**.
+3. Tap **Unlock**.
+
+## Find Your Way Around
+
+The bar at the bottom of the screen has four tabs:
+
+| Tab          | What you do there                                    |
+| ------------ | ---------------------------------------------------- |
+| **Text**     | Encrypt, decrypt, sign and verify text.              |
+| **Files**    | Encrypt, decrypt, sign and verify files and folders. |
+| **Keys**     | Create, import and manage your keys.                 |
+| **Settings** | Change how the app works, and manage profiles.       |
+
+To learn how to use them, see [Everyday Use](/android/everyday-use/).
+
+On the **Settings** tab you also find:
+
+- **Language**, under **General**: the language of the app.
+- **Status**, under **Profile**: how your profile is protected, and which
+  engine it runs on. Copy this when you report a problem.
+- **GpgFrontend**, under **About**: the version you have is shown on the
+  right. Tap it for links to the website, the source code and the release
+  notes.
+- **Build information** and **rPGP engine**, under **About**: details of this
+  build.
+
+## Unlock Keys With Your Fingerprint or Face
+
+When you use a key that has a passphrase, Android's own dialog asks for it.
+If your phone can check your fingerprint or face, you can save the
+passphrase for next time:
+
+<Steps>
+
+1. When the dialog asks for the passphrase, type it and tick **Unlock with
+   biometrics next time**.
+
+2. When the operation has worked, Android asks you to confirm with
+   **Turn on biometric unlock**. Touch the sensor or look at the phone. Tap
+   **Not now** to skip it.
+
+3. Next time, Android asks for your fingerprint or face instead of the
+   passphrase. Tap **Use passphrase** to type it instead.
+
+</Steps>
+
+The saved passphrases are locked in the phone's secure storage. To forget all
+of them, go to **Settings**, then **Security**, and tap **Forget biometric
+unlock**.
+
+If the fingerprints or face saved on your phone change, biometric unlock
+stops working for your keys. The app says so, and you type the passphrase
+again.

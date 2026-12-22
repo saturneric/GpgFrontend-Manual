@@ -1,0 +1,271 @@
+---
+title: Everyday Use on Android
+description: "Create and import keys, then encrypt, decrypt, sign and verify text and files in the GpgFrontend app for Android."
+sidebar:
+  label: Everyday Use
+  order: 2
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+This page shows the daily tasks in the Android app: getting keys, then
+working on text and files. If you are new to keys, read
+[Fundamental Concepts](/guides/fundamental-concepts/) first.
+
+## Get Your Keys
+
+Open the **Keys** tab. It lists your keys. Tap the **+** button (**Add a
+key**) at the bottom to add one. A sheet offers:
+
+| Choice            | What it does                                             |
+| ----------------- | -------------------------------------------------------- |
+| **Create a key**  | Makes a new key pair of your own.                        |
+| **Quick key**     | Makes an anonymous key at once. Asks only a passphrase.  |
+| **New key group** | Makes a group of keys you can encrypt to as one.         |
+| **Import keys**   | Adds keys from a file, the clipboard or a key package.   |
+
+### Create a Key
+
+<Steps>
+
+1. On the **Keys** tab, tap **+**, then **Create a key**.
+
+2. Type a **Name**. **Email (optional)** and **Comment (optional)** can stay
+   empty. Others see the name and email when they encrypt to you. Tap **Fill
+   in anonymously** for a made-up name and address that reach nobody.
+
+3. Pick a profile in the list below the name. A profile is a ready-made
+   recipe for the key. The line under it says what it makes. If it uses a
+   weaker 256-bit curve, a warning appears.
+
+4. Leave **Protect it with a passphrase** on. Turn on **Expert mode** only if
+   you want to choose the algorithms yourself.
+
+5. Tap **Create**. Android's own dialog asks you to **Choose a passphrase**.
+   Type it twice and tap **OK**.
+
+6. **Key created** appears. Tap **Open the key** to see it.
+
+</Steps>
+
+The profiles in the list are kept in **Settings**, under **Keys**, in **Key
+generation profiles**. There you can edit them, add your own, hide one or
+choose the default. They are the same on the desktop when you use the same
+profile. To learn more about key types, see
+[Generate Key Pair](/guides/generate-key/).
+
+### Import Keys
+
+<Steps>
+
+1. On the **Keys** tab, tap **+**, then **Import keys**.
+
+2. Choose where the keys come from:
+   - **From a file**: a `.asc` or `.gpg` file with one or more keys.
+   - **From the clipboard**: a key block you copied.
+   - **From a key package**: a `.gfpack` file made by GpgFrontend, with its
+     key file. See [Move Between Devices](/android/move-between-devices/).
+
+3. The sheet says how many keys were imported or updated.
+
+</Steps>
+
+If the file is an encrypted backup from OpenKeychain, Android's own dialog
+asks for its **Backup code**.
+
+You can also import a key that is in the text on the **Text** tab. Tap the
+**More options** button at the top, then **Import key**. A key file in the
+**Files** tab can be imported from its row: tap the three dots, then **Import
+keys**.
+
+### Look at a Key
+
+Tap a key in the list. Its page shows the owner, the primary key, the user
+IDs, the subkeys and the categories. Under **Operations** you find:
+
+- **Share public key**: share it as a file, save it as a file, or copy it as
+  text. Give it to people who want to encrypt to you.
+- **Back up secret key**: save your key to a file. It stays protected by its
+  passphrase.
+- **Change expiration**, **Save a revocation certificate** and **Change the
+  key's passphrase**.
+
+Some of these appear only for your own keys.
+
+At the end of the page are **Revoke key** and **Delete key**. Deleting asks
+you to confirm. If it is your own key, back it up first.
+
+### Find Keys and Sort Them Into Categories
+
+Type in the search box at the top of the **Keys** tab to find a key by name,
+email or key ID. Pull the list down to read the keys again.
+
+A **category** is your own label for keys, such as Work or Family. A key can
+be in several categories. To use them:
+
+- To show one category only, tap the button next to the search box (it says
+  **All keys** at first). The **Show keys in** sheet opens. Pick a category.
+- To put a key in a category, touch and hold the key in the list. Or open the
+  key and tap the category under **Categories**.
+- To make, edit or delete categories, go to **Settings**, then **Keys**, then
+  **Key categories**.
+
+The desktop shows the same categories. See
+[Key Categories](/guides/key-categories/).
+
+### Make a Key Group
+
+A **key group** lets you encrypt to several keys at once, as one recipient.
+
+1. On the **Keys** tab, tap **+**, then **New key group**.
+2. Type a name and tap **Create**.
+3. The group opens, and so does the list of your keys. Tick the keys and tap
+   **Add**.
+
+Groups show in the key list. Tap a group to add or remove keys. The desktop
+shows the same groups. See [Key Groups](/guides/key-group/).
+
+## Work on Text
+
+Open the **Text** tab.
+
+### Encrypt or Sign Text
+
+<Steps>
+
+1. Type or paste your text. To paste, tap **More options** at the top, then
+   **Paste**.
+
+2. Tap the **PGP operations** button (the lock) at the bottom. A menu lists
+   **Encrypt**, **Decrypt**, **Sign**, **Verify**, **Encrypt & Sign** and
+   **Decrypt & Verify**. An entry that does not fit the text is greyed out,
+   with the reason.
+
+3. Tap **Encrypt**. The **Encrypt to** sheet opens. Tick the keys of the
+   people who should read it. Use the search box to find a key.
+
+4. Tap **Encrypt now**.
+
+</Steps>
+
+The encrypted message takes the place of your text. Send it with **More
+options**, then **Share**, or copy it with **Copy** at the top.
+
+For **Encrypt & Sign**, tick the readers' keys, tap **Next**, choose your own
+key in **Sign with**, and tap **Encrypt and sign now**. For **Sign**, choose
+your key and tap **Sign now**. When a key with a passphrase is used, Android's
+own dialog asks for it.
+
+To encrypt with a passphrase instead of keys, first turn on **Encrypt with a
+passphrase** in **Settings**, under **Operations**. Then the menu offers it
+too.
+
+### Decrypt or Verify Text
+
+1. Paste the message into the **Text** tab.
+2. Tap **PGP operations**, then **Decrypt**, **Decrypt & Verify** or
+   **Verify**.
+3. If a passphrase is needed, type it in the dialog.
+
+The decrypted text takes the place of the message. A line at the bottom
+shows how it went. Tap **Show the result** for the details, such as who
+signed it and whether the signature is valid.
+
+### Keep Decrypted Text Safe
+
+Decrypted text is handled with extra care:
+
+- It is cleared when GpgFrontend has been in the background for a while: 5
+  minutes, unless you change **Clear decrypted text** in **Settings**, under
+  **Security**.
+- **Protect the Text page**, on by default, keeps the page out of
+  screenshots, screen recordings and the recent apps view.
+- When you copy it, it is cleared from the clipboard after a minute.
+- Before you share it, the app asks **Share the decrypted text?**, because
+  the other app gets it readable.
+- To remove it yourself, tap **More options**, then **Clear**. It cannot be
+  brought back with Undo.
+
+### Text From Other Apps
+
+In another app, share some text and pick GpgFrontend. The text opens on the
+**Text** tab. If there is text already, the app asks **Replace the text?**
+first. Tap **Replace** to put the shared text in its place.
+
+## Work on Files
+
+Open the **Files** tab. GpgFrontend only sees the files you add here.
+
+### Add Files
+
+<Steps>
+
+1. Tap the **+** button (**Add files**). The **Add** sheet opens.
+
+2. Tap **Files** to pick one or more files, or **A folder** to add a whole
+   folder as one item.
+
+3. Pick them in Android's file picker. They appear in the list.
+
+</Steps>
+
+You can also share files from another app with GpgFrontend, or open an
+OpenPGP file with it. The **Files** tab opens and says that the files were
+added, as copies.
+
+The app works on files of up to 2 GB. See [Limits](/appendix/limits/).
+
+### Encrypt, Decrypt or Sign Files
+
+<Steps>
+
+1. Tick the box in front of each file you want. To tick all of them, tap
+   **Select all** at the top.
+
+2. Tap **PGP operations** and choose the operation.
+
+3. For **Encrypt** or **Sign**, choose the keys as on the **Text** tab, then
+   tap **Encrypt now** or **Sign now**.
+
+</Steps>
+
+Several files are worked on together. Each result appears in the list as a
+new file. Encrypting a folder packs it into one archive first: ZIP by
+default, or TAR if you change **Folder archive** in **Settings**, under
+**Operations**. When you decrypt it, open the row's three dots and tap
+**Extract to a folder…** to unpack it. GpgFrontend on a computer unpacks
+both kinds.
+
+### Verify a File
+
+1. Tick the signature file, or the signed file.
+2. Tap **PGP operations**, then **Verify**.
+3. The **Verify a signature** sheet shows the **Signature file** and the
+   **Original file**. Pick a missing one with its button, then tap **Verify**.
+
+### Save or Share the Results
+
+Files that GpgFrontend makes stay in the app until you save or share them.
+To get one out, tap the three dots on its row:
+
+- **Save as**: save it where you choose.
+- **Share**: send it to another app.
+- **Open with…**: open it in another app.
+- **Details**: see its type, size and SHA-256 checksum.
+- **Remove from list**: take it out of the list.
+
+To save several at once, tick them and tap **Save to a folder** at the top.
+Before a decrypted file goes to another app, GpgFrontend asks you to
+confirm.
+
+By default, **Keep files after closing** (in **Settings**, under **Storage**)
+is on. Then the files GpgFrontend made stay in the app's private storage,
+decrypted ones too, until you remove them. Turn it off, and they are deleted
+when the app closes, unless you saved them. Removing a file from the list
+never deletes the file you added from your phone.
+
+### See What You Did
+
+The line at the bottom of the **Text** and **Files** tabs shows the last
+operation. To see all of them, tap **More options** at the top, then **Recent
+operations**. The list is kept only until GpgFrontend closes.

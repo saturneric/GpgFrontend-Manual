@@ -14,7 +14,8 @@ import { Aside } from "@astrojs/starlight/components";
 GpgFrontend is a free, open-source app for OpenPGP encryption, signing, and
 key management. OpenPGP is a widely used standard for locking files and
 messages, so that only the right people can read them. GpgFrontend puts the
-power of the command-line tools into a clean desktop app.
+power of the command-line tools into a clean desktop app, and into an app for
+Android phones.
 
 It has a **dual-engine core**. The engine is the part that does the
 encryption work. You can use the proven **GnuPG** engine or the modern,
@@ -24,11 +25,21 @@ memory-safe **rPGP** engine, which is written in Rust. Everything runs
 ## Features
 
 - **Easy**: encrypt and sign your text, files, and more in just a few clicks.
-- **Cross-platform**: runs on Windows, macOS, and Linux.
+- **Cross-platform**: runs on Windows, macOS, and Linux, and on Android
+  phones. See [Getting Started on Android](/android/getting-started/).
 - **Portable**: on Windows and Linux, run it straight from a USB drive and
   carry your keys with you. See [Portable Mode](/advanced/portable-mode/).
 - **Email**: write, sign, encrypt and send email, and read it from your mail
-  server. See [Email Overview](/email/overview/).
+  server in the [Mailbox](/email/mailbox/). See
+  [Email Overview](/email/overview/).
+- **Encrypted notes**: write notes with formatting, tables and pictures, and
+  encrypt them for the people you choose. See
+  [Encrypted Notes](/guides/encrypted-notes/).
+- **Whole folders**: decrypt, sign or verify every file in a folder in one
+  go. See
+  [Work on Each File in a Folder](/guides/file-operations/#work-on-each-file-in-a-folder).
+- **gfpipe**: use your keys from the command line, for example to sign git
+  commits or in scripts. See [gfpipe](/advanced/gfpipe/).
 - **Key databases**: keep keys apart in several separate key databases. See
   [Key Databases](/advanced/key-database/).
 - **Dual-engine**: use the mature GnuPG engine or the Rust rPGP engine. Each

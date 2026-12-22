@@ -128,6 +128,10 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "email" } }],
         },
         {
+          label: "Android",
+          items: [{ autogenerate: { directory: "android" } }],
+        },
+        {
           label: "Advanced Features",
           items: [{ autogenerate: { directory: "advanced" } }],
         },
