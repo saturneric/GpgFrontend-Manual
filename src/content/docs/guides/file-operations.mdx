@@ -112,6 +112,10 @@ Right-click an item in the File Panel to see what you can do with it:
 - **Calculate Hash**: work out checksums of the file and show them in the
   **Status Panel**. Use them to check that a download is complete and
   unchanged.
+- **Inspect OpenPGP Structure**: look inside an OpenPGP file, such as a
+  `.gpg` or `.sig` file. It is greyed out unless the file starts like OpenPGP
+  data. It comes from the PGPInspect module. See
+  [Inspect a File](/advanced/pgp-inspector/#inspect-a-file). (New in v2.3.0.)
 
 ## Make or Rename Files and Folders
 
@@ -195,15 +199,30 @@ instead. See [Choose ASCII or Binary Output](#choose-ascii-or-binary-output).
 Each button only works on certain items. If a button is greyed out, check
 what you selected:
 
-| Button                                              | Works on                                       | Does not work on                                          |
-| --------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
-| **Encrypt**, **Encrypt & Sign** and **Sym. Encrypt** | Files and folders                              | Files that end in `.gpg`, `.pgp`, `.asc` or `.sig`        |
-| **Decrypt** and **Decrypt & Verify**                | Files that end in `.gpg`, `.pgp` or `.asc`     | Folders                                                   |
-| **Sign**                                            | Files                                          | Folders, and files that end in `.gpg`, `.pgp`, `.asc` or `.sig` |
-| **Verify**                                          | Files that end in `.gpg`, `.pgp`, `.asc` or `.sig` | Other files, and folders                               |
+| Button                                               | Works on                                                        | Does not work on                                   |
+| ---------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------- |
+| **Encrypt**, **Encrypt & Sign** and **Sym. Encrypt** | Files and folders                                               | Files that end in `.gpg`, `.pgp`, `.asc` or `.sig` |
+| **Decrypt** and **Decrypt & Verify**                 | Folders, and files that end in `.gpg`, `.pgp` or `.asc`         | Other files                                        |
+| **Sign**                                             | Files and folders                                               | Files that end in `.gpg`, `.pgp`, `.asc` or `.sig` |
+| **Verify**                                           | Folders, and files that end in `.gpg`, `.pgp`, `.asc` or `.sig` | Other files                                        |
+
+Capital letters in these endings do not matter: `REPORT.PDF.GPG` counts as a
+`.gpg` file.
+
+With a folder, **Encrypt** packs the whole folder into one file (see
+[Encrypt or Decrypt a Whole Folder](#encrypt-or-decrypt-a-whole-folder)). The
+other buttons work on each file inside the folder that fits the button. See
+[Work on Each File in a Folder](#work-on-each-file-in-a-folder).
 
 In [Batch Mode](#work-on-many-files-at-once-batch-mode), a button only works
-when every selected item fits its rule.
+when every selected file fits its rule. Selected folders always fit.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+**Decrypt**, **Decrypt & Verify**, **Sign** and **Verify** now also work on
+folders. Before, they only took files.
+
+</Aside>
 
 If a file with the new name is already there, GpgFrontend asks before it
 replaces that file. See
@@ -286,6 +305,10 @@ is. You send both files together. You need **your private key**.
 
 </Steps>
 
+If a ticked key cannot sign right now, for example because it has expired,
+a message called **Sign** opens before step 4. See
+[If a Ticked Key Cannot Sign](/guides/text-operations/#if-a-ticked-key-cannot-sign).
+
 <Aside type="caution" title="Do not change the original">
 
 After signing, do not change the original file, not even by saving it again
@@ -328,6 +351,9 @@ holds both the data and the signature.
 If the sender's public key is missing, the **Missing Keys** window opens. See
 [If the Sender's Key Is Missing](/guides/text-operations/#if-the-senders-key-is-missing).
 
+The report reads the same as for text. For what it can tell you, see
+[Verify a Signature](/guides/text-operations/#verify-a-signature).
+
 ## Drag and Drop Files
 
 You can drag files with the mouse and drop them in the File Panel. This is a
@@ -351,6 +377,11 @@ writable.**
 Drag one or more files or folders from your system's file manager (Finder,
 Windows Explorer, or your Linux file manager) and drop them onto the File
 Panel. The items are **copied**. The originals stay where they were.
+
+If the copy takes a while, a small window called **Copying** appears. Click
+its **Cancel** button to stop the copy before the next file. What was already
+copied stays in the folder. A **Copy Partially Completed** message then says
+"The copy was stopped. What was copied stays in the folder." (New in v2.3.0.)
 
 ### Move Files Within the Panel
 
@@ -387,11 +418,18 @@ to work on several files at once.
    File Panel toolbar. Its tooltip says **Enable batch mode to select multiple
    files.** Once it is on, the tooltip says **Batch mode is enabled. Multiple
    files can be selected.**
-2. Select several files with <kbd>Ctrl</kbd>+Click or <kbd>Shift</kbd>+Click.
+2. Select several files or folders with <kbd>Ctrl</kbd>+Click or
+   <kbd>Shift</kbd>+Click.
 3. Click **Encrypt**, **Decrypt**, **Sign**, or **Verify**. GpgFrontend does
-   the task on every selected file.
+   the task on every selected item.
 
 </Steps>
+
+GpgFrontend works on several files at the same time. How many is set in
+**Settings** > **General** > **Files processed at the same time:**. See
+[Operation](/guides/settings/#operation). With the GnuPG engine, decrypting
+and signing still go one file at a time. Passphrase windows open one at a
+time, never on top of each other. (New in v2.3.0.)
 
 If one file fails, the files that worked still keep their new files. An
 empty result from a failed task is never saved. The report in the **Status
@@ -434,20 +472,48 @@ same way as a file. GpgFrontend does two things:
    `.tar.asc` file (ASCII), depending on your output format. For example, a
    folder called `photos` becomes `photos.tar.gpg`.
 
+To pack folders as ZIP instead, choose **ZIP** for
+**Archive for encrypted folders:** in
+[Settings](/guides/settings/#operation). The folder then becomes
+`photos.zip.gpg`. Versions before v2.3.0 can only unpack `.tar` archives.
+
 The result is one file that holds the whole folder, ready to store or send.
 If you know the `gpg-zip` tool, this works the same way.
 
+To encrypt each file in the folder on its own instead, see
+[Work on Each File in a Folder](#work-on-each-file-in-a-folder).
+
 ### Decrypt a Folder Archive
 
-Select the `.tar.gpg` or `.tar.asc` file and decrypt it the same way as any
-other file. GpgFrontend does two things:
+Select the encrypted archive and decrypt it the same way as any other file.
+GpgFrontend treats a file as an encrypted archive when its name ends in
+`.tar` or `.zip`, followed by `.gpg`, `.pgp` or `.asc`. Capital letters do not
+matter. GpgFrontend does two things:
 
-1. It decrypts the file back into the `.tar` archive.
+1. It decrypts the file back into the `.tar` or `.zip` archive.
 2. It unpacks that archive into a folder next to the encrypted file, with the
    same files and subfolders as the original. The folder gets the name without
-   the endings: `photos.tar.gpg` becomes the folder `photos`.
+   the two endings: `photos.tar.gpg` becomes the folder `photos`, and
+   `My.Photos.TAR.PGP` becomes `My.Photos`.
 
 You don't need to unpack anything by hand.
+
+<Aside type="note" title="Folders encrypted on Android">
+
+The Android app packs a folder as a ZIP archive by default, so the encrypted
+file ends in `.zip.gpg`. GpgFrontend on a computer unpacks it the same way:
+`photos.zip.gpg` becomes the folder `photos`. See
+[Everyday Use on Android](/android/everyday-use/).
+
+</Aside>
+
+<Aside type="note" title="Changed in v2.3.0">
+
+Before v2.3.0, a name had to end in `.tar.gpg` or `.tar.asc` in small
+letters, with no other dot in it. Other names, and every `.tar.pgp` file,
+decrypted to a plain `.tar` archive that you had to unpack yourself.
+
+</Aside>
 
 GpgFrontend only unpacks what stays inside that folder. An archive someone
 sent you cannot write files anywhere else on your computer:
@@ -456,6 +522,9 @@ sent you cannot write files anywhere else on your computer:
   the unpacking, and the task fails.
 - On Windows, names that Windows cannot store, such as `CON` or a name that
   ends in a dot, are refused.
+- A ZIP archive made with another program may be refused as a whole. This
+  happens when the ZIP has its own password, uses an unusual kind of
+  compression, or holds two files whose names differ only in capital letters.
 - A damaged or cut-off archive is reported as a failure, not as a complete
   folder.
 
@@ -463,19 +532,6 @@ sent you cannot write files anywhere else on your computer:
 
 These checks are stricter since v2.2.6. A crafted archive can no longer use
 up memory or write outside the chosen folder.
-
-</Aside>
-
-A file that ends in `.tar.pgp` is not unpacked. Decrypting it gives you a
-plain `.tar` archive, which you can unpack with another program.
-
-<Aside type="caution" title="Dots and capital letters in the name">
-
-GpgFrontend only unpacks the archive when everything after the **first** dot
-in the name is exactly `tar.gpg` or `tar.asc`, in small letters. A name like
-`my.photos.tar.gpg` or `PHOTOS.TAR.GPG` decrypts to a plain `.tar` archive
-instead. This also happens when you encrypt a folder whose name has a dot in
-it, such as `my.photos`. Unpack the `.tar` archive with another program.
 
 </Aside>
 
@@ -490,6 +546,93 @@ Before v2.2.5, an existing folder with the same name was deleted and
 replaced. Now it is kept as `<name>.bak`.
 
 </Aside>
+
+## Work on Each File in a Folder
+
+You can also decrypt, sign or verify every file in a folder at once, or
+encrypt each file on its own. GpgFrontend goes through the folder and all its
+subfolders, and works on each file that fits the button.
+
+<Steps>
+
+1. **Select the folder** in the File Panel. In
+   [Batch Mode](#work-on-many-files-at-once-batch-mode) you can select
+   several folders, and files too.
+2. **To encrypt or sign, tick keys** in the **Key ToolBox**, as for a single
+   file.
+3. **To encrypt only:** click the options button (**Create items and choose
+   what the list shows**) and tick **Encrypt Folders File by File**.
+   Otherwise **Encrypt** packs the folder into one archive. This choice only
+   applies to the File Panel tab you are in, and it is not saved.
+4. **Click the button**, for example **Decrypt**. While GpgFrontend lists the
+   files, a window called **Looking Through the Folders** may appear.
+5. **Check what was found.** A window opens, for example **Decrypt Each File
+   Inside** or **Sign Each File Inside**. It says how many files it found and
+   their total size, and where the results will go. **Left out:** lists what
+   it passes over. For **Verify**, it only says how many signatures it found
+   with their data files.
+6. **Choose what to do with old results.** If some files already have a
+   result, the window says how many. Pick **Skip them** (the default) or
+   **Replace their results**. **Verify** writes no files, so it skips this
+   step.
+7. **Click Start.** The **Status Panel** shows a report for each file.
+
+</Steps>
+
+Your original files are never changed.
+
+<Aside type="note" title="New in v2.3.0">
+
+Working on each file in a folder, and **Encrypt Folders File by File**, are
+new.
+
+</Aside>
+
+### Which Files Are Used
+
+- **Encrypt** and **Sign** use every file that does not end in `.gpg`,
+  `.pgp`, `.asc` or `.sig`.
+- **Decrypt** uses the files that end in `.gpg`, `.pgp` or `.asc`. An `.asc`
+  file that is the signature of a file beside it is left out.
+- **Verify** checks the signature files (`.sig` or `.asc`) whose data file is
+  found. A file that holds the data and the signature together is left out.
+  Verify a folder of such files one file at a time.
+- Inside a folder, hidden files and folders (names that start with a dot),
+  links, and files you are not allowed to read are always left out.
+
+### Where the Results Go
+
+You choose this in **Settings** > **General** > **Results of a folder's
+files:** (see [Operation](/guides/settings/#operation)):
+
+- **Beside Each File** (the default): each result is saved next to its
+  original, named as for a single file.
+- **In a New Folder Beside the Folder**: GpgFrontend makes a new folder next
+  to the one you selected, with the same subfolders inside. Its name says what
+  was done: `Photos (encrypted)`, `Photos (decrypted)` or
+  `Photos (signatures)`. These words stay in English in every language.
+
+A file you selected on its own always gets its result beside it.
+
+To verify the signatures in a `Photos (signatures)` folder, select that
+folder. GpgFrontend looks for each data file beside the signature first. Then
+it looks at the same place in `Photos`.
+
+### If a Folder Cannot Be Done
+
+| Title              | Message                                                                       |
+| ------------------ | ----------------------------------------------------------------------------- |
+| **Too Many Files** | "The selection holds more than 100,000 files. Choose fewer files or folders." |
+| **Nothing to Do**  | "The selection holds no file this operation takes."                           |
+| **Nothing to Do**  | "Every file already has its result."                                          |
+| **Error**          | "There is no folder beside "..." to put the results in."                      |
+| **Error**          | "Cannot create the folder "..."."                                             |
+
+The second **Nothing to Do** message appears when you chose **Skip them** and
+every file already had a result. The first **Error** appears with **In a New
+Folder Beside the Folder** when the folder you selected is the top of a drive,
+so there is no place beside it. For the limits, see
+[Limits](/appendix/limits/#files-and-imports).
 
 ## File Types and Output Format
 
@@ -564,11 +707,11 @@ kept in the same folder under a hidden name: its own name with a dot before
 it, and `.gpgfrontend.backup.` and a random suffix after it. Rename it back
 by hand.
 
-[img-1]: https://img.bktus.com/5chyArV1.webp
+[img-1]: https://img.bktus.com/GOUuZ8lJ.webp
 [img-2]: https://img.bktus.com/ZwUW93eK.webp
-[img-3]: https://img.bktus.com/h3r1r1jf.webp
-[img-4]: https://img.bktus.com/tXlpAQ4U.webp
+[img-3]: https://img.bktus.com/BTrtwUl3.webp
+[img-4]: https://img.bktus.com/zrhp89fI.webp
 [img-5]: https://img.bktus.com/5zNyngBc.webp
 [img-6]: https://img.bktus.com/R82LmcWO.webp
-[img-7]: https://img.bktus.com/pZ3Xabcx.webp
-[img-8]: https://img.bktus.com/9om5niHE.webp
+[img-7]: https://img.bktus.com/K8yPEZFi.webp
+[img-8]: https://img.bktus.com/Vaec3MBW.webp

@@ -208,7 +208,7 @@ menu for adding keys:
   [Generate Key Pair](/guides/generate-key/).
 - **Clipboard**: import a key you copied.
 - **Open**: import a key from a file.
-- **Key Package**: import keys from a [KeyPackage](/advanced/key-package/).
+- **Key Package**: import keys from a [Key Package](/advanced/key-package/).
 - **Refresh Key List**: read the key list again.
 
 For more ways to bring keys in, see
@@ -246,14 +246,18 @@ On macOS, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>, and
 3. Pick what to do:
 
    - **Set Owner Trust for Checked Keys...**: give them all the same trust
-     level.
+     level. A window called **Modify Owner Trust Level** opens and says how
+     many checked keys the level applies to. Pick a level and click **OK**.
+     If all the keys have the same level now, that level is picked at first.
+     If not, **Undefined** is picked. (Changed in v2.3.0. Before,
+     **Undefined** was always picked at first.)
    - **Extend Expiry of Checked Keys...**: set a new expiry date on all of
      them at once. Useful when several keys expire around the same time. It
      only changes keys you have the private key for. Despite the name, the
      new date can also be earlier than the old one. Only the primary keys
      change. Their subkeys keep their own dates and can still expire.
    - **Back Up All Private Keys...**: save every private key in this key
-     database into one file, a [KeyPackage](/advanced/key-package/). This is
+     database into one file, a [Key Package](/advanced/key-package/). This is
      the best way to make a full backup. It does not matter which keys are
      ticked. See
      [Back Up Your Keys](/guides/import-export-key-pair/#back-up-your-keys).

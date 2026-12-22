@@ -168,8 +168,11 @@ need **your private key**, the one that matches the public key the sender used.
 
 ![Decrypted text in the tab, and a green Decrypt report in the Status Panel][img-3]
 
-If it fails, the **Status Panel** turns red and says why. The most common
-reasons:
+If it fails, the **Status Panel** turns red and says why. Under "The engine
+reported an error.", the report adds one plain sentence about the cause, for
+example "This cannot be decrypted because no matching secret key is
+available." or "The passphrase was wrong. Try again with the right one."
+(New in v2.3.0.) The most common reasons:
 
 - **You don't have the right private key.** The message was encrypted for
   someone else, or for a key you no longer have.
@@ -223,6 +226,16 @@ out. Untick the keys that can't sign, and tick your own key.
 
 </Aside>
 
+### If a Ticked Key Cannot Sign
+
+A ticked key may be one that can sign, but cannot be used right now. For
+example, it has expired or was revoked, or its private key is not on this
+computer. Then a message called **Sign** opens before the passphrase window.
+This works the same for text and for files.
+It says "These checked keys cannot sign and are left out:" and names each key
+and why. Click **OK** to sign with the other keys, or **Cancel** to stop.
+(New in v2.3.0.)
+
 <Aside type="caution" title="Do not edit signed text">
 
 After signing, do not change anything in the text, not even a space or an empty
@@ -273,6 +286,13 @@ A few more things the report can tell you:
 - A signature dated in the future (rPGP engine only): a signature dated more
   than 30 minutes ahead of your computer's clock is not accepted. Check that
   the clocks on both computers are right.
+- A signing key shared by several key pairs: one key in your key database can
+  belong to more than one key pair. The signature does not say which of them
+  made it. So the report does not name one signer. It says "The signing key
+  belongs to more than one key pair in your keyring, so it cannot be told
+  which of them signed. Please review the details." and lists every key pair
+  that may have signed. The result is orange. Check with the sender which key
+  pair they used. (New in v2.3.0.)
 
 <Aside type="note" title="Changed in v2.2.6">
 
@@ -387,5 +407,5 @@ memory. You can turn undo on in **Settings**. See
 [img-1]: https://img.bktus.com/UN8dBQ1l.webp
 [img-2]: https://img.bktus.com/ggCX0H7U.webp
 [img-3]: https://img.bktus.com/kNvyKu6q.webp
-[img-4]: https://img.bktus.com/JfIplM6g.webp
+[img-4]: https://img.bktus.com/JJoWgXQk.webp
 [img-5]: https://img.bktus.com/2EMwLUAr.webp

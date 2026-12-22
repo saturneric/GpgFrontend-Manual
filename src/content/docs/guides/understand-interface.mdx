@@ -31,12 +31,14 @@ The window has five main parts:
 
 - **Toolbars** (top): the main buttons, like Encrypt, Decrypt, Sign, and
   Verify.
-- **Workspaces** (center): tabs where you work on files, text, or email.
+- **Workspaces** (center): tabs where you work on files, text, email or
+  notes.
 - **Key ToolBox** (right): the list of your keys.
 - **Status Panel** (below the workspace): shows the result of each task.
 - **Status Bar** (bottom): tells you which profile and which engine you are
-  using. A profile is one set of settings and keys. An engine is the program
-  that does the encryption work, such as GnuPG.
+  using, and shows when something needs your attention. A profile is one set
+  of settings and keys. An engine is the program that does the encryption
+  work, such as GnuPG.
 
 GpgFrontend remembers where each window was and how big it was. If you close
 a window while it is maximized, it opens maximized again next time.
@@ -48,19 +50,53 @@ The rest of this page explains each part.
 ## Workspaces
 
 A workspace is a tab in the middle of the window. You do your work in it.
-There are three kinds:
+You open one with **File** > **Workspace**, or with the **Workspace** button
+on the toolbar. There are these kinds:
 
 - **File Panel**: work on files and folders.
 - **Text Editor**: write, encrypt, and decrypt plain text.
-- **Mail Editor**: work with email messages.
+- **Mail Editor**: write and protect one email message.
+- **Mailbox**: read the mail of your email accounts. The shortcut is
+  <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>. See
+  [Mailbox](/email/mailbox/).
+- **Note Editor**: write a note with formatting and pictures, and encrypt
+  it. See [Encrypted Notes](/guides/encrypted-notes/).
 
-You can open many tabs of each kind and switch between them at any time.
+**Mail Editor**, **Mailbox** and **Note Editor** come from modules, so they
+are only in the menu while their module is switched on. See
+[Module Controller](/advanced/module-controller/).
+
+You can open many tabs of most kinds and switch between them at any time.
+There is only one **Mailbox** tab: opening it again brings it to the front.
+
+<Aside type="note" title="New in v2.3.0">
+
+The **Mailbox** and the **Note Editor** are new.
+
+</Aside>
+
+### Choose the First Tab
 
 When GpgFrontend starts, it opens one tab for you. Which kind it opens is set
 in **Settings** > **General** > **Default Workspace As:**. Pick **File Panel**
-(the default) or **Text Editor**. Sandboxed builds hide this setting and
-always start with a Text Editor tab (see
-[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds)).
+(the default), **Text Editor**, or a workspace that a module adds, such as
+**Mailbox**.
+
+If you picked a module's workspace and that module is not loaded, GpgFrontend
+opens a Text Editor tab instead. The setting then shows the entry's internal
+name followed by **(not loaded)**, and keeps it until you pick another one.
+
+Sandboxed builds do not offer **File Panel** here. They start with a Text
+Editor tab instead. They show **Default Workspace As:** only when a module
+offers a workspace to choose. See
+[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
+
+<Aside type="note" title="Changed in v2.3.0">
+
+**Default Workspace As:** is now a drop-down list instead of two buttons. It
+also lists the workspaces that modules add.
+
+</Aside>
 
 ### Work With Many Tabs
 
@@ -128,8 +164,10 @@ changes, GpgFrontend asks only once. See
 #### When No Tab Is Open
 
 If you close every tab, the workspace shows **No open documents**. Click
-**New Text** to start a new text, or **Open File...** to open a file. Some
-modules add more ways to start here, such as **Mail Editor**.
+**New Text Editor** to start a new text, or **Open File...** to open a file.
+The other entries of **File** > **Workspace** that modules add are listed
+here too, such as **Mail Editor**, **Mailbox** and **Note Editor**. Each
+entry shows its shortcut.
 
 ### File Panel
 
@@ -140,6 +178,7 @@ Use the File Panel to work on files and folders. You can:
 - Turn on Batch Mode to work on many files at once.
 - Choose between text (ASCII) and binary output.
 - Encrypt a whole folder as one file.
+- Encrypt, decrypt, sign or verify every file in a folder at once.
 
 Along the top is a **path bar**. It shows the folder you are in, one step at a
 time. Click any step to jump straight there.
@@ -489,10 +528,15 @@ keys again each time it starts.
 
 Right-click a key in the Key ToolBox to work with it straight away:
 
-- **Append Public Key to Editor**: add the public key block to the text in the
-  current tab.
+- **Append Public Key to Editor**: add the public key blocks of every
+  ticked key to the text in the current tab. If no key is ticked, it uses the
+  keys you selected. In an email tab, the keys are attached to the message
+  instead. (Changed in v2.3.0. Before, it added only the first key.)
 - **Append Create DateTime to Editor**, **Append Expire DateTime to Editor**
-  and **Append Fingerprint to Editor**: add that detail to the text.
+  and **Append Fingerprint to Editor**: add that detail of the key you
+  right-clicked to the text. A date is added on two lines: once in your local
+  time, with **(Local Time)** after it, and once in **(UTC)**. For a key that
+  never expires, **Append Expire DateTime to Editor** adds **Never**.
 - **Copy Email**, **Copy Default UID** and **Copy Key ID**: copy that detail to
   the clipboard.
 - **Set Owner Trust Level**: say how much you trust the key's owner. This
@@ -550,18 +594,18 @@ The toolbars at the top hold buttons for the main tasks. There are three
 toolbars: **File**, **Operations** and **Keys**. Here are their buttons, from
 left to right:
 
-| Button          | What it does                                                                                                         |
-| --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Open**        | Open a file or folder in the File Panel.                                                                             |
-| **Workspace**   | Open a new tab (File Panel, Text Editor or Mail Editor).                                                             |
-| **Save File**   | Save the file in the current tab.                                                                                    |
-| **Encrypt**     | Lock the selected files or text for the chosen recipients.                                                           |
-| **Decrypt**     | Unlock the selected files or text. You don't need to pick a key. GpgFrontend finds the right private key for you.    |
-| **Sign**        | Sign the selected files or text with your private key.                                                               |
-| **Verify**      | Check the signature on the selected files or text.                                                                   |
+| Button          | What it does                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Open**        | Open a file or folder in the File Panel.                                                                                  |
+| **Workspace**   | Open a new tab, such as a File Panel or a Text Editor.                                                                    |
+| **Save File**   | Save the file in the current tab.                                                                                         |
+| **Encrypt**     | Lock the selected files or text for the chosen recipients.                                                                |
+| **Decrypt**     | Unlock the selected files or text. You don't need to pick a key. GpgFrontend finds the right private key for you.         |
+| **Sign**        | Sign the selected files or text with your private key.                                                                    |
+| **Verify**      | Check the signature on the selected files or text.                                                                        |
 | **New Keypair** | Make a new key pair. Press and hold the button, or right-click it, for **Quick Generate**. That makes a key in one click. |
-| **Import**      | Add existing public or private keys.                                                                                 |
-| **Manage Keys** | Open the **KeyPair Management** window.                                                                              |
+| **Import**      | Add existing public or private keys.                                                                                      |
+| **Manage Keys** | Open the **KeyPair Management** window.                                                                                   |
 
 ![The Operations toolbar at the top of the main window][img-4]
 
@@ -638,14 +682,15 @@ The **On click** choice is new in v2.2.3.
 Instant messaging has no toolbar buttons. Its actions are in the
 **Operations** menu. See [Instant Messaging](/guides/instant-messaging/).
 
-## Use the File and Edit Menus
+## Use the Menus
 
 ### File Menu
 
 - **Open**: open a file (**File...**) or a folder (**Directory...**) in a
   File Panel tab.
 - **Workspace**: open a new tab. **New File Panel** and **New Text Editor**
-  are always there. The Email module adds **Mail Editor**.
+  are always there. Modules add **Mail Editor**, **Mailbox** and **Note
+  Editor**. See [Workspaces](#workspaces).
 - **Save File**: save the current tab. If it was never saved, GpgFrontend
   asks where to put it.
 - **Save As...**: save the current tab under a new name or in another place.
@@ -672,6 +717,102 @@ right-click its title and choose **Close**.
 - **Settings**: open the settings window. See [Open Settings](#open-settings).
 
 All of these except **Settings** are greyed out in a File Panel tab.
+
+### Operations Menu
+
+This menu holds **Sym. Encrypt**, **Encrypt**, **Encrypt & Sign**,
+**Decrypt**, **Decrypt & Verify**, **Sign** and **Verify**. The Instant
+Messaging module adds its items here. See
+[Instant Messaging](/guides/instant-messaging/).
+
+The items act on what the current tab is about:
+
+- In a Text Editor tab, the text.
+- In a File Panel tab, the selected files and folders. See
+  [File Operations](/guides/file-operations/).
+- In a Mail Editor tab, the message.
+- In the **Mailbox**, the messages you selected in the list. See
+  [Mailbox](/email/mailbox/).
+- In a Note Editor tab, **Encrypt** and **Decrypt** act on the note. See
+  [Encrypted Notes](/guides/encrypted-notes/).
+
+### Keys Menu
+
+- **New Keypair** and **Quick Generate**: make a new key. See
+  [Generate Key Pair](/guides/generate-key/).
+- **Import Key**: add a key from a **File**, the **Editor** or the
+  **Clipboard**. The KeyServerSync module adds **Key Server**. See
+  [Import & Export Key Pair](/guides/import-export-key-pair/).
+- **Manage Keys**: open the **KeyPair Management** window. See
+  [Manage Your Keys](/guides/key-management/).
+- **Forget Cached Passphrases**: make GpgFrontend forget every passphrase it
+  keeps in memory, for both the rPGP engine and GnuPG. The next task asks for
+  the passphrase again.
+
+After **Forget Cached Passphrases**, the status bar says **Cached passphrases
+forgotten.** If GnuPG could not be reached, it says **Cached passphrases
+forgotten, but GnuPG's agent could not be told to forget its own.** Then
+GnuPG may still remember a passphrase.
+
+<Aside type="note" title="New in v2.3.0">
+
+**Forget Cached Passphrases** is new.
+
+</Aside>
+
+### Profiles Menu
+
+This menu opens, makes and exports profiles. See
+[Profiles](/advanced/profiles/). The Mac App Store Lite edition has no
+**Profiles** menu.
+
+### Advanced Menu
+
+- **Open Smart Card Controller**: only there when GpgFrontend can use GnuPG.
+  See [OpenPGP Smart Cards](/guides/smart-card/).
+- **Open Module Controller**: see
+  [Module Controller](/advanced/module-controller/).
+- Entries that modules add, such as **Open OpenPGP Structure Inspector**. See
+  [OpenPGP Structure Inspector](/advanced/pgp-inspector/).
+
+Sandboxed builds, such as Flatpak and the Mac App Store Lite edition, hide
+the two controllers. The menu itself is there in every build.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+Before v2.3.0, the Mac App Store Lite edition had no **Advanced** menu.
+
+</Aside>
+
+### View Menu
+
+- **Text Direction**: see [Text Direction](#text-direction).
+- **Show Open Tabs...**: see [Find an Open Tab](#find-an-open-tab).
+- **Full Screen**: fill the whole screen with the window. Press
+  <kbd>F11</kbd> to switch it on and off. On macOS this item is not there.
+  Use the window's own full screen button, or **View** > **Enter Full
+  Screen**, which macOS adds.
+- The names of the toolbars and panels: click one to hide or show it. See
+  [Toolbars](#toolbars).
+
+<Aside type="note" title="New in v2.3.0">
+
+**View** > **Full Screen** is new.
+
+</Aside>
+
+### Help Menu
+
+- **Open Wizard**: open the first-start window again. See
+  [Getting Started](/overview/getting-started/#step-3-open-gpgfrontend-for-the-first-time).
+- **Show Application Log**: see
+  [See the Application Log](#see-the-application-log).
+- **About**: see
+  [Check What Is Actually in Use](/guides/settings/#check-what-is-actually-in-use).
+
+Modules add **Check for Updates** (see
+[The Updates Page](/guides/settings/#the-updates-page)) and **GnuPG** (see
+[Check What Is Actually in Use](/guides/settings/#check-what-is-actually-in-use)).
 
 ## Open Settings
 
@@ -702,7 +843,8 @@ can help you, or a helper, find out why something went wrong.
 ## Status Bar
 
 Along the bottom of the window, on the right, three small labels tell you what
-you are working with.
+you are working with. A fourth one, on their left, only appears when
+something needs your attention.
 
 - **Profile**: the name of the profile this window is using. A profile is one
   set of settings and keys. Click the label to manage your profiles. See
@@ -715,6 +857,19 @@ you are working with.
 
 Click the engine label or the mode label to open the **Status** tab of the
 About window. It shows these details in full.
+
+The attention label has a small coloured dot. It shows when a module marks
+one of its menu items, for example **A newer version is available** for
+**Help** > **Check for Updates**. The same dot appears on that menu item.
+Click the label to open the item. When several items need attention, the
+label says how many, such as **2 items need attention**. Click it, then pick
+one from the list.
+
+<Aside type="note" title="New in v2.3.0">
+
+The attention label is new.
+
+</Aside>
 
 ## Keyboard Shortcuts
 
@@ -736,6 +891,8 @@ Windows and Linux use <kbd>Ctrl</kbd>, and <kbd>Option</kbd> where they use
 | Next tab in the row     | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>                                                       | <kbd>Cmd</kbd>+<kbd>Page Down</kbd>                        |
 | Previous tab in the row | <kbd>Ctrl</kbd>+<kbd>Page Up</kbd>                                                         | <kbd>Cmd</kbd>+<kbd>Page Up</kbd>                          |
 | Show Open Tabs          | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>               |
+| Full Screen             | <kbd>F11</kbd>                                                                             | none (use the window's full screen button)                 |
+| Mailbox                 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>                                                | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>M</kbd>              |
 | Undo                    | <kbd>Ctrl</kbd>+<kbd>Z</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>Z</kbd>                                |
 | Redo                    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>Y</kbd>) | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>               |
 | Cut                     | <kbd>Ctrl</kbd>+<kbd>X</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>X</kbd>                                |
@@ -757,8 +914,9 @@ Windows and Linux use <kbd>Ctrl</kbd>, and <kbd>Option</kbd> where they use
 A shortcut does nothing while its menu item is greyed out. For example,
 <kbd>Ctrl</kbd>+<kbd>W</kbd> does not close a File Panel tab.
 
-The find bar has its own keys. See [Find Text](#find-text). The Instant
-Messaging module adds two more shortcuts. See
+The find bar has its own keys. See [Find Text](#find-text). The Mailbox
+shortcut comes with the Email module, and works only while that module is
+switched on. The Instant Messaging module adds two more shortcuts. See
 [Instant Messaging](/guides/instant-messaging/).
 
 [img-1]: https://img.bktus.com/71cDgVZH.webp
