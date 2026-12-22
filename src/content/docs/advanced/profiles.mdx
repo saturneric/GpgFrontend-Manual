@@ -143,8 +143,14 @@ there. See
    **Name**, **Keys** and **Settings**.
 
 2. **Name**: type a name, such as `Work`. This name shows in the profile list
-   and the status bar. Any name works, but it cannot be empty. Choose with
-   care: a profile cannot be renamed later. Click **Continue**.
+   and the status bar. Choose with care: a profile cannot be renamed later.
+   Click **Continue**.
+
+   The name cannot be empty, and it can be at most 64 characters long. No
+   two profiles on this computer may have the same name. Upper and lower case
+   count as the same, so `Work` and `work` clash. If the name is taken, the
+   line under the box says "A profile with this name already exists." and
+   **Continue** stays greyed out.
 
 3. **Keys**: choose where the profile's built-in key database lives. Click
    one of the two choices:
@@ -215,6 +221,13 @@ keyring**.
 
 </Aside>
 
+<Aside type="note" title="Changed in v2.3.0">
+
+Profile names are now limited to 64 characters, and two profiles can no
+longer have the same name. This also applies when you import a profile file.
+
+</Aside>
+
 ## Save a Profile to a File
 
 A profile file has the ending `.gfp`. It holds the whole setup in one file you
@@ -258,7 +271,9 @@ keys kept elsewhere. See
 
 5. **Save**: check the summary. Next to **Save to**, click **Browse...** and
    pick where to put the file. The window shows how much free space is left
-   on that drive.
+   on that drive. If you leave out the `.gfp` ending, the program adds it.
+   If a file with that name is already there, **Replace File** asks before
+   it is replaced.
 
 6. Click **Export backup**.
 
@@ -316,16 +331,27 @@ Settings that only make sense on this computer also stay behind:
 - how this profile's own key is protected, including whether the system's
   password store is used;
 - where this computer opens profile files;
-- the user name and password of your proxy, if you saved them in the proxy
-  settings.
+- all proxy settings, including the user name and password;
+- which modules GpgFrontend looks for (**Module Discovery:** on the
+  **General** settings page);
+- whether GpgFrontend checks for updates;
+- whether GnuPG may fetch missing keys by itself
+  (**Fetch missing keys automatically**).
 
-All other settings go into the file.
+All other settings go into the file. The last four belong to this computer:
+they decide how GpgFrontend uses the network, and which modules it may load.
+On the other computer they start as they do in a new profile.
 
 When you open or import a profile file, GpgFrontend also ignores any fixed
 settings that came with it (see
 [If the List Is Greyed Out](/advanced/memory-security/#if-the-list-is-greyed-out)),
 and any settings that only belong on the computer it was made on, such as a
 custom GnuPG path.
+
+It also takes only what a saved profile file normally holds. Anything else
+in the file is left out: modules, logs, and GnuPG option files (such as
+`gpg.conf`) inside its key databases. The first time the profile opens, it
+also forgets which modules were allowed to load.
 
 <Aside type="note" title="Changed in v2.2.6">
 
@@ -334,12 +360,20 @@ profile file could bring its own fixed settings and custom GnuPG path along.
 
 </Aside>
 
+<Aside type="note" title="Changed in v2.3.0">
+
+The rest of the proxy settings, **Module Discovery:** and the update check no
+longer go into the file. Before v2.3.0, opening or importing a profile file
+also took everything that was in it, and kept the modules it allowed.
+
+</Aside>
+
 <Aside type="tip" title="Check before you rely on it">
 
 Look at the **Keys stored inside this profile** line. If its size is zero,
 your keys are not travelling.
 
-To send those keys too, use a [KeyPackage](/advanced/key-package/) alongside
+To send those keys too, use a [Key Package](/advanced/key-package/) alongside
 the profile file. See also [Key Databases](/advanced/key-database/).
 
 </Aside>
@@ -378,12 +412,23 @@ You have two ways to do this, and they behave differently.
 2. Pick the `.gfp` file.
 
 3. In **Open a Profile File**, type the file's passphrase and click **Open**.
+   If the passphrase is wrong, the window opens again and says "That
+   passphrase did not open this file. Try again."
 
-4. In **Name This Profile**, give the profile a name.
+4. In **Name This Profile**, give the profile a name. The same rules apply
+   as for a new profile. If the name is too long or already taken, a message
+   says so, for example "There is already a profile called "Work". Choose
+   another name." Click **OK**, and the name box opens again.
 
 5. **Profile Imported** appears. Click **Open** to open it now, or **Not Now**.
 
 </Steps>
+
+<Aside type="note" title="Changed in v2.3.0">
+
+A wrong passphrase is now asked for again. Before, the import stopped.
+
+</Aside>
 
 It is now a normal profile on this computer, and the file is not needed any
 more.
@@ -446,23 +491,50 @@ copy from its owner.
 If the file was made by a newer version of GpgFrontend, the program says so
 and does not open it. Update GpgFrontend and try again.
 
+### Profiles From the Android App
+
+The Android app has only the rPGP engine. It keeps your keys in an rPGP key
+database inside the profile. So does GpgFrontend on a computer where it
+cannot find GnuPG.
+
+When you open such a profile in GpgFrontend with GnuPG, those keys are not
+lost. They show up as a key database of their own, called **rPGP** (or
+**rPGP (2)** if that name is taken), listed after the others. To see them,
+pick that database with the key database button above the key list. See
+[What Travels in a Profile Package](/advanced/key-database/#what-travels-in-a-profile-package).
+
+It works the other way round too. If the profile's own built-in key database
+holds GnuPG keys, the Android app keeps its rPGP keys beside them, in a
+folder called `rpgp_db`. The GnuPG keys are left as they are.
+
+For how to carry a profile between a phone and a computer, see
+[Move Between Devices](/android/move-between-devices/).
+
 ### Save Your Changes Back Into the File
 
 When you close a window that runs from a profile file, **Save Changes?**
 appears. It reminds you that the copy you are working in is about to be
 deleted. Choose:
 
-- **Save Changes**: write everything back into the file.
+- **Save Changes**: write everything back into the file. When it is done,
+  the window closes.
 - **Discard**: throw away everything you did in this session.
 - **Cancel**: go back to the window. The question comes again next time you
   close it.
+
+The file is written the same way as with **Export This Profile...**. So key
+databases in the **Recycle Bin** are left out of it.
+
+If saving fails, **Cannot Save Changes** appears and the window stays open,
+so nothing is lost yet.
 
 Sometimes the program has to ask for the passphrase again before it can save.
 Then **Protect This Profile File** appears:
 
 <Steps>
 
-1. Type the passphrase in **Passphrase**, and again in **Repeat**.
+1. Type the passphrase in **Passphrase**, and again in **Repeat**. It must
+   be at least 4 characters long.
 
 2. Tick **Show passphrase** if you want to check what you typed. The
    **Strength** bar shows how hard it is to guess.
@@ -473,6 +545,15 @@ Then **Protect This Profile File** appears:
 
 Whatever you type here becomes the file's passphrase. A different passphrase
 replaces the old one, and the old one will no longer open the file.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+**Save Changes** now closes the window once the file is saved. Before, the
+window stayed open. Key databases in the **Recycle Bin** are no longer
+written back into the file, and the passphrase in **Protect This Profile
+File** must now have at least 4 characters instead of 1.
+
+</Aside>
 
 <Aside type="caution" title="Do not just close and walk away">
 

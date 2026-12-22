@@ -3,7 +3,7 @@ title: "Application Secure Key"
 description: "How GpgFrontend protects the key it uses for its own saved data, and the choices you have: no extra protection, your computer's password store, or a PIN."
 sidebar:
   label: Application Secure Key
-  order: 8
+  order: 9
 ---
 
 import { Aside, FileTree, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
@@ -69,9 +69,9 @@ But the key file on its own is now useless to someone who copies it.
 
 This choice is greyed out when it cannot work:
 
-- In the **Portable** profile of a [portable copy](/advanced/portable-mode/),
-  because the password store belongs to one computer and a portable copy has
-  to run on any computer.
+- In every profile of a [portable copy](/advanced/portable-mode/), because
+  the password store belongs to one computer and a portable copy has to run
+  on any computer.
 - When GpgFrontend cannot find any password store on this computer. On Linux
   this means the `libsecret` library is missing. Install it (`libsecret-1-0`
   on Debian and Ubuntu, `libsecret` on Fedora), then start GpgFrontend again.
@@ -101,16 +101,57 @@ unlock it.
 
 </Steps>
 
-If the keychain stays locked, GpgFrontend shows **Secure Key Unavailable**.
-This window can also appear on Windows and macOS. It means the secret in the
-password store could not be read. Besides a locked keychain, the store may
-have been reset, or the profile was copied from another computer or user
-account.
+If the keychain stays locked, GpgFrontend goes on as described in
+[If the Secret Cannot Be Read](#if-the-secret-cannot-be-read).
 
-Click **Show Details...** to see the reason your system gave. Then:
+#### If the Password Store Cannot Be Reached
 
-- Click **Quit**, unlock your keychain, and start GpgFrontend again. This
-  costs nothing and keeps your data.
+On Windows and macOS, the password store may be locked, or may not answer.
+GpgFrontend then shows **Credential Store Unavailable**. It says that the
+store could not be reached, and that nothing has been lost.
+
+<Steps>
+
+1. Click **OK**. GpgFrontend closes.
+
+2. Make sure your password store is available and unlocked.
+
+3. Start GpgFrontend again.
+
+</Steps>
+
+The same window appears on any system when GpgFrontend cannot find a
+password store at all, for example when `libsecret` is missing on Linux.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+Before v2.3.0, a locked password store on Windows and macOS looked like a lost
+secret. GpgFrontend then showed **Secure Key Unavailable** and offered
+**Reset Secure Key**. It no longer offers a reset in this case.
+
+</Aside>
+
+#### If the Secret Cannot Be Read
+
+GpgFrontend shows **Secure Key Unavailable** when the password store answers,
+but the secret is not in it or does not open the key. On Linux this also
+happens when the keychain stays locked. Other causes: the store was reset, or
+the profile was copied from another computer or user account.
+
+First, a window asks whether this profile was protected with a PIN instead.
+This can happen when a change of protection was cut off halfway.
+
+- Click **Enter PIN** if you set a PIN for it. If the PIN opens the key,
+  GpgFrontend starts and the profile is set to **PIN at startup**.
+- Click **Continue** if you did not.
+
+Then a second **Secure Key Unavailable** window appears. Click **Show
+Details...** to see the reason your system gave. Then:
+
+- Click **Quit** if you are not sure. This costs nothing and keeps your data.
+  On Linux, unlock your keychain, then start GpgFrontend again. On Windows
+  and macOS, unlocking does not help here, because the secret is no longer in
+  the store.
 - Only click **Reset Secure Key** if you are sure the secret is gone for good.
   Everything the key protected becomes unreadable. Two windows called
   **Reset to Default** ask you to confirm first: click **Reset to Default** in
@@ -175,14 +216,21 @@ Use **Change PIN…** on the same settings page to pick a new one later. You
 need the current PIN to do it.
 
 To stop using a PIN, pick another choice in the list and click **OK**. The
-**Unlock Application Key** window then asks for your current PIN. Type it and
-click **Unlock**. If you close that window instead, nothing changes and the
-PIN stays. Its other button is labelled **Quit**, but here it does not close
-GpgFrontend.
+**Confirm Your PIN** window then asks: "Enter the current PIN to change how
+the application key is protected." Type it and click **Continue**. If you
+click **Cancel** instead, nothing changes and the PIN stays.
 
 <Aside type="note" title="New in v2.2.5">
 
 Turning the PIN off now asks for the current PIN first.
+
+</Aside>
+
+<Aside type="note" title="Changed in v2.3.0">
+
+This window used to be called **Unlock Application Key**, with the buttons
+**Unlock** and **Quit**. **Quit** did not close GpgFrontend there, which was
+confusing.
 
 </Aside>
 

@@ -171,6 +171,16 @@ if someone gets a copy of the database file.
 `gf_keydb.sqlite`. Remember that this backup contains your private keys, so
 store it somewhere safe and encrypted.
 
+<Aside type="caution" title="New in v2.3.0: back up before you update from 2.2">
+
+GpgFrontend 2.3 updates `gf_keydb.sqlite` the first time it opens it. After
+that, GpgFrontend 2.2 cannot open it. So
+[back up your keys](/guides/import-export-key-pair/#back-up-your-keys) first.
+For what 2.2 then shows, see
+[Key Database From A Newer Version](/advanced/key-database/#key-database-from-a-newer-version).
+
+</Aside>
+
 </TabItem>
 </Tabs>
 

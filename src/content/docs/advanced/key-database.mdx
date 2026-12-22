@@ -308,6 +308,9 @@ opened after the databases inside your profile.
   the same, so `Work` and `work` clash.
 - The name `DEFAULT` is kept for the built-in database. You cannot use it in
   any mix of upper and lower case, so `default` and `Default` are refused too.
+- Names that Windows keeps for devices, such as `CON`, `NUL` or `COM1`, are
+  refused on every system: "Windows keeps this name for a device, so no
+  folder can have it. Choose another name."
 
 ## Edit, Rename, Reorder, or Remove a Key Database
 
@@ -471,8 +474,22 @@ does not bring the keys back. Make a backup first if you are not sure.
 The status bar then says **Key database folder deleted.**
 
 If the folder could not be deleted, or only partly, you see **Folder Not
-Deleted** with the reason. For example, the folder may still be in use. Wait a
-moment and try again.
+Deleted** with the reason. Two common ones:
+
+- "The folder is still in use, here or in another GpgFrontend window. Close
+  it there and try again." Another GpgFrontend window, for example one with a
+  different profile, may still use that folder as a key database. Waiting
+  does not help: close it in that window first.
+- "The current configuration still refers to this folder." A key database on
+  your list lies inside this folder, or this folder lies inside one. Deleting
+  it would take that one along.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+**Delete Permanently** now also refuses a folder that another GpgFrontend
+window has open. Before, only this window was checked.
+
+</Aside>
 
 To look at a removed database's files first, right-click it and choose
 **Open** or **Copy Folder Path**.
@@ -594,6 +611,20 @@ database.
 For where each engine keeps its keys, and what that means for safety and
 backups, see [How Keys Are Stored](/advanced/key-storage/).
 
+### Key Database From A Newer Version
+
+The same can happen with any later update. When this version finds an rPGP
+key database that a newer version of GpgFrontend has changed, it may not be
+able to open it:
+
+- If another key database opens, GpgFrontend starts as usual. The newer
+  database is listed in **Invalid Key Databases**, and shows **Inactive** on
+  the **Key Databases** page. See
+  [If the Default Cannot Be Opened](#if-the-default-cannot-be-opened).
+- If no key database opens at all, GpgFrontend shows **Key Database From A
+  Newer Version**. Click **Close**, then install the newer version of
+  GpgFrontend.
+
 ## Limits and Error Messages
 
 You can have **up to 8 key databases**. The built-in one counts when it is
@@ -632,20 +663,33 @@ everything else the file holds, see
   When the file is imported on another computer, the **Profile Imported**
   window says such a database **is unavailable**. Point it at a folder there
   to use it.
-- Databases in the **Recycle Bin** are left out when you use **Export This
-  Profile...**. When you work straight out of a profile file and save your
-  changes back into it, they are kept in the file.
+- Databases in the **Recycle Bin** are left out. This is true for **Export
+  This Profile...**, and also when you work straight out of a profile file
+  and save your changes back into it.
 - The **built-in** database travels only when it is **this profile's own**
   built-in key database. When it is this computer's GnuPG home directory, the
   person who opens the file uses their own built-in database instead. If
   GnuPG is not found on this computer, the built-in database is an rPGP folder
   inside the profile, and it travels.
+- When a computer with GnuPG opens a profile whose built-in database is such
+  an rPGP folder (for example, a profile from the Android app), its own GnuPG
+  database becomes the built-in one. The rPGP keys from the file show up as
+  a separate database called **rPGP**, listed after the others.
 
 Your **default** choice travels too, if the database it names travels or is
 the built-in one. If not, the other computer picks its own default.
 
 If you want keys from a database that does not travel, send them separately
-with a [KeyPackage](/advanced/key-package/).
+with a [Key Package](/advanced/key-package/).
+
+<Aside type="note" title="Changed in v2.3.0">
+
+Saving changes back into a profile file no longer keeps the databases in the
+**Recycle Bin**. And the rPGP keys of a profile made without GnuPG no longer
+go missing on a computer with GnuPG: before, they stayed in the file, but no
+key database opened them.
+
+</Aside>
 
 ## Sandbox Builds (Flatpak and Mac App Store)
 

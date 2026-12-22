@@ -3,7 +3,7 @@ title: "Memory Security"
 description: "Choose how hard GpgFrontend works to keep passphrases and decrypted text out of memory once it is finished with them."
 sidebar:
   label: Memory Security
-  order: 10
+  order: 11
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
@@ -64,6 +64,9 @@ The old level numbers are in brackets, in case you are used to them.
 | **Maximum (3)**  | **Maximum (also rotate keys weekly)** | Also uses a new key for the program's saved data every week.        |
 
 Each level is explained in more detail below.
+
+The Android app starts at **Strong (2)** instead, so secrets there are kept in
+locked memory from the start.
 
 ### Standard (0)
 
@@ -196,6 +199,31 @@ the best protection it can actually get.
 
 On Linux you may need to raise the memory locking limit for your user if you
 want the full effect.
+
+## Protection Against Memory Dumps
+
+When a program crashes, the system can save a copy of its memory to a file,
+called a **core dump**. Such a file could hold your passphrases or decrypted
+text. Other programs running as you could also try to read GpgFrontend's
+memory while it runs.
+
+The official downloads guard against both, whatever the Secure Level:
+
+- On Linux, macOS and Android, GpgFrontend asks the system not to write a
+  core dump if it crashes.
+- On Linux and Android, it also marks itself so that other programs cannot
+  look into its memory or copy it. The Flatpak and Snap builds leave this
+  out, because their file dialogs need that access to work.
+- [gfpipe](/advanced/gfpipe/) does the same on Linux and macOS.
+
+You do not need to set anything. Builds made in Debug mode leave this
+protection out. See [Editions and Builds](/appendix/builds/).
+
+<Aside type="note" title="New in v2.3.0">
+
+GpgFrontend and gfpipe now protect themselves against memory dumps.
+
+</Aside>
 
 ## What This Cannot Do
 
