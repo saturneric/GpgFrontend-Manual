@@ -1,0 +1,561 @@
+---
+title: Read Mail in the Mailbox
+description: "Read the mail on your mail server in the Mailbox tab: browse folders, search, check signatures, decrypt, sort and move messages, and work with attachments safely."
+sidebar:
+  label: Mailbox
+  order: 5
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+The **Mailbox** shows the mail on your mail server, right inside GpgFrontend.
+You can browse your folders, find a message, see at a glance whether it is
+signed or encrypted, and open it to check or decrypt it.
+
+The Mailbox talks to your mail server with **IMAP**. IMAP is the way email
+apps read the mailbox that your provider keeps for you.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+The Mailbox replaces the **IMAP Controller**, which was a separate window
+under **Advanced** > **Open IMAP Controller**. That menu item is gone. The
+Mailbox opens as a tab, from **File** > **Workspace** > **Mailbox**. Unlike
+the IMAP Controller, it can also mark, flag, move and delete messages, and
+manage folders.
+
+</Aside>
+
+<Aside type="tip" title="On a Mac">
+
+Press <kbd>Cmd</kbd> where this page says <kbd>Ctrl</kbd>, and
+<kbd>Option</kbd> where it says <kbd>Alt</kbd>.
+
+</Aside>
+
+## Before You Start
+
+You need a mail account with receiving turned on. See
+[Mail Accounts and Sending](/email/accounts-sending/). In short:
+
+- For a new account, choose **Send and receive** or **Receive only**.
+- For an account you already have, turn on **Use this account to receive**.
+
+Disabled accounts are not listed in the Mailbox.
+
+The Mailbox is part of the **Email** module. To see which builds include it,
+see [Editions and Builds](/appendix/builds/).
+
+## Open the Mailbox
+
+<Steps>
+
+1. Click **File** > **Workspace** > **Mailbox**, or press
+   <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>. The **Mailbox** tab opens and
+   connects to your account.
+
+</Steps>
+
+If the Mailbox is already open, this brings its tab to the front.
+
+When your Inbox has unread mail, the tab title shows how many, for example
+**Mailbox (3)**.
+
+![The Mailbox with the folder list, the messages of the Inbox and the card of the selected message][img-1]
+
+### If You Have No Account Yet
+
+With no account that can receive, the Mailbox says **Add a mail account to
+read your mail here.**
+
+<Steps>
+
+1. Click **Add Account...**. The **Add Mail Account** window opens.
+2. Follow its steps. See
+   [Add an Account](/email/accounts-sending/#add-an-account).
+3. On the last step, click **Add Account**. The account is saved right away,
+   and the Mailbox opens it.
+
+</Steps>
+
+## Find Your Way Around
+
+The Mailbox has four parts:
+
+- **The toolbar** at the top: the folder button, the search box, **Write**,
+  the refresh button and **More**.
+- **The folder list** on the left, with your account's name above it.
+- **The message list**: the messages in the folder you picked.
+- **The message card**: what the Mailbox knows about the message you
+  selected.
+
+The line at the bottom shows counts, such as **50 messages** or **3 unread**,
+and what the Mailbox is doing. When some messages wait to be decrypted, the
+line has a count such as **2 to decrypt**. Click it to list only those
+messages. At the right end, the arrows (**Newer
+messages** and **Older messages**) move between pages, for example **1-50 of
+2,000**.
+
+### Switch Accounts
+
+The account whose mail is shown sits above the folder list. Click it to open
+its menu:
+
+- Your accounts. Click one to show its mail. If an account cannot be opened,
+  the reason follows its name, for example **no password is stored**. Fix it
+  in Settings.
+- **Add Account...**: add another account.
+- **Settings...**: open the Settings window.
+- **Clear Cached Mail**: forget what the Mailbox remembers about this
+  account. See [What the Mailbox Remembers](#what-the-mailbox-remembers).
+
+### Check for New Mail
+
+The Mailbox looks for new mail every few minutes while it is open. It also
+looks when you come back to its tab or to the window.
+
+To look now, click the refresh button (**Check for New Mail**) or press
+<kbd>F5</kbd>. While something is loading, the button stops it instead.
+
+If the connection fails, a line above the list says what went wrong. Click
+**Try Again** to connect again. **Details** shows more about the error, and
+**Settings...** opens the Settings window when the account itself needs a
+fix. A connection that drops by itself, for example after your computer
+slept, is opened again once without asking.
+
+## Work With Folders
+
+Click a folder to list its messages. A folder in bold has unread messages,
+and the number beside it says how many.
+
+Right-click a folder for more:
+
+- **Mark All as Read**: mark every message in the folder as read.
+- **Search This Folder**: jump to the search box, set to search only this
+  folder.
+- **New Folder...**: make a folder inside this one. To make one at the top,
+  right-click the empty space below the folders.
+- **Rename...**: give the folder a new name.
+- **Empty Trash...** (on the Trash only): delete everything in the Trash for
+  good. GpgFrontend counts the messages and asks first.
+- **Delete Folder...**: delete the folder. Only an empty folder is deleted.
+  GpgFrontend asks first, and the server is asked again before anything is
+  deleted.
+
+The Inbox, and the folders your server keeps for a purpose (such as Sent,
+Drafts, Archive and Trash), cannot be renamed or deleted here.
+
+Every change to a folder happens on your mail server, so your other email
+apps see it too.
+
+To make more room, click the folder button at the left of the toolbar (**Hide
+the folder list**). The button then shows the folder name. Click it to pick
+another folder, or **Show the Folder List** to bring the list back.
+
+## Search for Messages
+
+Type in the search box at the top.
+
+- **While you type**, the Mailbox filters the messages already listed on this
+  page.
+- **Press <kbd>Enter</kbd>** to ask your mail server. It searches the whole
+  folder, or all folders (see below). The server sees the words you search
+  for.
+- **Press <kbd>Esc</kbd>** in the search box to clear it.
+
+<kbd>Ctrl</kbd>+<kbd>F</kbd> jumps to the search box.
+
+Plain words match the subject or the sender. You can also type these terms:
+
+| Term                        | Finds messages...                |
+| :-------------------------- | :------------------------------- |
+| `from:` `to:` `subject:`    | with the word in that field      |
+| `body:`                     | with the word in the text        |
+| `before:` `after:`          | by date, written as YYYY-MM-DD   |
+| `is:read` `is:unread`       | read or not read                 |
+| `is:flagged` `is:unflagged` | flagged or not                   |
+| `is:signed` `is:encrypted`  | signed or encrypted              |
+| `has:attachment`            | with an attachment               |
+| `larger:`                   | larger than a size, such as `2M` |
+| `can:decrypt`               | encrypted to a key you hold      |
+| `key:missing`               | signed by a key you do not have  |
+| `is:verified`               | with a good signature            |
+
+`to:` also looks in Cc. `body:` works only when you press <kbd>Enter</kbd>.
+The last three use what the Mailbox has already checked, so they only find
+messages it has looked at. See
+[Signed and Encrypted Messages](#signed-and-encrypted-messages).
+
+![The Mailbox search box with is:signed typed, listing only the signed messages][img-2]
+
+### Pick Terms From a Menu
+
+Click the filter button at the right end of the search box (**Show
+Only...**). Tick what you want to see:
+
+- **Unread** and **Flagged**.
+- **Encrypted to Me**, **Signed**, **Signer's Key Missing** and **Has
+  Attachments**.
+
+Under **Search In**, choose where <kbd>Enter</kbd> searches: **This Folder**
+or **All Folders**. A search of all folders shows the newest matches and adds
+a **Folder** column, so you can see where each message is. See
+[Limits](/appendix/limits/#email) for how many it shows.
+
+### Save a Search
+
+<Steps>
+
+1. Type a search.
+2. Click **Show Only...** > **Save This Search...**. The **Save Search**
+   window opens.
+3. Type a name and click **OK**.
+
+</Steps>
+
+The search now appears under **Saved Searches**, below the folders. Click it
+to run it again. To delete it, right-click it and choose **Remove Saved
+Search**.
+
+## Read the Message List
+
+The list shows who sent each message, its subject and its date. In Sent and
+Drafts it shows who the message went to instead.
+
+Small marks show more:
+
+- **Status**: unread, flagged, answered, or open in a tab.
+- **OpenPGP**: whether the message is signed or encrypted, and what checking
+  it found. Point at the mark to see it in words.
+- A paper clip: the message has attachments.
+
+### Signed and Encrypted Messages
+
+The Mailbox looks at signed and encrypted messages by itself, one at a time,
+while you are not asking it for anything else. The **OpenPGP** mark then
+says:
+
+| OpenPGP mark              | What it means                                  |
+| :------------------------ | :--------------------------------------------- |
+| **Signed**                | Signed, but not checked yet.                   |
+| **Checking...**           | The signature is being checked.                |
+| **Verified**              | The signature is good.                         |
+| **Signed, with a caveat** | The signature matches, with a caveat.          |
+| **Signer key missing**    | You do not have the key that signed it.        |
+| **Bad signature**         | The signature does not match. Do not trust it. |
+| **Not checked**           | The check could not run.                       |
+| **Encrypted to you**      | You hold a key that can decrypt it.            |
+| **Encrypted, no key**     | None of your keys can decrypt it.              |
+| **Encrypted**             | Encrypted. Who can decrypt it is not known.    |
+
+Instead of **Signed, with a caveat**, the mark usually names the caveat, in
+the words of the
+[security badge](/email/verify-inspect/#read-the-security-badge), such as
+**Signature or key expired**.
+
+These checks use only the keys already in your key database. The Mailbox
+never looks up a key on a key server or anywhere else.
+
+To check a signature, it first reads only the signature part. It downloads
+the whole message only when the key that signed it is in your key database.
+Large messages are checked only when you ask. See
+[Limits](/appendix/limits/#email).
+
+To check several messages at once, select them and click **Operations** >
+**Verify**. The line at the bottom then says how many have a good signature,
+a bad one, or a missing key.
+
+## Read a Message
+
+Click a message. The card shows:
+
+- the subject, **From**, **To**, **Cc**, **Date**, and **In** (the account
+  and folder);
+- whether it is signed or encrypted, and what checking found;
+- **Signed by** or **Encrypted to**, with each key's fingerprint and a note
+  such as **your key** or **not in your keyring**. Click **Key Details** to
+  see a key you have;
+- for an encrypted message, whether you can decrypt it: **You can decrypt it
+  here.** or **None of these keys is yours, so it cannot be decrypted here.**;
+- how many attachments it has;
+- the links **Reply**, **Reply All** and **Forward** (or **Send...** for a
+  draft), and **Open in Tab**.
+
+Selecting a message downloads it, but does not mark it as read. A signed
+message is checked as soon as it is shown.
+
+The bottom of the card says where to find the next step: **Verify and
+Decrypt are in the Operations menu.** For a message you can decrypt, it says
+**Press Ctrl+D to decrypt it (Operations menu).**
+
+### Import a Missing Key
+
+If you do not have the key that signed a message, but the message carries a
+copy of it, the card offers **Import the Signer's Key**. Only that one key is
+imported, and the signature is checked again.
+
+If a message is not signed but its sender's mail app put their key in an
+**Autocrypt** header, the card offers **Import the Sender's Key**. Autocrypt
+is a way some email apps share keys by themselves, through a line in the
+message headers. Nothing in the message proves the key is really the
+sender's. Compare its fingerprint with them before you rely on it.
+
+Nothing is looked up online either way.
+
+<Aside type="note" title="New in v2.3.0">
+
+GpgFrontend now reads Autocrypt headers in the Mailbox. It does not add them
+to the messages it sends.
+
+</Aside>
+
+### Decrypt a Message
+
+<Steps>
+
+1. Select the encrypted message.
+2. Click **Operations** > **Decrypt** (or press <kbd>Ctrl</kbd>+<kbd>D</kbd>),
+   or **Operations** > **Decrypt & Verify**.
+
+</Steps>
+
+The decrypted message opens in a new tab. The copy on your mail server stays
+encrypted and is not changed. The message is marked as read.
+
+### Very Large Messages
+
+A message larger than 64 MB cannot be opened. If you select one, the card
+says: "This message is too large for this application to open." Use your
+usual email app for such a message. See [Limits](/appendix/limits/#email).
+
+## Open a Message in a Tab
+
+<Steps>
+
+1. Double-click the message, press <kbd>Enter</kbd>, or click **Open in Tab**
+   on the card. The message opens in a mail tab and is marked as read.
+
+</Steps>
+
+From there you can check and decrypt it like any other message. See
+[Verify and Inspect a Message](/email/verify-inspect/). You can also save it
+as an `.eml` file.
+
+Each message opens in one tab only. If it is already open, the card says
+**It is open in a tab.** Click **Show Tab** to go there.
+
+You can also drag one message from the list onto the
+[File Panel](/guides/understand-interface/#file-panel) to save it there as
+an `.eml` file. Drag it after it has downloaded.
+
+### One Reading Tab
+
+While **Reuse One Tab for Reading** is on (the default), the next message you
+open replaces the tab of the last one. A tab stays open when you edited it,
+answered it or saved it. To keep a tab yourself, click **Keep Open** at the
+top of it.
+
+To keep every tab open instead, click **More** > **View** and turn off
+**Reuse One Tab for Reading**.
+
+### Go Back to the Mailbox
+
+A tab opened from the Mailbox shows where the message is, for example
+**Mailbox › Alice Example › Inbox**. Click **Mailbox** in that line to show
+the message in the Mailbox again (**Show in Mailbox**).
+
+A reply shows the message it answers, with the note **Reply to a message
+here**. Click **Mailbox** there to go back to the original (**Show the
+Original**). A decrypted copy says **Decrypted**.
+
+## Answer, Mark and Move Messages
+
+Right-click a message, or select it and click **More**. The menu offers:
+
+- **Open in Tab**.
+- **Reply**, **Reply All** and **Forward**. In Drafts, **Send...** instead.
+- **Mark as Read** (or **Mark as Unread**) and **Flag** (or **Unflag**).
+- **Next Unread**: jump to the next unread message.
+- **Archive** and **Move to Trash**, when your server has such folders.
+- **Move To**: pick any other folder.
+- **Copy Subject**, **Copy Sender** and **Copy Message-ID**.
+- **Delete Permanently...**: only in the Trash.
+
+Most of these work on several selected messages at once. Moving does not
+work while you search all folders.
+
+Every change happens on your mail server.
+
+### Keys in the Message List
+
+When the message list has the focus, you can use these keys:
+
+| Key                                           | What it does                   |
+| :-------------------------------------------- | :----------------------------- |
+| <kbd>Enter</kbd>                              | Open in Tab                    |
+| <kbd>M</kbd>                                  | Mark as Read or Mark as Unread |
+| <kbd>S</kbd>                                  | Flag or Unflag                 |
+| <kbd>N</kbd>                                  | Next Unread                    |
+| <kbd>E</kbd>                                  | Archive                        |
+| <kbd>Delete</kbd>                             | Move to Trash                  |
+| <kbd>Shift</kbd>+<kbd>Delete</kbd>            | Delete Permanently... (Trash)  |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd>                  | Reply                          |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | Reply All                      |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd>                  | Forward                        |
+| <kbd>F5</kbd>                                 | Check for new mail             |
+
+In the Trash, <kbd>Delete</kbd> also means **Delete Permanently...**.
+Deleting for good always asks first, and it cannot be undone.
+
+### Answer an Encrypted Message
+
+- **Reply** and **Reply All** on a message that is still encrypted open a
+  new message with nothing quoted. The line at the bottom says **Nothing is
+  quoted: the message is still encrypted.** To quote the text, decrypt the
+  message first and keep its decrypted tab open.
+- **Forward** needs the text. Decrypt the message first, then forward it.
+
+An answer to encrypted mail should be encrypted too. See
+[Reply, Reply All and Forward](/email/compose-protect/#reply-reply-all-and-forward).
+
+### Write a New Message
+
+Click **Write** in the toolbar. A new message opens in a tab of its own,
+linked to the account on show. See
+[Write and Protect a Message](/email/compose-protect/).
+
+## Change the Layout
+
+Click **More** > **View**:
+
+- **Messages**: **Fit the Width**, **Two Lines Each** or **Table**. The
+  default is **Table**. **Fit the Width** picks a layout to suit the width of
+  the window.
+- **Message Card**: **Fit the Width**, **Beside the List** or **Below the
+  List**. The default is **Below the List**.
+- **Folder List**: show or hide the folder list.
+- **Group Replies into Threads**: show replies under the message they
+  answer.
+- **Reuse One Tab for Reading**: see [One Reading Tab](#one-reading-tab).
+- **Columns** (in the table) or **Sort By** (in the other layouts).
+
+In the table, right-click a column header to pick the columns, and click a
+header to sort by it.
+
+## What the Mailbox Remembers
+
+So that it can show your mail quickly, the Mailbox keeps some things between
+visits:
+
+- your folders and their unread counts;
+- the newest messages of the folder you start in;
+- the results of signature checks.
+
+When you open an account, it shows this right away, dimmed, until your mail
+server answers.
+
+It never keeps the text or the attachments of a message. What it keeps is
+saved on your computer, encrypted, with GpgFrontend's other saved data. See
+[Application Data Storage](/advanced/app-data-storage/).
+
+When your keys change, every remembered signature result is forgotten, and
+the messages are checked again.
+
+To forget everything about one account, click the account name above the
+folder list and choose **Clear Cached Mail**. The Mailbox then reads it all
+from the server again.
+
+## Work With Attachments
+
+This part applies to every mail tab: a message you opened from your server, an
+`.eml` file, or a message you are writing.
+
+Attachments are listed under the message, with their **Name**, **Type**,
+**Size**, and whether they are **Signed**. Click **Expand** to see every file,
+or **Collapse** to show only a summary.
+
+The **Signed** column tells you if a file is covered by the message's
+signature:
+
+| Signed column                     | What it means                                              |
+| :-------------------------------- | :--------------------------------------------------------- |
+| **signed**                        | Covered, and the signature is good.                        |
+| **signed, not checked**           | Covered, but the signature has not been checked yet.       |
+| **signed, could not be checked**  | Covered, but the check gave no answer.                     |
+| **signature not good**            | Covered by a signature that failed. Do not trust it.       |
+| **unsigned**                      | Not covered. Anyone could have added this file.            |
+
+In a message that is **Only partly signed**, the covered files still show
+**signed**. **signed, not checked** also shows when the message had too many
+signed parts to check them all.
+
+File names lose hidden control characters. Such characters can make a name
+like `invoice.exe` look like `invoice.pdf` on screen (new in v2.2.6).
+
+### Attachment Actions
+
+Click **Attachments** on the action row, or right-click a file in the list.
+The two menus offer these actions:
+
+| Action          | In the menu          | What it does                                                                               |
+| :-------------- | :------------------- | :----------------------------------------------------------------------------------------- |
+| **Open**        | Both                 | Opens the file with the app your computer uses for it. You can also double-click the file. |
+| **Save...**     | Both                 | Saves the selected files to a folder.                                                      |
+| **Remove**      | Both                 | Takes the selected files out of the message. This only works on a message you can edit.    |
+| **Save All...** | **Attachments** only | Saves every attachment to a folder.                                                        |
+| **Import Key**  | Right-click only     | Imports the file into your key database. This shows only when the file is an OpenPGP key.  |
+| **Copy Name**   | Right-click only     | Copies the file name.                                                                      |
+
+To open a file, GpgFrontend first writes a copy of it to a temporary folder on
+your computer. For an encrypted message, this copy is not encrypted. The
+folder is removed when you close the mail tab. If GpgFrontend crashes, the
+copy may be left behind.
+
+With **Save All...**, a file never replaces one that is already in the folder.
+If a name is taken, GpgFrontend saves the file under a new name and tells you.
+
+<Aside type="danger" title="Cannot be undone">
+
+Removing an attachment from a message you received cannot be undone. Save it
+first if you might need it.
+
+</Aside>
+
+### Which Files It Will Open
+
+GpgFrontend opens only files that are safe to look at:
+
+- **Documents**: such as PDF, text, Word (`.docx`), Excel (`.xlsx`),
+  PowerPoint (`.pptx`), OpenDocument, CSV, RTF and EPUB.
+- **Pictures**: such as PNG, JPEG, GIF, WebP and HEIC.
+- **Sound and video**: such as MP3, WAV, MP4 and MKV.
+- **Plain data files**: such as JSON, XML, YAML, calendar (`.ics`) and contact
+  (`.vcf`) files, and other emails (`.eml`).
+
+Everything else is refused, for example programs, scripts, shortcuts,
+installers, archives such as ZIP, and SVG images. Here is why:
+
+- A file from a stranger may look like a document but really be a program.
+  Opening it would **run** it, and that could harm your computer.
+- An archive is refused because you cannot tell what is inside until it is
+  unpacked.
+- Older Office files (`.doc`, `.xls`, `.ppt`) can hold macros, small programs
+  that run inside the document.
+
+When a file is refused, GpgFrontend explains why. Then the save window opens
+by itself. Save the file, and open it yourself only if you are sure where it
+came from.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+Older Office files (`.doc`, `.xls`, `.ppt`) are no longer opened for you.
+Save them instead. This is also so in v2.2.7.
+
+</Aside>
+
+### Size Limit When Attaching
+
+When you add files to your own message, each file can be up to 48 MB. See
+[Attach Files](/email/compose-protect/#attach-files).
+
+[img-1]: https://img.bktus.com/GF8pIpEK.webp
+[img-2]: https://img.bktus.com/jZuW5ue8.webp
