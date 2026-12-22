@@ -1,0 +1,116 @@
+---
+title: Help Test GpgFrontend
+description: "Two ways to help with GpgFrontend: use the Android app from Google Play before it is public there, or try test versions before they are released."
+sidebar:
+  label: Help Test
+  order: 6
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+import BuildDownloads from "../../../components/BuildDownloads.astro";
+
+Anyone can help make GpgFrontend better. There are two ways:
+
+- **Easy:** [use the Android app from Google Play](#help-test-the-android-app-on-google-play).
+  You help us make it public there.
+- **For the curious:** [try a test version](#try-a-test-version) before it is
+  released. It may have bugs.
+
+Did you find a bug? Please tell us in a [GitHub issue][github-issues]. If you
+only want to use GpgFrontend, go to [Downloads](/overview/downloads/).
+
+## Help Test the Android App on Google Play
+
+Do you have an Android phone? Then this is the easiest way to help. You do not
+need to know anything about testing. You install the app from Google Play and
+use it as you like.
+
+The app is not public on Google Play yet. It is in a **closed test**, which
+means only people who have joined the test can install it there. Google lets us
+make it public only after at least 12 people have stayed in the test for 14
+days in a row. When enough people have joined, we will publish it.
+
+You need a Google account and a phone with Android 9 or later. Use the same
+Google account in every step:
+
+<Steps>
+
+1. **Join the tester group.** Sign in to your Google account, open
+   [the GpgFrontend group][play-group], and join it. Google Play lets in only
+   the members of this group. The group does not send you any emails.
+
+2. **Become a tester.** Open [the test page][play-test] and tap **Become a
+   tester**.
+
+3. **Install the app.** On the same page, follow the link to Google Play and
+   install GpgFrontend. If Google Play does not find the app yet, wait a
+   while and try again.
+
+4. **Stay in the test** for at least 14 days. If you leave earlier, you no
+   longer count.
+
+</Steps>
+
+New versions then come through Google Play, like for any other app. For your
+first steps in the app, see
+[Android: Getting Started](/android/getting-started/#open-the-app-for-the-first-time).
+
+You do not need Google Play to use the app. Without it, install the `.apk` file
+from the [Downloads](/overview/downloads/) page.
+
+<Aside type="caution" title="Do you already have the app from an .apk file?">
+  Do not remove it first. Removing the app deletes the keys in it. Instead,
+  [export your profile](/android/move-between-devices/#take-your-whole-profile)
+  as a backup, then install the Google Play version over the app you have.
+</Aside>
+
+## Try a Test Version
+
+Test versions let you try what is coming next, before it is released. They
+may have bugs. Do not use them for anything you cannot afford to lose.
+
+<Aside type="caution" title="Back up your keys first">
+  Release candidates and betas use the same keys and settings as your
+  everyday GpgFrontend. See
+  [Back Up Your Keys](/guides/import-export-key-pair/#back-up-your-keys).
+</Aside>
+
+<BuildDownloads show="testing" />
+
+The box is always up to date. It shows every test version there is right now:
+release candidates, betas and the nightly build. If there is more than one,
+pick the one you want at the top of the box. Between two releases, there may be
+only the nightly build.
+
+### Which One to Pick
+
+There are three kinds:
+
+| Kind              | What it is                                | Your keys and settings        |
+| ----------------- | ----------------------------------------- | ----------------------------- |
+| Release candidate | Early version of the next feature release | Shared with your everyday app |
+| Beta              | The next fix release of one series        | Shared with your everyday app |
+| Nightly build     | The newest code. It can be broken         | Kept apart                    |
+
+- There is a **release candidate** only shortly before a feature release. Its
+  version looks like `2.4.0-rc.1`.
+- A **nightly build** is made automatically. It runs as a separate app, called
+  **GpgFrontend Testing**.
+
+For more, see
+[Stable, Beta, Release Candidate and Nightly](/appendix/version-policy/#stable-beta-release-candidate-and-nightly).
+To check that a test version is genuine, see
+[Check a Test Build](/appendix/code-binary-verify/#check-a-test-build).
+
+<Aside type="note" title="New in v2.2.5">
+  GpgFrontend can tell you about betas and release candidates. Open
+  **Edit** > **Settings** > **Updates** (on macOS, **Preferences**) and tick
+  **Also offer beta versions**. **Help** > **Check for Updates** then lists
+  them as extra choices. They are never picked for you. The Flatpak and Mac App
+  Store versions do not have this option, because their updates come from
+  the store.
+</Aside>
+
+[github-issues]: https://github.com/saturneric/GpgFrontend/issues
+[play-group]: https://groups.google.com/g/gpgfrontend-users
+[play-test]: https://play.google.com/apps/testing/com.bktus.gpgfrontend

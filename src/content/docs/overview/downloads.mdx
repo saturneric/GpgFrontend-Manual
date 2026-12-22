@@ -1,6 +1,6 @@
 ---
 title: Downloads
-description: "Download GpgFrontend for Windows, macOS, Linux and Android: the latest version, the portable version, older versions that still get fixes, and test versions."
+description: "Download GpgFrontend for Windows, macOS, Linux and Android: the latest version, app stores, the portable version, and older versions that still get fixes."
 sidebar:
   order: 3
 ---
@@ -24,20 +24,12 @@ version, read the [Release Notes](/overview/release-notes/).
 <Aside type="note" title="New in v2.3.0">
   GpgFrontend also runs on Android phones. Open this page on your phone, and
   the box offers the Android app. Or click **Android** in the box. See
-  [Android: Getting Started](/android/getting-started/).
+  [Android: Getting Started](/android/getting-started/). Would you rather use
+  Google Play? [Join our test](/overview/help-test/#help-test-the-android-app-on-google-play).
 </Aside>
 
 Most people only need the button above. The rest of this page is for special
-cases:
-
-| You want to                                  | Go to                                                       |
-| -------------------------------------------- | ----------------------------------------------------------- |
-| Install from an app store or package manager | [App Stores](#install-from-an-app-store-or-package-manager) |
-| Run GpgFrontend from a USB drive             | [Portable Version](#portable-version)                       |
-| Stay on an older series, or use Windows 7    | [Older Versions](#older-versions-still-supported)           |
-| Try new features before they are released    | [Test Versions](#test-versions)                             |
-| Use GpgFrontend on an Android phone          | [Android: Getting Started](/android/getting-started/)       |
-| Get the files when the button does not work  | [Other Download Sites](#if-the-download-does-not-work)      |
+cases.
 
 ## Install From an App Store or Package Manager
 
@@ -133,37 +125,8 @@ To learn how long a series gets fixes, see
 
 ## Test Versions
 
-Test versions let you try what is coming next, before it is released. They
-may have bugs. Do not use them for anything you cannot afford to lose.
-
-There are three kinds. The box below shows at most two: the newest release
-candidate or beta, and the nightly build. When a series has a release
-candidate, you get it instead of the beta of that series.
-
-| Kind              | What it is                                                                                             | Your keys and settings                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| Release candidate | An early version of the next feature release, like `2.4.0-rc.1`. There is one only shortly before it. | Shared with your everyday GpgFrontend. Back up your keys first.           |
-| Beta              | A test build of the next fix release of one series.                                                    | Shared with your everyday GpgFrontend. Back up your keys first.           |
-| Nightly build     | An automatic build of the newest code. It can be broken.                                               | Kept apart. It runs as a separate app, **GpgFrontend Testing**.           |
-
-For more, see
-[Stable, Beta, Release Candidate and Nightly](/appendix/version-policy/#stable-beta-release-candidate-and-nightly).
-
-<Aside type="note" title="New in v2.2.5">
-  GpgFrontend can tell you about betas and release candidates. Open
-  **Edit** > **Settings** > **Updates** (on macOS, **Preferences**) and tick
-  **Also offer beta versions**. **Help** > **Check for Updates** then lists
-  them as extra choices. They are never picked for you. The Flatpak and Mac App
-  Store versions do not have this option, because their updates come from
-  the store.
-</Aside>
-
-<details>
-<summary>Show test versions (for testers only)</summary>
-
-<BuildDownloads show="testing" />
-
-</details>
+Would you like to try what is coming next, or help us find bugs? See
+[Help Test GpgFrontend](/overview/help-test/).
 
 ## If the Download Does Not Work
 
@@ -173,9 +136,10 @@ The same files are also on these sites:
 - [**Mirror site**][ftp-gpgfrontend]: the same files from another source, with
   no tracking or sign-in.
 
-### Find the Right File by Name
+On these sites you pick the file yourself. Its name tells you what it is for.
 
-On these sites you pick the file yourself. Its name tells you what it is for:
+<details>
+<summary>Find the right file by name</summary>
 
 | Name contains            | What it is for                                                        |
 | ------------------------ | --------------------------------------------------------------------- |
@@ -189,6 +153,8 @@ On these sites you pick the file yourself. Its name tells you what it is for:
 | `-qt5-`                  | Qt5 build for older systems. Only in the 2.1 series and 2.2.0-beta.1. |
 | `.sig`                   | Signature file of a release, to check the download is genuine.        |
 | `.sigstore.json`         | Signature of a test version's checksum list (`SHA256SUMS.txt`).       |
+
+</details>
 
 To check that a file is genuine, see
 [Verify Your Download](/appendix/code-binary-verify/).

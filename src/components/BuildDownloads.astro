@@ -2,8 +2,8 @@
 // Download boxes, read live from the signed update index:
 //   current  the newest release, with one button for the visitor's system;
 //   older    the newest release of every other series that still gets fixes;
-//   testing  the newest test release (a release candidate, or else a
-//            beta) and the nightly build, with a picker.
+//   testing  the test versions there are right now (release candidates,
+//            betas, the nightly build), with a picker.
 // What counts as which comes from the index alone (downloads/offers.ts), so
 // no version is written here. Without JavaScript, or if a request fails,
 // only the fallback text shows. While the data loads, a placeholder shows.
@@ -646,6 +646,15 @@ const LOADING = {
       });
       out.append(picker);
     }
+    if (list.every((o) => o.kind === "nightly")) {
+      out.append(
+        el(
+          "p",
+          "dl-hint dl-hint-above",
+          "There is no release candidate or beta right now.",
+        ),
+      );
+    }
     out.append(body);
     select(0);
   }
@@ -894,6 +903,9 @@ const LOADING = {
     background: var(--sl-color-asides-bg-accent, var(--sl-color-blue-low));
     font-size: var(--sl-text-sm);
     color: var(--sl-color-white);
+  }
+  .dl-hint-above {
+    margin-bottom: 1.25rem;
   }
 
   .dl-switch {
