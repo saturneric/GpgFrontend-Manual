@@ -68,18 +68,28 @@ same reason.
 
 The reason is one of these:
 
-| Message                                                                                        | What it means and what to do                                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **The key of ... has been revoked.**                                                           | The owner has cancelled this key. Ask them for their new one.                                                                   |
-| **The key of ... expired on ....**                                                             | The key is past its end date. Ask the owner to extend it, then [refresh it](/guides/key-server-operations/) or import it again. |
-| **The key of ... has no subkey that can encrypt.**                                             | This key can only sign. Ask the owner for a key that can encrypt.                                                               |
-| **The encryption subkey of ... expired on ....**                                               | The part of the key used for encrypting has expired, even though the main key has not. Ask the owner to extend it.              |
-| **The encryption subkey of ... has been revoked or disabled.**                                 | The part of the key used for encrypting has been cancelled.                                                                     |
-| **The key group ... holds a key that is missing or cannot be encrypted to.**                   | A key in this [key group](/guides/key-group/) is gone or cannot encrypt. Fix or remove it in the group.                         |
-| **The key of ... is DSA or RSA under 2048 bits, which this engine refuses to use (RFC 9580).** | rPGP only. Ask for a newer key, or use a GnuPG key database.                                                                    |
-| **The encryption subkey of ... is ElGamal or Brainpool, which this engine cannot encrypt to.** | rPGP only. Use a GnuPG key database.                                                                                            |
+| Message                                                                                              | What it means and what to do                                                                                                    |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **The key of ... has been revoked.**                                                                 | The owner has cancelled this key. Ask them for their new one.                                                                   |
+| **The key of ... expired on ....**                                                                   | The key is past its end date. Ask the owner to extend it, then [refresh it](/guides/key-server-operations/) or import it again. |
+| **The key of ... is disabled.**                                                                      | The key is marked as disabled. **KeyPair Management** lists it under **Disabled**. Pick another key.                            |
+| **The key of ... has no subkey that can encrypt.**                                                   | This key can only sign. Ask the owner for a key that can encrypt.                                                               |
+| **The encryption subkey of ... expired on ....**                                                     | The part of the key used for encrypting has expired, even though the main key has not. Ask the owner to extend it.              |
+| **The encryption subkey of ... has been revoked or disabled.**                                       | The part of the key used for encrypting has been cancelled.                                                                     |
+| **The key group ... has no keys in it.**                                                             | This [key group](/guides/key-group/) is empty. Add keys to it, or pick other keys.                                              |
+| **The key group ... holds a key that is missing or cannot be encrypted to.**                         | A key in this [key group](/guides/key-group/) is gone or cannot encrypt. Fix or remove it in the group.                         |
+| **The key of ... is DSA or RSA under 2048 bits, which this engine refuses to use (RFC 9580).**       | rPGP only. Ask for a newer key, or use a GnuPG key database.                                                                    |
+| **The encryption subkey of ... is ElGamal or Brainpool P-512, which this engine cannot encrypt to.** | rPGP only. Use a GnuPG key database.                                                                                            |
 
 Dates are shown as year, month, day, for example `2026-03-08`.
+
+<Aside type="note" title="New in v2.3.0">
+
+The reasons for a disabled key and for an empty key group are new. The rPGP
+engine can now encrypt to keys on the Brainpool P-256 and P-384 curves, so
+the last reason names only Brainpool P-512.
+
+</Aside>
 
 <Aside type="note" title="New in v2.2.6">
 
@@ -127,7 +137,7 @@ keys that those rules call too weak, or to keys it can't work with:
 - **RSA** keys shorter than **2048 bits**.
 - Keys that encrypt with **ElGamal**, an old method.
 - Elliptic-curve keys (a modern, compact kind of key) built on the
-  **Brainpool** or **secp256k1** curves. A curve is the maths such a key is
+  **Brainpool P-512** or **secp256k1** curves. A curve is the maths such a key is
   built on.
 - Elliptic-curve keys set up to use an old, weak hash method: **MD5**,
   **SHA-1** or **RIPEMD-160**.

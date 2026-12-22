@@ -33,12 +33,19 @@ Two words come up often on this page:
   "I checked this, and it is really them." Older versions of GpgFrontend
   called this "signing a UID". This page uses both words for the same thing.
 
-<Aside type="note" title="Needs the GnuPG engine">
+<Aside type="note" title="What needs the GnuPG engine">
 
-The trust features on this page (setting Owner Trust and certifying the UIDs
-of other keys) come from GnuPG. They only work when GnuPG is the active
-engine. The rPGP engine does not support them, so the related menus and
-windows are hidden when rPGP is on. Switch to GnuPG to manage your trust.
+- **Owner Trust** comes from GnuPG. It only works when GnuPG is the active
+  engine. With the rPGP engine, its menus and buttons are hidden.
+- **Certifying** UIDs works with both engines. Only taking a certification
+  back (**Revoke Certification...**) needs GnuPG.
+
+</Aside>
+
+<Aside type="note" title="Changed in v2.3.0">
+
+You can now certify UIDs, and see the certifications on a key, with the rPGP
+engine too. Before, this needed GnuPG.
 
 </Aside>
 
@@ -114,8 +121,11 @@ private key for. For your own keys, use one of the other ways.
 
 Since v2.2.2 you can set the level of several keys at once. In the **KeyPair
 Management** window, tick the keys you want. Then open the **Operations** menu
-and choose **Bulk**, then **Set Owner Trust for Checked Keys...**. They all
-get the same level. See [Manage Your Keys](/guides/key-management/).
+and choose **Bulk**, then **Set Owner Trust for Checked Keys...**. The
+**Modify Owner Trust Level** window asks which level to apply to the checked
+keys. If they all have the same level now, that level is picked for you.
+Pick a level and click **OK**. They all get the same level. See
+[Manage Your Keys](/guides/key-management/).
 
 </Aside>
 
@@ -200,6 +210,13 @@ the owner first, in person or over a channel you trust. Then:
    or disabled. It also leaves out keys whose primary private key is not in
    the key database.
 
+   With the rPGP engine, the list also leaves out keys of another key format
+   version. A v4 key can only certify a v4 key, and a v6 key only a v6 key.
+   Other OpenPGP programs ignore a certification across versions. If none of
+   your keys fits, the list says: "None of your private keys can certify this
+   key. A key needs its primary secret key, must not be expired, revoked or
+   disabled, and must be of the same OpenPGP key version as this key."
+
    ![The Certify Key window][img-5]
 
 4. Choose when the certification **Expires**. The default is **Never**.
@@ -237,7 +254,12 @@ tick.
 
 </Steps>
 
-You need the private key that made the certification.
+You need the private key that made the certification. This needs the GnuPG
+engine. With the rPGP engine, **Revoke Certification...** is not in the menu.
+
+The key's own self-signature cannot be taken back this way. Revoking it would
+withdraw the UID, so use **Revoke UID** for that. See
+[Certifications on a UID](/guides/view-keypair-info/#certifications-on-a-uid).
 
 <Aside type="note" title="New in v2.2.4">
 
@@ -301,6 +323,6 @@ if users want it.
 
 [img-1]: https://img.bktus.com/QAqcbIEY.webp
 [img-2]: https://img.bktus.com/mhHyMwPf.webp
-[img-3]: https://img.bktus.com/dUzWQFLU.webp
+[img-3]: https://img.bktus.com/la0MGbOx.webp
 [img-4]: https://img.bktus.com/oWskDFvv.webp
 [img-5]: https://img.bktus.com/fmdDuclK.webp

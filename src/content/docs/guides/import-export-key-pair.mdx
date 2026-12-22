@@ -57,18 +57,18 @@ You can import a public or private key in a few ways.
 
 ### Choose Where the Key Comes From
 
-| Choice          | Where you find it        | What it does                                                                                                                                                       |
-| --------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **File**        | Both windows             | Pick a public or private key file.                                                                                                                                 |
-| **Editor**      | Main window only         | Imports the key from the text in the current editor tab. Paste the key into a tab first.                                                                           |
-| **Clipboard**   | Both windows             | Imports the key text you copied to your clipboard. In the **KeyPair Management** window you can also press <kbd>Ctrl</kbd>+<kbd>V</kbd>.                           |
-| **Key Package** | KeyPair Management only  | Imports keys from a protected backup file. See [KeyPackage](/advanced/key-package/).                                                                               |
-| **Key Server**  | Both windows             | Search for the person, and double-click a result to import that key. **Public keys only.** See [Key Server Operations](/guides/key-server-operations/).           |
+| Choice          | Where you find it       | What it does                                                                                                                                            |
+| --------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **File**        | Both windows            | Pick a public or private key file.                                                                                                                      |
+| **Editor**      | Main window only        | Imports the key from the text in the current editor tab. Paste the key into a tab first.                                                                |
+| **Clipboard**   | Both windows            | Imports the key text you copied to your clipboard. In the **KeyPair Management** window you can also press <kbd>Ctrl</kbd>+<kbd>V</kbd>.                |
+| **Key Package** | KeyPair Management only | Imports keys from a protected backup file. See [Key Package](/advanced/key-package/).                                                                   |
+| **Key Server**  | Both windows            | Search for the person, and double-click a result to import that key. **Public keys only.** See [Key Server Operations](/guides/key-server-operations/). |
 
 A few more details:
 
 - **File**: the file window shows **Keyring files** only: files that end in
-  `.asc` or `.gpg`. A key file can be at most 16 MB. In the **KeyPair
+  `.asc`, `.gpg` or `.pgp`. A key file can be at most 16 MB. In the **KeyPair
   Management** window, **File** > **Open** does the same. The shortcut is
   <kbd>Ctrl</kbd>+<kbd>O</kbd>.
 - **Key Server**: a key server is a website that stores public keys. If the
@@ -101,6 +101,40 @@ for a picked file was 1 MB.
 
 </Aside>
 
+## Import a Key Backup From OpenKeychain
+
+OpenKeychain, an OpenPGP app for Android, can save your keys as an encrypted
+backup file. The file is locked with a backup code: nine groups of four
+digits, shown when the backup was made. GpgFrontend can import such a file.
+
+<Steps>
+
+1. Import the backup file like any key file: with **File**, **Clipboard**,
+   **Editor** or by dropping it on the key list.
+2. GpgFrontend sees that the file is a backup and opens a **Key Backup**
+   window. It asks you to enter the backup code. If the file says how the
+   code begins, the window shows those first digits to help you.
+3. Type the code in **Backup code**. You can type it with or without dashes
+   or spaces. Tick **Show code** to see what you typed.
+4. Click **Import**. The keys inside are imported, and the
+   [import report](#check-the-result) opens.
+
+</Steps>
+
+If the code is wrong, the window says "The code did not open this backup.
+Check it and try again." You have three tries. After the third, a **Wrong
+Backup Code** message appears and nothing is imported. If the backup opens
+but holds no key, a **No Keys in Backup** message says so.
+
+A file that is locked with a plain password, not a backup code, works the
+same way. The window then asks for that password.
+
+<Aside type="note" title="New in v2.3.0">
+
+Importing OpenKeychain backups is new.
+
+</Aside>
+
 ## Check the Result
 
 After an import, the **Key Import Details** window opens. At the top it
@@ -113,21 +147,55 @@ says how it went:
   GpgFrontend checks. The extra signatures were left out, but the key itself
   was imported.
 
-Under **Summary** you see counts, such as **Imported**, **Unchanged** and
+Below that is a row of counts, such as **Imported**, **Unchanged** and
 **Not Imported**. A count of zero is hidden, except **Considered** (how many
-keys GpgFrontend looked at). Two counts only show in some cases:
+keys GpgFrontend looked at). Other counts show only when they apply:
 
+- **New User IDs**, **New Subkeys** and **New Signatures**: parts added to
+  keys you already had.
 - **New Revocations**: how many revocations (notes that cancel a key) were
   added. Importing only a revocation certificate counts as a change, so the
   window says **Import Successful**.
+- **Private Keys Read**, **Private Keys Imported** and **Private Keys
+  Unchanged**: what happened to the private keys in the file.
 - **Signature Check Limit Reached**: how many keys had signatures left out
   for this reason. rPGP checks only a limited number of signatures per key,
   to keep a crafted key from slowing GpgFrontend down. See
   [Limits](/appendix/limits/).
 
-Below that is a list of every key, failed ones too, with their **Name**,
-**Email**, **Status** and **Fingerprint**. A key that failed shows **Not
-Imported**. Point at it to see why. Click **OK** to close the window.
+Below the counts is a list of every key, failed ones too, with its **Name**,
+**Email**, **Key ID** and **Status**. Point at a row to see the key's full
+fingerprint.
+
+The **Status** says whether it is a **Public** or **Private** key, and what
+changed: **New Key**, **New UID**, **New Signature**, **New Subkey** or
+**Unchanged**. For example: **Public, New Key**. A key that failed shows
+**Not Imported**. Point at it to see why.
+
+Double-click a row to open that key's details. Right-click a row for two
+choices: **Show Key Details** and **Copy Fingerprint**. Click **OK** to close
+the window.
+
+### If a Key Shares a Key With Another Key Pair
+
+Rarely, an imported key pair carries a key (the primary key or a subkey) that
+another key pair in this key database carries too. Its **Status** then ends
+in **Shares a Key**, for example **Public, New Key, Shares a Key**. Point at
+the status to see the other key pairs. The text at the top also says how many
+keys do this.
+
+A signature made with a shared key cannot say which key pair made it. Check
+such keys with care. To see and manage the shared key, open the key's details
+and go to the **Keychain** tab. See
+[A Key Shared With Other Key Pairs](/guides/view-keypair-info/#a-key-shared-with-other-key-pairs).
+
+<Aside type="note" title="Changed in v2.3.0">
+
+The window was reworked. The counts are now a row of figures, the list shows
+the **Key ID** instead of the fingerprint, and you can open a key from the
+list. The **Shares a Key** status is new.
+
+</Aside>
 
 <Aside type="note" title="Changed in v2.2.6">
 
@@ -205,11 +273,12 @@ The public keys are now on your clipboard. Paste them into any app or file.
 If you tick no key, **Export To Clipboard** uses the rows you selected instead.
 
 To save the ticked keys to a file instead, choose **Export As Key Package**
-in the same menu. This makes a protected file, a
-[KeyPackage](/advanced/key-package/). At first it holds only the public
-keys. To add the private keys too, tick **Include private keys** in the
-window that opens. That window has more options, such as the package name
-and a PIN. See [KeyPackage](/advanced/key-package/) for all of them.
+in the same menu. This makes a
+[Key Package](/advanced/key-package/) in a new folder. At first it holds only
+the public keys. To add the private keys too, tick **Include private keys**
+in the window that opens. That window then asks how to protect the package,
+for example with a PIN. See [Key Package](/advanced/key-package/) for all the
+steps.
 
 ![Two keys ticked in KeyPair Management, with the Export Key button highlighted][img-4]
 
@@ -313,19 +382,20 @@ You can save them all in one go:
 1. In the **KeyPair Management** window, open **Operations** > **Bulk** and
    choose **Back Up All Private Keys...**. This puts every private key in the
    key database into one protected file, called a
-   [KeyPackage](/advanced/key-package/). Keys whose private parts are all on
+   [Key Package](/advanced/key-package/). Keys whose private parts are all on
    a smart card, or that hold no real private part here, are left out: such a
    backup could not sign or decrypt anything. (Changed in v2.2.6.)
-2. The same three-step window opens as for any KeyPackage, with all private
-   keys already included.
+2. The same window opens as for any Key Package, with all private keys
+   already included. When it asks what you want to do with the keys, choose
+   **Move them to another device**, so a PIN protects the backup.
 
 </Steps>
 
-A KeyPackage backup has two files, the package (`.gfpack`) and its key file
-(`.key`), plus the PIN you choose. You need all three to get your keys back,
-so keep the PIN safe too. To restore the keys, import the package as shown in
+The backup is a new folder. It holds the package (`.gfpack`) and its key file
+(`.key`). You need both files and the PIN you chose to get your keys back, so
+keep the PIN safe too. To restore the keys, import the package as shown in
 [Choose Where the Key Comes From](#choose-where-the-key-comes-from). See
-[KeyPackage](/advanced/key-package/) for the details.
+[Key Package](/advanced/key-package/) for the details.
 
 ### Where to Keep It
 
@@ -354,6 +424,6 @@ Make a backup before you do something that can lose a key:
 
 [img-1]: https://img.bktus.com/YW5QpcXn.webp
 [img-2]: https://img.bktus.com/0p7DPQv5.webp
-[img-3]: https://img.bktus.com/CSJbklPp.webp
+[img-3]: https://img.bktus.com/3uWIElU3.webp
 [img-4]: https://img.bktus.com/3Vk3HOlQ.webp
-[img-5]: https://img.bktus.com/RA1BK9Ss.webp
+[img-5]: https://img.bktus.com/VeElJ9ul.webp

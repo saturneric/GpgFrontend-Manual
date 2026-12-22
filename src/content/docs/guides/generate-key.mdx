@@ -99,22 +99,59 @@ To use another one, close the window, switch to that
 Choose what kind of key to make. If you are unsure, keep the one marked
 **Recommended**.
 
-- **Modern** (**Recommended**): small, fast keys for signing and encryption.
-  All current OpenPGP software understands them.
+- **Modern** (**Recommended**): elliptic-curve keys for signing and
+  encryption, with a high safety margin. Some older software cannot use them.
+  This choice makes a **NIST P-384** key. If that profile is hidden in
+  Settings, it makes an **Ed448** key instead.
 - **Compatibility**: an RSA key, for older systems and software that only
   accept RSA. Larger and slower to use.
 - **Hybrid encryption**: messages sent to you are also protected against
-  future quantum computers. Only recent software can encrypt to this key. You
-  only see this choice when your OpenPGP engine (the program that does the
-  encryption work, such as GnuPG) supports it. See
+  future quantum computers. Signatures still use a classical curve
+  (**Ed448**). Only recent software can encrypt to this key. You only see
+  this choice when your OpenPGP engine (the program that does the encryption
+  work, such as GnuPG) supports it. See
   [Post-Quantum Cryptography](/guides/post-quantum/).
+
+Each choice shows the algorithms it uses in small print under its
+description.
 
 ![The Key Type step][img-2]
 
+<Aside type="note" title="Changed in v2.3.0">
+
+**Modern** now makes a NIST P-384 key (v2.2.7 does too). It used to make an
+Ed25519 key. The **Hybrid encryption** choice now signs with Ed448 instead of
+Ed25519.
+
+</Aside>
+
 For other key types, open **Advanced options** and pick one from **Other
 profile**. A **profile** is a saved set of key choices, such as the algorithm
-and how long the key is valid. You can manage profiles in
+and how long the key is valid. The list puts RSA profiles first, then the
+ones under the **ECC** heading (elliptic curves), then the ones under
+**Post-Quantum**. Point at a profile to see its algorithms. You can manage
+profiles, and choose which profile each choice above uses, in
 [Settings](/guides/settings/#the-key-generation-page).
+
+### Keys on 256-Bit Curves
+
+If you pick a key on a 256-bit curve, such as **Ed25519** or **NIST P-256**,
+GpgFrontend shows this warning under the choices:
+
+> Recent reports suggest 256-bit elliptic curves such as Ed25519 and NIST
+> P-256 may be weaker than thought. For a key you will keep for years, choose
+> NIST P-384, RSA-3072 or a post-quantum profile.
+
+You can still make the key. The same warning shows on the **Review** step,
+in **Expert Mode**, when you add a subkey, and when you point at such a
+profile in **Other profile**. A hybrid that pairs one of these curves with a
+post-quantum algorithm, such as **ML-KEM-768 + X25519**, does not count.
+
+<Aside type="note" title="New in v2.3.0">
+
+The warning about 256-bit curves is new.
+
+</Aside>
 
 ## Step 3: Validity & Protection
 
@@ -147,7 +184,8 @@ your private key file can then sign and decrypt as you.
 <Steps>
 
 1. Check the summary: your user ID, the key type, when it expires, and whether
-   it has a passphrase.
+   it has a passphrase. A key on a 256-bit curve shows the warning from
+   [Keys on 256-Bit Curves](#keys-on-256-bit-curves) on its row.
 2. Click **Generate**.
 
    ![The Review step, with the Generate button][img-4]
@@ -293,8 +331,8 @@ your engine and version actually produce before you share the key.
 </Aside>
 
 [img-1]: https://img.bktus.com/r8e3pCWz.webp
-[img-2]: https://img.bktus.com/hmODN5xg.webp
+[img-2]: https://img.bktus.com/TR08PW4u.webp
 [img-3]: https://img.bktus.com/x5cFR0E8.webp
-[img-4]: https://img.bktus.com/WH8znQ1v.webp
+[img-4]: https://img.bktus.com/aWoyKjnf.webp
 [img-5]: https://img.bktus.com/RiyJaByB.webp
-[img-6]: https://img.bktus.com/pn1XP6VU.webp
+[img-6]: https://img.bktus.com/hZrHx1mP.webp

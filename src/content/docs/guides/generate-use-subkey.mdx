@@ -69,7 +69,9 @@ Under **What is the subkey for?**, click one choice:
 
 Each choice shows the algorithm it will use. GpgFrontend picks one that
 matches your primary key. A choice that does not fit your key says **Not
-available for this key.**
+available for this key.** If the algorithm is a 256-bit curve, such as
+Curve25519, a warning appears under the choices. See
+[Keys on 256-Bit Curves](/guides/generate-key/#keys-on-256-bit-curves).
 
 Then pick when the subkey **Expires**. The default is **2 years**. You can
 pick another period, **Never**, or **Custom date**.
@@ -88,9 +90,9 @@ Which post-quantum subkeys you get depends on the engine:
 - **GnuPG 2.5 or later**: Kyber subkeys are offered for any key, also for one
   in the older v4 format.
 
-For a v4 key, the window shows a note that post-quantum subkeys are not
-offered. With GnuPG 2.5 or later, look at the **Algorithm** list instead: the
-Kyber subkeys are still there.
+With the rPGP engine, the window shows a note for a v4 key: "Post-quantum
+subkeys are not offered: this key uses the v4 key format. Generate a v6 key
+to use them." With GnuPG, this note does not appear.
 
 <Aside type="note" title="Changed in v2.2.4">
 
@@ -129,8 +131,12 @@ Since v2.2.2 you can give a single subkey a new passphrase without touching
 the others. On the **Keychain** tab, right-click the subkey and choose **Change
 Passphrase**.
 
-GpgFrontend asks for the current passphrase first. Only after you enter it
-correctly does it ask you to pick a new one.
+You are asked for the current passphrase first. Only after you enter it
+correctly are you asked to pick a new one.
+
+With the GnuPG engine, a **Change Passphrase** message comes first: "GnuPG
+will ask for the old and the new passphrase in its own window." Click **OK**,
+then answer GnuPG's own window.
 
 </Aside>
 
@@ -182,9 +188,16 @@ The setup has three steps:
 
 <Aside type="note" title="Changed in v2.2.6">
 
-Exporting subkeys without the primary key now works with the rPGP engine too,
-except for version 6 keys. Before v2.2.6, it needed the GnuPG engine. You can
-also export several subkeys into one file.
+Exporting subkeys without the primary key now works with the rPGP engine too.
+Before v2.2.6, it needed the GnuPG engine. You can also export several
+subkeys into one file.
+
+</Aside>
+
+<Aside type="note" title="Changed in v2.3.0">
+
+With the rPGP engine, you can now also export the subkeys of a version 6
+key.
 
 </Aside>
 
@@ -253,7 +266,7 @@ for daily use.
 ![Meaning of '#' Symbol][img-7]
 
 To confirm, open the key's **Key Details**. On the **KeyPair** tab, the
-**Primary Key Existence** field should say **Not Exists**, and a grey line
+**Primary Key Existence** field should say **Does not exist**, and a grey line
 under the fingerprint says **The primary key's secret is not on this device.**
 
 ![Primary Key Not Exists][img-8]
@@ -366,13 +379,13 @@ One point is special to subkeys:
   **Kyber-768 + Curve25519** and **Kyber-1024 + X448**. The other pairings
   need GnuPG 2.5 or later.
 
-[img-1]: https://img.bktus.com/zKNyWvum.webp
+[img-1]: https://img.bktus.com/y3arvbos.webp
 [img-2]: https://img.bktus.com/2THvIncT.webp
-[img-3]: https://img.bktus.com/IAYMoMTM.webp
+[img-3]: https://img.bktus.com/J9hyCZdn.webp
 [img-4]: https://img.bktus.com/CXK2etC0.webp
 [img-5]: https://img.bktus.com/uX8ib9cM.webp
-[img-6]: https://img.bktus.com/j7fhKo95.webp
+[img-6]: https://img.bktus.com/E8Jd7dml.webp
 [img-7]: https://img.bktus.com/xAZSZygx.webp
-[img-8]: https://img.bktus.com/yckPnFot.webp
+[img-8]: https://img.bktus.com/HAym6bdm.webp
 [img-9]: https://img.bktus.com/ZVrMMMFw.webp
 [img-10]: https://img.bktus.com/rLrhKOWX.webp

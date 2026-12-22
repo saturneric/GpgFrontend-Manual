@@ -25,8 +25,8 @@ Most people don't need to think hard about this. If you're not sure:
 <CardGrid>
 <Card title="Just use the default" icon="approve-check-circle">
 
-GpgFrontend picks **Ed25519 / Curve25519** (a modern elliptic-curve key) with
-the GnuPG engine. It is fast, strong, and works with most tools.
+GpgFrontend picks **NIST P-384** (a strong elliptic-curve key) with both
+engines. Every current OpenPGP program can read it.
 
 </Card>
 <Card title="Need to work with old systems?" icon="laptop">
@@ -43,6 +43,16 @@ other tools yet.
 </Card>
 </CardGrid>
 
+<Aside type="note" title="Changed in v2.3.0">
+
+The default used to be **Ed25519 / Curve25519**. It is now NIST P-384 (also in
+v2.2.7), because recent reports suggest 256-bit curves such as Ed25519 and NIST
+P-256 may be weaker than thought. GpgFrontend now warns when you make a key on
+one of them. See
+[Keys on 256-Bit Curves](/guides/generate-key/#keys-on-256-bit-curves).
+
+</Aside>
+
 ### A Good Balance: RSA + Curve25519
 
 For the best mix of compatibility and speed, you can use **RSA** for the
@@ -50,21 +60,24 @@ For the best mix of compatibility and speed, you can use **RSA** for the
 **subkeys** (signing, encryption, or authentication). RSA keeps you compatible
 with older systems, while Curve25519 stays fast for everyday work.
 
+Curve25519 is a 256-bit curve, so GpgFrontend warns when you make such a
+subkey. For subkeys you will keep for years, NIST P-384 is the safer pick.
+
 ## At a Glance
 
-| Algorithm                | Group        | Used for       | Engines                                                                        | Notes                          |
-| ------------------------ | ------------ | -------------- | ------------------------------------------------------------------------------ | ------------------------------ |
-| RSA                      | Classical    | Sign + Encrypt | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Best compatibility; slower     |
-| DSA                      | Classical    | Sign           | <Badge text="GnuPG" variant="note" />                                          | Legacy; avoid for new keys     |
-| ElGamal (ELG-E)          | Classical    | Encrypt only   | <Badge text="GnuPG" variant="note" />                                          | Rarely needed today            |
-| ECDSA (NIST curves)      | Elliptic     | Sign           | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Standardized by NIST           |
-| EdDSA (Ed25519 / Ed448)  | Elliptic     | Sign           | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Modern default for signing     |
-| ECDH (Curve25519 / X448) | Elliptic     | Encrypt        | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Modern default for encryption  |
-| Brainpool curves         | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" />                                     | Non-NIST alternative           |
-| secp256k1                | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" />                                     | Used in blockchain             |
-| ML-DSA                   | Post-Quantum | Sign           | <Badge text="rPGP only" variant="tip" />                                   | New; OpenPGP v6                |
-| SLH-DSA                  | Post-Quantum | Sign           | <Badge text="rPGP only" variant="tip" />                                   | New; large signatures          |
-| Kyber / ML-KEM           | Post-Quantum | Encrypt        | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> | New; always hybrid             |
+| Algorithm                | Group        | Used for       | Engines                                                                        | Notes                         |
+| ------------------------ | ------------ | -------------- | ------------------------------------------------------------------------------ | ----------------------------- |
+| RSA                      | Classical    | Sign + Encrypt | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Best compatibility; slower    |
+| DSA                      | Classical    | Sign           | <Badge text="GnuPG" variant="note" />                                          | Legacy; avoid for new keys    |
+| ElGamal (ELG-E)          | Classical    | Encrypt only   | <Badge text="GnuPG" variant="note" />                                          | Rarely needed today           |
+| ECDSA (NIST curves)      | Elliptic     | Sign           | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Standardized by NIST; default |
+| EdDSA (Ed25519 / Ed448)  | Elliptic     | Sign           | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Modern, fast signing          |
+| ECDH (Curve25519 / X448) | Elliptic     | Encrypt        | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Modern, fast encryption       |
+| Brainpool curves         | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" /> <Badge text="rPGP" variant="tip" /> | Non-NIST; P-512 GnuPG only    |
+| secp256k1                | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" />                                     | Used in blockchain            |
+| ML-DSA                   | Post-Quantum | Sign           | <Badge text="rPGP only" variant="tip" />                                       | New; OpenPGP v6               |
+| SLH-DSA                  | Post-Quantum | Sign           | <Badge text="rPGP only" variant="tip" />                                       | New; large signatures         |
+| Kyber / ML-KEM           | Post-Quantum | Encrypt        | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> | New; always hybrid            |
 
 Some rows have exceptions:
 
@@ -148,6 +161,9 @@ when computing power or storage is limited. OpenPGP uses ECC in a few forms.
 - [**Brainpool curves (P-256, P-384, P-512)**][rfc5639]:
   an alternative to the NIST curves with similar strength but independently chosen
   parameters. Often used where non-NIST curves are preferred for compliance.
+  The rPGP engine can make and use keys on P-256 and P-384 (new in v2.3.0).
+  It cannot make keys on P-512 or encrypt to them. Use the GnuPG engine for
+  those.
 - **Curve25519 and X448**: optimized for speed and common in modern apps.
   - [**Curve25519**][wiki-curve25519]: used for key
     exchange (the partner of [Ed25519][wiki-eddsa]),
@@ -170,7 +186,8 @@ be faster, safer, and harder to misuse than older schemes like DSA or ECDSA.
 - **Curves**:
   - [**Ed25519**][wiki-eddsa]: about 128-bit
     security, fast, with small keys. Great for secure messaging, blockchain, and
-    most modern uses.
+    most modern uses. As a 256-bit curve, it gets a warning when you make a
+    key with it.
   - [**Ed448**][wiki-curve448]: about 224-bit security for
     cases that need stronger or longer-term protection, at some cost in speed.
 
@@ -270,7 +287,7 @@ Under rPGP, Kyber-768 pairs with Curve25519 and Kyber-1024 pairs with X448.
 
 Hybrid KEM keys are more sensitive to compatibility than classic RSA or Curve25519
 keys, and the two engines don't encode them the same way. If you need the widest
-compatibility, prefer classic RSA or Curve25519 keys for now.
+compatibility, prefer classic RSA or NIST P-384 keys for now.
 
 [wiki-rsa]: https://en.wikipedia.org/wiki/RSA_cryptosystem
 [wiki-elgamal]: https://en.wikipedia.org/wiki/ElGamal_encryption

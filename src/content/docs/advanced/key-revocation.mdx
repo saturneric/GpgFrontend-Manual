@@ -3,7 +3,7 @@ title: Key Revocation
 description: "Make a revocation certificate in GpgFrontend, and use it to mark a lost, stolen or unused key as no longer valid."
 sidebar:
   label: Key Revocation
-  order: 7
+  order: 8
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
@@ -74,10 +74,25 @@ The longer way goes through the key's own window:
    private primary key you have.
 
 3. The **Revocation Options** window opens. Pick a reason under **Revocation
-   Reason (Code)**. If you like, type more details under **Revocation Reason
-   (Text)**. Click **OK**.
+   Reason (Code)**:
+
+   - `0 -> No reason given`
+   - `1 -> It may have been compromised`: someone else may have your private
+     key.
+   - `2 -> A newer key replaces it`
+   - `3 -> It is no longer used`: picked for you.
+
+   If you like, type more details under **Revocation Reason (Text)**. Click
+   **OK**.
 
    ![The Revocation Options window][img-2]
+
+   <Aside type="note" title="Changed in v2.3.0">
+
+   The reasons have new, clearer names, and `3` is picked for you. For
+   example, `1` used to read `This key is no more safe.`
+
+   </Aside>
 
 4. Choose where to save the file. A name is already filled in, in the form
    `Name<email>(key ID).rev`. On Windows it is `Name[email](key ID).rev`.
@@ -169,6 +184,6 @@ v2.2.6, rPGP said "No keys found to import".
 - **Tell people.** After you publish the revocation, ask your contacts to
   refresh your key.
 
-[img-1]: https://img.bktus.com/LuGu6I4O.webp
+[img-1]: https://img.bktus.com/tKevtHJN.webp
 [img-2]: https://img.bktus.com/augW0vFn.webp
 [img-3]: https://img.bktus.com/cpheq10M.webp

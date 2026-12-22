@@ -150,17 +150,32 @@ need them, make sure you have another copy before you start.
 1. Open the **Smart Card Controller** window and click **Generate Card Keys**.
    The **Card Key Generation** window opens.
 
-2. Type your **Name** and **Email**. **Comment** is optional.
+2. Type your **Name** and **Email**. Both are needed. **Comment** is
+   optional. If something you typed breaks a rule, a short warning appears
+   under that field. The rules are the same as for a new key pair (see
+   [Step 1: Identity](/guides/generate-key/#step-1-identity)).
 
-3. Pick an **Expire Date**, or tick **Non Expire** for keys that never
-   expire. The earliest date you can pick is two years from today.
+3. Under **Expire Date**, pick how long the keys are valid. The default is
+   **2 years**. You can pick another period, **Never**, or **Custom date**.
+   With **Custom date**, a date field appears beside the list. The earliest
+   date you can pick is tomorrow.
 
 4. Click **Generate**. This replaces any keys that are already on the card.
    The window warns about this, but does not ask you to confirm.
 
 5. Wait for the message "Card key generation completed successfully."
+   If the card reports an error, the window stays open, so you can change
+   something and try again.
 
 </Steps>
+
+<Aside type="note" title="Changed in v2.3.0">
+
+**Expire Date** now offers the same periods as a new key pair, starting at
+2 years. Before, it was a date field with a **Non Expire** box, and the
+earliest date was two years from today.
+
+</Aside>
 
 The catch is that you cannot back up the signing and login keys, because
 they cannot be copied off the card. If the card is lost or breaks, those keys
