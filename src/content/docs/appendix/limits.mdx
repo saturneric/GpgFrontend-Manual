@@ -40,14 +40,16 @@ algorithm. It is not the same as an app [profile](/advanced/profiles/).
 
 ## Files and Imports
 
-| What                                        | Limit                                  | Where you see it                                             | More                                                                                |
-| ------------------------------------------- | -------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Key file you import                         | At most 16 MB                          | Importing from a file, or dropping files on a key list       | [Import & Export Key Pair](/guides/import-export-key-pair/)                         |
-| File opened in the Text Editor              | At most 4 MB                           | Opening a file as text                                       | [The Main Window](/guides/understand-interface/)                                    |
-| Revocation certificate you import           | At most 1 MB                           | Importing a revocation certificate in the Key Details window | [Key Revocation](/advanced/key-revocation/)                                         |
-| Text the OpenPGP Structure Inspector reads  | At most 16 MB in the current tab       | The menu item is greyed out above that                       | [OpenPGP Structure Inspector](/advanced/pgp-inspector/)                             |
-| Answer from a key server                    | At most 16 MB                          | Searching or refreshing a key                                | [Key Server Operations](/guides/key-server-operations/#only-the-keys-you-asked-for) |
-| Signatures checked per key on import (rPGP) | At most 4,096. Extra ones are left out | **Key Import Details** window                                | [Import & Export Key Pair](/guides/import-export-key-pair/#check-the-result)        |
+| What                                               | Limit                                  | Where you see it                                                      | More                                                                                 |
+| -------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Key file you import                                | At most 16 MB                          | Importing from a file, or dropping files on a key list                | [Import & Export Key Pair](/guides/import-export-key-pair/)                          |
+| File opened in the Text Editor                     | At most 4 MB                           | Opening a file as text                                                | [The Main Window](/guides/understand-interface/)                                     |
+| Revocation certificate you import                  | At most 1 MB                           | Importing a revocation certificate in the Key Details window          | [Key Revocation](/advanced/key-revocation/)                                          |
+| Text or file the OpenPGP Structure Inspector reads | At most 16 MB                          | The menu item is greyed out above that, in a tab or in the File Panel | [OpenPGP Structure Inspector](/advanced/pgp-inspector/)                              |
+| Answer from a key server                           | At most 16 MB                          | Searching or refreshing a key                                         | [Key Server Operations](/guides/key-server-operations/#only-the-keys-you-asked-for)  |
+| Signatures checked per key on import (rPGP)        | At most 4,096. Extra ones are left out | **Key Import Details** window                                         | [Import & Export Key Pair](/guides/import-export-key-pair/#check-the-result)         |
+| Files in one folder batch                          | At most 100,000                        | **Too Many Files**                                                    | [Work on Each File in a Folder](/guides/file-operations/#if-a-folder-cannot-be-done) |
+| File or folder you work on in the Android app      | At most 2 GB                           | A message that the file is too large                                  | [Everyday Use on Android](/android/everyday-use/)                                    |
 
 A key file that is too large shows "The target file is too large for a
 keyring." A dropped file that is too large is skipped, and a message lists
@@ -62,26 +64,42 @@ Before v2.2.5, a key file you picked could be at most 1 MB.
 
 ## Passphrases and PINs
 
-| What                                                                    | Limit                                  | Where you see it                                     | More                                                                           |
-| ----------------------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------ |
-| A PIN or passphrase you choose for a KeyPackage, a profile file, or the program's own key | At least 8 characters | The window where you choose it                       | [Application Secure Key](/advanced/app-secure-key/#pin-at-startup)             |
-| How long the rPGP passphrase window waits                               | 0 to 3600 seconds. 0 means **Never**   | Settings, **rPGP**, **Passphrase Prompt**            | [Settings](/guides/settings/#passphrase-prompt)                                |
-| How long rPGP remembers an unused passphrase                            | 1 to 1440 minutes (24 hours)           | Settings, **rPGP**, **Password Cache**               | [Settings](/guides/settings/#password-cache)                                   |
-| How long rPGP remembers a passphrase in total                           | 1 to 10080 minutes (7 days)            | Settings, **rPGP**, **Password Cache**               | [Settings](/guides/settings/#password-cache)                                   |
+| What                                                                                       | Limit                                | Where you see it                          | More                                                                                              |
+| ------------------------------------------------------------------------------------------ | ------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A PIN or passphrase you choose for a key package, a profile file, or the program's own key | At least 8 characters                | The window where you choose it            | [Application Secure Key](/advanced/app-secure-key/#pin-at-startup)                                |
+| Passphrase for saving changes back into a profile file                                     | At least 4 characters                | **Protect This Profile File**             | [Profiles](/advanced/profiles/#save-your-changes-back-into-the-file)                              |
+| Tries at the backup code of an OpenKeychain backup                                         | 3                                    | **Key Backup** window                     | [Import & Export Key Pair](/guides/import-export-key-pair/#import-a-key-backup-from-openkeychain) |
+| Tries at a passphrase that gfpipe asks for                                                 | 3                                    | gfpipe's window or the terminal           | [gfpipe](/advanced/gfpipe/#unlock-a-private-key-that-has-a-passphrase)                            |
+| How long the rPGP passphrase window waits                                                  | 0 to 3600 seconds. 0 means **Never** | Settings, **rPGP**, **Passphrase Prompt** | [Settings](/guides/settings/#passphrase-prompt)                                                   |
+| How long rPGP remembers an unused passphrase                                               | 1 to 1440 minutes (24 hours)         | Settings, **rPGP**, **Password Cache**    | [Settings](/guides/settings/#password-cache)                                                      |
+| How long rPGP remembers a passphrase in total                                              | 1 to 10080 minutes (7 days)          | Settings, **rPGP**, **Password Cache**    | [Settings](/guides/settings/#password-cache)                                                      |
 
 A PIN or passphrase that is too short shows "The PIN must be at least 8
-characters." or "The passphrase must be at least 8 characters."
+characters." or "The passphrase must be at least 8 characters." The lower
+limit of 4 characters when you save back into a profile file lets you keep
+the passphrase of a file made by an older version.
 
-## KeyPackages and Profiles
+## Key Packages and Profiles
 
-| What                                       | Limit                                   | Where you see it                                   | More                                                           |
-| ------------------------------------------ | --------------------------------------- | -------------------------------------------------- | -------------------------------------------------------------- |
-| KeyPackage file you import                 | At most 32 MB                           | Import KeyPackage window                           | [KeyPackage](/advanced/key-package/#import-the-keypackage)     |
-| KeyPackage key file you import             | At most 1 MB                            | Import KeyPackage window                           | [KeyPackage](/advanced/key-package/#import-the-keypackage)     |
-| Name of a new KeyPackage                   | 1 to 200 characters                     | Export KeyPackage window                           | [KeyPackage](/advanced/key-package/#create-a-keypackage)       |
-| Recent profiles listed                     | The 8 most recent                       | **Profiles** > **Open Recent**                     | [Profiles](/advanced/profiles/#the-profiles-menu)              |
+| What                                   | Limit                                       | Where you see it                      | More                                                       |
+| -------------------------------------- | ------------------------------------------- | ------------------------------------- | ---------------------------------------------------------- |
+| Key package you import                 | At most 256 MB                              | **Import Key Package** window         | [Key Package](/advanced/key-package/#import-a-key-package) |
+| Key file you import with a key package | At most 1 MB                                | **Import Key Package** window         | [Key Package](/advanced/key-package/#import-a-key-package) |
+| Plain key you copy with **Copy Key**   | Cleared from the clipboard after 60 seconds | **Key Package Exported** window       | [Key Package](/advanced/key-package/#export-a-key-package) |
+| Name of a new profile                  | At most 64 characters                       | **New Profile** window, **Name** step | [Profiles](/advanced/profiles/#make-a-new-profile)         |
+| Recent profiles listed                 | The 8 most recent                           | **Profiles** > **Open Recent**        | [Profiles](/advanced/profiles/#the-profiles-menu)          |
 
-A KeyPackage name also cannot start or end with a space, or end with a dot.
+A package that is too large shows "This file is too large to be a key
+package." The export warns you when it writes a package that is larger than
+this. The clipboard is only cleared if the key is still on it.
+
+<Aside type="note" title="Changed in v2.3.0">
+
+Before v2.3.0, a key package you imported could be at most 32 MB. You also
+chose a name for a new key package. Now the export makes up the name of the
+new folder.
+
+</Aside>
 
 ## Key Databases
 
@@ -97,12 +115,25 @@ limit sooner. rPGP key databases do not have this limit.
 
 ## Email
 
-| What                                         | Limit                                     | Where you see it                                  | More                                                                     |
-| -------------------------------------------- | ----------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------ |
-| Messages shown at a time                     | Pages of 50                               | IMAP Controller message list                      | [Read Mail](/email/reading-imap/#find-a-message)                        |
-| Search results                               | The newest 50 matches                     | IMAP Controller search                            | [Read Mail](/email/reading-imap/#find-a-message)                        |
-| Message you open                             | At most 64 MB                             | IMAP Controller                                   | [Read Mail](/email/reading-imap/#very-large-messages)                   |
-| File you attach                              | At most 48 MB for each file               | Mail Editor                                       | [Write and Protect a Message](/email/compose-protect/#attach-files)          |
+| What                                              | Limit                                           | Where you see it                    | More                                                                |
+| ------------------------------------------------- | ----------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------- |
+| Messages shown at a time                          | Pages of 50                                     | **Mailbox** message list            | [Mailbox](/email/mailbox/#find-your-way-around)                     |
+| Search in one folder                              | The newest 50 matches                           | **Mailbox** search                  | [Mailbox](/email/mailbox/#search-for-messages)                      |
+| Search in all folders                             | The newest 200 matches, from at most 64 folders | **Mailbox** search, **All Folders** | [Mailbox](/email/mailbox/#search-for-messages)                      |
+| Message whose signature is checked without asking | At most 1 MB                                    | **Mailbox** message list            | [Mailbox](/email/mailbox/#signed-and-encrypted-messages)            |
+| Message you open                                  | At most 64 MB                                   | **Mailbox**                         | [Mailbox](/email/mailbox/#very-large-messages)                      |
+| File you attach                                   | At most 48 MB for each file                     | **Mail Editor**                     | [Write and Protect a Message](/email/compose-protect/#attach-files) |
+
+The signature of a larger message is checked only when you ask.
+
+## Encrypted Notes
+
+| What                              | Limit                               | Where you see it           | More                                                            |
+| --------------------------------- | ----------------------------------- | -------------------------- | --------------------------------------------------------------- |
+| Picture in a note                 | At most 20 MB and 40 million pixels | The picture is not added   | [Encrypted Notes](/guides/encrypted-notes/#add-pictures)        |
+| Text of a note                    | At most 32 MB                       | Opening or saving the note | [Encrypted Notes](/guides/encrypted-notes/)                     |
+| Whole note, with all its pictures | At most 256 MB                      | Opening or saving the note | [Encrypted Notes](/guides/encrypted-notes/#add-pictures)        |
+| Files inside one note             | At most 2,000                       | Opening or saving the note | [Encrypted Notes](/guides/encrypted-notes/#what-a-note-file-is) |
 
 ## Instant Messaging
 
@@ -121,15 +152,15 @@ message.
 GpgFrontend gives up when a server does not answer in time. Most of these
 times count from the server's last sign of life, not from the start.
 
-| What                                               | Waits up to   | More                                                                            |
-| -------------------------------------------------- | ------------- | ------------------------------------------------------------------------------- |
-| Testing a key server you add, or **Test Selected** | 8 seconds     | [Key Server Operations](/guides/key-server-operations/#choose-your-key-servers) |
-| Each answer when you search, publish or refresh keys on a key server | 15 seconds | [Key Server Operations](/guides/key-server-operations/)          |
-| Checking a proxy (**Test Server Url Accessibility**) | 10 seconds  | [Settings](/guides/settings/#the-network-page)                                  |
-| Finding your mail servers when you add an account  | 4 seconds     | [Mail Accounts and Sending](/email/accounts-sending/#how-gpgfrontend-finds-your-servers) |
-| Reading mail: each answer from the IMAP server     | 30 seconds    | [Read Mail from Your Server](/email/reading-imap/)                              |
-| Testing the sending (SMTP) connection              | 30 seconds    | [Mail Accounts and Sending](/email/accounts-sending/#test-the-connection)            |
-| Sending a message: each answer from the SMTP server | 60 seconds   | [Mail Accounts and Sending](/email/accounts-sending/#send-a-message)                 |
+| What                                                                 | Waits up to | More                                                                                     |
+| -------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------- |
+| Testing a key server you add, or **Test Selected**                   | 8 seconds   | [Key Server Operations](/guides/key-server-operations/#choose-your-key-servers)          |
+| Each answer when you search, publish or refresh keys on a key server | 15 seconds  | [Key Server Operations](/guides/key-server-operations/)                                  |
+| Checking a proxy (**Test Server Url Accessibility**)                 | 10 seconds  | [Settings](/guides/settings/#the-network-page)                                           |
+| Finding your mail servers when you add an account                    | 4 seconds   | [Mail Accounts and Sending](/email/accounts-sending/#how-gpgfrontend-finds-your-servers) |
+| Reading mail: each answer from the IMAP server                       | 30 seconds  | [Mailbox](/email/mailbox/)                                                               |
+| Testing the sending (SMTP) connection                                | 30 seconds  | [Mail Accounts and Sending](/email/accounts-sending/#test-the-connection)                |
+| Sending a message: each answer from the SMTP server                  | 60 seconds  | [Mail Accounts and Sending](/email/accounts-sending/#send-a-message)                     |
 
 IMAP is the way GpgFrontend reads mail from your mail server. SMTP is the way
 it sends mail.

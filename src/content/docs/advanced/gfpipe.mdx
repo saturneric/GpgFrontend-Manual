@@ -1,0 +1,268 @@
+---
+title: Use Your Keys on the Command Line With gfpipe
+description: "gfpipe signs, verifies, encrypts and decrypts with the keys of a key package. It understands gpg's command line, so git and scripts can use it in place of gpg."
+sidebar:
+  label: gfpipe
+  order: 7
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+**gfpipe** is a small command-line tool. It signs, verifies, encrypts and
+decrypts with the keys of one [key package](/advanced/key-package/). It
+understands the command line of `gpg` (the GnuPG program), so git and scripts
+that call `gpg` can call gfpipe instead.
+
+You look after your keys in GpgFrontend. gfpipe only uses them. It does no
+key management: it cannot make, import, change or delete keys.
+
+<Aside type="note" title="New in v2.3.0">
+
+gfpipe is new.
+
+</Aside>
+
+## Where You Get It
+
+- **With GpgFrontend**: the official downloads for Windows, macOS and Linux,
+  and the Flatpak, include gfpipe. When you export a key package for git,
+  scripts or CI, GpgFrontend copies gfpipe into the new folder. The Mac App
+  Store edition (GpgFrontend Lite) and the Android app do not have it. See
+  [Editions and Builds](/appendix/builds/#the-gfpipe-command-line-tool).
+- **On its own**: [gfpipe][gfpipe-repo] also comes as a single program that
+  needs nothing installed. It runs on more systems than GpgFrontend does,
+  such as servers and CI, older and 32-bit Linux, and RISC-V and LoongArch
+  chips. Just give it a key package.
+
+## Set It Up in Three Steps
+
+<Steps>
+
+1. In GpgFrontend, export the keys you want as a key package. On the
+   **Purpose** step, choose **Use them with git, scripts or CI**. To sign or
+   decrypt, tick **Include private keys** on the **Keys** step. See
+   [Export a Key Package](/advanced/key-package/#export-a-key-package).
+
+2. You get a new folder with the package, its key and gfpipe in it.
+
+3. Run gfpipe from that folder. It uses only those keys. To list them:
+
+   ```sh
+   cd ~/Documents/KeyPackage_q7Hm2Rk9
+   ./gfpipe keys
+   ```
+
+   On Windows, type `.\gfpipe keys` in PowerShell.
+
+</Steps>
+
+Run `gfpipe help` to see every command and option.
+
+The keys are used as they were when you exported them. If you change a key in
+GpgFrontend later, for example to extend its expiry date, export the package
+again.
+
+## How gfpipe Finds the Package and Its Key
+
+gfpipe looks for the **key package** in this order, and uses the first it
+finds:
+
+1. The `--keypack` option.
+2. The `GFPIPE_KEYPACK` environment variable.
+3. The only `.gfpack` file in gfpipe's own folder. If there are several,
+   gfpipe asks you to name one.
+
+You can give a full path, or only the name of a package that lies beside
+gfpipe, such as `--keypack KeyPackage_q7Hm2Rk9`.
+
+A package with a **plain key** also needs that key. gfpipe looks for it in
+this order:
+
+1. The `--key-file` option, which names a file holding the key.
+2. The `GFPIPE_KEY` environment variable, which holds the key itself.
+3. The `GFPIPE_KEY_FILE` environment variable, which names a file holding the
+   key.
+4. The `.gfkey` file beside the package, with the same name.
+
+A package of public keys only needs no key. gfpipe cannot open a package that
+is protected by a PIN. Export the keys again for git, scripts or CI instead.
+
+`--keypack` can also name a file of public keys (`.asc`, `.gpg` or `.pgp`),
+as `gpg --export` writes it. gfpipe then checks signatures and encrypts with
+those keys. Except on Windows, it keeps a package of them beside the file.
+
+## Unlock a Private Key That Has a Passphrase
+
+A private key in the package keeps its passphrase, unless you removed it when
+you exported. gfpipe gets the passphrase in this order:
+
+1. From the command line: `--passphrase-file FILE`, or `--passphrase-fd N` to
+   read it from another input (`0` is standard input).
+2. From your computer's key store, if you saved it there.
+3. By asking you: in a system window, or with pinentry on Linux, or else in
+   the terminal.
+
+When gfpipe asks, you have **3 tries**. After a wrong passphrase it says
+"Bad passphrase, try again." When the passphrase is right, gfpipe offers to
+**Save it in this computer's key store**, so it does not ask again next time.
+
+| System  | Key store                      | Where gfpipe asks                         |
+| ------- | ------------------------------ | ----------------------------------------- |
+| Windows | Credential Manager             | The Windows credential window, or console |
+| macOS   | The login keychain             | A system alert, or the terminal           |
+| Linux   | The Secret Service (libsecret) | GNOME's prompt, pinentry, or terminal     |
+
+You can also save or remove a passphrase yourself. `KEY` is a key ID, a
+fingerprint or an email address of a key in the package:
+
+```sh
+gfpipe passphrase set KEY      # check the passphrase, then save it
+gfpipe passphrase forget KEY   # remove it from the key store
+```
+
+`passphrase set` asks for the passphrase in the terminal without showing it,
+or reads one line from standard input.
+
+To keep gfpipe from asking:
+
+- `GFPIPE_NO_KEYSTORE=1` leaves the key store alone.
+- `GFPIPE_NO_PROMPT=1`, or `--pinentry-mode loopback`, never asks.
+- `--no-tty` never asks in the terminal.
+
+## Commands
+
+| Command                      | What it does                             | gpg form                    |
+| ---------------------------- | ---------------------------------------- | --------------------------- |
+| `sign [--detach \| --clear]` | Signs                                    | `-s`, `-b`, `--clearsign`   |
+| `verify [SIGNATURE] [DATA]`  | Checks a signature                       | `--verify`                  |
+| `encrypt -r KEY...`          | Encrypts, and signs too with `-s -u KEY` | `-e`                        |
+| `-c`, `--symmetric`          | Encrypts with a passphrase only          |                             |
+| `decrypt`                    | Decrypts, and checks a signature inside  | `-d`                        |
+| `keys [KEY...]`              | Lists keys                               | `-k`, `-K`, `--with-colons` |
+| `export [KEY...]`            | Writes out public keys                   | `--export`, `-a`            |
+| `passphrase set KEY`         | Saves a passphrase in the key store      |                             |
+| `passphrase forget KEY`      | Removes it from there                    |                             |
+| `version`, `help`            | Shows the version, or the help           |                             |
+
+gfpipe reads from standard input and writes to standard output, unless you
+name files. Signing or encrypting a named file writes `FILE.gpg`, `FILE.sig`
+or `FILE.asc` next to it, as gpg does.
+
+## Options
+
+| Option                   | What it does                                      |
+| ------------------------ | ------------------------------------------------- |
+| `-u`, `--local-user KEY` | The key to sign with                              |
+| `-r`, `--recipient KEY`  | A key to encrypt to. Only keys in the package     |
+| `-a`, `--armor`          | Writes text (ASCII armor) instead of binary       |
+| `-o`, `--output FILE`    | Writes to FILE. Add `--yes` to replace a file     |
+| `--passphrase-file FILE` | A passphrase, for a key that has one, or for `-c` |
+| `--passphrase-fd N`      | The same, read from input number N                |
+| `--status-fd N`          | Writes gpg's status lines to output number N      |
+| `--keypack NAME\|PATH`   | The key package                                   |
+| `--key-file FILE`        | The file holding the package's plain key          |
+
+A key (`KEY`) can be a key ID, a fingerprint, an email address or part of a
+user ID, as with gpg. Long options can be shortened, as long as only one
+option starts that way.
+
+### Options gfpipe Refuses
+
+gfpipe never ignores an option it does not know. It stops with an error:
+
+- **Key management**, such as `--import`, `--gen-key`, `--edit-key`,
+  `--delete-keys`, `--send-keys` or `--recv-keys`. gfpipe says "gfpipe does
+  no key management. Manage keys in GpgFrontend and export a key package for
+  gfpipe."
+- **Other places to take keys from**: `--homedir`, `--keyring`,
+  `--secret-keyring`, `--primary-keyring` and `--options`. gfpipe takes keys
+  only from its key package. Name another package with `--keypack` or
+  `GFPIPE_KEYPACK`.
+- **Anything else it does not know**: gfpipe says `invalid option`.
+
+Many gpg options that make no difference to gfpipe, such as `--batch` or
+`--trust-model`, are accepted and do nothing.
+
+## Environment Variables
+
+| Variable             | What it does                                      |
+| -------------------- | ------------------------------------------------- |
+| `GFPIPE_KEYPACK`     | The key package, by path or by name beside gfpipe |
+| `GFPIPE_KEY`         | The plain key itself                              |
+| `GFPIPE_KEY_FILE`    | A file holding the plain key                      |
+| `GFPIPE_NO_KEYSTORE` | Set to `1`: never use the key store               |
+| `GFPIPE_NO_PROMPT`   | Set to `1`: never ask for a passphrase            |
+| `GFPIPE_PINENTRY`    | The pinentry program to ask with                  |
+
+`GFPIPE_NO_KEYSTORE` and `GFPIPE_NO_PROMPT` count as set for any value except
+`0`.
+
+## Sign Your Git Commits
+
+<Steps>
+
+1. Export a key package with your signing key, as in
+   [Set It Up in Three Steps](#set-it-up-in-three-steps). Tick **Include
+   private keys**.
+
+2. Tell git to use gfpipe. The **Key Package Exported** window shows the
+   exact command, with the path of your new folder. Click it to copy it, then
+   run it in a terminal:
+
+   ```sh
+   git config --global gpg.program "/home/alice/Documents/KeyPackage_q7Hm2Rk9/gfpipe"
+   ```
+
+3. Turn on signing in git, if it is not on yet:
+
+   ```sh
+   git config --global commit.gpgsign true
+   ```
+
+   git signs with the key that matches your git email address. To pick
+   another key, set `git config --global user.signingkey KEY`.
+
+4. Make a commit. To check the signatures, run `git log --show-signature`.
+
+</Steps>
+
+To only check other people's signed commits, a package of their public keys
+is enough. It needs no key and no passphrase.
+
+## Use It in Scripts and CI
+
+A few examples:
+
+```sh
+# Encrypt a file to Alice, as text
+gfpipe encrypt -r alice@example.com -a < report.txt > report.txt.asc
+
+# Decrypt it again
+gfpipe decrypt < report.txt.asc > report.txt
+
+# Sign a file: writes release.tar.gz.asc next to it
+gfpipe sign --detach -a release.tar.gz
+
+# Check that signature
+gfpipe verify release.tar.gz.asc release.tar.gz
+```
+
+In a CI system, keep the plain key as a secret, and give it to gfpipe in
+`GFPIPE_KEY`. **Copy Key** in the **Key Package Exported** window copies it.
+Set `GFPIPE_NO_PROMPT=1`, so that gfpipe never waits for someone to type.
+
+Tools that read gpg's status lines can ask for them with `--status-fd`.
+
+## Exit Codes
+
+Like gpg, gfpipe ends with one of these codes:
+
+| Code | Meaning                 |
+| ---- | ----------------------- |
+| `0`  | It worked               |
+| `1`  | A signature is not good |
+| `2`  | Any other error         |
+
+The reason is written to standard error.
+
+[gfpipe-repo]: https://github.com/saturneric/gfpipe

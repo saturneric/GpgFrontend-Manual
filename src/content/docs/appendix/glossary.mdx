@@ -61,6 +61,14 @@ A long code that is different for every key. Compare it with the owner, by a
 way you trust, to be sure a key is really theirs. See
 [Fingerprint](/guides/view-keypair-info/#fingerprint).
 
+### gfpipe
+
+A small command-line tool that signs, verifies, encrypts and decrypts with the
+keys of one [key package](#key-package). It understands gpg's command line, so
+git and scripts can use it in place of gpg. It comes with GpgFrontend for
+Windows, macOS and Linux, but not with GpgFrontend Lite. See
+[gfpipe](/advanced/gfpipe/).
+
 ### GnuPG
 
 Also called **GPG**. The most widely used free program for OpenPGP. It is one
@@ -104,6 +112,15 @@ A short code that names a key. It is easier to read than the fingerprint, but
 not as safe for checking that a key is genuine. See
 [Key ID](/guides/view-keypair-info/#primary-key).
 
+### Key Package
+
+A sealed file (`.gfpack`) that holds a set of your keys. Use it to move your
+keys to another device, or to use them with git and scripts through
+[gfpipe](#gfpipe). A package for another device opens with a separate key file
+and a PIN. A package for git and scripts opens with a
+[plain key](#plain-key) instead. A package of public keys only needs neither.
+See [Key Package](/advanced/key-package/).
+
 ### Key Pair
 
 Your [public key](#public-key) and your [private key](#private-key) together.
@@ -116,17 +133,18 @@ A place on the internet that stores public keys, like a phone book for keys.
 You can find, publish and update keys there. See
 [Key Server Operations](/guides/key-server-operations/).
 
-### KeyPackage
-
-An encrypted file (`.gfpack`) that holds a set of your keys, so you can move
-them to another computer. It is opened with a separate key file and a PIN. See
-[KeyPackage](/advanced/key-package/).
-
 ### Lite Edition
 
-**GpgFrontend Lite**, the edition in the Mac App Store. GnuPG is not
-available or supported in the Lite edition, which uses rPGP. See
+**GpgFrontend Lite**, the edition in the Mac App Store. It is made without
+GnuPG and without smart card support, and uses only the rPGP engine. See
 [Editions and Builds](/appendix/builds/#mac-app-store-gpgfrontend-lite).
+
+### Mailbox
+
+The tab in which GpgFrontend shows the mail on your mail server. There you
+can see which messages are encrypted or signed, decrypt them and check their
+signatures. Open it with **File** > **Workspace** > **Mailbox**. See
+[Read Mail in the Mailbox](/email/mailbox/).
 
 ### Module
 
@@ -158,6 +176,14 @@ The small window in which GnuPG asks for your passphrase. It is a separate
 program that comes with GnuPG. The rPGP engine uses GpgFrontend's own window
 instead. See
 [Differences by Operating System](/appendix/builds/#differences-by-operating-system).
+
+### Plain Key
+
+The key that opens a [key package](#key-package) made for git, scripts or CI.
+It is a line of text that starts with `gfkp3:`, saved in a `.gfkey` file
+beside the package. Unlike a PIN, you do not choose it, and it opens the
+package on its own. Keep it private. See
+[Choose How to Protect It](/advanced/key-package/#choose-how-to-protect-it).
 
 ### Portable Mode
 
@@ -242,6 +268,13 @@ A key that belongs to your primary key and does one daily job, such as
 encrypting or signing. Using subkeys for daily work lowers the risk to your
 primary key. See
 [Generate and Use Subkeys](/guides/generate-use-subkey/).
+
+### TextPack
+
+The file format of a note. One `.textpack` file holds the note's text, written
+in Markdown, and its pictures. It is a public format, so other Markdown apps
+can open it. An encrypted note ends in `.textpack.gpg`. See
+[What a Note File Is](/guides/encrypted-notes/#what-a-note-file-is).
 
 ### Trust Level
 

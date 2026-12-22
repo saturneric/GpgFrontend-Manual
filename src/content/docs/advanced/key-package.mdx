@@ -1,22 +1,27 @@
 ---
-title: Move Keys With a KeyPackage
-description: "Pack your keys into an encrypted KeyPackage file, move it to another computer, and import the keys there."
+title: Move Keys With a Key Package
+description: "Pack your keys into a key package, move it to another device and import the keys there, or use the keys with git, scripts and CI through gfpipe."
 sidebar:
-  label: KeyPackage
+  label: Key Package
   order: 6
 ---
 
-import { Aside, Card, CardGrid, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
-A **KeyPackage** is an encrypted file that holds a set of your OpenPGP keys.
-Use it to move your keys safely from one computer to another, for example when
-you set up a new machine or want the same identity on a second device.
+A **key package** is a sealed file that holds a set of your OpenPGP keys. Use
+it for one of two jobs:
+
+- **Move your keys to another device**, for example when you set up a new
+  computer or want the same identity on your phone.
+- **Use your keys with git, scripts or CI** (automatic build and test
+  systems), through [gfpipe](/advanced/gfpipe/), a small command-line tool
+  that works like `gpg`.
 
 <Aside type="note" title="Two different files, two different jobs">
 
 GpgFrontend can save two kinds of file, and they are easy to mix up:
 
-- A **KeyPackage** (`.gfpack`) carries **keys**. Use it when you only want to
+- A **key package** (`.gfpack`) carries **keys**. Use it when you only want to
   move keys.
 - A **profile file** (`.gfp`) carries a **whole setup**: settings, saved
   state and the keys kept inside the profile. It does not carry keys in a
@@ -25,39 +30,59 @@ GpgFrontend can save two kinds of file, and they are easy to mix up:
   [What Goes In, and What Does Not](/advanced/profiles/#what-goes-in-and-what-does-not).
 
 If you want your new computer to look and behave exactly like the old one,
-use a profile file. If you only want your keys, use a KeyPackage.
+use a profile file. If you only want your keys, use a key package.
 
 </Aside>
 
-## The Three Pieces You Need
+## Choose How to Protect It
 
-When you create a KeyPackage, GpgFrontend produces **two files**, and you set
-**one PIN**. You need all three to import the keys later:
+When you export, GpgFrontend asks what you want to do with the keys. Your
+answer decides how the package is protected, and so what you need to open it
+again:
 
-<CardGrid>
-  <Card title="KeyPackage file (.gfpack)" icon="document">
-    Holds your keys, encrypted.
-  </Card>
-  <Card title="Key file (.key)" icon="seti:lock">
-    Holds the encryption key for the KeyPackage, itself protected by your PIN.
-    It is saved next to the KeyPackage file, unless you choose another place,
-    such as a separate drive.
-  </Card>
-  <Card title="PIN" icon="pencil">
-    You choose it during creation. Without it, the KeyPackage cannot be
-    opened.
-  </Card>
-</CardGrid>
+- **Move them to another device**: the package is protected by a **PIN** that
+  you choose. To import the keys, you need the package, its key file and the
+  PIN. Someone who steals the files but not the PIN cannot read your keys.
+- **Use them with git, scripts or CI**: there is no PIN. Instead, a **plain
+  key** is saved in the folder next to the package. The plain key is a line of
+  text that starts with `gfkp3:`, and it opens the package on its own. So
+  anyone who can read the folder can use your keys. Keep that folder private.
 
-Keep this in mind before you start: if you lose any one of the three, the
-KeyPackage is useless. That is by design. Someone who steals just the
-`.gfpack` file, or even both files but not the PIN, cannot read your keys.
+A package that holds **public keys only** needs no protection, because public
+keys are not secret. It opens without a PIN and without a key. You can still
+protect it if you want to.
 
-## Create a KeyPackage
+### What the New Folder Holds
 
-A window called **Export As Key Package** walks you through three steps:
-**Contents**, **Location** and **Protection**. Click **Continue** to go to the
-next step, or **Back** to change something.
+The export always makes a **new folder**, named like `KeyPackage_q7Hm2Rk9`.
+The files inside have the same name as the folder:
+
+| File           | When it is there         | What it does                      |
+| -------------- | ------------------------ | --------------------------------- |
+| `.gfpack` file | Always                   | The key package. Holds your keys. |
+| `.key` file    | Protected by a PIN       | Opens the package with your PIN.  |
+| `.gfkey` file  | Protected by a plain key | The plain key. Opens the package. |
+| `gfpipe`       | For git, scripts or CI   | The command-line tool.            |
+
+A package of public keys only has no key file. gfpipe is only in the folder
+if your copy of GpgFrontend includes it. See
+[Editions and Builds](/appendix/builds/#the-gfpipe-command-line-tool).
+
+<Aside type="note" title="New in v2.3.0">
+
+Key packages for git, scripts and CI, the plain key, gfpipe and packages of
+public keys only are new. Key packages are now version 3. Older versions of
+GpgFrontend cannot open a version 3 package. See
+[Version Compatibility](#version-compatibility).
+
+</Aside>
+
+## Export a Key Package
+
+A window called **Export As Key Package** walks you through the steps
+**Keys**, **Purpose**, **PIN** and **Save**. The **PIN** step only appears when
+the package is protected by a PIN. Click **Continue** to go to the next step,
+or **Back** to change something.
 
 <Steps>
 
@@ -70,74 +95,127 @@ next step, or **Back** to change something.
 
    ![The Export As Key Package entry in the Export Key menu][img-1]
 
-3. **Contents**: check which keys go in. A table lists each key and, in the
-   **Exported** column, whether it goes in as **Public**, **Public and
+3. **Keys**: check which keys go in. A line at the top says how many keys you
+   selected, and how many of them have a private key. The **Included**
+   column shows, for each key, whether it goes in as **Public**, **Public and
    private**, or is **Left out: no private key**. Two boxes change this:
 
+   - **Include private keys**: adds your private keys to the package. A note
+     appears: "Private keys keep their passphrase. Without it, nobody can use
+     them." Turn this on to move your identity to another device, or to sign
+     and decrypt with gfpipe.
    - **Only export keys with a private key**: leaves out keys that are
      public only.
-   - **Include private keys**: adds your private keys to the package. Only
-     turn this on if you really need to move private keys, for example to set
-     up the same identity on another device. A warning reminds you that
-     anyone with the package, the key file and the PIN can then use your keys.
+
+   If none of the keys has a private key, only public keys can be exported,
+   and the window says so. Click **Continue**.
+
+   ![The Keys step, with Include private keys ticked and the Included column][img-2]
+
+4. **Purpose**: answer "What do you want to do with these keys?". Click one
+   of the two choices:
+
+   - **Move them to another device**: the package gets a PIN on the next
+     step.
+   - **Use them with git, scripts or CI**: the package gets a plain key
+     instead of a PIN, and gfpipe is saved in the folder too. If you included
+     private keys, a box appears: **Remove the passphrase from the private
+     keys**. When it is on, anyone who can read the folder can decrypt your
+     messages and sign as you. When it is off, gfpipe asks for the passphrase
+     and can save it in that computer's key store. The keys in GpgFrontend
+     keep their passphrase either way.
+
+   If the package holds public keys only, it needs no protection. A box then
+   offers **Protect the package with a PIN anyway**, or **Protect the package
+   with a key anyway** for git, scripts or CI.
 
    Click **Continue**.
 
-   ![The Contents step, with the private key boxes and the list of keys to export][img-2]
+   ![The Purpose step, with Use them with git, scripts or CI chosen][img-6]
 
-4. **Location**: choose where to save the files.
+5. **PIN** (only when you move the keys): type a **PIN** of at least 8
+   characters, and type it again under **Repeat**. Or click **Generate a
+   strong PIN**. The PIN is then shown and copied to the clipboard for a
+   minute, so you can write it down. The PIN cannot be recovered.
 
-   - **Package name**: a name is already filled in, in the form
-     `KeyPackage_<random id>`. Click **Generate name** for a different one.
-     A name can be at most 200 characters long.
-   - **Save to**: click **Browse...** and choose where to save the `.gfpack`
-     file.
-   - **Key file**: the key file is saved beside the package. To keep it apart,
-     click **Browse...** and choose another place. **Keep next to the
-     package** puts it back beside the package.
+   To import the package into GpgFrontend v2.2, tick **Use the older format,
+   for older GpgFrontend versions**. Click **Continue**.
 
-   Click **Continue**.
+   ![The PIN step, with the PIN fields and Generate a strong PIN][img-5]
 
-   ![The Location step, with the package name, save folder and key file fields][img-4]
+6. **Save**: **Save in** shows the folder where the new folder will be made.
+   To choose another place, click **Browse...**. The list below shows what goes
+   in: the number of keys, whether private keys are included, how the package
+   is protected, and the name of every file in the new folder. A line at the
+   bottom says how the files are sealed.
 
-5. **Protection**: type a **PIN** of at least 8 characters, and type it again
-   under **Repeat**. Or click **Generate a strong PIN**. Pick a strong one and
-   keep it to yourself. The PIN cannot be recovered.
+   ![The Save step, with the folder to save in and the files the new folder will hold][img-4]
 
-   Check the summary of what you chose, then click **Export key package**.
-   If a file with the same name is already there, a **Replace File?** window
-   asks first. The old file is only replaced if you click **Yes**.
+7. Click **Export**. The **Key Package Exported** window shows the folder
+   and the files in it, with a short note on what to do next:
 
-   ![The Protection step, with the PIN fields, a summary and Export key package][img-5]
+   - **Done** closes the window.
+   - **Show Folder** opens the new folder and closes the window.
+   - **Copy Key** (with a plain key only) copies the plain key, for example to
+     store it as a secret in your CI system. The clipboard is cleared after
+     60 seconds, if the key is still there. The window stays open.
 
-6. The **Key Package Exported** window shows where both files were saved.
-   Click **Show in Folder** to see them, or **Done** to close it.
+   When gfpipe is in the folder, the window also shows the command that makes
+   git use it, such as
+   `git config --global gpg.program "/home/alice/Documents/KeyPackage_q7Hm2Rk9/gfpipe"`.
+   Click the command to copy it. See [gfpipe](/advanced/gfpipe/).
 
 </Steps>
 
-<Aside type="note" title="Changed in v2.2.4">
+<Aside type="note" title="Changed in v2.3.0">
 
-Exporting a KeyPackage is now a guided window with three steps. It used to be
-a single window, where you clicked **Generate and Save Passphrase** to make the
-key file. You can now also save the key file in a different place than the
-package.
+The export now asks what the keys are for, and saves everything in a new
+folder. The steps used to be **Contents**, **Location** and **Protection**.
+You no longer choose a package name, or a separate place for the key file.
+The **Exported** column is now **Included**, the button **Export key
+package** is now **Export**, and **Show in Folder** is now **Show Folder**.
 
 </Aside>
 
 To back up every private key at once, open **Operations** > **Bulk** in the
 **KeyPair Management** window and choose **Back Up All Private Keys...**. The
-same window opens, with all your private keys already included.
+same window opens, with **Include private keys** and **Only export keys with
+a private key** already ticked.
 
-## Transfer It to the Other Device
+### Warnings After the Export
 
-Move **both files**, the `.gfpack` file and the `.key` file, to the target
-device. Use a safe method, such as an encrypted USB drive, encrypted email, or
-a secure network channel.
+The **Key Package Exported** window may show a warning:
+
+- **"This folder's file system cannot limit who may read it: anyone who can
+  read the folder can open the key file."** The drive does not support file
+  permissions. This happens on USB sticks formatted with FAT or exFAT. It is
+  shown only for git, scripts or CI. Keep the drive safe, or save the folder
+  somewhere else.
+- **"This package is larger than GpgFrontend imports. Export fewer keys at a
+  time to move them to another device."** See
+  [Limits](/appendix/limits/#key-packages-and-profiles).
+- **"1 key could not be read, so it was left out of the package."** The
+  other keys were saved.
+
+If the export fails, **Export Failed** says "The key package could not be
+written." Nothing is saved, and your choices are kept, so you can try again.
+**Show Details** says what went wrong.
+
+A key in the version 5 format cannot be used with gfpipe. If you selected
+one, **Use them with git, scripts or CI** is not available, and the window
+says why.
+
+## Move the Folder to the Other Device
+
+Move the folder, or at least the package and its key file, to the target
+device. Use a safe way, such as an encrypted USB drive, encrypted email, or
+a secure network channel. You can also send the package and its key file
+separately.
 
 Do **not** send the PIN through the same channel as the files. For example, if
 you email the files, tell the PIN in person or over a phone call.
 
-## Import the KeyPackage
+## Import a Key Package
 
 On the target device:
 
@@ -148,27 +226,41 @@ On the target device:
    **Import Key**.
 
 2. From the dropdown menu, select **Key Package**. The **Import Key Package**
-   window opens. It walks you through three steps: **Files**, **Unlock** and
+   window opens. It walks you through the steps **Files**, **Unlock** and
    **Keys**.
 
    ![The Key Package entry in the Import Key menu][img-3]
 
 3. **Files**: next to **Key package**, click **Browse...** and choose the
-   `.gfpack` file you transferred.
+   `.gfpack` file.
 
-   GpgFrontend finds the key file by itself only if it is in the same folder
-   and has the same name, for example `MyKeys.gfpack` and `MyKeys.key`. It
-   then says **Found beside the package.** If not, click **Browse...** next to
-   **Key file** and choose the matching `.key` file. Click **Continue**.
+   GpgFrontend finds the key file by itself if it is in the same folder and
+   has the same name, for example `MyKeys.gfpack` and `MyKeys.key`. It then
+   says **Found beside the package.** If not, click **Browse...** next to
+   **Key file** and choose the matching `.key` file. If you chose another key
+   file but want the one beside the package after all, click **Use the one
+   beside the package**.
 
-   A package larger than 32 MB, or a key file larger than 1 MB, cannot be
-   opened.
+   Some packages need no key file:
 
-4. **Unlock**: enter the **PIN** you set when you created the KeyPackage, then
-   click **Continue**. This only opens the package. Nothing is imported yet.
+   - A package of **public keys only** says "This package holds public keys
+     only. It needs no key file and no PIN."
+   - A package with a **plain key** uses the `.gfkey` file beside it. If that
+     file is there, the window says "Its key file was found beside it, so
+     nothing else is needed."
 
-   If the PIN is wrong, the window says so and you can try again. Your chosen
-   files are kept.
+   Click **Continue**.
+
+4. **Unlock**: this step is skipped when nothing has to be typed.
+
+   - For a package with a PIN, enter the **PIN** that was set when it was
+     exported.
+   - For a package with a plain key and no `.gfkey` file beside it, paste the
+     plain key into the **Key** field. It starts with `gfkp3:`.
+
+   Click **Continue**. This only opens the package. Nothing is imported yet.
+   If the PIN or the key is wrong, the window says so and you can try again.
+   Your chosen files are kept.
 
 5. **Keys**: a table lists the keys in the package. The **Status** column says
    what importing each key would do:
@@ -182,76 +274,112 @@ On the target device:
    Untick any key you do not want. **Select all** and **Select none** help with
    long lists.
 
+   If the private keys were exported without their passphrase, a warning
+   says: "The private keys in this package have no passphrase. Set one after
+   importing them, in each key's details."
+
 6. Click **Import keys**. The window closes and **Key Import Details** shows
    what was imported.
 
 </Steps>
 
-<Aside type="note" title="Changed in v2.2.4">
+<Aside type="note" title="Changed in v2.3.0">
 
-Importing a KeyPackage is now a guided window with three steps. You can see
-the keys in a package and pick which ones to import. Before, GpgFrontend asked
-for the two files and the PIN one after another, then imported every key.
+The import now opens packages of public keys only and packages with a plain
+key. For those, the **Unlock** step is skipped when nothing has to be typed.
+A package can now be up to 256 MB.
 
 </Aside>
+
+### If the Import Stops
+
+The window explains what is wrong. The most common messages are:
+
+| Message                                                                                              | What to do                                                 |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| "This key package was made by a newer version of GpgFrontend. Update GpgFrontend to import it."      | Update GpgFrontend.                                        |
+| "This key package is damaged: its header cannot be read, so it cannot be opened."                    | Get a fresh copy of the package.                           |
+| "The PIN is wrong, or this key file belongs to another package. Check both and try again."           | Check the PIN and the key file.                            |
+| "The key file opened, but it does not belong to this package. Choose the key file exported with it." | Choose the right key file.                                 |
+| "The package opened, but it holds no keys."                                                          | Export the keys again.                                     |
+| "This file is too large to be a key package."                                                        | See [Limits](/appendix/limits/#key-packages-and-profiles). |
 
 ## Clean Up After the Import
 
 Once the keys are imported and working:
 
-- Delete the `.gfpack` file and the `.key` file from **all** devices and
-  from any place they passed through (USB drives, email attachments, cloud
-  folders, download folders).
+- Delete the key package folder, or the `.gfpack` file and its key file,
+  from **all** devices and from any place they passed through (USB drives,
+  email attachments, cloud folders, download folders).
 - Never share the files or the PIN with anyone you do not trust.
+
+Keep a folder for git, scripts or CI only where it is needed, and only as
+long as it is needed.
 
 ## Version Compatibility
 
-The KeyPackage format has changed between GpgFrontend versions. Create and
-import KeyPackages with the **same series** of GpgFrontend (2.1 or 2.2).
+- GpgFrontend v2.3.0 and later make **version 3** packages. They also import
+  the **version 2** packages made by v2.2.
+- Older versions of GpgFrontend cannot open a version 3 package. To move keys
+  to GpgFrontend v2.2, choose **Move them to another device** and tick **Use
+  the older format, for older GpgFrontend versions** on the **PIN** step.
+  This box is only offered with a PIN, so a package of public keys only is
+  always version 3.
+- A package made by a newer version of GpgFrontend than yours may not open.
+  The import then asks you to update GpgFrontend.
 
-<Aside type="caution" title="Old KeyPackages">
+<Aside type="caution" title="Old key packages">
 
-- KeyPackages created with **v2.1.9 or later** cannot be imported by versions
+- Key packages created with **v2.1.9 or later** cannot be imported by versions
   older than v2.1.9.
-- KeyPackages from **v2.1.x** and **v2.2.x** are not compatible. v2.2 cannot
+- Key packages from **v2.1.x** and **v2.2.x** are not compatible. v2.2 cannot
   open a package made by v2.1, and v2.1 cannot open a package made by v2.2,
   because the internal format changed again.
 
-If you still have old KeyPackages, import them **before** upgrading, or export
-your keys again with the new version after upgrading.
+If you still have old key packages, import them **before** upgrading, or
+export your keys again with the new version after upgrading.
 
 </Aside>
 
-## How KeyPackages Are Protected (Background)
+## How Key Packages Are Protected (Background)
 
 You do not need this section to use the feature. It explains how the
-protection works, and how it has improved over time.
+protection works, in plain words.
 
 <details>
-<summary>Show how KeyPackages are protected</summary>
+<summary>Show how key packages are protected</summary>
 
+Every key in a version 3 package is sealed with a random key, using
+XChaCha20-Poly1305 (a modern way to lock data that also detects tampering).
+What happens to that random key depends on the protection:
 
-- **Before v2.1.9**: KeyPackages used AES-256-ECB, which could not detect
-  tampering, and keys were generated with QRandom. Both are no longer
-  considered good enough for this purpose.
-- **Since v2.1.9**: KeyPackages use authenticated encryption (AES-GCM), which
-  protects both the secrecy and the integrity of the package. The encryption
-  key comes from GnuPG's random number generator, with a secure fallback if
-  GnuPG entropy is unavailable. Package names use a strong random identifier
-  (`KeyPackage_<zbase32 id>`) instead of a short number.
-- **Since v2.2.0**: The internal cryptographic helpers moved from OpenSSL to
-  **libsodium**, matching the rest of GpgFrontend's application-managed
-  cryptography. This is also why the format changed again.
+- **With a PIN**: the random key is locked with your PIN, using Argon2id (a
+  method that makes guessing the PIN slow), and written to the `.key` file.
+  So the PIN does not lock the package directly. It locks the key file, which
+  holds the key that opens the package. This is why the import needs both
+  files and the PIN.
+- **With a plain key**: the random key is written to the `.gfkey` file as it
+  is. Whoever has that file can open the package.
+- **Public keys only**: anyone can open the package. It is still sealed, so a
+  damaged or changed package is not read.
 
-Today the keys are encrypted with a random passphrase (256 random bytes made
-by libsodium), using XChaCha20-Poly1305 (a modern way to lock data that also
-detects tampering). That passphrase is then locked with your PIN, using
-Argon2id (a method that makes guessing the PIN slow), and written to the key
-file.
+Private keys inside the package also keep their own passphrase, unless you
+chose to remove it.
 
-So the PIN does not encrypt the KeyPackage directly. It protects the key file,
-which in turn holds the actual encryption key. This is why the import needs
-both files and the PIN.
+The **older format** (version 2) seals the keys with a random passphrase of
+256 characters. That passphrase is locked with your PIN and written to the
+key file.
+
+History:
+
+- **Before v2.1.9**: key packages used AES-256-ECB, which could not detect
+  tampering. This is no longer considered good enough.
+- **Since v2.1.9**: key packages use authenticated encryption, which protects
+  both the secrecy and the integrity of the package.
+- **Since v2.2.0**: the cryptographic helpers moved to **libsodium**. This is
+  why the format changed again.
+- **Since v2.3.0**: version 3 packages, which can also be opened with a
+  plain key, or with nothing when they hold public keys only.
 
 </details>
 
@@ -260,3 +388,4 @@ both files and the PIN.
 [img-3]: https://img.bktus.com/jccRQuiY.webp
 [img-4]: https://img.bktus.com/Qd16PL11.webp
 [img-5]: https://img.bktus.com/3E2QVUqT.webp
+[img-6]: https://img.bktus.com/Z8CZi7Oj.webp
