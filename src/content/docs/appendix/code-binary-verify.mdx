@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 
 When you download software, one question matters: is this really the app the
 developer made, or did someone change it on the way to you?
@@ -25,6 +25,7 @@ Find the kind of download you have:
 | A test build, beta or release candidate     | [Check a Test Build](#check-a-test-build)         |
 | The Windows installer                       | Windows checks it too. See [Windows](#windows).   |
 | The macOS app                               | macOS checks it for you. See [macOS](#macos).     |
+| The Android app (`.apk`)                    | Android checks it too. See [Android](#android).   |
 | Flatpak, an app store or a package manager  | The store or package manager checks it for you.   |
 
 ## Check a Stable Release
@@ -36,6 +37,15 @@ not changed by anyone.
 
 The key shown below signs every release from v2.1.5 on. Older releases were
 signed with earlier keys, so this fingerprint does not match them.
+
+<Aside type="note" title="A new signing key from 2.3.1 and 2.2.8 on">
+
+From 2.3.1 and 2.2.8 on, releases will be signed with a new OpenPGP key:
+`05F8 003A 89D1 F7C6 1A51 914A BBA4 5F5E E309 F29C`. Get it from
+[bktus.com/openpgp][bktus-openpgp]. 2.3.0 and 2.2.7 are still signed with the
+current key, shown below.
+
+</Aside>
 
 ### Step 1: Get the Maintainer's Key
 
@@ -129,6 +139,17 @@ packages are checked by their own tools when you install them.
 
 ![GpgFrontend verifying an AppImage with its .sig file, the result in green][img-3]
 
+### Android
+
+The Android app (`.apk`) comes with a `.sig` file too. Check it with GnuPG on
+your computer before you copy the app to your phone, as shown in
+[Check a Stable Release](#check-a-stable-release).
+
+Android also checks the app's own signature. Every GpgFrontend APK is signed
+with the same release key, so a newer version installs over an older one. If
+GpgFrontend is already on your phone, Android refuses an update that was
+signed with another key.
+
 ## Check a Test Build
 
 There are three kinds of test build. A nightly build is made from the newest
@@ -178,7 +199,7 @@ from another place, so change the end of the `--certificate-identity` line:
 
 | Build                            | Replace `refs/heads/main` with |
 | :------------------------------- | :----------------------------- |
-| A beta of series 2.2             | `refs/heads/release/2.2`       |
+| A beta of series 2.3             | `refs/heads/release/2.3`       |
 | The release candidate 2.4.0-rc.1 | `refs/tags/v2.4.0-rc.1`        |
 
 ### Step 2: Check Your File

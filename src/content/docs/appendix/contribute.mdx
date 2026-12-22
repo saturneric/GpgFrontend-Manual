@@ -35,9 +35,11 @@ All contributions should follow these rules:
 - **Rust Standard:** Since v2.2, GpgFrontend includes a Rust component (the
   rPGP engine), located under the `rust/` directory and built into the project
   via [Corrosion][github-corrosion]. Rust code must
-  build with the Rust 2024 edition and Rust 1.88 or newer (the `pgp` 0.21 crate
-  needs 1.88). It should be formatted with `rustfmt` and pass `clippy` using
-  their default configurations.
+  build with the Rust 2024 edition and Rust 1.89 or newer (the `pgp` 0.23 crate
+  needs 1.89). It should be formatted with `rustfmt` and pass `clippy` using
+  their default configurations. The `pgp` crate is pinned, in the
+  `[patch.crates-io]` section of `rust/Cargo.toml`, to a commit of the
+  project's own fork: release 0.23.0 plus two small fixes.
 - **Compilers:** Your C/C++ code should compile with both GCC (8.0 or newer)
   and Clang (9.0 or newer). MSVC is not supported; on Windows the project is
   built with MinGW inside MSYS2.
@@ -68,9 +70,9 @@ local build behaves the same way as the official builds.
   repository first.
 - **Compilers:** GCC 8+ or Clang 9+ (on Windows, the MinGW toolchain from
   MSYS2).
-- **Rust toolchain:** Rust 1.88 or newer. Install it through
+- **Rust toolchain:** Rust 1.89 or newer. Install it through
   [rustup][rustup] on Linux and macOS. On Windows with MSYS2, the
-  `mingw-w64-x86_64-rust` package from the list below is used instead. The
+  `mingw-w64-ucrt-x86_64-rust` package from the list below is used instead. The
   build expects `cargo` on your `PATH`.
 
 ### Clone the Repository
@@ -132,25 +134,28 @@ so you can leave it out for a plain build.
 <Tabs syncKey="os">
 <TabItem label="Windows">
 
-Set up MSYS2 according to [its documentation][msys2], open the MINGW64 shell,
+Set up MSYS2 according to [its documentation][msys2], open the UCRT64 shell,
 and install the necessary packages:
 
 ```sh
 pacman -Syu
 pacman -S git msys2-devel base-devel msys2-runtime-devel \
-  mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-cmake \
-  mingw-w64-x86_64-ninja mingw-w64-x86_64-qt6-base mingw-w64-x86_64-qt6-tools \
-  mingw-w64-x86_64-libarchive mingw-w64-x86_64-libsodium \
-  mingw-w64-x86_64-gtest mingw-w64-x86_64-libassuan \
-  mingw-w64-x86_64-autotools mingw-w64-x86_64-texinfo \
-  mingw-w64-x86_64-rust mingw-w64-x86_64-ccache mingw-w64-x86_64-openssl
+  mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make \
+  mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja \
+  mingw-w64-ucrt-x86_64-qt6-base mingw-w64-ucrt-x86_64-qt6-tools \
+  mingw-w64-ucrt-x86_64-libarchive mingw-w64-ucrt-x86_64-libsodium \
+  mingw-w64-ucrt-x86_64-gtest mingw-w64-ucrt-x86_64-libassuan \
+  mingw-w64-ucrt-x86_64-autotools mingw-w64-ucrt-x86_64-texinfo \
+  mingw-w64-ucrt-x86_64-rust mingw-w64-ucrt-x86_64-ccache \
+  mingw-w64-ucrt-x86_64-python mingw-w64-ucrt-x86_64-openssl
 ```
 
 <Aside type="caution" title="Windows build environment">
 
 On Windows, GpgFrontend can only be built within a Unix-like build environment,
 namely MSYS2, MinGW, or Cygwin. A native MSVC/Visual Studio toolchain is not
-supported and is rejected at configure time. **MSYS2 is the only environment
+supported and is rejected at configure time. CI builds in MSYS2's UCRT64
+environment, because MSYS2 is retiring MINGW64. **MSYS2 is the only environment
 that is regularly tested, and it is the recommended choice;** MinGW and Cygwin
 may work but are not officially verified.
 
@@ -208,7 +213,7 @@ Sql, plus Concurrent for the modules sub-project.
 <Tabs syncKey="os">
 <TabItem label="Windows">
 
-With MSYS2, Qt is already covered by the `mingw-w64-x86_64-qt6-*` packages
+With MSYS2, Qt is already covered by the `mingw-w64-ucrt-x86_64-qt6-*` packages
 in [Install Dependencies](#install-dependencies).
 
 </TabItem>
@@ -250,8 +255,8 @@ Notes:
   libgpg-error from the bundled submodules and links them statically. The
   Linux, Windows and macOS builds in CI use this option, because GpgFrontend is
   meant to run on gpgme 2.0 or newer and most package managers do not ship it
-  yet. The Mac App Store build (the `sandbox` flavor, see below) uses only
-  rPGP, so it leaves it off. This is why the autotools
+  yet. The `sandbox` and `android` flavors (see below) use only rPGP, and
+  configuring them with this option fails. This is why the autotools
   packages (autoconf, automake, gettext, texinfo) are in the dependency lists
   above.
 - Adjust the build type (`Release`, `RelWithDebInfo`, etc.) as needed; it
@@ -262,7 +267,10 @@ Notes:
   Remember `-DOPENSSL_ROOT_DIR` (see above).
 - The unit tests are off by default. Add `-DGPGFRONTEND_BUILD_TESTS=ON` to
   build them (this needs GoogleTest), and `-DGPGFRONTEND_MODULES_BUILD_TESTS=ON`
-  to also build the modules' own unit tests.
+  to also build the modules' own unit tests. A build that ships must not have
+  them, so CMake refuses `GPGFRONTEND_BUILD_TESTS` together with
+  `GPGFRONTEND_BUILD_MODE=release`, `GPGFRONTEND_BUILD_APP_FOR_PACKAGE`, the
+  `sandbox` flavor, or any install kind except `source` and `android`.
 - `GPGFRONTEND_BUILD_APP_IMAGE` is gone. The AppImage is now made from the
   tree that `cmake --install` produces.
 
@@ -285,26 +293,36 @@ also decides which modules ship:
 - `installed` (the default): keeps its data in the system's user data folder.
 - `portable`: keeps its data beside the application.
 - `sandbox`: the Mac App Store build (GpgFrontend Lite). It needs the Xcode
-  generator, and it uses only the rPGP engine.
+  generator. It builds only the rPGP engine: GnuPG, GpgME, the smart card code
+  and `gfpipe` are left out. The App Store takes only programs that run in the
+  sandbox, and a sandboxed `gfpipe` could not read its key package. It
+  refuses `GPGFRONTEND_LINK_GPGME_INTO_CORE`,
+  `GPGFRONTEND_BUILD_SCREENSHOT_MODE` and `GPGFRONTEND_BUILD_TESTS`.
 - `flatpak`: the Flathub build.
+- `android`: the Android app. It builds the rPGP-only core and the phone
+  application in `src/mob` (Qt Quick), instead of the desktop application,
+  `gfpipe` and the SDK. It builds no modules, and refuses
+  `GPGFRONTEND_BUILD_MODULES`, `GPGFRONTEND_LINK_GPGME_INTO_CORE` and
+  `GPGFRONTEND_BUILD_SCREENSHOT_MODE`. See
+  [Build the Android App](#build-the-android-app).
 
-<Aside type="note" title="Development branch, newer than v2.2.6">
+<Aside type="note" title="Changed in v2.3.0">
 
-On the development branch, the `sandbox` flavor also leaves the GnuPG engine
-out of the build. In v2.2.6 the flavor does not change which engines are
-built, but GnuPG is not available or supported in the Lite edition, which
-uses rPGP.
+The `android` flavor is new. The `sandbox` flavor now leaves GnuPG and the
+smart card code out of the build. In v2.2.6 it still built them, although
+Lite never used GnuPG.
 
 </Aside>
 
-`GPGFRONTEND_INSTALL_KIND` says how the build reaches its users, for example
-`appimage`, `msi`, `msix`, `portable-zip`, `dmg`, `mas`, `flatpak`, `distro`
-or `source`. The update check uses it to pick the file to download, or to show
-only a notice when a store or package manager does the updates. It defaults
-to `source` (a build from a checkout, which is only shown a notice), to
-`distro` with `GPGFRONTEND_BUILD_APP_FOR_PACKAGE=ON`, and to `mas` or
-`flatpak` for those flavors. A kind that does not fit the flavor stops the
-configure step.
+`GPGFRONTEND_INSTALL_KIND` says how the build reaches its users: `appimage`,
+`appimage-portable`, `msi`, `msix`, `portable-zip`, `dmg`, `mas`, `flatpak`,
+`distro`, `android` or `source`. The update check uses it to pick the file to
+download, or to show only a notice when a store or package manager does the
+updates. It defaults to `source` (a build from a checkout, which is only
+shown a notice), to `distro` with `GPGFRONTEND_BUILD_APP_FOR_PACKAGE=ON`, and
+to `mas`, `flatpak` or `android` for those flavors. A kind that does not fit
+the flavor stops the configure step: `appimage-portable` and `portable-zip`
+need the `portable` flavor, for example.
 
 `GPGFRONTEND_BUILD_APP_FOR_PACKAGE=ON` prepares a build for a DEB or RPM
 package. It also turns on `GPGFRONTEND_BUILD_STRIP_RPATH` by default.
@@ -334,55 +352,104 @@ libraries. You only need them when you package a release:
 Modules you build outside the tree always need a binding. See
 [Write Your Own Module](/advanced/write-modules/).
 
-## Run the Tests
+### Build the Android App
 
-The tests live in two programs: `gf_core_tests` for the core, and the main
-binary, which runs its tests with `gpgfrontend -t`. Both are only built when
-you configured with `-DGPGFRONTEND_BUILD_TESTS=ON`. Without it, the script
-stops and tells you to reconfigure. Run the tests through the helper script,
-which builds the project if needed and reads the test results:
+The `android` flavor cross-builds the phone application. CI does this in
+`.github/workflows/build-android.yml`, with `scripts/ci/android/build.sh`,
+once for each ABI: `arm64-v8a` and `x86_64`. To build it yourself, you need:
+
+- **Qt 6.10 or newer for Android**, for the ABI you build, plus a desktop Qt
+  of the same version for the host tools. CI uses Qt 6.10.3, the oldest
+  open-source Qt whose Android libraries are 16 KB-page aligned and target
+  API 36. The phone application needs the Qml, Quick, QuickControls2 and Svg
+  modules.
+- **The Android SDK**, with `platforms;android-36` and `build-tools;36.0.0`,
+  and **NDK r27c** (`ndk;27.2.12479018`).
+- **JDK 17**.
+- **Rust** with the target `aarch64-linux-android` or `x86_64-linux-android`.
+- On Linux: `ninja-build`, `autoconf`, `automake` and `libtool`.
+
+Configure with the Android kit's `qt-cmake`, as CI does:
 
 ```sh
-QT_QPA_PLATFORM=offscreen ./scripts/run_tests.sh
+"$QT/android_arm64_v8a/bin/qt-cmake" -S . -B build -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DGPGFRONTEND_BUILD_FLAVOR=android \
+  -DANDROID_SDK_ROOT="$ANDROID_HOME" \
+  -DANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018" \
+  -DQT_HOST_PATH="$QT/gcc_64"
+cmake --build build
+cmake --build build --target apk
+cmake --build build --target aab
 ```
 
-<Aside type="note" title="Development branch, newer than v2.2.6">
+Here `$QT` is the folder of your Qt version, for example `~/Qt/6.10.3`. The
+APK and the app bundle come out unsigned:
+`build/artifacts/GpgFrontend-<abi>-unsigned.apk` and `.aab`. The app needs
+Android 9 (API 28) or later. CI signs both packages in a separate job, and
+`scripts/android/check-elf-alignment.sh` checks that an APK runs on devices
+with 16 KB memory pages.
 
-`gf_core_tests` is on the development branch only. In v2.2.6, all the C++
-tests are in the main binary and run with `gpgfrontend -t`.
+You can also configure the `android` flavor for your desktop, without the
+Android kit. That tree builds the core and the phone application's tests
+(`gf_mob_tests` and `gf_mob_qml_tests`), which `scripts/run_tests.sh` runs.
 
-</Aside>
+## Run the Tests
 
-Setting `QT_QPA_PLATFORM=offscreen` lets the tests run headless, without a
-display server. By default the script runs these phases, one after another:
-the Rust tests (`cargo test`), the modules' tests, the C++ unit tests, the
-stress tests, the key generation coverage sweep, and the slow Rust tests. Run
-`./scripts/run_tests.sh --help` for the full list. The most useful options:
+Run every test with the helper script:
 
-| Option                 | What it does                                                                    |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| `--unit-only`          | Run only the unit tests.                                                        |
-| `--stress-only`        | Run only the stress tests.                                                      |
-| `--coverage-only`      | Run only the sweep that makes a key with every algorithm on offer.              |
-| `--rust-only`          | Run only the Rust tests.                                                        |
-| `--no-rust`            | Skip the Rust tests.                                                            |
-| `-b`, `--build`        | Build the app before running the tests.                                         |
-| `-l LEVEL`             | Set the app's log level: `debug`, `info`, `warn` (default) or `error`.          |
-| `-f PATTERN`           | Run a single GoogleTest filter and nothing else.                                |
-| `--modules-only`       | Run only the modules' own test binaries.                                        |
-| `--require-modules`    | Fail, instead of skip, when module test binaries are missing. Use it in CI.     |
-| `--large-file-only`    | Run the large-file tests. They need `gpg`, `sq` and about 15 GiB of free space. |
-| `-p N`, `--parallel N` | Split the unit tests across N processes (`auto` picks a number for you).        |
-| `--fresh-homes`        | With `-p`, wipe the per-process home folders first.                             |
-| `--shard-timeout S`    | With `-p`, stop a process after S seconds (default 900).                        |
-| `--asan`               | Run against a separate AddressSanitizer and UBSan build in `build-asan/`.       |
-| `--asan-gui`           | Build that sanitizer tree if needed and start the real app from it.             |
-| `--reconfigure`        | With `--asan` or `--asan-gui`, configure the sanitizer build from scratch.      |
+```sh
+./scripts/run_tests.sh
+```
 
-The module tests only exist if you configured with
-`-DGPGFRONTEND_MODULES_BUILD_TESTS=ON`.
+The tests are only built when you configured with
+`-DGPGFRONTEND_BUILD_TESTS=ON`. Without it, the script stops and tells you to
+reconfigure. It builds the test programs if they are missing (`-b` builds
+them first in any case). The test programs run headless
+(`QT_QPA_PLATFORM=offscreen`) unless you set `QT_QPA_PLATFORM` yourself.
 
-The old separate ASan scripts are gone. Use `--asan` and `--asan-gui` instead.
+A plain run has two phases, one after the other, and ends with one summary:
+
+1. **unit**: every test that needs no real window.
+   - `cpp`: the C++ test programs, `gf_core_tests` and `gpgfrontend -t`, with
+     the stress tests and the sweep that makes a key with every algorithm on
+     offer. They run in parallel shards.
+   - `mobile`: the phone application's tests, in a desktop tree of the
+     `android` flavor.
+   - `modules`: the modules' own test programs. They exist only if you
+     configured with `-DGPGFRONTEND_MODULES_BUILD_TESTS=ON`. A tree with that
+     option must run them all; a tree without it shows the part as skipped.
+   - `rust`: `cargo test`, then the slow tests marked `#[ignore]`.
+   - `scripts`: the tests of the tooling in `scripts/tests`.
+   - `web`: the tests of the note editor page in `modules/src/m_notes/web`.
+     They need Node.js and `npm ci` in that folder, or the part is skipped.
+2. **battle**: the main use cases, end to end in the real application. See
+   [Battle Tests](#battle-tests).
+
+The stress tests run 1000 rounds, or 50 on CI. Set `GF_STRESS_ITER` to
+change that. Each test program has a time limit. Logs and XML reports are in
+`<build>/test-results`. Run `./scripts/run_tests.sh --help` for the full
+list of options. The most useful ones:
+
+| Option                   | What it does                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| `--unit-only`            | Run only the unit phase.                                                        |
+| `--battle-only`          | Run only the battle phase.                                                      |
+| `--cpp-only`             | Run only the tree's own test programs (cpp, mobile and modules).                |
+| `-f`, `--filter PATTERN` | Run a single GoogleTest filter in the cpp part, and nothing else.               |
+| `--battle-full`          | Run the full battle tier instead of the short smoke tier.                       |
+| `-p`, `--parallel N`     | Split the cpp part into N shards (default `auto`; `1` runs in your real HOME).  |
+| `-b`, `--build`          | Build first. By default, only what is missing is built.                         |
+| `--no-build`             | Never build.                                                                    |
+| `--build-dir DIR`        | Use another CMake tree (default `build`).                                       |
+| `-j`, `--jobs N`         | Set the number of build jobs.                                                   |
+| `-l`, `--log-level`      | Set the app's log level: `debug`, `info`, `warn` (default) or `error`.          |
+| `--asan`                 | Run against a separate AddressSanitizer and UBSan build in `build-asan/`.       |
+| `--asan-gui`             | Build that sanitizer tree if needed and start the real app from it.             |
+| `--reconfigure`          | With `--asan` or `--asan-gui`, configure the sanitizer build from scratch.      |
+| `--large-file-only`      | Run the large-file tests. They need `gpg`, `sq` and about 15 GiB of free space. |
+| `--fuzz-only`            | Run the MIME fuzzer for a short time, in a clang tree (`build-fuzz`).           |
+| `--interop-only`         | Check that the phone and the desktop app work on one profile.                   |
 
 <Aside type="caution" title="--asan-gui uses your real data">
 
@@ -390,6 +457,45 @@ The old separate ASan scripts are gone. Use `--asan` and `--asan-gui` instead.
 you can repeat your own steps. Keep that in mind before you try anything risky.
 
 </Aside>
+
+<Aside type="note" title="Changed in v2.3.0">
+
+`run_tests.sh` now runs two phases, unit and battle, and finds what to run
+from the CMake tree. The options `--stress-only`, `--coverage-only`,
+`--rust-only`, `--no-rust`, `--modules-only`, `--require-modules`,
+`--fresh-homes` and `--shard-timeout` are gone. `gf_core_tests` is new: in
+v2.2.6, all the C++ tests are in the main binary.
+
+</Aside>
+
+### Battle Tests
+
+The battle tests run the main use cases end to end in the real application,
+once with each engine. Each run has its own profile and its own throwaway
+home folder. `scripts/battle/battle.py` drives them, through the hidden
+`--battle` option of a screenshot-mode build.
+
+The battle phase looks for that build in this order:
+
+1. `$GF_SCREENSHOT_BINARY`, a packaged build such as an AppDir, an `.app`
+   bundle or a portable folder.
+2. The tree under test, if it was configured with
+   `-DGPGFRONTEND_BUILD_SCREENSHOT_MODE=ON`.
+3. A `build-screenshot` tree beside it.
+
+With none of them, the phase is skipped (on CI, it fails). A screenshot-mode
+build also needs `-DGPGFRONTEND_BUILD_TESTS=ON`, and it cannot be combined
+with `GPGFRONTEND_BUILD_MODE=release`. On Linux, each run gets its own X
+server (Xvfb), so several runs go at once.
+
+The results are in `<build>/test-results/battle/`: `report.json`,
+`junit.xml`, `summary.md`, and for each failed run its logs and a picture of
+every window that was open. A failed run is tried again with the debug log.
+
+Before a stable release, the maintainer runs the **Battle Test** workflow
+(`.github/workflows/battle-test.yml`) by hand, with the `full` tier. It runs
+the battle phase on every platform, and can smoke-test the packages of a
+release build too.
 
 ## Python Helper Scripts
 
@@ -427,7 +533,7 @@ mode, take each picture, upload it and put the new link into the page. Its
   `GPGFRONTEND_BUILD_MODE=release`.
 - **Where the scenes live:** each window state is a scenario in
   `src/shot/`, and the demo data is in `resource/shot/`. These are the paths
-  on the development branch. In v2.2.5 they are `src/screenshot/` and
+  since v2.3.0. In v2.2.6 and earlier, they are `src/screenshot/` and
   `resource/screenshot/`.
 - **Changes are noticed:** each screenshot lists the source files it depends
   on. When you change one of them, the next run marks that screenshot as out
@@ -437,13 +543,13 @@ mode, take each picture, upload it and put the new link into the page. Its
 
 Development happens on `main`, which becomes the next feature release. Each
 released series has its own branch, `release/X.Y`, that gets its fix releases
-(`vX.Y.1`, `vX.Y.2`, …) and, before its first release, its release
-candidates: `release/2.2` for v2.2.x, and `release/2.1` for the older v2.1.x
-line (including its Qt5 builds). A fix release is mostly fixes; new features
-go to `main`. See [Version Numbering Policy](/appendix/version-policy/).
-Create a new branch from `main` for your work. Make your changes while
-following the technical requirements above, and run the tests before
-submitting.
+(`vX.Y.1`, `vX.Y.2`, …) and, before its first release, its release candidates:
+`release/2.3` for v2.3.x, `release/2.2` for v2.2.x, and `release/2.1` for the
+older v2.1.x line (including its Qt5 builds). A fix release is mostly fixes;
+new features go to `main`. See
+[Version Numbering Policy](/appendix/version-policy/). Create a new branch
+from `main` for your work. Make your changes while following the technical
+requirements above, and run the tests before submitting.
 
 Commit messages follow the [Conventional
 Commits][conventionalcommits] style used throughout the

@@ -71,12 +71,11 @@ The maintainer explains the reasons in more detail in
 
 The rest of this page is for experts.
 
-<Aside type="note" title="Current tooling, newer than v2.2.6">
+<Aside type="note" title="New in v2.3.0">
 
-Some parts below describe the release tooling as it is now on the
-development branch, which is newer than v2.2.6: the GitHub Releases mirror
-(`github-release.yml`), the Android builds and their Google Play uploads. The
-v2.2.6 source has none of these.
+The GitHub Releases mirror (`github-release.yml`), the Android builds and
+their Google Play uploads are new in v2.3.0. So is the way a stable release
+is handed over to the signing host. The v2.2.6 source has none of these.
 
 </Aside>
 
@@ -84,16 +83,16 @@ v2.2.6 source has none of these.
 
 <ReleaseFlowFigure />
 
-| Component             | Role                                                                                                                     | Trust boundary                                                                    |
-| :-------------------- | :----------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
-| Public repository     | Source of truth for code, build recipe, release policy and the trust root.                                               | Tags for stable releases are signed by the maintainer.                            |
-| GitHub Actions        | Builds every platform and records provenance with Sigstore. A separate hourly job mirrors stable releases to GitHub Releases. | No build job has `contents: write`. Only the mirror job does, and it can only write this repository's GitHub releases. No job can write to the release store. |
-| Staging bucket        | Holds builds exactly as CI signed them.                                                                                  | Private. Never served to users.                                                   |
-| Signing host          | Verifies and publishes nightlies, betas and release candidates. Re-checks stable releases before it lists them. Signs the update index. | Holds the index key only. Never holds the OpenPGP, Authenticode or root keys. |
-| Maintainer's machine  | Runs the offline stable stage: OpenPGP and Authenticode signing, then the upload of the stable release.                  | Keys are not on any server. Authenticode key is on a hardware token.              |
-| Root key holders      | Sign the trust root, which says which keys sign what.                                                                    | Kept offline. Two of three root keys must sign.                                   |
-| Release store         | Serves published files from `builds.bktus.com` and the index from `update.bktus.com`.                                    | Holds no keys. Objects are immutable once written.                                |
-| Client (the app)      | Checks for updates and verifies the signed index against the trust root.                                                 | The trust root and key list are built in.                                         |
+| Component            | Role                                                                                                                                                | Trust boundary                                                                                                                                                |
+| :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Public repository    | Source of truth for code, build recipe, release policy and the trust root.                                                                          | Tags for stable releases are signed by the maintainer.                                                                                                        |
+| GitHub Actions       | Builds every platform and records provenance with Sigstore. A separate hourly job mirrors stable releases to GitHub Releases.                       | No build job has `contents: write`. Only the mirror job does, and it can only write this repository's GitHub releases. No job can write to the release store. |
+| Staging bucket       | Holds builds exactly as CI signed them, and the stable releases the maintainer hands over.                                                          | Private. Never served to users.                                                                                                                               |
+| Signing host         | Verifies and publishes nightlies, betas and release candidates. Checks a stable release again, then publishes and lists it. Signs the update index. | Holds the index key only. Never holds the OpenPGP, Authenticode or root keys. The only writer of the release store.                                           |
+| Maintainer's machine | Runs the offline stable stage: OpenPGP and Authenticode signing, then hands the signed release over to the signing host.                            | Keys are not on any server. Authenticode key is on a hardware token.                                                                                          |
+| Root key holders     | Sign the trust root, which says which keys sign what.                                                                                               | Kept offline. Two of three root keys must sign.                                                                                                               |
+| Release store        | Serves published files from `builds.bktus.com` and the index from `update.bktus.com`.                                                               | Holds no keys. Objects are immutable once written.                                                                                                            |
+| Client (the app)     | Checks for updates and verifies the signed index against the trust root.                                                                            | The trust root and key list are built in.                                                                                                                     |
 
 ## Signing Keys
 
@@ -109,6 +108,12 @@ v2.2.6 source has none of these.
 
 The full Authenticode subject is `CN=Open Source Developer Yu Hu,O=Open
 Source Developer,L=Karlsruhe,ST=Baden-Württemberg,C=DE`.
+
+From 2.3.1 and 2.2.8 on, releases will be signed with a new OpenPGP key:
+`05F8 003A 89D1 F7C6 1A51 914A BBA4 5F5E E309 F29C`. Get it from
+[bktus.com/openpgp][bktus-openpgp]. Its public part is already in
+`release/maintainers.asc`, but it only counts once the trust root pins it.
+2.3.0 and 2.2.7 are still signed with the current key above.
 
 The files of a test build carry no signature of their own. CI signs the list
 of their hashes with Sigstore, and the signed index names that build by its
@@ -157,15 +162,22 @@ Rules:
 
 ### CI: Build and Stage
 
-- CI signs and stages only four kinds of push:
+- The main workflow, `build.yml`, signs and stages only four kinds of push:
   - a push to `main` (a nightly);
   - a push to `release/X.Y` (a beta of series X.Y);
   - a release candidate tag `vX.Y.0-rc.N` (a prerelease of series X.Y, see
     [Release Candidates](#release-candidates));
   - a release tag `vX.Y.Z` (a stable release).
 
+  One push is left out: a push to `main` or `release/X.Y` at the very commit a
+  release candidate tag names. It builds the candidate's own version, and
+  only the tag's build publishes that.
+
   Pull requests, manual runs and all other tags are built but never signed or
   staged.
+- The Mac App Store package has a workflow of its own, `mas-sandbox.yml`. It
+  runs on `main`, on version tags and by hand. It stages nothing for the
+  signing host.
 - The build jobs hold no secrets. Apple signing (Developer ID, notarization,
   stapling) and Android signing run in separate jobs, in protected
   environments.
@@ -176,8 +188,7 @@ Rules:
   candidate is staged beside its series' betas.
 - No job in `build.yml` publishes downloads. It has no `contents: write`, so
   it cannot create a GitHub release, and it cannot write to the release store.
-  There is one exception, for Android (current tooling only, see the note
-  above): a separate job uploads every build it
+  There is one exception, for Android: a separate job uploads every build it
   stages to the internal testing track of Google Play. Stable releases, betas
   and release candidates go to the app `com.bktus.gpgfrontend`; nightlies go
   to `com.bktus.gpgfrontend.nightly`.
@@ -186,14 +197,19 @@ Rules:
 
 GitHub Releases is a mirror, filled after a release is published, never
 before. The workflow `.github/workflows/github-release.yml` runs every hour
-(and by hand). It is part of the current tooling and is not in the v2.2.6
-source:
+(and by hand). It runs `gfrelease github sync`:
 
 - It reads the signed update index from the public servers, the same way the
   app does, and checks it against the trust root.
 - For each stable release in the index, it makes the GitHub release match:
-  the files with their maintainer `.sig` signatures, and the signed release
-  notes.
+  the files with their maintainer `.sig` signatures. The text of the GitHub
+  release is the release notes, with a warning in front if the release was
+  withdrawn. `SHA256SUMS.txt` stays on the release store.
+- It never removes or replaces a file of a published GitHub release. A file
+  there with the same name but other bytes is reported, for a person to look
+  at.
+- Releases that were imported from GitHub (see
+  [Imported Releases](#imported-releases)) stay as they are there.
 - It checks every file against the index and its signature before it uploads
   it. So a mirrored file is the same as the one the update check offers.
 - Its job is the only one with `contents: write`. That token can only write
@@ -211,14 +227,15 @@ with their own keys and settings. See
 
 A nightly is a separate product everywhere. On Windows it has its own
 UpgradeCode, install folder, registry key and shortcut, and installs beside a
-stable release. On Android (current tooling only) it is its own app.
+stable release. On Android it is its own app,
+`com.bktus.gpgfrontend.nightly`.
 
 ### Promotion on the Signing Host
 
 The signing host runs `gfrelease promote`. It promotes builds of `main`, of
 `release/X.Y` and of release candidate tags, and of nothing else. For each
-ref it takes only the newest staged build. Before it publishes anything, it
-checks:
+ref it takes the newest staged build. If that one is refused, the next older
+build gets its turn. Before it publishes anything, it checks:
 
 1. The Sigstore bundle names this project's `build.yml`, at exactly the ref
    and commit the build claims.
@@ -226,7 +243,8 @@ checks:
    present.
 3. The version is what git says that commit is, not merely what the build
    claimed. A final version is refused, and so is a version outside the
-   branch's series.
+   branch's series. A build named after a tag that has since moved is skipped
+   with a warning only, not a failure.
 4. For a release candidate: the tag points to that commit, the commit is on
    `release/X.Y`, and the series has no release yet.
 
@@ -245,20 +263,32 @@ CI only stages a tag build. A stable release reaches users only through
 2. **Verify** before signing: the Sigstore bundle names this workflow at that
    tag and commit, every file matches the signed list, the tag is signed by a
    maintainer key and points at that commit, and git calls it that version.
-3. **Authenticode:** sign the Windows installers with the certificate on its
-   hardware token. The timestamp request is the only network call in this
-   step.
+3. **Authenticode:** sign the Windows packages with the certificate on its
+   hardware token: first the programs inside the MSI and the portable zip,
+   then the packages themselves. In between, the sideload MSIX is made from
+   the signed MSI, and it is signed with the packages. The timestamp requests
+   are the only network calls in this step.
 4. **OpenPGP:** write a detached binary `.sig` for every final file, a final
    `SHA256SUMS.txt` with its own `.sig`, and signed release notes.
-5. **Upload** everything to `releases/<version>/`, the descriptor last.
+5. **Hand over** everything to the staging bucket, under `signed/`, laid out
+   as it will be published. The descriptor goes last.
 
 </Steps>
 
-On its next round, the signing host admits the release. It checks again,
+On its next round, the signing host receives the release. It checks again,
 against the keys the trust root pins: the signed tag and its commit, the
 maintainer-signed file list against the descriptor, every file's `.sig`, the
 Sigstore build hashes, the Authenticode signature and its timestamp, and the
-signed notes. Only then does it list the release in the index.
+signed notes. Only then does it copy exactly the checked files to
+`releases/<version>/` and list the release in the index.
+
+A published release is never replaced. Only its notes can change: when a
+typo is fixed, `gfrelease stable --notes-only` signs the new notes and hands
+them over, and the signing host takes them if a pinned maintainer key signed
+them.
+
+No CI job builds the MSIX. It holds only files from the signed MSI, and the
+signing host checks that, byte for byte.
 
 The app relies on the signed index alone. The index names each descriptor by
 its hash, and the descriptor names each file by its hash. The `.sig` files are
@@ -266,12 +296,13 @@ for people who check a download by hand.
 
 ### Imported Releases
 
-`gfrelease import` brought GitHub releases from 2.1.5 onward into the release
-store. Each file keeps its original maintainer `.sig`, byte for byte. Nothing
-was signed again. The signing host checks each imported file against its
-`.sig` once, then lists the release. Releases before 2.1.5 were signed with
-keys that are no longer pinned, so they stay on [GitHub][github-releases]
-only.
+When the release store started, the GitHub releases from 2.1.5 onward were
+imported into it once. Each file kept its original maintainer `.sig`, byte
+for byte. Nothing was signed again. The signing host checked each imported
+file against its `.sig` once, then listed the release. The import tool,
+`gfrelease import`, has since been removed. Releases before 2.1.5 were signed
+with keys that are no longer pinned, so they stay on
+[GitHub][github-releases] only.
 
 ## Versioning
 
@@ -344,10 +375,11 @@ CI all read it.
 A stable series is shown as a **prerelease** in the index while it has a
 release candidate and no release yet. Nobody sets this by hand.
 
-At the time of writing: 2.3 is mainline, 2.2 is stable, 2.1 is legacy until
-2027-12-31 (the last series that builds with Qt 5), and 2.0 and 1.x are end of
-life. The file also sets the minimum platform for the mainline and stable
-series (Windows build, macOS version, glibc, Android API). The app only
+At the time of writing: 2.4 is mainline, 2.3 is stable, 2.2 is legacy until
+2027-03-31 (the last series that runs on Macs with an Intel chip), 2.1 is legacy
+until 2027-12-31 (the last series that builds with Qt 5), and 2.0 and 1.x are
+end of life. The file also sets the minimum platform for the mainline and
+stable series (Windows build, macOS version, glibc, Android API). The app only
 recommends a series that this system can run.
 
 #### Successor Chains
@@ -358,18 +390,19 @@ it reaches a stable series. That series' newest release is the one it
 recommends. A stable series is never sent anywhere, even if it names a
 successor.
 
-`policy.py check` refuses a chain that loops, steps back to an older series,
-or ends anywhere but at a stable series. It warns when a successor is not a
-stable series itself: apps older than v2.2.5 read only one step of the chain.
-So when a series becomes legacy, point every successor at a stable series
-directly.
+`scripts/gfrelease policy check` refuses a chain that loops, steps back to an
+older series, or ends anywhere but at a stable series. It warns when a
+successor is not a stable series itself: apps older than v2.2.5 read only one
+step of the chain. So when a series becomes legacy, point every successor at a
+stable series directly.
 
 #### When a Legacy Series Reaches Its End Date
 
-Nothing changes on its own. After the `eol` date, `policy.py check` warns
-that the date has passed. The maintainer then sets the series to `eol`, and
-the next signed index says so. The app never compares the date itself. It
-only reads the status from the index:
+Nothing changes on its own. After the `eol` date,
+`scripts/gfrelease policy check` warns that the date has passed. The
+maintainer then sets the series to `eol`, and the next signed index says so.
+The app never compares the date itself. It only reads the status from the
+index:
 
 - The notice in **Check for Updates** changes from "The X series gets
   security fixes only, until …" to "The X series no longer gets fixes."
@@ -426,7 +459,8 @@ It lists:
 
 - each series with its status, end-of-life date, successor, platforms,
   latest release, beta and release candidate;
-- the `stable`, `beta`, `prerelease` and `nightly` channels;
+- two channels, `stable` and `nightly`. Each series lists its own beta and
+  release candidate;
 - withdrawn versions, and a hashed descriptor for each release;
 - the root and index-keys versions it is signed under, a `serial`, a
   `generated_at` time and an `expires` time.
@@ -461,15 +495,15 @@ For the plain explanation, see
 [Which Updates the App Offers](/appendix/version-policy/#which-updates-the-app-offers).
 This table adds betas, release candidates and nightlies.
 
-| Build                                        | What it is offered                                                                                     |
-| :------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| Release build, series `stable`               | The newest release of its own series. Never another series.                                           |
-| Release build, series `legacy`               | The newest release of its own series, and the newest release of the series its successor chain ends at. |
-| Release build, series `eol`                  | Only the newest release of the series its successor chain ends at.                                    |
-| With **Also offer beta versions**            | Also its own series' beta (not for `eol`), and the release candidate of the newest prerelease series. |
-| Release candidate build                      | Newer candidates of its own series, then its release.                                                 |
-| Nightly of `main`                            | The single version in the `nightly` channel.                                                          |
-| Nightly of `release/X.Y` (a local build)     | Its series' beta. With none, it is offered nothing: **This is a release branch build**.              |
+| Build                                    | What it is offered                                                                                                        |
+| :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
+| Release build, series `stable`           | The newest release of its own series. Never another series.                                                               |
+| Release build, series `legacy`           | The newest release of its own series, and the newest release of the series its successor chain ends at.                   |
+| Release build, series `eol`              | Only the newest release of the series its successor chain ends at.                                                        |
+| With **Also offer beta versions**        | Also its own series' beta (only while the series is `stable`), and the release candidate of the newest prerelease series. |
+| Release candidate build                  | Newer candidates of its own series, then its release.                                                                     |
+| Nightly of `main`                        | The single version in the `nightly` channel.                                                                              |
+| Nightly of `release/X.Y` (a local build) | Its series' beta. With none, it is offered nothing: **This is a release branch build**.                                   |
 
 - The successor and the release candidate are offered only where this system
   meets that series' platform minimum. Otherwise the notice says why.
@@ -522,15 +556,15 @@ Since v2.1.14, the 2.1 series also asks the update server
 (`https://update.bktus.com/gpgfrontend/v1/index.json`), not GitHub. Its
 check is much simpler:
 
-- It reads only the `stable` channel, which names the newest stable release.
-  Today that is a 2.2 release. It never offers a 2.1 fix release.
+- It reads only the `stable` channel, which names the newest stable release
+  of any series. It never offers a 2.1 fix release.
 - It does **not** verify the index signature, the trust root or any
   descriptor.
 - A build counts as official when its version is listed in the index and not
   withdrawn. The build commit is not checked.
 - It tells you about each new stable release once.
 
-For the fully verified check, move to 2.2.
+For the fully verified check, move to 2.2 or later.
 
 <Aside type="note" title="Changed in v2.1.14">
 
@@ -546,8 +580,7 @@ choice of server is gone.
   the store, and the wizard does not show the option. See
   [Engines and Built-in Parts](/appendix/builds/#engines-and-built-in-parts).
 - **Android:** the Android app is built without modules, so there is no
-  update check in the app. This is current tooling only. v2.2.6 has no
-  Android build.
+  update check in the app.
 - **Builds without the trust files:** a build made without `release/root` and
   `release/index-keys` cannot verify anything. The dialog says **Updates
   aren't available for this build** and does not check.
@@ -583,5 +616,6 @@ choice of server is gone.
   signature. See [The 2.1 Series](#the-21-series).
 
 [github-releases]: https://github.com/saturneric/GpgFrontend/releases
+[bktus-openpgp]: https://bktus.com/openpgp/
 [security-md]: https://github.com/saturneric/GpgFrontend/blob/main/SECURITY.md
 [blog-version-model]: https://blog.bktus.com/en/archives/651hln/

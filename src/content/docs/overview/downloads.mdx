@@ -1,6 +1,6 @@
 ---
 title: Downloads
-description: "Download GpgFrontend for Windows, macOS and Linux: the latest version, the portable version, older versions that still get fixes, and test versions."
+description: "Download GpgFrontend for Windows, macOS, Linux and Android: the latest version, the portable version, older versions that still get fixes, and test versions."
 sidebar:
   order: 3
 ---
@@ -21,16 +21,23 @@ version, read the [Release Notes](/overview/release-notes/).
 
 <BuildDownloads show="current" />
 
+<Aside type="note" title="New in v2.3.0">
+  GpgFrontend also runs on Android phones. Open this page on your phone, and
+  the box offers the Android app. Or click **Android** in the box. See
+  [Android: Getting Started](/android/getting-started/).
+</Aside>
+
 Most people only need the button above. The rest of this page is for special
 cases:
 
-| You want to                                   | Go to                                                         |
-| --------------------------------------------- | ------------------------------------------------------------- |
-| Install from an app store or package manager  | [App Stores](#install-from-an-app-store-or-package-manager)   |
-| Run GpgFrontend from a USB drive              | [Portable Version](#portable-version)                         |
-| Stay on an older series, or use Windows 7     | [Older Versions](#older-versions-still-supported)             |
-| Try new features before they are released     | [Test Versions](#test-versions)                               |
-| Get the files when the button does not work   | [Other Download Sites](#if-the-download-does-not-work)        |
+| You want to                                  | Go to                                                       |
+| -------------------------------------------- | ----------------------------------------------------------- |
+| Install from an app store or package manager | [App Stores](#install-from-an-app-store-or-package-manager) |
+| Run GpgFrontend from a USB drive             | [Portable Version](#portable-version)                       |
+| Stay on an older series, or use Windows 7    | [Older Versions](#older-versions-still-supported)           |
+| Try new features before they are released    | [Test Versions](#test-versions)                             |
+| Use GpgFrontend on an Android phone          | [Android: Getting Started](/android/getting-started/)       |
+| Get the files when the button does not work  | [Other Download Sites](#if-the-download-does-not-work)      |
 
 ## Install From an App Store or Package Manager
 
@@ -170,18 +177,18 @@ The same files are also on these sites:
 
 On these sites you pick the file yourself. Its name tells you what it is for:
 
-| Name contains            | What it is for                                                   |
-| ------------------------ | ---------------------------------------------------------------- |
-| `-windows-x86_64.msi`    | Installer for Windows (recommended).                             |
-| `-windows-x86_64.msix`   | MSIX installer for Windows.                                      |
-| `-macos-<ver>.dmg`       | Mac with Apple chip. `<ver>` is the lowest macOS version needed. |
-| `-macos-<ver>-intel.dmg` | Mac with Intel chip. `<ver>` is the lowest macOS version needed. |
-| `-linux-<arch>.AppImage` | Linux app. Make it executable, then run it.                      |
-| `-android-<arch>.apk`    | Android app. Only in test versions for now.                      |
-| `-portable`              | Marks the portable version (a `.zip` file on Windows).           |
+| Name contains            | What it is for                                                        |
+| ------------------------ | --------------------------------------------------------------------- |
+| `-windows-x86_64.msi`    | Installer for Windows (recommended).                                  |
+| `-windows-x86_64.msix`   | MSIX installer for Windows.                                           |
+| `-macos-<ver>.dmg`       | Mac with Apple chip. `<ver>` is the lowest macOS version needed.      |
+| `-macos-<ver>-intel.dmg` | Mac with Intel chip. Only up to the 2.2 series.                       |
+| `-linux-<arch>.AppImage` | Linux app. Make it executable, then run it.                           |
+| `-android-<arch>.apk`    | Android app. `<arch>` is `arm64-v8a` (most phones) or `x86_64`.       |
+| `-portable`              | Marks the portable version (a `.zip` file on Windows).                |
 | `-qt5-`                  | Qt5 build for older systems. Only in the 2.1 series and 2.2.0-beta.1. |
-| `.sig`                   | Signature file of a release, to check the download is genuine.   |
-| `.sigstore.json`         | Signature of a test version's checksum list (`SHA256SUMS.txt`).  |
+| `.sig`                   | Signature file of a release, to check the download is genuine.        |
+| `.sigstore.json`         | Signature of a test version's checksum list (`SHA256SUMS.txt`).       |
 
 To check that a file is genuine, see
 [Verify Your Download](/appendix/code-binary-verify/).

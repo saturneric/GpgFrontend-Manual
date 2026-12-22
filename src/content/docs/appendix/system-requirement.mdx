@@ -1,6 +1,6 @@
 ---
 title: System Requirements
-description: "The hardware, operating system and GnuPG version you need to run GpgFrontend on Windows, macOS and Linux."
+description: "The hardware, operating system and GnuPG version you need to run GpgFrontend on Windows, macOS, Linux and Android."
 sidebar:
   order: 1
 ---
@@ -33,7 +33,10 @@ line, which still has Qt5 builds. It is not recommended.
 </TabItem>
 <TabItem label="macOS">
 
-macOS 15 or later, on both Intel and Apple Silicon.
+macOS 15 or later, on a Mac with Apple silicon.
+
+If your Mac has an Intel chip, use a v2.2.x release. The 2.2 series is the last
+one that runs on it, and it gets fixes until 31 March 2027.
 
 </TabItem>
 <TabItem label="Linux">
@@ -41,6 +44,13 @@ macOS 15 or later, on both Intel and Apple Silicon.
 - Linux on x86_64: Ubuntu 22.04 or later, or a comparable distribution (glibc
   2.35 or newer)
 - Linux on arm64: Ubuntu 24.04 or later, or a comparable distribution
+
+</TabItem>
+<TabItem label="Android">
+
+Android 9 (API level 28) or later. The device needs a 64-bit ARM processor
+(`arm64-v8a`, as in most phones) or an `x86_64` processor. See
+[Editions and Builds](/appendix/builds/#android).
 
 </TabItem>
 </Tabs>
@@ -65,8 +75,10 @@ Windows 7, use a v2.1.x release. Its Qt5 builds are marked **Qt5 build** in
 - Recommended: 2.4.0 or later.
 - On Windows, the official packages already include a recent GnuPG, so there
   is nothing extra to install.
-- The Mac App Store version (GpgFrontend Lite) uses only rPGP, so you need
-  nothing extra. See [Editions and Builds](/appendix/builds/).
+- The Mac App Store version (GpgFrontend Lite) is made without GnuPG. It uses
+  only rPGP, so you need nothing extra, and a GnuPG you install is not used.
+  The Android app works the same way. See
+  [Editions and Builds](/appendix/builds/).
 
 To install GnuPG, see [Getting Started](/overview/getting-started/). For how
 the two engines differ, see
