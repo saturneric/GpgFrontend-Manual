@@ -455,7 +455,7 @@ entries:
 
   - id: key-package-export-contents
     doc: src/content/docs/advanced/key-package.mdx
-    ref: img-2  # the export wizard's Contents step
+    ref: img-2  # the export wizard's Keys step
     scenario: key-package-export-contents
     size: auto
     sources: &export-key-package
@@ -641,18 +641,25 @@ entries:
 
   - id: key-package-export-location
     doc: src/content/docs/advanced/key-package.mdx
-    ref: img-4  # the export wizard's Location step
+    ref: img-4  # the export wizard's Save step
     scenario: key-package-export-location
     size: auto
     sources: *export-key-package
 
   - id: key-package-export-protection
     doc: src/content/docs/advanced/key-package.mdx
-    ref: img-5  # the export wizard's Protection step
+    ref: img-5  # the export wizard's PIN step
     scenario: key-package-export-protection
     size: auto
     sources: *export-key-package
     highlight: forwardButton
+
+  - id: key-package-export-gfpipe
+    doc: src/content/docs/advanced/key-package.mdx
+    ref: img-6  # the export wizard's Purpose step, git and scripts chosen
+    scenario: key-package-export-gfpipe
+    size: auto
+    sources: *export-key-package
 
   - id: settings-key-databases-recycle-bin
     doc: src/content/docs/advanced/key-database.mdx
@@ -698,7 +705,7 @@ entries:
 
   - id: email-security-menu
     doc: src/content/docs/email/compose-protect.mdx
-    ref: img-1  # "Sign or Encrypt the Message": the Security menu
+    ref: img-1  # "Sign or Encrypt the Message": the Operations menu at Sign
     scenario: email-security-menu
     size: 1300x1000
     sources: [modules/src/m_email/]
@@ -743,3 +750,25 @@ entries:
     doc: src/content/docs/overview/getting-started.mdx
     ref: img-1
     status: manual-only
+
+  - id: mailbox-overview
+    doc: src/content/docs/email/mailbox.mdx
+    ref: img-1  # the Mailbox tab: folders, message list and card
+    scenario: mailbox-overview
+    size: 1300x1000
+    sources: [modules/src/m_email/]
+
+  - id: mailbox-search
+    doc: src/content/docs/email/mailbox.mdx
+    ref: img-2  # "Search for Messages": a search in the search box
+    scenario: mailbox-search
+    size: 1300x1000
+    sources: [modules/src/m_email/]
+    highlight: search
+
+  - id: note-locked
+    doc: src/content/docs/guides/encrypted-notes.mdx
+    ref: img-1  # an encrypted note in a tab, before it is decrypted
+    scenario: note-locked
+    size: 1300x1000
+    sources: [modules/src/m_notes/]

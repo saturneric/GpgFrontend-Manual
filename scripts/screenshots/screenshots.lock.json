@@ -80,7 +80,7 @@
   },
   "certify-dialog": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -145,8 +145,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:01Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:24Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "a4ab98134fac90aa7b12e1b5beb10413222449d947bc6aff67cd250299570387",
     "pixels_sha256": "bab9d7da5be1b1297abe99b116ce7147806a83a7572fec510a7d7f36a894441d",
     "url": "https://img.bktus.com/fmdDuclK.webp",
@@ -154,7 +154,7 @@
   },
   "email-accounts-page": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -219,16 +219,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:52Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:13:01Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "ce01644c2f8893449cbd3823c71cd74814afcbae66e22147dc371ad64c2a11a9",
-    "pixels_sha256": "7a4bc35d25f41d147904a3c12c9e261776c435ee453813dbb28bb1f4587ba5c1",
-    "url": "https://img.bktus.com/dzrKgmZJ.webp",
-    "webp_sha256": "14c6c1f72412f08048a33b409d2d3bf650a3fd191ef2e7c620eab40f688983f5"
+    "pixels_sha256": "b979e039798273004bf6220c4035c67337d4f6c6d72499299b51568f5c50c6ae",
+    "url": "https://img.bktus.com/7UHiZ6yr.webp",
+    "webp_sha256": "37ebf80ffb4b17d7c90af66dabce780c3fbd1fbc511f3591f61773389674f5b9"
   },
   "email-html-notice": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -293,16 +293,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:32:16Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:13:24Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "3f4921dac00226e43eccdad954b9f33bf33cdff1e04aaabcfea98206f5c4dba6",
-    "pixels_sha256": "053ea045d51dbf0965ce69e61178ce490ea4080bbb6176a276af3a0ae20142b0",
-    "url": "https://img.bktus.com/47kfJcMJ.webp",
-    "webp_sha256": "605c581ec2d53c23712f67aaa3c5830bea0ee99c213554bcd85a74fae78a3457"
+    "pixels_sha256": "63b58fafd5a099639f9a42e3c1943bfcd71709f61e71d20ee2509eb567e52053",
+    "url": "https://img.bktus.com/kT5tA5iD.webp",
+    "webp_sha256": "b47e1baa8e14247133d414d1da2f47e87704379efcef509bc224dd6db3739cd2"
   },
   "email-security-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -367,16 +367,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:59Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:13:08Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "dce1855fd0311479ef9e309eb9b210d7caf5fd13b257b385528db61a4fc67694",
-    "pixels_sha256": "ad1d42a379bf2b4e3f6c592384d9869484383f7f64546cf820134a05f5783aca",
-    "url": "https://img.bktus.com/2WtXMJh2.webp",
-    "webp_sha256": "8e71610fc25523ceb773faeae103b3648479b1fdccf85bf7b8202b7b649b3d40"
+    "pixels_sha256": "10c6e76b77465ac78d02130f022c4a163e3ccba4009271c8201baeda30e0ff2d",
+    "url": "https://img.bktus.com/9GfOjFi3.webp",
+    "webp_sha256": "4952eacaf86d4f2bb2a1baf7ce6569aff39b155e4186835f0b792a957543fbac"
   },
   "email-signature-details": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -441,8 +441,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:32:09Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:13:17Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "7dfabf82948730b44600147bf23e1ce2448ca2d356403e0f8d5fc77f81b9650c",
     "pixels_sha256": "b97a457ca9528de8601d80da5244e4228019cb64c0dd5133fd1d578b07a864ec",
     "url": "https://img.bktus.com/c0jtxDj6.webp",
@@ -450,7 +450,7 @@
   },
   "email-verified": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -515,16 +515,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:32:07Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:13:14Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "b992dc0ea7459b84bd55c69dced3a475c1aa01515301f9b023e23e8a49d63c60",
-    "pixels_sha256": "8380837d57a49215db33b8eb81bd69fb8bb3cdcc2f5b75aa93782d13f46fae6d",
-    "url": "https://img.bktus.com/v14evFce.webp",
-    "webp_sha256": "179ff6e5f098e25585221d9c38ff441a52ec65de78ec68dde377b129cd9a783c"
+    "pixels_sha256": "8e73e350e5d29a43a54fd1a78cfc2dc4f0a86da36e448bbdf37d245548dc9536",
+    "url": "https://img.bktus.com/VxtyZM0Y.webp",
+    "webp_sha256": "23995eb8f17461d39de5149d24e3a9a60f7569c8d5340dc72dcce238d1366da5"
   },
   "encrypt-button-list": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -589,8 +589,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:57Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:38Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "7512701fba844bda53dd5ce68ce4db9deceb49400e6bfba1a41da49d74e0c022",
     "pixels_sha256": "d66ab5835b234e4bd0c0ab55f4711ca4249ac6736e843b31187b784177c211a9",
     "url": "https://img.bktus.com/O0dhb3DT.webp",
@@ -598,7 +598,7 @@
   },
   "export-checked-keys": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -663,8 +663,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:53Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:56Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "3e4a555b849cd1e7c295fd82afecafd712abeeb7ec12475172a92a792e0872d8",
     "pixels_sha256": "e4e1d6a772a17b507add78ee12ece19534188d2a4c7643b71c8adf0daf10f67f",
     "url": "https://img.bktus.com/3Vk3HOlQ.webp",
@@ -672,7 +672,7 @@
   },
   "export-private-key": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -737,16 +737,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:55Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:58Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "e369aa3a441f0af2dbbbd11d6903cf0dd55145917a674da238175af692a55bba",
-    "pixels_sha256": "b156f7f75382bb20f2a33c848dda6ae17ff319e58d8713128e7389cf86a19844",
-    "url": "https://img.bktus.com/RA1BK9Ss.webp",
-    "webp_sha256": "88ecec87166c9d19ba9342334e6d39a91071c8351128e32a055365250abf64e1"
+    "pixels_sha256": "68dd23ba33b7727423388540a77f4650dfba026c34fe69f4aad35b3001873c6d",
+    "url": "https://img.bktus.com/VeElJ9ul.webp",
+    "webp_sha256": "ae69d162c24ff6d2a334574dc7fca47f1cd120d06fa917be22c4a5db3a7eb51a"
   },
   "export-public-key": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -811,16 +811,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:48Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:51Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "b02c607f62f14e09c5b245e5fbc6598d1ef67e3ca70333cb9817374d7d27544c",
-    "pixels_sha256": "d0d0ed0b9058130a821da43ab8db5c1ee8228e6751726335cff9613ce09f7bd2",
-    "url": "https://img.bktus.com/CSJbklPp.webp",
-    "webp_sha256": "3392e3f905c8647293cef55bf4dd2b4868987d8c09cc5db2f8655e2974bf07c4"
+    "pixels_sha256": "354284f440302d3e4298cc0d5fcfef52c405f2d084ed98e4d2d9e5d1a23683f0",
+    "url": "https://img.bktus.com/3uWIElU3.webp",
+    "webp_sha256": "517717deea059973233d7ccd66f71395f636378076bd980f134aeb97377004be"
   },
   "file-batch-mode": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -885,8 +885,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:32Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:25Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "e2e39b96e0b014532f65ffd162b3f3bf7d1a96b59e95fca57519c82b7b1f5889",
     "pixels_sha256": "ade28cadf7731be3ea02b3ddfdc72d1119f9d82dc464e4288b70ee95c6a2d104",
     "url": "https://img.bktus.com/R82LmcWO.webp",
@@ -894,7 +894,7 @@
   },
   "file-batch-mode-button": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -959,8 +959,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:23Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:18Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "8da540b204b9925ed09396fcb82abdfdc7d8664fa78fdd68662d7196bb66ac04",
     "pixels_sha256": "dc5830478ecddc9f6e4e53afedf35ff59572b64c0578c13d0193477262904eb5",
     "url": "https://img.bktus.com/5zNyngBc.webp",
@@ -968,7 +968,7 @@
   },
   "file-decrypt-verify": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1033,16 +1033,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:22Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:18Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "8a2923884e60ba296851096882cf2f08e4a4965191b2135b17763ff0261e8793",
-    "pixels_sha256": "ee0a2bd569d322d25625f7840c1d059a8396634c9bd226ed0dc4646227079ba2",
-    "url": "https://img.bktus.com/tXlpAQ4U.webp",
-    "webp_sha256": "059f36bf1bc3130d3b7b61a48515fc32dc21aa00147a68d1402beec96cabb80b"
+    "pixels_sha256": "2cb50e31841674a3f5bb2eb4e27e0f5abb6ffb80c5a8d7033a7a1d5c7c155bdd",
+    "url": "https://img.bktus.com/zrhp89fI.webp",
+    "webp_sha256": "0f494c80bc0dfeca89b86f59968990f27bc88f0dd56bd865b282d99e425c517f"
   },
   "file-encrypt": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1107,16 +1107,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:15Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:10Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "953178406aca8cdcd19cc046edc39f27ab2a2428b98a0ce832180f1432c5dbaa",
-    "pixels_sha256": "6b070204e13bb11329c7fbfb7949aa50c9dc7533b3bf3381d23ba9c4e299a164",
-    "url": "https://img.bktus.com/h3r1r1jf.webp",
-    "webp_sha256": "d69d1b6381a25d4acd2d02cb7f7fec61687d7c01abf67e1a1739021845e27502"
+    "pixels_sha256": "2db90fb0e47afb4122175a2d2b88691946509d9a3e2730a48e482d5541b1b9bb",
+    "url": "https://img.bktus.com/BTrtwUl3.webp",
+    "webp_sha256": "7f135f5446f2c624c69bd6c637279fe46b09192c23114337e22bccb596e36aeb"
   },
   "file-options-ascii-armor": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1181,16 +1181,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:43Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:30Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "6e8ddb75559a15b0c2b6ce32d3e384c7322eb009c4a717ca7e6501978b733059",
-    "pixels_sha256": "ffd33c2f19610ce2d09da8d20f813f56ed9b495bf75f0a4efd54934e06022006",
-    "url": "https://img.bktus.com/9om5niHE.webp",
-    "webp_sha256": "e5c2b53fbfa8cba14c2b15784df767d82ca322bb9ea1c5dce92262d646252dfb"
+    "pixels_sha256": "365316dc7e9c8308aad35f6f854cadb5d6674fef1b79c2a43d396d458e133fcd",
+    "url": "https://img.bktus.com/Vaec3MBW.webp",
+    "webp_sha256": "4f8ecc5073ade6b20d6f89aec7a24618e6caf40dd592f063e4b7507aa3d8e548"
   },
   "file-panel-open": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1255,16 +1255,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:02Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:57Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "85537342d1381aa22ac45d7c25b449c32d2be6405cdf88b59f7ff0cd76fe62d9",
-    "pixels_sha256": "4d7bfa639121b3e8827eb93661dcd55d047168fccf36cc5ff53abfcd6c23ffe0",
-    "url": "https://img.bktus.com/5chyArV1.webp",
-    "webp_sha256": "dffdaeb22b8ad2dab504f85a33524991702eda7f19ea3aeff984ff1a0110558b"
+    "pixels_sha256": "92642f4647d91fe3c72cd6c8ed33fee72c28ad4c7ed24108789b486db870ff18",
+    "url": "https://img.bktus.com/GOUuZ8lJ.webp",
+    "webp_sha256": "196bbc9d573d84ed9057caec61f118c459f85ae508874671c98cafc7fd493c1f"
   },
   "file-panel-workspace-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1329,8 +1329,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:08Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:04Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "9ff617b4724ddaaa8930c79655e26f86b98bd6114a500541d0c5d7ba13265215",
     "pixels_sha256": "fce28271a1226ddf13445405952cfe3b191369b20c7ee33f2e78a45a84b8d5fc",
     "url": "https://img.bktus.com/ZwUW93eK.webp",
@@ -1338,7 +1338,7 @@
   },
   "import-key-key-management": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1403,8 +1403,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:46Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:49Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "f8936cdd962bcbb946e4fdd12f634cee118a4a1d4e3326984e5a8c423c70c18d",
     "pixels_sha256": "abf411b00395ad980e3defcf01f010ca24f67e758c201959f2905e2d8f9f12bd",
     "url": "https://img.bktus.com/0p7DPQv5.webp",
@@ -1412,7 +1412,7 @@
   },
   "import-key-toolbar": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1477,8 +1477,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:41Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:44Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "3e546401d9430c48c21cd038615a6cf3cf3ef5bd6a241bb48aad3b3f94a01a57",
     "pixels_sha256": "a9fc88871ba3ab94f90f23346cdda4d8177540ba455211ac9665d08de64c6763",
     "url": "https://img.bktus.com/YW5QpcXn.webp",
@@ -1486,7 +1486,7 @@
   },
   "index-main-window": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1551,8 +1551,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:12Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:15Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "ff018f31cfdf4a7e87d22dd1a4e0cd62e5e9de67dccabdfa64291a970b5af6c0",
     "pixels_sha256": "c301aacc1e1757850f2696c45cbd6660595c2bb0d1420907dd07e6a04a5cc31a",
     "url": "https://img.bktus.com/BUhzkejM.webp",
@@ -1560,7 +1560,7 @@
   },
   "key-categories": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1625,8 +1625,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:34Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:37Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "de727f59d6e7630c836d372c0566930624a2e1591bcb70b217fc02de3498a192",
     "pixels_sha256": "45e7152958a69eaaca4755316feb8389ba5852248e2091122dbb31205c5200a1",
     "url": "https://img.bktus.com/z31WTOSp.webp",
@@ -1634,7 +1634,7 @@
   },
   "key-categories-toolbox": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1699,8 +1699,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:24Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:55Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "2dea5817d8be96a2fea359a77e9db43c2e8bde45ac4a761ed17a584062800a8a",
     "pixels_sha256": "571d4f97b2e52f672a919a0c9b4649441039a798125bb28743ad28f56289df68",
     "url": "https://img.bktus.com/Im2XROLY.webp",
@@ -1708,7 +1708,7 @@
   },
   "key-category-new": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1773,8 +1773,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:20Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:37Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "8628fed6014fd33e98246d67cb83ba793fb64b71fd4105b404fe27133b1896a1",
     "pixels_sha256": "a6876f22e5dcd475e0ddd180bd3124a6058c5dd5e0692ac9c147c4f0c1316f23",
     "url": "https://img.bktus.com/GVITd4jE.webp",
@@ -1782,7 +1782,7 @@
   },
   "key-category-submenu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1847,8 +1847,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:34Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:43Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "c2072721484d41bc9915aabbf52b1078ef7328cc398b9bdc2bb6af0cd76ca5ab",
     "pixels_sha256": "718955d3306ce4c64c9a763397b892f31da1af221443e4ed0ced284169f17d3e",
     "url": "https://img.bktus.com/7dy9C31l.webp",
@@ -1856,7 +1856,7 @@
   },
   "key-database-switch-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1921,8 +1921,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:10Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:49Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "3a1a3f9e8dda84e6ce07a4f816b8e7ab9466f20879aa79c77031fa0dad9511c3",
     "pixels_sha256": "4e20933259d6c7ba2511deb1d21320c06ebb5d837c546c3ffccf041b7fd17c09",
     "url": "https://img.bktus.com/FOHfNMZ1.webp",
@@ -1930,7 +1930,7 @@
   },
   "key-details-algorithm-detail": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -1995,8 +1995,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:53Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:07:58Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "6141e7e8e3d4561dc9881c21fe250c60a68e58cc41b5b23b6ddbf4eaa4ceba6f",
     "pixels_sha256": "22d46413d48bb652f2aed42a89babd2624f2ffbc4d00f16c9cc078d87b622b26",
     "url": "https://img.bktus.com/075PE1Tf.webp",
@@ -2004,7 +2004,7 @@
   },
   "key-details-fingerprint": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2069,8 +2069,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:54Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:07:59Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "0f3931010f7c31b28171fb3eef09a25c176ed554f5c679df5eb95dbf712bd4c3",
     "pixels_sha256": "46daa6f16a4b9892589384e467c42e0b415df0782b03a4d79c074c553c68d6fb",
     "url": "https://img.bktus.com/d5vbX5BE.webp",
@@ -2078,7 +2078,7 @@
   },
   "key-details-keychain": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2143,16 +2143,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:00Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:05Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "359572c3cf68583abf836f13563902a4a59050c6e2594e9ca29e87e04412bdfc",
-    "pixels_sha256": "43c355ca912c537b277576dab0f9a66ec428d8d99621b92df09f0acff656f5fb",
-    "url": "https://img.bktus.com/qCqovHb8.webp",
-    "webp_sha256": "d52c1b0c9002dc608a5b2201038561fefe7089c7161a33d8f93b0c01b51417ae"
+    "pixels_sha256": "7f87d6355621aab453b3f619d2cd975e121e1d689c774faf3936ddc7cf91aa41",
+    "url": "https://img.bktus.com/B8kS4Huq.webp",
+    "webp_sha256": "4ad17b97e77832d8be5e3717ff5ca7f763ddc0755a0614eadf9be2bfd8e1f420"
   },
   "key-details-operations-private": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2217,16 +2217,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:03Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:08Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "c86a98f3baf6a3162d9801cae961896807de6712f160f46824538332fb4af5de",
-    "pixels_sha256": "cd1de8a7e51b5757c6a6a033fa0ff81aa1cde9c2ed0cdf2d59bfda72b816a736",
-    "url": "https://img.bktus.com/SsFBUIUw.webp",
-    "webp_sha256": "3118ec89efe62a2d59ae67c15c79ae5a5d7a1b03dd409f69e7426e64b8cd45bf"
+    "pixels_sha256": "67f454c0c1848e3c57307e3326eabc6fd7ee4bdc436a0d5d6dbe0ce477dcbac2",
+    "url": "https://img.bktus.com/YwJwMJWG.webp",
+    "webp_sha256": "d45cd5be179b9600af0cb929edf6334d61e27da793905ac51aff9cd0a5784de2"
   },
   "key-details-operations-public": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2291,16 +2291,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:01Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:06Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "7da5e5536b2a608be5ce3638b8cc6469174a151245734a7edb5be21da26f391c",
-    "pixels_sha256": "2bfa3c4f2a99a7f3b38152672a08613dbaa395fcb30f548accc75c6c40af5580",
-    "url": "https://img.bktus.com/vSa9x0Gi.webp",
-    "webp_sha256": "57d970032aaca9d54aa4b8f50c0db467ba63ea1d63f797d56362dd9f3e64ba99"
+    "pixels_sha256": "c2a1d9d9e5d672a8553a0275173a2b1cc578c469024ae5b945ae894f9e40b4e3",
+    "url": "https://img.bktus.com/oiuqHQ6d.webp",
+    "webp_sha256": "a21180a449ff1a5aabfcc3e836554b65b4cbf9c8468e1cb2038cbb3acb817cf3"
   },
   "key-details-overview": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2365,16 +2365,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:47Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:07:53Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "dae95d861dc97709bce2c38f4a6c2a848834ede183db0b5f2502c8780514e545",
-    "pixels_sha256": "243fa33ee351bc3d999a98036a8f4568ec3b9a92c785b091df5db4afd5ba7139",
-    "url": "https://img.bktus.com/Ar5oFZHx.webp",
-    "webp_sha256": "6e3043e36d928d5036b174037f0c21366293f759d626322796f534b6ee191bc3"
+    "pixels_sha256": "d0c976cde17f3e667a69c166ad017c606853d518a346ebceec27fc4c8ba2f459",
+    "url": "https://img.bktus.com/alfc39hh.webp",
+    "webp_sha256": "8bf67fc2207a576ddf6a42d737b35e3f1615168d2b7b96aa41bb0884e0c8bb08"
   },
   "key-details-owner": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2439,8 +2439,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:48Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:07:53Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "3cc3474d525d093816d693d0542481abebdcce083c6e757aee75dbb145486f0f",
     "pixels_sha256": "96af4533f9b1a8176a042466f046d0a54b3cd6cae495e5a92ab7102ec0f61d89",
     "url": "https://img.bktus.com/cd93PCsH.webp",
@@ -2448,7 +2448,7 @@
   },
   "key-details-primary-key": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2513,8 +2513,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:50Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:07:56Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "20aab66fa9c4fb96e28bdc2a45f264f434ce60b2cb299dcfb256b21d6daf8b06",
     "pixels_sha256": "2d02dd7bbcca55c841086baa4e66b7514ca2700d49b010a70a8fdbca75ec82ed",
     "url": "https://img.bktus.com/iP8kEqEQ.webp",
@@ -2522,7 +2522,7 @@
   },
   "key-details-uid-signatures": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2587,16 +2587,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:58Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:03Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "326b5af6d00da2293b0302054aaf4c93259fff9b2ae0668f6fe794eae789e7b4",
-    "pixels_sha256": "e0c4a78f2d0a80e6200faeacbb45a6dd713fa9fbc511b9a93413d5a647b29ede",
-    "url": "https://img.bktus.com/gZXFHsq4.webp",
-    "webp_sha256": "cd5a7e82d055db7ea1664778601ed52ce43e698cce2d93319d903acec09c1c21"
+    "pixels_sha256": "c0dc80da7fcf15725348762844546d654aa9ac99ace88320c632670e6302ce31",
+    "url": "https://img.bktus.com/IM9hTiXr.webp",
+    "webp_sha256": "b72cdabf03d470290a07486c45decfc0b7d5d385b99d4aa93b8948a5c8a56881"
   },
   "key-details-uids": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2661,16 +2661,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:56Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:01Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "818d6d541b740b01f74fb0d96ad7d7772a1365a2fda72b2aedbb642446ad662d",
-    "pixels_sha256": "765a4be1f7becbd19dccc9acef9eb528c1b405060a6426a48f7e726318b0143b",
-    "url": "https://img.bktus.com/FU6WaTWp.webp",
-    "webp_sha256": "6a0ac60cbfdf391ade2053d023849214dd240c0fadd76c7e75a3d39aeecb2d32"
+    "pixels_sha256": "4010775ddc37167de664e11af7c8ce4205b376a1c7d12b3a90c3cff9fa6869a1",
+    "url": "https://img.bktus.com/cgPth4B7.webp",
+    "webp_sha256": "5dbf7a7db76793d17a49d65fd5a2eb5f5b2f52a10f7b91d26a402c654edbcf39"
   },
   "key-generate-dialog": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2735,8 +2735,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:33Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:07:38Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "639f0df507e6583d42c3a8ffb816a552fbba6a00cd93c2c1d3d9d6fef1257d1a",
     "pixels_sha256": "b81b17407194220a6b577ddbf2e52ef387e6352d801242e053330d9546c72a88",
     "url": "https://img.bktus.com/r8e3pCWz.webp",
@@ -2744,7 +2744,7 @@
   },
   "key-generate-expert": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2809,16 +2809,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:50Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:15Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "50b9527fc7be1f9b4f9c765ca46c334a62ea5b22957e1d97277d7c914a373352",
-    "pixels_sha256": "c86d3412ccf570f0a1d0b9b8c7cb29fa39fe38b56bf08b3cc3c1cf827d253be7",
-    "url": "https://img.bktus.com/pn1XP6VU.webp",
-    "webp_sha256": "a95cfcb63c8b73391b454c03fae6b60851d2596f01347a53b856dfd802b73565"
+    "pixels_sha256": "a35e62f47c1e3c14fb52ddec111f0c50dc9ae988c43902810b77b6525e62029d",
+    "url": "https://img.bktus.com/hZrHx1mP.webp",
+    "webp_sha256": "733aa54595e6e698feb7182fed116f4801adb1a3184e623ffd70ab14c0f4cf13"
   },
   "key-generate-protection": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2883,8 +2883,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:39Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:05Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "6c74c456ad375957105f922114ce5fb296f058dc495344435af58ef403bd0998",
     "pixels_sha256": "592a10fdc44578c6a58a1055d8a7a2a4d9d70d7b8a7cde5a0fee2ef9205a379a",
     "url": "https://img.bktus.com/x5cFR0E8.webp",
@@ -2892,7 +2892,7 @@
   },
   "key-generate-review": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -2957,16 +2957,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:41Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:07Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "693c0c04764e0cff9ba8f841d1bcc9543bf9537da5a848ed8a7c35ae63312da7",
-    "pixels_sha256": "3d8d1a729fae3711d604a82080e9b13ab629c52673f3e1a7567b49df1d3b5caf",
-    "url": "https://img.bktus.com/WH8znQ1v.webp",
-    "webp_sha256": "034b713c40cbdfdca537918efbbe441eeb8c8502610319c2c0361e6fcdf8f1f3"
+    "pixels_sha256": "36e769518fbcc873384d8d689e90679f6ca4c44b44e79f53cc283ac0deb5ffd8",
+    "url": "https://img.bktus.com/aWoyKjnf.webp",
+    "webp_sha256": "ca6c89df27f4cf620162f0087c8e3493fa9bbeca15af580bf62d86efdfcfded8"
   },
   "key-generate-type": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3031,16 +3031,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:37Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:04Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "ba83d8f0ce55d6b5a7367e2051f5daf1e95909aa2149af8e46f715ecbd61df72",
-    "pixels_sha256": "ecb8a32dd1678944af3ab57650cd40d46b140e25351e9eb2f41ce84b86ce4ff8",
-    "url": "https://img.bktus.com/hmODN5xg.webp",
-    "webp_sha256": "dcd324193ed2103b7a132802893fadc6b48835e185163003e061ac56ff3c0e09"
+    "pixels_sha256": "04e9b7c9c822cf7af59972ad648847aa1aa5e34a4a3246cc8564bc6e3c34bc5f",
+    "url": "https://img.bktus.com/TR08PW4u.webp",
+    "webp_sha256": "a752cb1d8b440249671c73d246b3e168d36a31f8e4e096ae7944480c96a96784"
   },
   "key-group-checked-keys": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3105,8 +3105,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:01Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:04Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "8e9930cb2b8ecabd175577fc25e097d95af3842ab2d6ad88de0dc5014feb6aee",
     "pixels_sha256": "3d940668690d7a399346487ac051d91b1c913d348db99f8a87b4bc28d7d3d686",
     "url": "https://img.bktus.com/dg5lEz8J.webp",
@@ -3114,7 +3114,7 @@
   },
   "key-group-create": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3179,8 +3179,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:03Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:06Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "8de7d4b3f260299164748e8d4b61e94e1b207602e84093501a21621e39791f40",
     "pixels_sha256": "54ba55d97b7b575462dbd1cff218db5e2708fa3e27165cfba54655b5af441f74",
     "url": "https://img.bktus.com/lJEYcael.webp",
@@ -3188,7 +3188,7 @@
   },
   "key-group-in-toolbox": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3253,8 +3253,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:35Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:02Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "6d54d91cc6683110b0cbc2aa68ab36442904bcf8ac826e5a9aff046885a4c247",
     "pixels_sha256": "5454bf04a76f479462f216220e4739c787e01df9635d2abe18d5610b963351fa",
     "url": "https://img.bktus.com/hEKiPw2T.webp",
@@ -3262,7 +3262,7 @@
   },
   "key-group-manage": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3327,8 +3327,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:06Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:09Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "ff2ef0ce5307c0b60c3f2d788dd0174b8d2c7c3c026e56b4b897dd08dd8f6f91",
     "pixels_sha256": "e95423a0b6c866c97c8806315572ad3af2969b7962e9f4df4a8972c294da418d",
     "url": "https://img.bktus.com/BfMvr3jO.webp",
@@ -3336,7 +3336,7 @@
   },
   "key-management": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3401,8 +3401,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:29Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:32Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "60f4fcba25591fce4936bef46771e71cc03ae99c7eec88d441de32970d01c497",
     "pixels_sha256": "884edb22a4b5688717b5782df126c5ec0a3d7034df4a427b663be984fce13305",
     "url": "https://img.bktus.com/KliZY6TO.webp",
@@ -3410,7 +3410,7 @@
   },
   "key-management-bulk-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3475,8 +3475,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:13Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:36Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "5c743a352422abf184769e26c08a66bcf756efdf30bb902fa6ca73b2a1a8d53e",
     "pixels_sha256": "f6322a14fcd5d768e9da71bc3854fee59612fdc80e98667c21c9bab6177ddb0f",
     "url": "https://img.bktus.com/Mw8k6bbg.webp",
@@ -3484,7 +3484,7 @@
   },
   "key-package-export-contents": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3549,8 +3549,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:38Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:19Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "ecef871154541f796c0da4d8f196f1a6040bd072a0f31801de0670f09e038b10",
     "pixels_sha256": "d47e740a3df0f95250c4770db418b147ba72d6e88fc917cb8465cd97b7fbc364",
     "url": "https://img.bktus.com/5fKH8Tdr.webp",
@@ -3635,9 +3635,9 @@
     "url": "https://img.bktus.com/wCFJaHA6.webp",
     "webp_sha256": "65535424746921fff7141413b693b41898b47f88d846848c4131981dc0b20864"
   },
-  "key-package-export-location": {
+  "key-package-export-gfpipe": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3702,8 +3702,82 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:37Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:49Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
+    "inputs_hash": "ea0d51889c673a58851956565f225d8ba041e632a3a4ebbb10b14daf6fc35caa",
+    "pixels_sha256": "948aec2d44516fb27f63f7c9118b8a2398d8fde1b95163962c33d7f834129acf",
+    "url": "https://img.bktus.com/Z8CZi7Oj.webp",
+    "webp_sha256": "d8de1b840bec1cf6c072db69bf957e7b75e530bdaea8d4d0c7491aa3f164c6e3"
+  },
+  "key-package-export-location": {
+    "env": {
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
+      "clock": "2026-01-15T10:00:00Z",
+      "color_scheme": "light",
+      "color_scheme_method": "hint",
+      "env_hash_core": "aaa6d5a630578d05b0a248a807d822fc83469fe60cfe40f78a0f5383e99342ac",
+      "font_files": [
+        {
+          "family": "Segoe UI",
+          "file": null,
+          "sha256": null,
+          "source": "ci"
+        },
+        {
+          "family": "Segoe UI",
+          "file": null,
+          "sha256": null,
+          "source": "ci"
+        }
+      ],
+      "font_requested": [
+        "system"
+      ],
+      "font_resolved": [
+        "Segoe UI"
+      ],
+      "gate_failures": [],
+      "gnupg_version": "2.5.24",
+      "gpg_clock": {
+        "agent_conf": "applied",
+        "gpg_conf": "applied"
+      },
+      "gpg_clock_probe": "ok",
+      "gpgme_version": "2.1.2",
+      "locale": "en_US",
+      "os": {
+        "build": "10.0.26100",
+        "kernel": "10.0.26100",
+        "product": "Windows Server 2025 Version 24H2"
+      },
+      "platform": "windows11",
+      "platform_name": "windows",
+      "qt_version": "6.12.1",
+      "schema": 1,
+      "screen": {
+        "dpr": 2,
+        "geometry": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "logical_dpi": 96,
+        "name": "HyperVMonitor",
+        "physical_dpi": 48,
+        "size": [
+          960,
+          540
+        ]
+      },
+      "style": "windows11",
+      "system_font": "Segoe UI",
+      "tz_offset_check": 0,
+      "ui_clock_probe": "ok"
+    },
+    "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
+    "generated_at": "2026-12-22T19:12:45Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "980c41ddb8f40faea1f0a678b3114068748118079820904e40b4d19e070e09fc",
     "pixels_sha256": "106e24b2a3cb62d2f9940c4c7f203cd56fab511ed16826fc1743f178f94d13a9",
     "url": "https://img.bktus.com/Qd16PL11.webp",
@@ -3711,7 +3785,7 @@
   },
   "key-package-export-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3776,8 +3850,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:36Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:17Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "52003d84de9a6bdae35fc70e1d37c2cca8f1788e16bfb65e940bc880774004a6",
     "pixels_sha256": "d41878a0dce837fbff4a3f68183ec37027117844b4ea2a3ce5b1ef2aaace9267",
     "url": "https://img.bktus.com/H6l3BPCK.webp",
@@ -3785,7 +3859,7 @@
   },
   "key-package-export-protection": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3850,8 +3924,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:39Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:47Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "3f3a43b50e556552649dfc2c09bea3cf9e64e43749cb550357d8d34eac75a6c9",
     "pixels_sha256": "e431bd618bb573ef6ece71182d4db1d3255a66ed9966e3e21f37ef6ae1d0687f",
     "url": "https://img.bktus.com/3E2QVUqT.webp",
@@ -3859,7 +3933,7 @@
   },
   "key-package-import-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3924,8 +3998,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:44Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:25Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "057375a065d04d6d761c37b03f91aa0433f5c802c26cf1b74fa2df17cec84232",
     "pixels_sha256": "394f3010862284c5ed33b8919856e5a207ab7aac8d36c3807f581d93ba4fe9c4",
     "url": "https://img.bktus.com/jccRQuiY.webp",
@@ -3933,7 +4007,7 @@
   },
   "key-popup-certify": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -3998,8 +4072,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:59Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:23Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "a17c6ccecc612ae363b347c42a4378f6844a50cafc0bb71765ce3596debe61c1",
     "pixels_sha256": "ef09a2e38c933520c207cde98fbdcf4707442206a593a49f9cb55f751e602487",
     "url": "https://img.bktus.com/oWskDFvv.webp",
@@ -4007,7 +4081,7 @@
   },
   "key-popup-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4072,8 +4146,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:07Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:30Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "bac23fe7ce53bee53bd369fb6fbbc0744de37f6a9e69e3c516db9a7e83ac156d",
     "pixels_sha256": "41b3e56af76d5378afec93c3620ec62e15af5ab4b23fe5ff4bc0789414f5f6f0",
     "url": "https://img.bktus.com/C0Y5A9MQ.webp",
@@ -4081,7 +4155,7 @@
   },
   "key-server-import": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4146,8 +4220,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:48Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:29Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "8adc2998e3c5f1bcce05940b672053cd5a35d6b6d92bc24c8ee2afd814caf633",
     "pixels_sha256": "c1cb37e7c8383fab7f5eb93dbc28f16641b4430dab103df47e05f2c32a30fc94",
     "url": "https://img.bktus.com/ZxPnFj2s.webp",
@@ -4155,7 +4229,7 @@
   },
   "key-server-operations": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4220,16 +4294,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:50Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:31Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "9bd3eef0fd408ae28bb41fc6dddc465f4881626a2012cc818ca4b3215b969ec8",
-    "pixels_sha256": "8a68ca1fa36b21f6c76ce7f0e1cf0a2aaebd8bc2982c50383277cfd4669fbcad",
-    "url": "https://img.bktus.com/bOxeNWd2.webp",
-    "webp_sha256": "ab1d1c09a1737958384fe135755d8f01b8774036086444d21056654f4865a192"
+    "pixels_sha256": "da61716f84c7b0e2ba9e99c5509bfe13c09782e852e36979299f70a46b21f22b",
+    "url": "https://img.bktus.com/MNpeC5WU.webp",
+    "webp_sha256": "fbc30318d4ab7f6ad9a5b6558fa2e4e8a843705bd48802d8e2cc08ef31c0f520"
   },
   "key-server-search": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4294,16 +4368,164 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:46Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:27Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "366cf5328fde2e4e3f97c9cf5249024790e4e60a72c238fcca2e1da0e8761db4",
-    "pixels_sha256": "6350746073ac431338671cb35460b527b68f81e600a42a48b8fba497964f0ec6",
-    "url": "https://img.bktus.com/jkvPvgDw.webp",
-    "webp_sha256": "5ce645e16a3cac2a3258c757863c5383cc769377626fe1e732dc4cb5d862a7c5"
+    "pixels_sha256": "21ca518a6f20a1daae59397360e4ec1ba912d203d94b91f388e7f2232763db2f",
+    "url": "https://img.bktus.com/U74eRUCr.webp",
+    "webp_sha256": "0c5b97ba599193ac80b8e86a3fc234b39d0ae441a8aa3fa493ce95b8f7f6d880"
+  },
+  "mailbox-overview": {
+    "env": {
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
+      "clock": "2026-01-15T10:00:00Z",
+      "color_scheme": "light",
+      "color_scheme_method": "hint",
+      "env_hash_core": "aaa6d5a630578d05b0a248a807d822fc83469fe60cfe40f78a0f5383e99342ac",
+      "font_files": [
+        {
+          "family": "Segoe UI",
+          "file": null,
+          "sha256": null,
+          "source": "ci"
+        },
+        {
+          "family": "Segoe UI",
+          "file": null,
+          "sha256": null,
+          "source": "ci"
+        }
+      ],
+      "font_requested": [
+        "system"
+      ],
+      "font_resolved": [
+        "Segoe UI"
+      ],
+      "gate_failures": [],
+      "gnupg_version": "2.5.24",
+      "gpg_clock": {
+        "agent_conf": "applied",
+        "gpg_conf": "applied"
+      },
+      "gpg_clock_probe": "ok",
+      "gpgme_version": "2.1.2",
+      "locale": "en_US",
+      "os": {
+        "build": "10.0.26100",
+        "kernel": "10.0.26100",
+        "product": "Windows Server 2025 Version 24H2"
+      },
+      "platform": "windows11",
+      "platform_name": "windows",
+      "qt_version": "6.12.1",
+      "schema": 1,
+      "screen": {
+        "dpr": 2,
+        "geometry": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "logical_dpi": 96,
+        "name": "HyperVMonitor",
+        "physical_dpi": 48,
+        "size": [
+          960,
+          540
+        ]
+      },
+      "style": "windows11",
+      "system_font": "Segoe UI",
+      "tz_offset_check": 0,
+      "ui_clock_probe": "ok"
+    },
+    "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
+    "generated_at": "2026-12-22T19:13:30Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
+    "inputs_hash": "060ca4af9c60e375258749f98886cbd0f6a0091f94d499d9a758455ba2be2871",
+    "pixels_sha256": "20be4c7b9cb680204fd20bb73b770ccdfa11038b6ff6befd9417c4bafdc20c67",
+    "url": "https://img.bktus.com/GF8pIpEK.webp",
+    "webp_sha256": "eb70574d02a103fdd6e2219455c6d228f679fa0c6c0c475e6024079b2cfeb157"
+  },
+  "mailbox-search": {
+    "env": {
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
+      "clock": "2026-01-15T10:00:00Z",
+      "color_scheme": "light",
+      "color_scheme_method": "hint",
+      "env_hash_core": "aaa6d5a630578d05b0a248a807d822fc83469fe60cfe40f78a0f5383e99342ac",
+      "font_files": [
+        {
+          "family": "Segoe UI",
+          "file": null,
+          "sha256": null,
+          "source": "ci"
+        },
+        {
+          "family": "Segoe UI",
+          "file": null,
+          "sha256": null,
+          "source": "ci"
+        }
+      ],
+      "font_requested": [
+        "system"
+      ],
+      "font_resolved": [
+        "Segoe UI"
+      ],
+      "gate_failures": [],
+      "gnupg_version": "2.5.24",
+      "gpg_clock": {
+        "agent_conf": "applied",
+        "gpg_conf": "applied"
+      },
+      "gpg_clock_probe": "ok",
+      "gpgme_version": "2.1.2",
+      "locale": "en_US",
+      "os": {
+        "build": "10.0.26100",
+        "kernel": "10.0.26100",
+        "product": "Windows Server 2025 Version 24H2"
+      },
+      "platform": "windows11",
+      "platform_name": "windows",
+      "qt_version": "6.12.1",
+      "schema": 1,
+      "screen": {
+        "dpr": 2,
+        "geometry": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "logical_dpi": 96,
+        "name": "HyperVMonitor",
+        "physical_dpi": 48,
+        "size": [
+          960,
+          540
+        ]
+      },
+      "style": "windows11",
+      "system_font": "Segoe UI",
+      "tz_offset_check": 0,
+      "ui_clock_probe": "ok"
+    },
+    "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
+    "generated_at": "2026-12-22T19:13:37Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
+    "inputs_hash": "47346cc9ba8ab237cd52022d8f7bc4dbe6ae0895407e6ff588d3ce8ce93556b1",
+    "pixels_sha256": "6913051e9587b89b6920a4a4225815cf179d81936e8744ce3c97928afbb6e88b",
+    "url": "https://img.bktus.com/jZuW5ue8.webp",
+    "webp_sha256": "5b09328e8f64e6f60d94d4ced7e37c8fe3f8e347d38ee74f66be9292d5d99efa"
   },
   "main-window": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4368,8 +4590,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:31Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:07:37Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "858e041c8e45c52f0351bc54b37204f0dc6d26eee492a71619a4f4337f3ed546",
     "pixels_sha256": "216886898155db50010983d4dcac2b6d0e3d698841979bdbb4453eb19c6f1f46",
     "url": "https://img.bktus.com/71cDgVZH.webp",
@@ -4377,7 +4599,7 @@
   },
   "main-window-menu-popup": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4442,16 +4664,90 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:45Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:07:51Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "6cccfa761d9581fd62ca017f30a8c92c7ea5d1fec30b7e5fbed084611a61b0bc",
-    "pixels_sha256": "63a315c6006622efd9af8f7edd320ec58d814b3992254fed140b09a06ae20342",
-    "url": "https://img.bktus.com/vulOeqMY.webp",
-    "webp_sha256": "74196cbcbbfc237a30d8fc008b5d65fc4d7da32bea6f04bc94ad61dd61ad1367"
+    "pixels_sha256": "a51639510d90d893a26801a1dec65e7994b7520e3e9b8718ff6073e416fa4a22",
+    "url": "https://img.bktus.com/VV8yEhCR.webp",
+    "webp_sha256": "49ceed9bd0962b663824ac9e23dd8407d981e173770235b381dbc8240488263b"
+  },
+  "note-locked": {
+    "env": {
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
+      "clock": "2026-01-15T10:00:00Z",
+      "color_scheme": "light",
+      "color_scheme_method": "hint",
+      "env_hash_core": "aaa6d5a630578d05b0a248a807d822fc83469fe60cfe40f78a0f5383e99342ac",
+      "font_files": [
+        {
+          "family": "Segoe UI",
+          "file": null,
+          "sha256": null,
+          "source": "ci"
+        },
+        {
+          "family": "Segoe UI",
+          "file": null,
+          "sha256": null,
+          "source": "ci"
+        }
+      ],
+      "font_requested": [
+        "system"
+      ],
+      "font_resolved": [
+        "Segoe UI"
+      ],
+      "gate_failures": [],
+      "gnupg_version": "2.5.24",
+      "gpg_clock": {
+        "agent_conf": "applied",
+        "gpg_conf": "applied"
+      },
+      "gpg_clock_probe": "ok",
+      "gpgme_version": "2.1.2",
+      "locale": "en_US",
+      "os": {
+        "build": "10.0.26100",
+        "kernel": "10.0.26100",
+        "product": "Windows Server 2025 Version 24H2"
+      },
+      "platform": "windows11",
+      "platform_name": "windows",
+      "qt_version": "6.12.1",
+      "schema": 1,
+      "screen": {
+        "dpr": 2,
+        "geometry": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "logical_dpi": 96,
+        "name": "HyperVMonitor",
+        "physical_dpi": 48,
+        "size": [
+          960,
+          540
+        ]
+      },
+      "style": "windows11",
+      "system_font": "Segoe UI",
+      "tz_offset_check": 0,
+      "ui_clock_probe": "ok"
+    },
+    "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
+    "generated_at": "2026-12-22T19:13:42Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
+    "inputs_hash": "961dbb64232095b10438c7eb7ec015491387cb93aa94aa471de6dc1dc82e3a0e",
+    "pixels_sha256": "4577a035de7cf3e31a0826182b0dd58aef1abc44bf72ce6877e7d2cf1eb8fbf4",
+    "url": "https://img.bktus.com/flKhi5HZ.webp",
+    "webp_sha256": "35ece2d78820fb454641140c790e78874cf46a5c8053ac83f9878220a37ee2bc"
   },
   "operations-bar": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4516,8 +4812,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:50Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:31Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "27052d1b12dc68253dfe28724910a1d89096f9ac64d3ba61f045944fb4567f47",
     "pixels_sha256": "c0a10360838b187ac742b1b01ff7988cca02bcf48e441722dd2f351757c9e4f6",
     "url": "https://img.bktus.com/HbrZF7Io.webp",
@@ -4525,7 +4821,7 @@
   },
   "owner-trust-column": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4590,8 +4886,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:09Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:13Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "e02daa398b1581c79f5986135b0b793afe37de48464814f1afa3523f671bc9f7",
     "pixels_sha256": "25adf27f1db0c1f5b916a54e59a6d8cd9cf0b9c2ccf2c3c7c5363f206f15e54c",
     "url": "https://img.bktus.com/QAqcbIEY.webp",
@@ -4599,7 +4895,7 @@
   },
   "owner-trust-context-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4664,8 +4960,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:16Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:20Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "5b489d218c34700bb7990657e24a401a8aa6ff06ec9953bd9598992a3c771ada",
     "pixels_sha256": "c8eba3f45d470edaeeb807bf9b3de0f7cb9783fc8a49b1cb65ac265e12acdf58",
     "url": "https://img.bktus.com/mhHyMwPf.webp",
@@ -4673,7 +4969,7 @@
   },
   "profile-export-protection": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4738,8 +5034,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:49Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:58Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "824222a231659987a22db932d114391ef2fca31b9757ab807499a0f269e1a911",
     "pixels_sha256": "af603f7850740a32728d66371b74ef8b8ade888674a9aeec0a674201f14d89e6",
     "url": "https://img.bktus.com/UyrUM9cR.webp",
@@ -4747,7 +5043,7 @@
   },
   "profile-manager": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4812,8 +5108,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:44Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:53Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "a2f929b184da875040bfea83fffb52d3773a235ea9c29ed0c6ca1787162bb145",
     "pixels_sha256": "b8e6618fd06bbba59be6169ad66967fc90181f9f9d889e2495e230c85cb539fa",
     "url": "https://img.bktus.com/Mt8eM6PP.webp",
@@ -4821,7 +5117,7 @@
   },
   "profile-new-keys": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4886,8 +5182,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:46Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:55Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "17a7b914020ad8b5ba1b8b495c33e32b2cc2424c05a2d4f533c8cdec2a1739d9",
     "pixels_sha256": "ac57f99c591359bde529676416a9e3399b32bea6fa4190b8cc0815e95a1e9bce",
     "url": "https://img.bktus.com/1HoRoW7s.webp",
@@ -4895,7 +5191,7 @@
   },
   "profile-new-settings": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -4960,8 +5256,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:47Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:56Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "e4b20fea6dfc15dc67fdee92cf71f63cba6363bcdd99366c0e6815392d69bc41",
     "pixels_sha256": "2881526b81a2a951846ea813f678ef535be6cdfa16c29841a4c510a11b0d96c7",
     "url": "https://img.bktus.com/icRfgh64.webp",
@@ -4969,7 +5265,7 @@
   },
   "quick-generate-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5034,8 +5330,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:48Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:13Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "aad4c4a66a5a93fa932d662081935f93c93fb830d575d3c8fb450d4ad4bff5a1",
     "pixels_sha256": "a2da200daa1a751302622d0b999c15a2deac1d7e9ca1645464bfb5a563aedc7b",
     "url": "https://img.bktus.com/RiyJaByB.webp",
@@ -5043,7 +5339,7 @@
   },
   "revocation-options": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5108,8 +5404,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:21Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:24Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "e426889ae1b21bd7b66ae1d006d4f1c772bad3b9b8e978ea2be76251df648098",
     "pixels_sha256": "02f383ae2356abc56768c0d10c1ac866e5a94fd7ce444157f5e93460dcad1d2d",
     "url": "https://img.bktus.com/augW0vFn.webp",
@@ -5117,7 +5413,7 @@
   },
   "revoke-certificate-button": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5182,16 +5478,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:20Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:23Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "3b344bdfb90b7e17f6b2dd3885ccffba8da1bdcaae7c6b37aee7e23af05d7458",
-    "pixels_sha256": "78df7152396d1850ea11041be2fab1edb8690d2a17b4365f36e7dae32920a618",
-    "url": "https://img.bktus.com/LuGu6I4O.webp",
-    "webp_sha256": "0cd899f34845ca12e8a547a840dd46eea434539603485734a36998bead4cf626"
+    "pixels_sha256": "6320a8674447de706a4821510e17541424dee0274edb8cc95a92bcdd7ebaf47d",
+    "url": "https://img.bktus.com/tKevtHJN.webp",
+    "webp_sha256": "eb5238e447f9a7803ca62ce14af89ca11f519c4855388437a84fe4ca4fb75395"
   },
   "revoked-key-details": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5256,8 +5552,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:23Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:26Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "9e4753b0de938c5634a3d23a0b2d1d1f6472c2b63ddad7beca280960d79c56f6",
     "pixels_sha256": "88af60af85873353f4d63eff82cd4b6ce4fd793a5e518faaf6ffba68b001a73e",
     "url": "https://img.bktus.com/cpheq10M.webp",
@@ -5265,7 +5561,7 @@
   },
   "settings-binary-mode": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5330,16 +5626,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:38Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:28Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "e2e6e1c607a982f9cbd01f453713996757de476c99f54787480c3e517a8b70ca",
-    "pixels_sha256": "c03f4275017176fe2af4cdd3e2e15dfee563acdd0fecca32480dd2bf30c2e10b",
-    "url": "https://img.bktus.com/pZ3Xabcx.webp",
-    "webp_sha256": "49980af341a0193cb10744b782d8844f4f98c8ec383c3d15ee472badff33e1df"
+    "pixels_sha256": "6bf534a6ad411f177dde1a6b09476840e85df042dd299bf10593560ba58ecb9e",
+    "url": "https://img.bktus.com/K8yPEZFi.webp",
+    "webp_sha256": "2a8e7c1cd2c8d4baabc399afec9b04141861d8ecaca392976ce28c73b87ab51c"
   },
   "settings-key-databases": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5404,8 +5700,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:02Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:42Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "ab880d1ac6da9c3e33403343d6647c83766090590b68c70cac18a4e051d381db",
     "pixels_sha256": "d891f1969487855e3fc36cd4d028d06e7c9c489292647d917a2f1d1f549c26df",
     "url": "https://img.bktus.com/CnZEHD8g.webp",
@@ -5413,7 +5709,7 @@
   },
   "settings-key-databases-recycle-bin": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5478,8 +5774,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:31:42Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:52Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "673c2fa94e7e1a952076f4e688aa7f84e5656b95f2b4a549385cfe3f5177b97d",
     "pixels_sha256": "e5215ef214af8d0533c28a1b88a52a0327b7e034d5dfef0c0730d934511d8f36",
     "url": "https://img.bktus.com/f9VeHc1n.webp",
@@ -5487,7 +5783,7 @@
   },
   "settings-sym-encrypt": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5552,8 +5848,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:49Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:45Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "9cc4711792d9df1d91703ebd572a0c83cfef4fb03df9396fed52870cdb142fa0",
     "pixels_sha256": "50210c12ecee0d30044248356b80b581eb847893a1570abee88fda2b61f5ff81",
     "url": "https://img.bktus.com/kOhf9vrD.webp",
@@ -5561,7 +5857,7 @@
   },
   "status-panel-report": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5626,8 +5922,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:59Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:39Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "f8520684e5aa6f5fe5bb4af9a2a9f8922584e4de9b59fe2045c5d0b3b31dc68a",
     "pixels_sha256": "f8628532aec5b29391537309caa44ab220c1ac443814fdc25df7382377ac9431",
     "url": "https://img.bktus.com/XlNHkiXG.webp",
@@ -5635,7 +5931,7 @@
   },
   "subkey-encrypt": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5700,8 +5996,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:29Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:11Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "2260089945b543d06f9e10a401c8980bb27ac564cd448ae0612df05e8ea41307",
     "pixels_sha256": "6e39079f990516e30c95965a2053a8c1e258d1a9647c8c67d8a1aee36747829c",
     "url": "https://img.bktus.com/ZVrMMMFw.webp",
@@ -5709,7 +6005,7 @@
   },
   "subkey-export": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5774,16 +6070,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:58Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:42Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "7b5111d34f5a497a58dcb4d62580797bed223efc1f92d1dbb09acd4805ac6b04",
-    "pixels_sha256": "788e12b59ded9f12fdf50fd3bc5ef98c5c27b40eb1b1521c5ee3f5206bbad36c",
-    "url": "https://img.bktus.com/IAYMoMTM.webp",
-    "webp_sha256": "b73ed9130a01ae878bc2a6b35a1c1f526ce2f9ce81d0b7df75aa1839b805fad4"
+    "pixels_sha256": "ad0d54a2e96f328839567d9ee9bcf376ee44f9ecd2ae1842094d6e07ae2c1302",
+    "url": "https://img.bktus.com/J9hyCZdn.webp",
+    "webp_sha256": "fa39a7db6fb7bace8897e94022a4c961f7a5dcb09c96987b470ef34c3b3f425c"
   },
   "subkey-generate": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5848,8 +6144,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:56Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:40Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "aed3803813f5015ae811ca2b76fc2ed90320eac710a4a8c29c0d1ad7a3f260b6",
     "pixels_sha256": "3bb0c932772022928c6a828a6ca2ed260dad4bc1ac3a0f75673b648eef50ecff",
     "url": "https://img.bktus.com/2THvIncT.webp",
@@ -5857,7 +6153,7 @@
   },
   "subkey-generate-expert": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5922,8 +6218,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:30:52Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:12:17Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "9fefbf4eee738811941f35a77c34be034cd6059b0a7a9dc1f61dd9c7e9557490",
     "pixels_sha256": "11982c4db847d28843a300d4823d42184ddc88f2c781b1ee414f65875a1eb15b",
     "url": "https://img.bktus.com/rLrhKOWX.webp",
@@ -5931,7 +6227,7 @@
   },
   "subkey-hash-symbol": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -5996,8 +6292,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:20Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:03Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "788f73a8e77868bae8e2902f4ab6bb62e9c64378968cec005cf2ccd4adc71fd7",
     "pixels_sha256": "ab3244d8b3d880ea1867a45dd057d69cdd4d3fba3d3bcc9269d6b899f4e1d191",
     "url": "https://img.bktus.com/xAZSZygx.webp",
@@ -6005,7 +6301,7 @@
   },
   "subkey-import-file": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6070,8 +6366,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:11Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:55Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "2d97bf1084bf4c68792cd5d3b91df5020f3f9dcbe91056c73a20f6dafd2d6534",
     "pixels_sha256": "09329436de7733e338c4fdf064591ba7a1a6709d6ad2488ef4ac02b55e907049",
     "url": "https://img.bktus.com/uX8ib9cM.webp",
@@ -6079,7 +6375,7 @@
   },
   "subkey-imported": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6144,16 +6440,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:14Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:57Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "17fde8c08b2fbc507410c300486130a81e66b27c2e73a2fc60d5cb63ba32bff9",
-    "pixels_sha256": "861544e13102feb8a230b1fb20c564c3cad29f83f0ca9eba3a167a0081853a8e",
-    "url": "https://img.bktus.com/j7fhKo95.webp",
-    "webp_sha256": "dec06a9b8d757a37157204c2478aee4e54918df776132757dc93ef8b8a649fb6"
+    "pixels_sha256": "696eac21ffc349ab843c37225b64c1ee9713fdb9ac2840c8142fba2c0469c1fe",
+    "url": "https://img.bktus.com/E8Jd7dml.webp",
+    "webp_sha256": "657f6fa73306c444222c5ca43ecfd3b45b481615a37f86bf9da1ac5196e75479"
   },
   "subkey-new-subkey": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6218,16 +6514,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:54Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:38Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "8d2ead473b4c876bf2cfe176defa076ce5c76835c26b7052d988840e2bfd333c",
-    "pixels_sha256": "ab68ad949ff53078431b78dc5c9b40514bbe783b4ea5e2a1a6629a4046b6122e",
-    "url": "https://img.bktus.com/zKNyWvum.webp",
-    "webp_sha256": "d01ce5600b34e86b4ffa2f0a98b3483c403293249bc10a0fb4b2cf0d60404666"
+    "pixels_sha256": "ca8009d327fd3e0e991a7c44c40ad3159a6faec5b1ef5280b75d2c2b5aae7c0d",
+    "url": "https://img.bktus.com/y3arvbos.webp",
+    "webp_sha256": "1dd78b672f185a60d37124f2158fb9c64b62a591d3aa9cab3d5136de10db3300"
   },
   "subkey-primary-not-exists": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6292,16 +6588,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:23Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:11:05Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "f53af4b342571f6d8aa92033577af25740646d6cee2a0dcf21f064ce5890c34a",
-    "pixels_sha256": "ec0b19a9f4557951edf456333f4f438cb5502e7f2fc6815550d1a4aa3855cbf4",
-    "url": "https://img.bktus.com/yckPnFot.webp",
-    "webp_sha256": "0eca63bb4f1870086c74195a60fde73b978c5bdf0b301f7b114b924cbaa8af00"
+    "pixels_sha256": "ac2be958f140a5a6e6c2c3e9ebc83677f3b23c77244471e548afc4d5fcf6c7ae",
+    "url": "https://img.bktus.com/HAym6bdm.webp",
+    "webp_sha256": "4cdeae90f48d230ac9652f4f73436f5845b91a065638e4dd931839a85a1e23b1"
   },
   "subkey-switch-database": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6366,8 +6662,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:29:04Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:48Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "ae42ed725a7a1eeb0f89f1f960545d1caa1a73f7536dd6737a447c32c56f4679",
     "pixels_sha256": "0c7633a550a3d6744df4a115d18ff237070b85809df85123f46d648395f75d02",
     "url": "https://img.bktus.com/CXK2etC0.webp",
@@ -6375,7 +6671,7 @@
   },
   "sym-encrypt-button": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6440,8 +6736,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:55Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:51Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "8b043dff60273c431b5851e4d617709451db309adf189f1e87efda6d320001fa",
     "pixels_sha256": "24cd8c292b329fe767813beb19e661ed38523bfa91e8777951513b8f83f3f70d",
     "url": "https://img.bktus.com/F81tqdF1.webp",
@@ -6449,7 +6745,7 @@
   },
   "sym-encrypt-menu": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6514,8 +6810,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:28:51Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:10:36Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "5dac158873c4d4d4872eaa1d44d2d53e9ebbe410118cb35575e79f08650486b8",
     "pixels_sha256": "272e8957b62a3b091eba2bed93d03cc9c64a72eb208d4b3733647f17739de172",
     "url": "https://img.bktus.com/jjtQ4eiw.webp",
@@ -6523,7 +6819,7 @@
   },
   "text-decrypt": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6588,8 +6884,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:27Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:28Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "5cd6745504dee89e58b7752a1da5bb213cbb3a438b3a8b4ebe540a05349cbc06",
     "pixels_sha256": "c0fa12ab6a2b149f87220898b90c38f8010f9627a261804c1cefb560c2f47267",
     "url": "https://img.bktus.com/kNvyKu6q.webp",
@@ -6597,7 +6893,7 @@
   },
   "text-decrypt-verify-result": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6662,8 +6958,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:25:39Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:07:44Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "155674a76ac565a61dd3da82abfe5a9f0974c4b6132bff3b9f30b5e9b0a774db",
     "pixels_sha256": "1c75aca27731f6c125ac144f29c1c4f231e7465d3d0da227d1f17b05ec2c923b",
     "url": "https://img.bktus.com/UN8dBQ1l.webp",
@@ -6671,7 +6967,7 @@
   },
   "text-encrypt": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6736,8 +7032,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:19Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:21Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "297f46857b7319043978d1c05d07271fe83cef25b554c5371ff61d436afe8f6e",
     "pixels_sha256": "9630dbb71246d0b31057fec63a9d60e289c7f2ccb679d08b8188a1569d3109c3",
     "url": "https://img.bktus.com/ggCX0H7U.webp",
@@ -6745,7 +7041,7 @@
   },
   "text-sign": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6810,16 +7106,16 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:39Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:35Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "24bdcc543b4776adb2d01687b49cdcb5877f1a9a90827e9951f91805ee1dc4de",
-    "pixels_sha256": "afba21efd8d29e60f993fd8f24bc415c221e2363a643675ca056788a1da19af1",
-    "url": "https://img.bktus.com/JfIplM6g.webp",
-    "webp_sha256": "12ada1f57d8e2c3ffef773135459269c221f50bc120cd2c0a8cdcf222ec26d9c"
+    "pixels_sha256": "961e6dde33bd4f2b2f774b6dfe161c254d06f363bf984d6552481f918ab6be53",
+    "url": "https://img.bktus.com/JJoWgXQk.webp",
+    "webp_sha256": "4d33f0861110e610113086c33f15d6ee6e849d36eabaf2f20a745af48898629f"
   },
   "text-verify": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6884,8 +7180,8 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:27:46Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:09:42Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "f66d6f19376aca38875af060af631709af5e81efb844b75208b14a7cf8a88858",
     "pixels_sha256": "fc81d81333faedfaf9d798ab480e214746afdd7f9a87c98da4fb512b9ec129c2",
     "url": "https://img.bktus.com/2EMwLUAr.webp",
@@ -6893,7 +7189,7 @@
   },
   "uid-signatures-highlighted": {
     "env": {
-      "build_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+      "build_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
       "clock": "2026-01-15T10:00:00Z",
       "color_scheme": "light",
       "color_scheme_method": "hint",
@@ -6958,11 +7254,11 @@
       "ui_clock_probe": "ok"
     },
     "env_hash": "ffc0d704576ba1c9967b9e63458f210c4fe48590d1b03f672df93aeb3c392fb2",
-    "generated_at": "2026-12-09T08:26:18Z",
-    "gpgfrontend_commit": "6caa9c70c88c6d36c478a9c8101edd4a7d654b9d",
+    "generated_at": "2026-12-22T19:08:22Z",
+    "gpgfrontend_commit": "62b982ea9c15ee666638c6ad15392803798a1e3b",
     "inputs_hash": "fa9e4f865da9e5c31e30cb8a3ae859ac8d30892d9403ba7a8e1df47d726569c8",
-    "pixels_sha256": "4dcc09d59c2fa5588d1d279fc2f8b9305745121a9c0482f5ef012e33b8f7a65e",
-    "url": "https://img.bktus.com/dUzWQFLU.webp",
-    "webp_sha256": "22e77acdc9d3ce742cf868ec842f78840cb2379de9eddcb4e18e1cac3c4a36be"
+    "pixels_sha256": "7917e6949f82dd36b4c930249b040f7e4d9d038fc521fe1fc5d981ea2c1e0abe",
+    "url": "https://img.bktus.com/la0MGbOx.webp",
+    "webp_sha256": "0b6679ce3c53d86281e36cb9e3ca179cb5d4aa87c0e9ece11cc76e71567c89e6"
   }
 }
