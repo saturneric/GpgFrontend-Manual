@@ -15,10 +15,11 @@ inside the program.
 You already have one, and it works. If one setup is enough for you, you can
 skip this page.
 
-<Aside type="note" title="New in v2.2.2">
+<Aside type="note" title="Not in the Mac App Store Lite edition">
 
-Profiles were added in GpgFrontend v2.2.2. Before that, the program had one
-setup and one only.
+The Lite edition has no **Profiles** menu, so nothing on this page works
+there. See
+[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
 
 </Aside>
 
@@ -36,13 +37,14 @@ setup and one only.
 
 The program shows a short type next to each profile:
 
-| Type               | What it is                                                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| **Default**        | The one you get when you install GpgFrontend normally.                                                                          |
-| **Portable**       | The one a portable copy uses. See [Portable Mode](/advanced/portable-mode/).                                                    |
-| **Local**          | One you made yourself on this computer.                                                                                         |
-| **From a package** | A profile you opened straight from a file. It is not kept on this computer.                                                     |
-| **Temporary**      | A throwaway profile. Everything in it is destroyed when its window closes. See [Temporary Profiles](/advanced/temporary-profiles/). |
+- **Default**: the one you get when you install GpgFrontend normally.
+- **Portable**: the one a portable copy uses. See
+  [Portable Mode](/advanced/portable-mode/).
+- **Local**: one you made yourself on this computer.
+- **From a package**: a profile you opened straight from a file. It is not kept on
+  this computer.
+- **Temporary**: a throwaway profile. Everything in it is destroyed when its
+  window closes. See [Temporary Profiles](/advanced/temporary-profiles/).
 
 ## Where Your Profile Lives
 
@@ -88,50 +90,57 @@ next to the `GpgFrontend` folder shown above. See
 
 ## The Profiles Menu
 
-Everything to do with profiles sits in the **Profiles** menu in the menu bar:
+Everything to do with profiles sits in the **Profiles** menu in the menu bar.
 
-| Menu item                  | What it does                                                                                                                                       |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Manage Profiles...**     | See every profile on this computer, and open or remove one.                                                                                        |
-| **Open Recent**            | Jump back to a profile you used recently. A profile that is already open in another window shows **(open in another window)** and cannot be picked. |
-| **New Profile...**         | Start a fresh setup on this computer.                                                                                                              |
-| **New Temporary Profile**  | Start a throwaway setup in a new window. See [Temporary Profiles](/advanced/temporary-profiles/).                                                  |
-| **Open Profile File...**   | Work inside a profile file without copying it onto this computer.                                                                                  |
-| **Import Profile File...** | Copy a profile file onto this computer for good.                                                                                                   |
-| **Export This Profile...** | Save the profile you are using now to a file.                                                                                                      |
+### Manage Profiles...
 
-You can also see which profile you are in at any time. Look at the bottom
-right corner of the window: it shows the profile name, and clicking it opens
-**Manage Profiles**.
+See every profile on this computer, and open or remove one.
+
+### Open Recent
+
+Jump back to a profile you used recently. A profile that is already open in
+another window shows **(open in another window)** and cannot be picked.
+
+### New Profile...
+
+Start a fresh setup on this computer.
+
+### New Temporary Profile
+
+Start a throwaway setup in a new window. See
+[Temporary Profiles](/advanced/temporary-profiles/).
+
+### Open Profile File...
+
+Work inside a profile file without copying it onto this computer.
+
+### Import Profile File...
+
+Copy a profile file onto this computer for good.
+
+### Export This Profile...
+
+Save the profile you are using now to a file.
+
+### See Which Profile You Are In
+
+Look at the bottom right corner of the window. It shows the profile name.
+Clicking it opens **Manage Profiles**.
+
+### The Profiles On This Computer Window
 
 ![The Profiles On This Computer window][img-1]
 
 **Manage Profiles...** opens the **Profiles On This Computer** window. Its
 **New** button opens a menu with **New Profile...**, **New Temporary Profile**
-and **Import Profile File...**. Its list
-has the columns **Name**, **Type**, **Last Opened** and **Status**. A profile
-you have never opened shows **Never** under **Last Opened**. The **Status**
-column can say:
+and **Import Profile File...**.
+
+The list has the columns **Name**, **Type**, **Last Opened** and **Status**. Point
+at a profile's name to see its folder. The **Status** column can say:
 
 - **This window**: the profile you are using now. Its name is in bold.
 - **Open in another window**: close that window before you open it here.
 - **Not created yet**: its folder does not exist yet.
-
-<Aside type="note" title="Changed in v2.2.4">
-
-The list was tidied up. The column with the internal folder name is gone; point
-at a profile's name to see its folder. A profile you have never opened now
-shows **Never**.
-
-</Aside>
-
-<Aside type="note" title="Not in the Mac App Store Lite edition">
-
-The Lite edition has no **Profiles** menu, so nothing on this page works
-there. See
-[Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
-
-</Aside>
 
 ## Make a New Profile
 
@@ -206,21 +215,6 @@ Some things are never copied, whatever you tick. The dialog says so in one
 line: **Never copied: keys, key databases, the workspace folder, key
 protection and proxy credentials.**
 
-<Aside type="note" title="Changed in v2.2.3">
-
-The **New Profile** window was redesigned, and it can now copy settings from
-the window you start it in.
-
-</Aside>
-
-<Aside type="note" title="Changed in v2.2.4">
-
-**New Profile** is now a guided window with three steps. The two key choices
-used to be called **Start with an empty keyring** and **Use the system GnuPG
-keyring**.
-
-</Aside>
-
 <Aside type="note" title="Changed in v2.3.0">
 
 Profile names are now limited to 64 characters, and two profiles can no
@@ -282,25 +276,8 @@ keys kept elsewhere. See
 
 </Steps>
 
-<Aside type="note" title="Changed in v2.2.4">
-
-Saving a profile is now a guided window with three steps, instead of one
-window with several boxes. When it is done, **Show in Folder** takes you to
-the file.
-
-</Aside>
-
-<Aside type="note" title="Changed in v2.2.3">
-
-A passphrase is now required. You can no longer save a profile file without
-one. The file is locked with XChaCha20-Poly1305, using a key made from your
-passphrase with Argon2id. These are strong, modern ways to lock data. (v2.2.2
-used the same locks, but only when you chose to set a passphrase.)
-
-The file is also written and read in small pieces now, instead of being held
-in memory all at once.
-
-</Aside>
+The file is locked with XChaCha20-Poly1305, using a key made from your passphrase
+with Argon2id. These are strong, modern ways to lock data.
 
 If the place you picked may be too small, a warning appears on the **Save**
 step. The file is packed smaller as it is written, so it may still fit.
@@ -322,7 +299,7 @@ logs, modules, and keys kept elsewhere.**
 "Keys kept elsewhere" is the surprising one. Keys in **This computer's
 built-in key database**, or in a key database on the **Local Only** tab, stay
 on this computer. For which key databases go into the file, see
-[What Travels in a Profile Package](/advanced/key-database/#what-travels-in-a-profile-package).
+[What Travels in a Profile File](/advanced/key-database/#what-travels-in-a-profile-file).
 
 Settings that only make sense on this computer also stay behind:
 
@@ -353,18 +330,11 @@ in the file is left out: modules, logs, and GnuPG option files (such as
 `gpg.conf`) inside its key databases. The first time the profile opens, it
 also forgets which modules were allowed to load.
 
-<Aside type="note" title="Changed in v2.2.6">
-
-Before v2.2.6, the proxy user name and password went into the file, and a
-profile file could bring its own fixed settings and custom GnuPG path along.
-
-</Aside>
-
 <Aside type="note" title="Changed in v2.3.0">
 
-The rest of the proxy settings, **Module Discovery:** and the update check no
-longer go into the file. Before v2.3.0, opening or importing a profile file
-also took everything that was in it, and kept the modules it allowed.
+The proxy settings, **Module Discovery:** and the update check no longer go into
+the file. Before v2.3.0, opening or importing a profile file also took everything
+that was in it, and kept the modules it allowed.
 
 </Aside>
 
@@ -378,16 +348,10 @@ the profile file. See also [Key Databases](/advanced/key-database/).
 
 </Aside>
 
-### Files From Older Versions
+### If the File Will Not Open
 
-<Aside type="caution" title="Changed in v2.2.3">
-
-Profile files now use a new format. A file saved by v2.2.3 or later **cannot
-be opened by v2.2.2**. Update GpgFrontend on the other computer first.
-
-Files saved by v2.2.2 still open in v2.2.3 and later.
-
-</Aside>
+A profile file saved by v2.2.3 or later cannot be opened by v2.2.2. Update
+GpgFrontend on the other computer first. Files saved by v2.2.2 still open.
 
 Two messages can appear when a file will not open:
 
@@ -501,7 +465,7 @@ When you open such a profile in GpgFrontend with GnuPG, those keys are not
 lost. They show up as a key database of their own, called **rPGP** (or
 **rPGP (2)** if that name is taken), listed after the others. To see them,
 pick that database with the key database button above the key list. See
-[What Travels in a Profile Package](/advanced/key-database/#what-travels-in-a-profile-package).
+[What Travels in a Profile File](/advanced/key-database/#what-travels-in-a-profile-file).
 
 It works the other way round too. If the profile's own built-in key database
 holds GnuPG keys, the Android app keeps its rPGP keys beside them, in a
@@ -577,7 +541,7 @@ offers:
 - **An ordinary folder on this disk**: used only when neither of the above is
   possible. This is the system's temporary folder or, as a last resort, the
   `profiles` folder. On Linux and FreeBSD, the copy goes into a folder inside
-  the temporary folder that only your user account can open (new in v2.2.6).
+  the temporary folder that only your user account can open.
   macOS has neither of the choices above, so it always uses an ordinary
   folder.
 
@@ -626,7 +590,7 @@ this computer's GnuPG home folder and in **Local Only** key databases.
 
 You cannot delete the profile you are currently using, or one that is open in
 another window. A profile left behind by a copy of GpgFrontend that crashed
-can be deleted (before v2.2.6 it stayed blocked). The **Default** and
+can be deleted. The **Default** and
 **Portable** profiles can never be deleted, because GpgFrontend opens one of
 them by itself every time it starts.
 

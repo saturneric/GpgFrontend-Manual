@@ -142,13 +142,3 @@ If GpgFrontend cannot find the key for any of the saved files at all, it
 assumes the program's key itself is wrong, not the files. In that run it does
 not move aside files whose key is missing, and it deletes nothing from
 `data_objs.quarantine`.
-
-<Aside type="note" title="Changed in v2.2.0">
-
-The way this data is protected changed in v2.2.0. Some data saved by v2.1.x or
-earlier may not be readable any more.
-
-This has never affected your OpenPGP keys, your messages, or your files. Only
-GpgFrontend's own saved settings.
-
-</Aside>

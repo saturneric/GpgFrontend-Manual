@@ -20,14 +20,6 @@ the source code:
 If you only want to use a module someone else made, see
 [Module Controller](/advanced/module-controller/).
 
-<Aside type="note" title="New in v2.2.3">
-
-Modules are now signed `.gfmodule` packages with a `module.json` identity, a
-capability list and a Lua UI script. Loose `.so`, `.dll` or `.dylib` modules
-built for v2.2.2 no longer load.
-
-</Aside>
-
 ## How a Module Is Built
 
 A module is built inside the GpgFrontend source tree, in its own folder under
@@ -95,22 +87,24 @@ package manifest is made from it.
 }
 ```
 
-| Field                 | Meaning                                                                                                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `schema_version`      | Must be `1`.                                                                                                                                                              |
-| `id`                  | The module's unique ID. The modules folder name is derived from it.                                                                                                       |
-| `version`             | The module's version.                                                                                                                                                     |
-| `name`                | The name shown in the Module Controller.                                                                                                                                  |
-| `description`         | One line about what the module does.                                                                                                                                      |
-| `author`              | Who made it.                                                                                                                                                              |
-| `capabilities`        | What the module may use. See below.                                                                                                                                       |
-| `events`              | Every event the module handles. Required. The list must match the module's handler table exactly, or the module will not activate.                                        |
-| `commands`            | Optional. Every command the module provides. Each ID starts with the module `id` and a dot, is lower case, and appears once. It must match the commands the module binds. |
-| `translation_context` | The context for the module's translated strings.                                                                                                                          |
-| `min_host_version`    | Optional. The oldest GpgFrontend version the module needs. Defaults to the version it was built against.                                                                  |
+- `schema_version`: must be `1`.
+- `id`: the module's unique ID. The modules folder name is derived from it.
+- `version`: the module's version.
+- `name`: the name shown in the Module Controller.
+- `description`: one line about what the module does.
+- `author`: who made it.
+- `capabilities`: what the module may use. See [Capabilities](#capabilities).
+- `events`: every event the module handles. Required. The list must match the
+  module's handler table exactly, or the module will not activate.
+- `commands`: optional. Every command the module provides. Each ID starts with the
+  module `id` and a dot, is lower case, and appears once. It must match the
+  commands the module binds.
+- `translation_context`: the context for the module's translated strings.
+- `min_host_version`: optional. The oldest GpgFrontend version the module needs.
+  Defaults to the version it was built against.
 
 An external module cannot use an `id` in `com.bktus.gpgfrontend`,
-`org.gpgfrontend` or `core`, or below them (since v2.2.6).
+`org.gpgfrontend` or `core`, or below them.
 
 The build checks these fields when CMake configures the project. A typo in a
 capability name fails the build with a list of the valid names.
@@ -138,7 +132,7 @@ returns its failure value and logs one line that names the missing capability.
 | `storage`             | Settings, caches, the shared runtime register table                                       |
 | `process`             | Running an external program                                                               |
 
-`html.view` and `html.provider` are new in v2.2.4. With `html.view`, call
+With `html.view`, call
 `gf::ui::HtmlViewAvailability()` and, when it returns `kOK`, create a
 `gf::ui::HtmlView` (see `GFModuleHtmlView.h`). GpgFrontend owns the safety
 rules: no network, no scripts, and a prompt before any link opens. Without a
@@ -172,10 +166,10 @@ v2.2.6). Where GpgFrontend has no verifier, the answer is "not trusted".
 Two more groups are always granted:
 
 - `archive` (`GFSDKArchive.h`, new in v2.3.0): ZIP archives in memory.
-  Writing stores the entries without compression. Reading applies GpgFrontend's extraction
-  policy (no path traversal, no absolute paths, no links, no duplicate or
-  case-colliding names, UTF-8 names only) with size budgets the caller sets.
-  Nothing is written to disk.
+  Writing stores the entries without compression. Reading applies GpgFrontend's
+  extraction policy (no path traversal, no absolute paths, no links, no
+  duplicate or case-colliding names, UTF-8 names only) with size budgets the
+  caller sets. Nothing is written to disk.
 - `command`: registering, invoking, cancelling and describing typed
   commands. Each command states the capabilities its caller must hold, and
   GpgFrontend checks them on every call.
@@ -308,18 +302,23 @@ ui.action {
 
 ### Lua UI API v1
 
-| Function                                      | What it does                                                                                                     |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `commands.get(id)`                            | Get a command. It must exist, and its capabilities are checked.                                                  |
-| `commands.state(cmd)`                         | Read `enabled`, `visible` and `checked`.                                                                         |
-| `commands.invoke(cmd, args[, fn])`            | Run a command. Only inside handlers and continuations.                                                           |
-| `ui.action{...}`                              | Place a command on an anchor, with `id`, `anchor`, `command` and optional `order`, `icon`, `shortcut`, `update`. |
-| `ui.mount{...}`                               | Mount a native widget on a settings, editor, dialog or page anchor. Needs `ui.custom`.                           |
-| `ui.subscribe{...}`                           | React to a UI event.                                                                                             |
-| `native.widget(name)`, `native.factory(name)` | Refer to a native widget the module registered. Needs `ui.custom`.                                               |
-| `state.get`, `state.set`                      | Read and write the module's own settings group. Needs `storage`.                                                 |
-| `state.host(key)`                             | Read a few shared host keys on an allow list. Needs `storage`.                                                   |
-| `theme.color(role)`                           | A theme colour as `0xAARRGGBB`.                                                                                  |
+- `commands.get(id)`: get a command. It must exist, and its capabilities are
+  checked.
+- `commands.state(cmd)`: read `enabled`, `visible` and `checked`.
+- `commands.invoke(cmd, args[, fn])`: run a command. Only inside handlers and
+  continuations.
+- `ui.action{...}`: place a command on an anchor, with `id`, `anchor`, `command`
+  and optional `order`, `icon`, `shortcut` and `update`.
+- `ui.mount{...}`: mount a native widget on a settings, editor, dialog or page
+  anchor. Needs `ui.custom`.
+- `ui.subscribe{...}`: react to a UI event.
+- `native.widget(name)`, `native.factory(name)`: refer to a native widget the
+  module registered. Needs `ui.custom`.
+- `state.get`, `state.set`: read and write the module's own settings group. Needs
+  `storage`.
+- `state.host(key)`: read a few shared host keys on an allow list. Needs
+  `storage`.
+- `theme.color(role)`: a theme colour as `0xAARRGGBB`.
 
 A module's `state` values are its own. No module can read another module's
 values (since v2.2.6).

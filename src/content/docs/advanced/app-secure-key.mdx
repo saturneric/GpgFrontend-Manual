@@ -24,18 +24,17 @@ want more protection than the default.
 Open **Settings**, go to **Advanced**, and look at **Application Key
 Protection:**. It is a list with three choices.
 
-| Choice                            | What it does                                                    | When to use it                                                |
-| --------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------- |
-| **No extra protection (default)** | Keeps the key in a file that only your user account can read.   | A computer only you use.                                      |
-| **System keychain**               | Keeps the key in the place where your computer keeps passwords. | You want more protection, with nothing to remember.           |
-| **PIN at startup**                | Asks for a PIN every time GpgFrontend opens.                    | You want the strongest protection, and can keep the PIN safe. |
+| Choice                            | When to use it                                                |
+| --------------------------------- | ------------------------------------------------------------- |
+| **No extra protection (default)** | A computer only you use.                                      |
+| **System keychain**               | You want more protection, with nothing to remember.           |
+| **PIN at startup**                | You want the strongest protection, and can keep the PIN safe. |
 
 Each choice is explained below.
 
 ### No Extra Protection
 
-The default. In the list it reads **No extra protection (default)**. The key
-sits in a file that only your user account can read.
+The default. The key sits in a file that only your user account can read.
 
 This is fine for a computer only you use. Anyone who can read your files
 could also read the key, but someone with that much access could read most
@@ -171,13 +170,6 @@ Key databases you added disappear from the list:
 
 </Aside>
 
-<Aside type="note" title="New in v2.2.3">
-
-On Linux, GpgFrontend now asks the system to unlock a locked keychain, and
-shows the system's reason when it cannot read it.
-
-</Aside>
-
 #### If the Keychain Stops Working
 
 If you chose **System keychain** but GpgFrontend cannot use it when it starts,
@@ -204,9 +196,7 @@ key databases, your key groups and your key categories.
 
 GpgFrontend offers that as **Forgot PIN? Reset…** after three wrong tries, and
 warns you twice before doing it. If you say no to the reset, GpgFrontend
-asks for the PIN again. (Changed in v2.2.6. Before, saying no could open the
-profile with a broken key, and a later **Change PIN…** could then lose the
-real key for good.)
+asks for the PIN again.
 
 Your OpenPGP keys are not affected. Only the program's own saved data is.
 
@@ -219,12 +209,6 @@ To stop using a PIN, pick another choice in the list and click **OK**. The
 **Confirm Your PIN** window then asks: "Enter the current PIN to change how
 the application key is protected." Type it and click **Continue**. If you
 click **Cancel** instead, nothing changes and the PIN stays.
-
-<Aside type="note" title="New in v2.2.5">
-
-Turning the PIN off now asks for the current PIN first.
-
-</Aside>
 
 <Aside type="note" title="Changed in v2.3.0">
 
@@ -301,20 +285,6 @@ The key lives inside the profile you are using, in a folder called `secure`.
 If you use several [profiles](/advanced/profiles/), each has its own key, and
 each can have its own protection setting.
 
-<Aside type="note" title="Changed in v2.2.2">
-
-Earlier versions tied the PIN to Secure Level 3 and set the level in an
-`ENV.ini` file. Both are gone. Secure Level and key protection are now two
-separate settings, and both live in **Settings**, **Advanced**.
-
-The way the key protects your saved data also changed in v2.2.0. Some data
-saved by much older versions may not be readable. This never affected your
-OpenPGP keys, messages or files.
-
-</Aside>
-
-### If the Key File Is Missing
-
 <FileTree>
 
 - @profile/ your profile folder
@@ -323,6 +293,8 @@ OpenPGP keys, messages or files.
     - &lt;16 letters and digits&gt;.key a weekly key, only with Maximum
 
 </FileTree>
+
+### If the Key File Is Missing
 
 The key is kept in a file called `app.key` in the `secure` folder. If that file
 is gone, but the profile still holds data locked with it, GpgFrontend shows

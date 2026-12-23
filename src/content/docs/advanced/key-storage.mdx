@@ -27,16 +27,6 @@ This page answers those questions for each engine. To learn how to set up
 databases and pick an engine for each one, see
 [Key Databases](/advanced/key-database/).
 
-<Aside type="note" title="New in v2.2.2">
-
-A [profile](/advanced/profiles/) can hold its own keys instead of sharing the
-ones on your computer. When it does, the key database sits inside
-the profile folder and travels with it.
-
-Everything on this page still applies. Only the location changes.
-
-</Aside>
-
 ## Where the Key Database Folders Are
 
 Each key database is one folder. Where that folder is depends on the kind of
@@ -65,25 +55,25 @@ key database:
 Whichever engine a key database uses, its keys are in that folder. With the
 rPGP engine, look for the `gf_keydb.sqlite` file there.
 
-<Aside type="note" title="Changed in v2.2.3">
-
-The **Automatic** and **Manual** choices are gone. What used to be
-**Automatic** is now the **In Profile** tab, and the folder is still
-`@profile/dbs/<Name>`. What used to be **Manual** is now the **Local Only**
-tab. See [Key Databases](/advanced/key-database/).
-
-</Aside>
-
 ## Quick Comparison
 
-| Aspect              | GnuPG engine                                                   | rPGP engine                                    |
-| ------------------- | -------------------------------------------------------------- | ---------------------------------------------- |
-| Who stores the keys | GnuPG, in its own home directory                               | GpgFrontend, in its own database file          |
-| Storage format      | GnuPG public key file (`pubring.kbx`) and `private-keys-v1.d/` | A SQLite database, `gf_keydb.sqlite`           |
-| Private keys        | Managed by `gpg-agent`                                         | Stored directly by GpgFrontend                 |
-| Protection at rest  | GnuPG's own mechanisms plus passphrase                         | File permissions plus the key's own passphrase |
-| Other tools         | The `gpg` command line and other GnuPG tools see the same keys | Only GpgFrontend can use these keys            |
-| What to back up     | The GnuPG home directory                                       | The folder that contains `gf_keydb.sqlite`     |
+| Question                 | GnuPG engine                           | rPGP engine                           |
+| ------------------------ | -------------------------------------- | ------------------------------------- |
+| Who stores the keys      | GnuPG, in its own home directory       | GpgFrontend, in its own database file |
+| Which files              | `pubring.kbx` and `private-keys-v1.d/` | `gf_keydb.sqlite`                     |
+| Who handles private keys | `gpg-agent`, a part of GnuPG           | GpgFrontend itself                    |
+| What protects them       | GnuPG, plus the passphrase             | File permissions, plus the passphrase |
+| Can other tools use them | Yes, such as the `gpg` command         | No, only GpgFrontend                  |
+| What to back up          | The GnuPG home directory               | The folder with `gf_keydb.sqlite`     |
+
+<Aside type="caution" title="Back up rPGP keys before you update from 2.2">
+
+GpgFrontend 2.3 updates `gf_keydb.sqlite` the first time it opens it. After
+that, GpgFrontend 2.2 cannot open it. So
+[back up your keys](/guides/import-export-key-pair/#back-up-your-keys) first. See
+[Key Database From A Newer Version](/advanced/key-database/#key-database-from-a-newer-version).
+
+</Aside>
 
 ## What Each Engine Stores
 
@@ -150,13 +140,13 @@ and `gpg-agent` are not involved at all.
 
 The database file itself is **not encrypted**. Two things protect your keys:
 
-1. **File permissions**: GpgFrontend limits access to your user account only.
-   The database folder is set to owner-only access (`0700`), and the database
-   files to owner-only read and write (`0600`). This also happens when you
-   picked the folder yourself on the Local Only tab. It keeps other users on
-   the same computer out.
-2. **The key's own passphrase**: A private key with a passphrase is stored
-   encrypted inside the database, just like in a normal OpenPGP key file.
+- **File permissions**: GpgFrontend limits access to your user account only.
+  The database folder is set to owner-only access (`0700`), and the database
+  files to owner-only read and write (`0600`). This also happens when you
+  picked the folder yourself on the Local Only tab. It keeps other users on
+  the same computer out.
+- **The key's own passphrase**: A private key with a passphrase is stored
+  encrypted inside the database, just like in a normal OpenPGP key file.
 
 <Aside type="caution" title="Always set a passphrase for rPGP private keys">
 
@@ -170,16 +160,6 @@ if someone gets a copy of the database file.
 **What to back up:** The whole database folder that contains
 `gf_keydb.sqlite`. Remember that this backup contains your private keys, so
 store it somewhere safe and encrypted.
-
-<Aside type="caution" title="New in v2.3.0: back up before you update from 2.2">
-
-GpgFrontend 2.3 updates `gf_keydb.sqlite` the first time it opens it. After
-that, GpgFrontend 2.2 cannot open it. So
-[back up your keys](/guides/import-export-key-pair/#back-up-your-keys) first.
-For what 2.2 then shows, see
-[Key Database From A Newer Version](/advanced/key-database/#key-database-from-a-newer-version).
-
-</Aside>
 
 </TabItem>
 </Tabs>

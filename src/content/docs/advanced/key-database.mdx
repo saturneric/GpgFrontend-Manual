@@ -25,13 +25,6 @@ Why add more than one? A few common reasons:
 
 If one key database is enough for you, you can skip this page.
 
-<Aside type="note" title="Changed in v2.2.3">
-
-Changes to your key databases now take effect as soon as you click **OK**.
-GpgFrontend no longer needs to restart.
-
-</Aside>
-
 ## Open the Key Database Settings
 
 <Steps>
@@ -115,16 +108,6 @@ The box shows three things:
 This choice applies only to the built-in database. Other key databases always
 open with their own engine.
 
-<Aside type="note" title="Changed in v2.2.3">
-
-This choice used to be **Default Engine:** on the **General** page. It now
-lives here, as **Key engine:** in the **Built-in Key Database** box.
-
-The built-in database was called **DEFAULT** before. It is now shown as
-**Built-in**.
-
-</Aside>
-
 <Aside type="caution" title="Changing the engine hides keys, it does not delete them">
 
 GnuPG and rPGP keep their keys in different files, even in the same folder.
@@ -194,26 +177,18 @@ See [OpenPGP Smart Cards](/guides/smart-card/) for the Smart Card Controller.
 
 </Aside>
 
-<Aside type="note" title="Changed in v2.2.3">
-
-Before, the first database in the list was always the default. Now you choose
-the default with **Use as Default**, and the order of the list does not decide
-it.
-
-</Aside>
-
 ### If the Default Cannot Be Opened
 
 Sometimes the default database cannot be opened when GpgFrontend starts, for
 example because its folder was moved or deleted. GpgFrontend still starts:
 
-1. It uses the built-in database as the default for this run. If that does
-   not open either, it tries the other databases in list order.
-2. An **Invalid Key Databases** message lists the database that could not be
-   opened. On the **Key Databases** page it shows **Inactive**.
-3. Your choice of default is not changed. Fix the database (or pick another
-   default) in **Settings** > **Key Databases**. The next start uses your
-   choice again once it opens.
+- It uses the built-in database as the default for this run. If that does not
+  open either, it tries the other databases in list order.
+- An **Invalid Key Databases** message lists the database that could not be
+  opened. On the **Key Databases** page it shows **Inactive**.
+- Your choice of default is not changed. Fix the database (or pick another
+  default) in **Settings** > **Key Databases**. The next start uses your choice
+  again once it opens.
 
 GpgFrontend only refuses to start if no key database can be opened at all.
 
@@ -228,20 +203,12 @@ failed to open, so the settings that could fix it were out of reach.
 
 You can add a key database in two places. Choose by where the keys should live.
 
-| Tab            | Where the folder is                                | Goes with your profile?                                   |
-| -------------- | -------------------------------------------------- | --------------------------------------------------------- |
-| **In Profile** | Inside your profile. GpgFrontend picks the folder. | Yes. A [profile package](/advanced/profiles/) carries it. |
-| **Local Only** | Any folder you choose.                             | No. It stays on this computer.                            |
+| Tab            | Where the folder is                        | Goes with your profile?                                |
+| -------------- | ------------------------------------------ | ------------------------------------------------------ |
+| **In Profile** | Inside your profile. GpgFrontend picks it. | Yes, a [profile file](/advanced/profiles/) carries it. |
+| **Local Only** | Any folder you choose.                     | No. It stays on this computer.                         |
 
 If you are not sure, use **In Profile**.
-
-<Aside type="note" title="Changed in v2.2.3">
-
-The add window no longer has a **Mode** choice with **Automatic** and
-**Manual**. **Automatic** is now the **In Profile** tab. **Manual** is now the
-**Local Only** tab. The **Path** field is now called **Folder**.
-
-</Aside>
 
 ### Add One Inside Your Profile
 
@@ -272,6 +239,9 @@ good, or pick another name.
 
 ### Add One on This Computer Only
 
+The Flatpak and Mac App Store builds do not have this choice. See
+[Sandbox Builds](#sandbox-builds-flatpak-and-mac-app-store).
+
 Use this to point at a folder you already have, such as an existing GnuPG home
 directory, or a folder on another drive.
 
@@ -297,7 +267,7 @@ directory, or a folder on another drive.
 
 </Steps>
 
-A Local Only database never goes into a profile package. It is also always
+A Local Only database never goes into a profile file. It is also always
 opened after the databases inside your profile.
 
 ### Rules for Names
@@ -327,14 +297,6 @@ Right-click a database on one of those tabs. The menu has:
 - **Move to Recycle Bin** (on **In Profile**) or **Remove Reference** (on
   **Local Only**): take it off the list. See
   [Remove a Database](#remove-a-database).
-
-<Aside type="note" title="Changed in v2.2.4">
-
-You now drag a database to move it. The **Move Up**, **Move Down** and **Move
-To Top** menu entries are gone. The old **Remove** entry is now called **Move
-to Recycle Bin** or **Remove Reference**, depending on the tab.
-
-</Aside>
 
 ### Rename a Database Inside Your Profile
 
@@ -394,13 +356,6 @@ GpgFrontend needs at least one key database, so you cannot remove the last
 one.
 
 ## Restore or Delete a Removed Database
-
-<Aside type="note" title="New in v2.2.4">
-
-Key databases you remove from **In Profile** now wait in the **Recycle Bin**
-tab, instead of just being dropped from the list.
-
-</Aside>
 
 Open the **Recycle Bin** tab. The text above the list says: "These folders are
 no longer referenced by the current configuration. Their keys are still stored
@@ -510,8 +465,7 @@ The status bar at the bottom of the main window then says how it went:
   tells you which databases could not be opened. If the new default could not
   be opened, the window also says "Your key database settings were put back
   to match the key databases in use." Your saved list is then the same as the
-  one GpgFrontend runs with, so the next start does not fail. (New in
-  v2.2.6.)
+  one GpgFrontend runs with, so the next start does not fail.
 - **Key database changes were not applied.** The key databases in use stay as
   they were.
 
@@ -600,22 +554,22 @@ How the engine is chosen:
 The **Engine** choice only shows up when your copy of GpgFrontend has both
 engines.
 
-<Aside type="note" title="New in v2.2.3">
-
-The rPGP engine now remembers passphrases separately for each key database. A
+The rPGP engine remembers passphrases separately for each key database. A
 passphrase you typed for a key in one database is never used for another
 database.
-
-</Aside>
 
 For where each engine keeps its keys, and what that means for safety and
 backups, see [How Keys Are Stored](/advanced/key-storage/).
 
 ### Key Database From A Newer Version
 
-The same can happen with any later update. When this version finds an rPGP
-key database that a newer version of GpgFrontend has changed, it may not be
-able to open it:
+A new version of GpgFrontend may change how it stores an rPGP key database.
+Version 2.3 did: once it has opened a database, version 2.2 cannot open it any
+more. So [back up your keys](/guides/import-export-key-pair/#back-up-your-keys)
+before you update.
+
+If you go back to an older version, or open the same database with an older copy,
+one of these happens:
 
 - If another key database opens, GpgFrontend starts as usual. The newer
   database is listed in **Invalid Key Databases**, and shows **Inactive** on
@@ -631,14 +585,35 @@ You can have **up to 8 key databases**. The built-in one counts when it is
 turned on. You need **at least one**, and two key databases cannot use **the
 same folder**.
 
-| Message                                                                                                         | When you see it                                                                                 | What to do                                                                                                                   |
-| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| **Maximum Key Database Limit Reached**                                                                          | You try to add a ninth key database.                                                            | Remove one first.                                                                                                            |
-| **Key Database Required**                                                                                       | You try to remove the last one, or to turn off the built-in one when it is the only one.       | Keep at least one key database.                                                                                              |
-| **Duplicate Key Database Paths**                                                                                | Two key databases point at the same folder.                                                     | Pick another folder for one of them.                                                                                         |
-| **Illegal GnuPG Key Database Path**, **Invalid Key Database Paths** or **Failed to Create Key Database Directory** | The folder you picked cannot be used.                                                           | Pick another folder.                                                                                                         |
-| **Unreadable Key Database Settings**                                                                            | You click **OK**, and GpgFrontend cannot read your saved list of key databases.                 | Click **Save** to replace it with the list on screen, or **Cancel** to keep it. The old list cannot be brought back after you save. |
-| **Invalid Key Databases**                                                                                       | At start, a database could not be opened. On the **Key Databases** page it shows **Inactive** in the **Status** column. | Edit it to point at the right folder, or remove it.                                                                          |
+### Maximum Key Database Limit Reached
+
+You tried to add a ninth key database. Remove one first.
+
+### Key Database Required
+
+You tried to remove the last one, or to turn off the built-in one when it is the
+only one. Keep at least one key database.
+
+### Duplicate Key Database Paths
+
+Two key databases point at the same folder. Pick another folder for one of them.
+
+### Illegal GnuPG Key Database Path
+
+The folder you picked cannot be used. Pick another folder. **Invalid Key Database
+Paths** and **Failed to Create Key Database Directory** mean the same.
+
+### Unreadable Key Database Settings
+
+You clicked **OK**, and GpgFrontend cannot read your saved list of key databases.
+Click **Save** to replace it with the list on screen, or **Cancel** to keep it.
+The old list cannot be brought back after you save.
+
+### Invalid Key Databases
+
+At start, a database could not be opened. On the **Key Databases** page it shows
+**Inactive** in the **Status** column. Edit it to point at the right folder, or
+remove it.
 
 ### Long Folder Paths With GnuPG
 
@@ -651,7 +626,7 @@ Only if that short link cannot be made do you see **Key Database Path Too
 Long**. Then pick a folder with a shorter path. This does not affect rPGP
 databases.
 
-## What Travels in a Profile Package
+## What Travels in a Profile File
 
 When you save your [profile](/advanced/profiles/) to a `.gfp` file to move it to
 another computer, these rules decide which key databases go with it. For

@@ -35,32 +35,12 @@ Discovery** setting. See
 Each module adds menu items, buttons or settings pages. Here is the name you see
 in the module list, what the module does, and where its features appear.
 
-| Module               | What it does                                                                                                                                                                       | Where you find it                                                                                                                                                                                                                                                                                                                                                       |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **InstantMessaging** | Short encrypted messages for chat apps. See [Instant Messaging](/guides/instant-messaging/).                                                                                       | **IM Encrypt** and **IM Encrypt & Sign** in the **Operations** menu. The **Instant Messaging** settings page under **Features**.                                                                                                                                                                                                                                        |
-| **PGPInspect**       | A window that shows what is inside OpenPGP data. See [OpenPGP Structure Inspector](/advanced/pgp-inspector/).                                                                      | **Open OpenPGP Structure Inspector** in the **Advanced** menu and in the editor's right-click menu. **Inspect OpenPGP Structure** in the File Panel's right-click menu.                                                                                                                                                                                                 |
-| **KeyServerSync**    | Finds, publishes and refreshes keys on key servers. It also offers to fetch missing keys when you verify a signature. See [Key Server Operations](/guides/key-server-operations/). | **Key Server** in the **Keys** > **Import Key** menu. The **Key Server Operations** button in the Key Details window. **Publish Public Key to Key Server** and **Refresh Public Key From Key Server** in the key lists' right-click menus, and in the **Operations** menu of the KeyPair Management window. The **Key Servers** settings page under **Keys & Engines**. |
-| **VersionChecking**  | Checks for a newer GpgFrontend.                                                                                                                                                    | **Check for Updates** in the **Help** menu. The **Updates** settings page under **Application**.                                                                                                                                                                                                                                                                        |
-| **GatherGnupgInfo**  | Shows details about your GnuPG installation.                                                                                                                                       | **GnuPG** in the **Help** menu.                                                                                                                                                                                                                                                                                                                                         |
-| **Email**            | Writes, reads and protects email. See [Email](/email/overview/).                                                                                                                   | **Mail Editor** and **Mailbox** in the **File** > **Workspace** menu. The **Mail Accounts** settings page under **Features**.                                                                                                                                                                                                                                           |
-| **EncryptedNotes**   | Encrypted notes with text, tables and images. See [Encrypted Notes](/guides/encrypted-notes/).                                                                                     | **Note Editor** in the **File** > **Workspace** menu. Opening a `.textpack` or `.textpack.gpg` file.                                                                                                                                                                                                                                                                    |
-
-Without GnuPG, the **GnuPG** window says "Information about GnuPG is not
-available."
-
 <Aside type="note" title="Changed in v2.3.0">
 
 The **EncryptedNotes** module is new. In the **Email** module, the **Mailbox**
 replaces **Open IMAP Controller**, which was in the **Advanced** menu.
 
 </Aside>
-
-One more module, **WebEngine**, is optional. It adds no menu items. On Linux,
-it shows HTML email with its formatting and runs the note editor of
-**EncryptedNotes**. Windows and macOS do this with a web view the system
-provides, so they do not need it. Only builds made with this module have it.
-The official downloads leave it out. See
-[HTML Email and the Note Editor](/appendix/builds/#html-email-and-the-note-editor).
 
 The Flatpak and Mac App Store Lite builds leave some of these modules out.
 See [Engines and Built-in Parts](/appendix/builds/#engines-and-built-in-parts).
@@ -73,6 +53,75 @@ settings page is gone, along with key server search and publishing.
 
 </Aside>
 
+### InstantMessaging
+
+Short encrypted messages for chat apps. See
+[Instant Messaging](/guides/instant-messaging/).
+
+- **Operations** menu: **IM Encrypt** and **IM Encrypt & Sign**
+- **Settings** > **Features**: **Instant Messaging**
+
+### PGPInspect
+
+A window that shows what is inside OpenPGP data. See
+[OpenPGP Structure Inspector](/advanced/pgp-inspector/).
+
+- **Advanced** menu, and right-click in the editor: **Open OpenPGP Structure
+  Inspector**
+- Right-click in the File Panel: **Inspect OpenPGP Structure**
+
+### KeyServerSync
+
+Finds, publishes and refreshes keys on key servers. It also offers to fetch
+missing keys when you verify a signature. See
+[Key Server Operations](/guides/key-server-operations/).
+
+- **Keys** > **Import Key**: **Key Server**
+- Key Details window: the **Key Server Operations** button
+- Right-click in a key list, and the **Operations** menu of the KeyPair
+  Management window: **Publish Public Key to Key Server** and **Refresh Public
+  Key From Key Server**
+- **Settings** > **Keys & Engines**: **Key Servers**
+
+### VersionChecking
+
+Checks for a newer GpgFrontend.
+
+- **Help** menu: **Check for Updates**
+- **Settings** > **Application**: **Updates**
+
+### GatherGnupgInfo
+
+Shows details about your GnuPG installation.
+
+- **Help** menu: **GnuPG**
+
+Without GnuPG, the **GnuPG** window says "Information about GnuPG is not
+available."
+
+### Email
+
+Writes, reads and protects email. See [Email](/email/overview/).
+
+- **File** > **Workspace**: **Mail Editor** and **Mailbox**
+- **Settings** > **Features**: **Mail Accounts**
+
+### EncryptedNotes
+
+Encrypted notes with text, tables and images. See
+[Encrypted Notes](/guides/encrypted-notes/). It also opens `.textpack` and
+`.textpack.gpg` files.
+
+- **File** > **Workspace**: **Note Editor**
+
+### WebEngine
+
+This module is optional. It adds no menu items. On Linux, it shows HTML email
+with its formatting and runs the note editor of **EncryptedNotes**. Windows and
+macOS do this with a web view the system provides, so they do not need it. Only
+builds made with this module have it. The official downloads leave it out. See
+[HTML Email and the Note Editor](/appendix/builds/#html-email-and-the-note-editor).
+
 ## The Module List
 
 The first tab, **Registered Modules**, lists your modules. Above the list, a
@@ -80,15 +129,15 @@ line counts them, for example "7 module(s) · 7 active".
 
 Each module has small labels under its name:
 
-| Label                                            | Meaning                                                      |
-| ------------------------------------------------ | ------------------------------------------------------------ |
-| <Badge text="Integrated" />                      | Comes with GpgFrontend.                                      |
-| <Badge text="External" />                        | A module you added.                                          |
-| <Badge text="Signed" variant="success" />        | An external module whose package signature was checked.     |
-| <Badge text="Unsigned" variant="caution" />      | An external module with no checked signature.                |
-| <Badge text="Auto" />                            | Starts by itself when GpgFrontend opens.                     |
-| <Badge text="Needs Approval" variant="caution" /> | An external module that waits for you to allow it.          |
-| <Badge text="Refused" variant="danger" />        | GpgFrontend would not load this module.                      |
+| Label                                             | Meaning                                                 |
+| ------------------------------------------------- | ------------------------------------------------------- |
+| <Badge text="Integrated" />                       | Comes with GpgFrontend.                                 |
+| <Badge text="External" />                         | A module you added.                                     |
+| <Badge text="Signed" variant="success" />         | An external module whose package signature was checked. |
+| <Badge text="Unsigned" variant="caution" />       | An external module with no checked signature.           |
+| <Badge text="Auto" />                             | Starts by itself when GpgFrontend opens.                |
+| <Badge text="Needs Approval" variant="caution" /> | An external module that waits for you to allow it.      |
+| <Badge text="Refused" variant="danger" />         | GpgFrontend would not load this module.                 |
 
 To find a module, type in the search box (**Search modules...**). To show only
 some modules, use the drop-down beside it: **All**, **Active**, **Inactive**,
@@ -137,15 +186,6 @@ A change takes effect after GpgFrontend restarts.
 Finding a module never runs it. A module you added only runs after you allow it,
 as the next section shows.
 
-<Aside type="note" title="Changed in v2.2.3">
-
-This setting used to be called **Module Loading Policy**. Its new name is
-**Module Discovery**. The old **All Modules** choice is now
-**Also Look For Modules I've Added**, and it only looks. It does not run
-anything by itself.
-
-</Aside>
-
 ## Add a Module From Someone Else
 
 <Aside type="caution" title="Only add modules you trust">
@@ -191,25 +231,18 @@ Trusting a publisher key does not turn anything on by itself. It only lets you
 enable modules signed with that key, one at a time. A module signed with a
 different key asks you again.
 
-<Aside type="note" title="New in v2.2.3">
-
-Modules you add are now signed packages. You must trust the publisher key and
-enable each module before it runs.
-
-</Aside>
-
 ### Why a Module Is Not Loaded
 
 When a module does not load, its details show **Status** and a reason. These are
 the reasons you are most likely to see:
 
-| Reason shown                                                                                                                  | What to do                                                                       |
-| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| "Waiting for you to trust the publisher key that signed it."                                                                  | Do step 6 above.                                                                 |
-| "Waiting for you to enable it."                                                                                               | Do step 7 above, then restart.                                                   |
-| "External modules are not supported on macOS: the system only loads code signed with this application's own Team ID."        | See [macOS Cannot Load Added Modules](#macos-cannot-load-added-modules) below.  |
-| "The module claims the ID ..., which belongs to a module that comes with GpgFrontend."                                        | The module pretends to be a built-in one. Do not use it.                         |
-| "The module declares the ID ... but is in a directory named ... instead of ...".                                              | The folder was renamed. Copy the author's folder again without changing its name. |
+| Reason                                                                                                              | What to do                                          |
+| ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Waiting for you to trust the publisher key that signed it.                                                          | Do step 6 above.                                    |
+| Waiting for you to enable it.                                                                                       | Do step 7 above, then restart.                      |
+| External modules are not supported on macOS: the system only loads code signed with this application's own Team ID. | Nothing. See the next section.                      |
+| The module claims the ID ..., which belongs to a module that comes with GpgFrontend.                                | Do not use it. It pretends to be a built-in module. |
+| The module declares the ID ... but is in a directory named ... instead of ...                                       | Copy the author's folder again. Keep its name.      |
 
 Other reasons usually mean the package is damaged or was changed. Ask the
 module's author for a new copy.
@@ -219,12 +252,6 @@ module's author for a new copy.
 On macOS, GpgFrontend always refuses modules you added. macOS only lets the app
 load code signed by the app's own maker. The modules that come with GpgFrontend
 still work.
-
-### Old Modules From v2.2.2
-
-Modules made for v2.2.2 were single files ending in `.so`, `.dll` or `.dylib`.
-GpgFrontend v2.2.3 and later do not load them, and they do not appear in the
-list. Ask the module's author for a new, signed version.
 
 ## Tabs for Developers
 
@@ -236,8 +263,7 @@ You can ignore these tabs unless you build modules.
 - **Events**, **Module Status** and **Commands**
   <Badge text="Debug builds only" variant="note" />: tools for testing
   modules. They only appear in builds made in Debug mode. The official
-  downloads are made in Release mode, so they hide these tabs. (Before
-  v2.2.6, builds in modes such as RelWithDebInfo showed them too.)
+  downloads are made in Release mode, so they hide these tabs.
 
 To get a report about your modules without opening the window, start GpgFrontend
 from a terminal with `--module-status FILE`. It loads the modules, writes a JSON

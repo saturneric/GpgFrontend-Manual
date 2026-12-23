@@ -14,12 +14,6 @@ window that lists the parts one by one, in plain labels.
 
 It only reads. It never decrypts anything, and it never asks for your password.
 
-<Aside type="note" title="New in v2.2.3">
-
-The OpenPGP Structure Inspector was added in GpgFrontend v2.2.3.
-
-</Aside>
-
 ## Why You Might Use It
 
 You do not need this tool for everyday work. It helps when you want to answer a
@@ -104,66 +98,76 @@ binary `.gpg` and `.sig` files.
 The window has a search box at the top, a list of parts on the left, details
 on the right, and a summary line at the bottom.
 
-<Aside type="note" title="Changed in v2.2.4">
-
-The window was redesigned. It used to show everything in one tree with a
-**Structure** and a **Value** column. Now the left side lists the parts, and
-the details of the part you click appear in tabs on the right.
-
-</Aside>
-
 ### The List on the Left
 
 The list has two levels:
 
-1. **Blocks.** One for each piece of OpenPGP data in the tab. A block line says
-   what kind it is, for example "Block 1: Cleartext Signed Message", and then
-   how many packets it holds.
-2. **Packets.** The parts inside a block. Each line shows the packet's number
-   and kind (for example `#1  Signature`), a short summary, and its size.
-   Packets inside other packets get numbers like `#2.3`.
+- **Blocks.** One for each piece of OpenPGP data in the tab. A block line says
+  what kind it is, for example "Block 1: Cleartext Signed Message", and then how
+  many packets it holds.
+- **Packets.** The parts inside a block. Each line shows the packet's number
+  and kind (for example `#1  Signature`), a short summary, and its size.
+  Packets inside other packets get numbers like `#2.3`.
 
 Click a line to see its details on the right.
 
 ### The Tabs on the Right
 
 Each tab is a table with a **Field** and a **Value** column. Tabs with nothing
-to show are hidden.
+to show are hidden. When you click from one packet to the next, the tab you
+picked stays open.
 
-| Tab                                                                  | What it shows                                                                                                                                                                                                                                                         |
-| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Overview**                                                         | The main details of the packet. A **Problem** line comes first, if there is one. A **Framing** group at the end gives the packet's place in the list (**Position**) and its kind (**Packet Type**). It also says where the packet starts (**Offset**), how it is wrapped (**Header**, **Body**) and its **Size**. |
-| **Subpackets**                                                       | The extra details inside a signature, such as who made it and when.                                                                                                                                                                                                  |
-| **Key Material**, **Signature Material** or **Session Key Material** | The numbers that make up the key, signature or locked message key. Each value says how many bytes it has. Private key material is never shown, only that it is there.                                                                                               |
-| **Hex**                                                              | The raw bytes of the packet, with labels.                                                                                                                                                                                                                            |
+#### Overview
+
+The main details of the packet. A **Problem** line comes first, if there is one. A
+**Framing** group at the end says where the packet sits in the data and how it is
+wrapped: **Position**, **Packet Type**, **Offset**, **Header**, **Body** and
+**Size**.
 
 For keys, **Overview** also shows the **Public Key Algorithm**, the **Key
 Size** and, for keys based on elliptic curves, the **Curve**.
 
-When you click from one packet to the next, the tab you picked stays open.
+#### Subpackets
+
+The extra details inside a signature, such as who made it and when.
+
+#### Key Material
+
+The numbers that make up the key. Each value says how many bytes it has. Private
+key material is never shown, only that it is there. For a signature this tab is
+called **Signature Material**, and for a locked message key **Session Key
+Material**.
+
+#### Hex
+
+The raw bytes of the packet, with labels.
+
+#### Copy a Value
 
 To copy a value, such as a fingerprint, click its line and press
 <kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>Cmd</kbd>+<kbd>C</kbd> on macOS). Or
 right-click the line and choose **Copy Value**. You can select more than one
 line. Each value then goes on its own line.
 
+### What the Words Mean
+
 Here is what some common words mean:
 
-| Word                                                     | Meaning                                                                                              |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Public-Key Encrypted Session Key**                     | A locked copy of the message key, for one recipient. There is one per recipient.                     |
-| **Symmetric-Key Encrypted Session Key**                  | A copy of the message key locked with a password.                                                    |
-| **Symmetrically Encrypted and Integrity Protected Data** | The encrypted message itself.                                                                        |
-| **Signature**                                            | A signature. **Issuer Key ID** and **Issuer Fingerprint** name the key that made it.                 |
-| **One-Pass Signature**                                   | A note at the start of a signed message that a signature follows.                                    |
-| **Literal Data**                                         | The actual content, such as text or a file.                                                          |
-| **Compressed Data**                                      | Packed data. The inspector opens it and shows the packets inside.                                    |
-| **Public Key**, **Public Subkey**                        | A public key and its subkeys.                                                                        |
-| **Secret Key**, **Secret Subkey**                        | A private key and its subkeys.                                                                       |
-| **User ID**                                              | A name and email address on a key.                                                                   |
-| **Armor Type**                                           | The kind of text block, taken from its `-----BEGIN PGP ...` line.                                    |
-| **CRC24**                                                | A checksum of a text block. See below.                                                               |
-| **Problem**                                              | Something is wrong with this part. The value says what.                                              |
+| Word                                                 | Meaning                                                     |
+| ---------------------------------------------------- | ----------------------------------------------------------- |
+| Public-Key Encrypted Session Key                     | A locked copy of the message key, one per recipient.        |
+| Symmetric-Key Encrypted Session Key                  | A copy of the message key, locked with a password.          |
+| Symmetrically Encrypted and Integrity Protected Data | The encrypted message itself.                               |
+| Signature                                            | A signature, with the key that made it (**Issuer Key ID**). |
+| One-Pass Signature                                   | At the start of a message: a signature follows.             |
+| Literal Data                                         | The actual content, such as text or a file.                 |
+| Compressed Data                                      | Packed data. The packets inside are shown too.              |
+| Public Key                                           | A public key. Its subkeys are listed as **Public Subkey**.  |
+| Secret Key                                           | A private key. Its subkeys are listed as **Secret Subkey**. |
+| User ID                                              | A name and email address on a key.                          |
+| Armor Type                                           | The kind of text block, from its first line.                |
+| CRC24                                                | A checksum of a text block. See below.                      |
+| Problem                                              | Something is wrong with this part. The value says what.     |
 
 **CRC24** shows one of three values:
 

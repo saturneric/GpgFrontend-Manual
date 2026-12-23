@@ -87,7 +87,7 @@ or **Back** to change something.
 <Steps>
 
 1. In the main window, click **Manage Keys** to open the **KeyPair Management**
-   window. Check the box next to each key you want to pack, then click
+   window. Tick the box next to each key you want to pack, then click
    **Export Key**.
 
 2. Choose **Export As Key Package**. The **Export As Key Package** window
@@ -295,14 +295,14 @@ A package can now be up to 256 MB.
 
 The window explains what is wrong. The most common messages are:
 
-| Message                                                                                              | What to do                                                 |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| "This key package was made by a newer version of GpgFrontend. Update GpgFrontend to import it."      | Update GpgFrontend.                                        |
-| "This key package is damaged: its header cannot be read, so it cannot be opened."                    | Get a fresh copy of the package.                           |
-| "The PIN is wrong, or this key file belongs to another package. Check both and try again."           | Check the PIN and the key file.                            |
-| "The key file opened, but it does not belong to this package. Choose the key file exported with it." | Choose the right key file.                                 |
-| "The package opened, but it holds no keys."                                                          | Export the keys again.                                     |
-| "This file is too large to be a key package."                                                        | See [Limits](/appendix/limits/#key-packages-and-profiles). |
+| Message                                                                                            | What to do                                                 |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| This key package was made by a newer version of GpgFrontend. Update GpgFrontend to import it.      | Update GpgFrontend.                                        |
+| This key package is damaged: its header cannot be read, so it cannot be opened.                    | Get a fresh copy of the package.                           |
+| The PIN is wrong, or this key file belongs to another package. Check both and try again.           | Check the PIN and the key file.                            |
+| The key file opened, but it does not belong to this package. Choose the key file exported with it. | Choose the right key file.                                 |
+| The package opened, but it holds no keys.                                                          | Export the keys again.                                     |
+| This file is too large to be a key package.                                                        | See [Limits](/appendix/limits/#key-packages-and-profiles). |
 
 ## Clean Up After the Import
 
@@ -369,17 +369,6 @@ chose to remove it.
 The **older format** (version 2) seals the keys with a random passphrase of
 256 characters. That passphrase is locked with your PIN and written to the
 key file.
-
-History:
-
-- **Before v2.1.9**: key packages used AES-256-ECB, which could not detect
-  tampering. This is no longer considered good enough.
-- **Since v2.1.9**: key packages use authenticated encryption, which protects
-  both the secrecy and the integrity of the package.
-- **Since v2.2.0**: the cryptographic helpers moved to **libsodium**. This is
-  why the format changed again.
-- **Since v2.3.0**: version 3 packages, which can also be opened with a
-  plain key, or with nothing when they hold public keys only.
 
 </details>
 

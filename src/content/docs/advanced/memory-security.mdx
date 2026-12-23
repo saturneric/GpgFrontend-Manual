@@ -45,23 +45,14 @@ A note on the page says some settings are fixed by the profile's
 this profile's profile.json and cannot be changed here." To change it, edit
 or remove the `SecureLevel` line there, then restart GpgFrontend.
 
-<Aside type="note" title="Changed in v2.2.2">
-
-Older versions set this by putting a line like `SecureLevel=1` in an `ENV.ini`
-file next to the program. That file is no longer read. Use the settings page.
-
-</Aside>
-
 ## The Levels
 
-The old level numbers are in brackets, in case you are used to them.
-
-| Level            | In the list                           | What it does                                                         |
-| ---------------- | ------------------------------------- | -------------------------------------------------------------------- |
-| **Standard (0)** | **Standard (no extra hardening)**     | The default. Normal memory, with no extra work.                      |
-| **Enhanced (1)** | **Enhanced (wipe freed memory)**      | Puts sensitive data in memory that is wiped before and after use.   |
-| **Strong (2)**   | **Strong (also lock memory pages)**   | Also keeps sensitive memory out of the swap file.                    |
-| **Maximum (3)**  | **Maximum (also rotate keys weekly)** | Also uses a new key for the program's saved data every week.        |
+| Level            | In short                                                     |
+| ---------------- | ------------------------------------------------------------ |
+| **Standard (0)** | The default. Normal memory, with no extra work.              |
+| **Enhanced (1)** | Sensitive data is wiped from memory before and after use.    |
+| **Strong (2)**   | Also keeps sensitive memory out of the swap file.            |
+| **Maximum (3)**  | Also uses a new key for the program's saved data every week. |
 
 Each level is explained in more detail below.
 
@@ -70,7 +61,7 @@ locked memory from the start.
 
 ### Standard (0)
 
-The default. Normal memory, with no extra work.
+In the list: **Standard (no extra hardening)**. The default. Normal memory, with no extra work.
 
 Even here, GpgFrontend does not simply leave things lying around. Whenever it
 reads text out of a box on screen, it copies it into its own buffer and wipes
@@ -84,14 +75,14 @@ Choose this if you want the best speed and the fewest surprises.
 
 ### Enhanced (1)
 
-Everything sensitive goes into memory buffers that are wiped clean before use
+In the list: **Enhanced (wipe freed memory)**. Everything sensitive goes into memory buffers that are wiped clean before use
 and wiped again after use.
 
 This costs almost nothing and is a sensible step up.
 
 ### Strong (2)
 
-Everything from Enhanced, plus the memory holding your secrets is **locked**.
+In the list: **Strong (also lock memory pages)**. Everything from Enhanced, plus the memory holding your secrets is **locked**.
 Locked memory cannot be written to the swap file, so it does not end up on
 your disk that way.
 
@@ -104,7 +95,7 @@ no longer be read is removed sooner. See
 
 ### Maximum (3)
 
-Everything from Strong, including the stricter cleanup of saved data. It adds
+In the list: **Maximum (also rotate keys weekly)**. Everything from Strong, including the stricter cleanup of saved data. It adds
 no further memory protection.
 
 Instead, it makes GpgFrontend use a new key for its saved data every week.
@@ -144,12 +135,6 @@ If you want undo back:
 Leave it off if you handle sensitive text. As the setting's tooltip says,
 undo keeps the previous text in memory, and after encrypting that is the plain
 text.
-
-<Aside type="note" title="Changed in v2.2.3">
-
-Undo after an operation is now off by default, and has its own setting.
-
-</Aside>
 
 ## Unsaved Editor Tabs
 
