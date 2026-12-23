@@ -36,24 +36,20 @@ To learn how the two differ, see
 Find your system in the table to see which engine it uses, and what you
 need to do:
 
-| System           | Recommended Engine  | What you need to do                                                              |
-| :--------------- | :------------------ | :------------------------------------------------------------------------------- |
-| **Windows**      | **GnuPG** (bundled) | Nothing. GnuPG comes with GpgFrontend.                                           |
-| **macOS**        | **GnuPG**           | Install GnuPG with Homebrew (a package manager for macOS): `brew install gnupg`. |
-| **macOS (Lite)** | **rPGP** (built-in) | Nothing. This is the Mac App Store version. It is made without GnuPG.            |
-| **Linux**        | **GnuPG**           | Usually nothing. To check, run `gpg --version`.                                  |
-| **BSD**          | **GnuPG**           | Install GnuPG yourself with ports or pkg.                                        |
+| System           | Engine              | What you need to do                                     |
+| ---------------- | ------------------- | ------------------------------------------------------- |
+| **Windows**      | **GnuPG** (bundled) | Nothing. GnuPG comes with GpgFrontend.                  |
+| **macOS**        | **GnuPG**           | Install GnuPG. Step 2 shows how.                        |
+| **macOS (Lite)** | **rPGP** (built-in) | Nothing. This is the Mac App Store version.             |
+| **Linux**        | **GnuPG**           | Usually nothing. Step 2 shows how to check.             |
+| **BSD**          | **GnuPG**           | Install GnuPG yourself with ports or pkg.               |
+| **Android**      | **rPGP** (built-in) | Nothing. See [Android](/android/getting-started/).      |
 
-On Windows, if you ever need GnuPG on its own, you can download it from the
-[official GnuPG website][gnupg-download].
-
-GpgFrontend also runs on Android phones, with the built-in rPGP engine. See
-[Android: Getting Started](/android/getting-started/).
-
-<Aside type="note" title="Which GnuPG version?">
-  GpgFrontend works with GnuPG 2.1.0 or newer. Most features need GnuPG 2.2.0
-  or newer. If GnuPG is missing, or older than 2.1.0, GpgFrontend uses the
-  built-in **rPGP** engine instead.
+<Aside type="note" title="What if GnuPG is missing or old?">
+  GpgFrontend still starts. It then uses the built-in **rPGP** engine, and
+  smart cards do not work. It needs GnuPG 2.1.0 or newer, and most features
+  need 2.2.0 or newer. See
+  [System Requirements](/appendix/system-requirement/#gnupg).
 </Aside>
 
 ## Step 2: Install GpgFrontend
@@ -80,10 +76,9 @@ the [Downloads](/overview/downloads/) page.
 2. **Open** the file. Accept the license, then follow the steps until it is
    installed.
 3. **Click Finish.** **Launch GpgFrontend** is ticked, so the app opens right
-   away. Untick it if you do not want that. (New in v2.3.0.)
-4. Later, **start** GpgFrontend from the new shortcut on your desktop, or from the
-   **GpgFrontend** entry in the Start menu. (The Start menu entry is new in
-   v2.2.6.)
+   away. Untick it if you do not want that.
+4. Later, **start** GpgFrontend from the shortcut on your desktop, or from the
+   **GpgFrontend** entry in the Start menu.
 
 </Steps>
 
@@ -109,7 +104,8 @@ the [Downloads](/overview/downloads/) page.
    yours has an Intel chip, get a 2.2 version instead. See
    [System Requirements](/appendix/system-requirement/).
 2. **Install GnuPG** with Homebrew, a package manager for macOS: open the
-   Terminal app and run `brew install gnupg`.
+   Terminal app and run `brew install gnupg pinentry-mac`. The second part,
+   `pinentry-mac`, is the small window in which GnuPG asks for your passphrase.
 3. **Download** the `.dmg` file from the [Downloads](/overview/downloads/)
    page.
 4. **Open** the `.dmg` file and drag **GpgFrontend** into your
@@ -157,38 +153,37 @@ The main window then opens.
 The first time GpgFrontend runs, a short **Welcome to GpgFrontend** window
 also appears. It has three pages:
 
-1. **Welcome to GpgFrontend**. This page has a **Language:** list. Pick your
-   language there. The window switches to it straight away, so you do not have
-   to read the rest in English. When you finish the window, the main window
-   reloads in the new language. If you have unsaved tabs, GpgFrontend asks you
-   about them first. If you close the window early, your language choice is
-   not kept. Below the list are three links: **Star GpgFrontend on GitHub**,
-   which opens the project's page on GitHub, and two guides of this manual,
-   **Fundamental Concepts** (read it first if you are new to OpenPGP) and
-   **The Main Window**.
-2. **Choose a guide**. This page has links to the guides in
-   [Choose What to Learn Next](#step-4-choose-what-to-learn-next):
-   **Generate Your First Key Pair**, **Encrypting Files**, **Encrypting Text
-   Messages** and **Import/Export Keys**. If GpgFrontend found GnuPG when it
-   started, there is also **Using Smart Cards (YubiKey, etc.)**. Sandboxed
-   builds do not show it. You can skip this page.
-3. **Ready to use**. This page has two links: **Contact and feedback** opens
-   the [Contact](/overview/contact/) page of this manual, and **Submit an
-   issue on GitHub** opens the project's list of issues on GitHub, where you
-   can report a bug. Below them are two checkboxes:
-   - **Check for updates automatically, once a day**. It is off unless you
-     tick it. If you tick it, GpgFrontend quietly checks for a new version at
-     most once a day. See [Settings](/guides/settings/#the-updates-page).
-     Sandboxed builds, such as Flatpak, do not show this checkbox. See
-     [Editions and Builds](/appendix/builds/).
-   - **Don't show this setup wizard again**. It is already ticked. If you
-     finish the window with it ticked, the window does not come back. If you
-     untick it, or close the window early, the window opens again at the
-     next start.
+<Steps>
 
-Nothing in this window is permanent. You can close it at any point, and you
-can change everything it sets later in **Settings**. To see the window again,
-click **Help** > **Open Wizard**.
+1. **Pick your language.** On the first page, choose it in the **Language:**
+   list. The window switches straight away. You also find links to two guides
+   here: **Fundamental Concepts**, which is the best start if you are new to
+   OpenPGP, and **The Main Window**.
+2. **Choose a guide**, or skip this page. The links are the same as in
+   [Choose What to Learn Next](#step-4-choose-what-to-learn-next). The one for
+   smart cards is only there when GpgFrontend found GnuPG.
+3. **Decide about updates.** On the last page, **Ready to use**, tick **Check for
+   updates automatically, once a day** if you want GpgFrontend to look for new
+   versions. It is off unless you tick it. See
+   [The Updates Page](/guides/settings/#the-updates-page).
+4. **Finish the window.** The main window then uses the language you picked.
+
+</Steps>
+
+Nothing in this window is permanent. You can change everything it sets later
+in **Settings**.
+
+<Aside type="tip" title="If you close the window early">
+
+Your language choice is then not kept, and the window opens again at the next
+start. It also comes back if you untick **Don't show this setup wizard again**
+on the last page. To open it yourself, click **Help** > **Open Wizard**.
+
+</Aside>
+
+Sandboxed builds, such as Flatpak, get their updates from their store. They do
+not show the update checkbox or the smart card guide. See
+[Editions and Builds](/appendix/builds/).
 
 ## Step 4: Choose What to Learn Next
 
@@ -199,7 +194,7 @@ a key is and how encryption works, in plain words.
 To learn where things are in the main window, see
 [The Main Window](/guides/understand-interface/).
 
-### Quick Links
+Then pick what you want to do:
 
 <CardGrid>
   <LinkCard
@@ -234,4 +229,3 @@ work and one for home, use [Profiles](/advanced/profiles/).
 
 [img-1]: https://img.bktus.com/GpAYgxOG.webp
 [github-gpgfrontend]: https://github.com/saturneric/GpgFrontend
-[gnupg-download]: https://www.gnupg.org/download/

@@ -24,12 +24,10 @@ install steps on your system.
 <details>
 <summary>Which operating systems does GpgFrontend support?</summary>
 
-GpgFrontend runs on Windows, macOS, and Linux. On BSD you have to build it
-from source. For the exact versions, see
+GpgFrontend runs on Windows, macOS and Linux, and since v2.3.0 on
+[Android phones](/android/getting-started/). On BSD you have to build it from
+source. For the exact versions, see
 [System Requirements](/appendix/system-requirement/).
-
-Since v2.3.0 there is also an app for Android phones. See
-[Android: Getting Started](/android/getting-started/).
 
 </details>
 
@@ -72,6 +70,10 @@ Your settings and keys are kept, unless the
 [release notes](/overview/release-notes/) say otherwise. If you installed
 from an app store or a package manager, update there instead.
 
+Coming from 2.2 or older? First
+[back up your keys](/guides/import-export-key-pair/#back-up-your-keys). With the
+rPGP engine, you cannot go back to 2.2 with the same key database afterwards.
+
 The built-in update check offers newer fix releases of your own series, and
 the current release when your series is old. You choose what to download. In
 the 2.1 series it only offers the newest stable release, so get 2.1 fixes
@@ -88,26 +90,19 @@ do that on the last page of the **Welcome to GpgFrontend** window, which opens
 at the first start, or in **Settings** > **Updates** (on macOS,
 **Preferences**).
 
-When it is on, GpgFrontend checks quietly in the background when it starts, at
-most once a day. It never pops up a window. If a newer version exists, a small
+When it is on, GpgFrontend checks quietly in the background while it is open,
+at most once a day. It never pops up a window. If a newer version exists, a small
 badge appears on **Help** > **Check for Updates**. Click it to see what is new
 and to download it.
 
 The check does not ask GitHub. It downloads a signed list of releases from
 GpgFrontend's own update server (`update.bktus.com`), and checks the
-signature before it trusts the list. See
-[Finding Your Settings](/guides/settings/#the-updates-page) and
-[How Releases and Updates Work](/appendix/release-updates/).
-
-<Aside type="note" title="Changed in v2.2.5">
-
-Before v2.2.5, the update check asked GitHub Releases, and it only offered
-releases of your own series. The 2.1 series asks the update server too since
-v2.1.14, in a simpler way that does not check the signature. To learn why
-the project made this change, read the maintainer's article
+signature before it trusts the list. (The 2.1 series asks the same server, but
+does not check the signature.) See
+[The Updates Page](/guides/settings/#the-updates-page) and
+[How Releases and Updates Work](/appendix/release-updates/). The maintainer
+also wrote an article about the reasons:
 ["GpgFrontend's New Version Model and Release Mechanism"][blog-version-model].
-
-</Aside>
 
 The Flatpak and Mac App Store builds have no update check. Flathub and the App
 Store deliver their updates.
@@ -117,8 +112,8 @@ Store deliver their updates.
 <details>
 <summary>Is there still a Qt5 build?</summary>
 
-Not for stable v2.2.x releases. Qt is the toolkit GpgFrontend is built with.
-If your system needs Qt5, for example Windows 7, use a v2.1.x release. See
+Only for the older 2.1 series. Qt is the toolkit GpgFrontend is built with, and
+current versions need Qt 6. If your system needs Qt5, for example Windows 7, use a v2.1.x release. See
 [System Requirements](/appendix/system-requirement/#operating-system).
 
 </details>
@@ -140,8 +135,8 @@ Today, when people say "PGP encryption", they almost always mean the OpenPGP
 standard. The tool they actually use is GnuPG (GPG) or another compatible
 app.
 
-GpgFrontend is an easy-to-use app for OpenPGP. It works with GnuPG and, since
-v2.2, with a second engine, rPGP. The next question explains both.
+GpgFrontend is an easy-to-use app for OpenPGP. It works with GnuPG and with a
+second engine, rPGP. The next question explains both.
 
 </details>
 
@@ -525,9 +520,7 @@ system and on the **Theme** you pick.
 
 On Linux, GpgFrontend switches to dark colours by itself when your desktop
 asks for a dark look, also in the Flatpak. When you change the look while
-GpgFrontend is open, the window follows straight away. Before v2.3.0, the
-window could stay light under a dark title bar, for example in the Flatpak on
-GNOME.
+GpgFrontend is open, the window follows straight away.
 
 You can also try another **Theme** on the **Appearance** page in **Settings**
 (on macOS, **Preferences**). The list shows the styles your system offers. See
@@ -607,10 +600,8 @@ its own settings and profile, apart from your normal GpgFrontend. Betas and
 release candidates are different: they use the same settings and keys as
 your normal GpgFrontend. So back up your keys before you try one.
 
-Nightly files are not signed with the maintainer's OpenPGP key. Instead, each
-nightly build comes with a checksum list (`SHA256SUMS.txt`). The project's
-build on GitHub signs that list. Always check the list, then check your
-download against it. See
+Nightly files are not signed with the maintainer's OpenPGP key. They have a
+signed checksum list instead. To check your download, see
 [Check a Test Build](/appendix/code-binary-verify/#check-a-test-build).
 
 Nightly downloads are larger than official ones, because they include
@@ -624,32 +615,45 @@ in the Version Numbering Policy.
 
 </details>
 
-## Changes in Recent Versions
-
-Looking for something that moved or went away after an update? Start here.
+## After an Update
 
 <details>
-<summary>I cannot find a setting. Where did the tabs go?</summary>
+<summary>I updated from 2.2 to 2.3. What changed?</summary>
 
-The settings window was rebuilt in v2.2.2. The row of tabs across the top is
-gone. In its place there is a search box and a list of pages down the left
-side.
+- **Reading mail**: the **IMAP Controller** is gone. Use the
+  [Mailbox](/email/mailbox/), under **File** > **Workspace** > **Mailbox**.
+- **Dropped key files**: **Import files dropped on the Key List without
+  confirmation.** did the opposite of what it said. Now it means what it says.
+  Check it in [Settings](/guides/settings/#the-general-page).
+- **New keys**: the normal choice now makes a NIST P-384 key. GpgFrontend warns
+  you about keys on 256-bit curves. Your existing keys keep working. See
+  [Keys on 256-Bit Curves](/guides/generate-key/#keys-on-256-bit-curves).
+- **Key packages**: the export works in another way, and older versions cannot
+  open the new packages. See [Key Package](/advanced/key-package/).
+- **rPGP key databases**: GpgFrontend 2.2 cannot open them any more after 2.3 has
+  opened them. See
+  [Key Database From A Newer Version](/advanced/key-database/#key-database-from-a-newer-version).
+- **New features**: [encrypted notes](/guides/encrypted-notes/), the
+  [Android app](/android/getting-started/), [gfpipe](/advanced/gfpipe/) for git and
+  scripts, and work on [each file in a folder](/guides/file-operations/).
 
-Type what you are looking for into the search box. It matches page names and
-the settings on them, so you do not have to guess. See [Finding Your
-Settings](/guides/settings/).
+For everything else, read the [Release Notes](/overview/release-notes/).
 
 </details>
 
 <details>
-<summary>Where did my favourite keys go?</summary>
+<summary>I updated from 2.1 or an early 2.2 version. What moved?</summary>
 
-The **Favourite** tab was replaced by key categories in v2.2.2. Categories do
-the same job and more: you can have as many as you like, name them, and give
-each one a colour.
-
-Old favourites are not carried over, so you need to make a category and put
-those keys back in it. See [Key Categories](/guides/key-categories/).
+- **Settings**: the row of tabs across the top is gone. The window now has a
+  list of pages on the left and a search box. Type what you are looking for
+  into the box. See [Finding Your Settings](/guides/settings/).
+- **Favourite keys**: the **Favourite** tab became key categories. You can have
+  as many as you like, each with its own name and colour. Old favourites are
+  not carried over, so make a category and add those keys again. See
+  [Key Categories](/guides/key-categories/).
+- **The startup self-check**: it is gone. Check your download before you
+  install it instead. See
+  [Verify Your Download](/appendix/code-binary-verify/).
 
 </details>
 
@@ -662,18 +666,6 @@ new keys of these kinds must not be made.
 
 Existing keys of these types still import and still work. The GnuPG engine
 still offers both if you really need one.
-
-</details>
-
-<details>
-<summary>What happened to the startup self-check?</summary>
-
-It was removed in v2.2.2. GpgFrontend no longer verifies its own libraries
-while starting.
-
-It is still a good idea to check that your download is genuine. The best time
-to do that is before you install. See
-[Verify Your Download](/appendix/code-binary-verify/).
 
 </details>
 
@@ -752,8 +744,13 @@ revoke your key with it. See
 <summary>What data does GpgFrontend collect?</summary>
 
 GpgFrontend does not collect or send any personal or usage data. All encryption
-runs locally. Update checks are off unless you turn them on, and there is no
-tracking or analytics built in.
+runs locally. There is no tracking or analytics built in.
+
+GpgFrontend goes online only for things you ask for, such as key servers, email
+and update checks. Those are off unless you use them or turn them on. The server
+on the other side then sees your IP address, as with any website. For what an
+update check sends, see
+[In Short, for Everyday Users](/appendix/release-updates/#in-short-for-everyday-users).
 
 There is also no AI feature in the app, and nothing you do is ever sent to an
 AI service. See the [AI Policy](/appendix/ai-policy/).
@@ -779,10 +776,9 @@ program called a pinentry, which opens the passphrase window. GpgFrontend
 looked for one with a window and found none. Without it, GnuPG cannot ask you
 for your passphrase.
 
-The message appears about 3 seconds after the main window opens. It only
-appears on Linux and macOS, and only when the GnuPG engine is available. It
-never appears on Windows, or in the Flatpak build, which brings its own
-pinentry. GpgFrontend looks for these programs, in this order:
+The message only appears on Linux and macOS, shortly after the main window
+opens. It never appears on Windows or in the Flatpak build. GpgFrontend
+looks for these programs, in this order:
 
 - **Linux:** `pinentry-gnome3`, `pinentry-qt`, `pinentry-gtk`,
   `pinentry-gtk2`.
@@ -1043,9 +1039,7 @@ It says that an exception (an unexpected error inside the program) happened.
 It adds: "This is not a serious problem", and asks you to report it if you
 can.
 
-**Why:** a part of GpgFrontend ran into an error it did not expect. Only
-release builds show this window. Other builds handle the error in a different
-way. See [Editions and Builds](/appendix/builds/).
+**Why:** a part of GpgFrontend ran into an error it did not expect.
 
 **What to do:** save your work. If the program behaves oddly afterwards,
 restart it. Please report what you were doing when it happened. See

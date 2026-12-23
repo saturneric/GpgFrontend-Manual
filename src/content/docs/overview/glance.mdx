@@ -6,10 +6,7 @@ sidebar:
   order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
-
-> "In a world of constant surveillance, everyone deserves a private machine that
-> just works."
+import { Aside, Card, CardGrid } from "@astrojs/starlight/components";
 
 GpgFrontend is a free, open-source app for OpenPGP encryption, signing, and
 key management. OpenPGP is a widely used standard for locking files and
@@ -17,47 +14,63 @@ messages, so that only the right people can read them. GpgFrontend puts the
 power of the command-line tools into a clean desktop app, and into an app for
 Android phones.
 
-It has a **dual-engine core**. The engine is the part that does the
-encryption work. You can use the proven **GnuPG** engine or the modern,
-memory-safe **rPGP** engine, which is written in Rust. Everything runs
-**locally** on your device, with no accounts, no cloud, and no tracking.
+The part that does the encryption work is called the **engine**. You can
+choose between two: the proven **GnuPG**, or the modern **rPGP**, which is
+built into the app. Everything runs **on your own device**, with no accounts,
+no cloud, and no tracking.
 
-## Features
+## What It Can Do
 
-- **Easy**: encrypt and sign your text, files, and more in just a few clicks.
-- **Cross-platform**: runs on Windows, macOS, and Linux, and on Android
-  phones. See [Getting Started on Android](/android/getting-started/).
-- **Portable**: on Windows and Linux, run it straight from a USB drive and
-  carry your keys with you. See [Portable Mode](/advanced/portable-mode/).
-- **Email**: write, sign, encrypt and send email, and read it from your mail
-  server in the [Mailbox](/email/mailbox/). See
-  [Email Overview](/email/overview/).
-- **Encrypted notes**: write notes with formatting, tables and pictures, and
-  encrypt them for the people you choose. See
-  [Encrypted Notes](/guides/encrypted-notes/).
-- **Whole folders**: decrypt, sign or verify every file in a folder in one
-  go. See
-  [Work on Each File in a Folder](/guides/file-operations/#work-on-each-file-in-a-folder).
-- **gfpipe**: use your keys from the command line, for example to sign git
-  commits or in scripts. See [gfpipe](/advanced/gfpipe/).
-- **Key databases**: keep keys apart in several separate key databases. See
-  [Key Databases](/advanced/key-database/).
-- **Dual-engine**: use the mature GnuPG engine or the Rust rPGP engine. Each
-  key database uses one of them. See
+<CardGrid>
+<Card title="Protect your data" icon="seti:lock">
+
+- **Text and files**: encrypt and sign with a few clicks. See
+  [Text](/guides/text-operations/) and [Files](/guides/file-operations/).
+- **Whole folders**: decrypt, sign or verify
+  [every file in a folder](/guides/file-operations/#work-on-each-file-in-a-folder)
+  in one go.
+- **Email**: write, encrypt and send mail, and read it in the
+  [Mailbox](/email/mailbox/).
+- **Notes**: write [encrypted notes](/guides/encrypted-notes/) with
+  formatting, tables and pictures.
+
+</Card>
+<Card title="Look after your keys" icon="setting">
+
+- **Two engines**: use GnuPG or rPGP. See
   [Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
-- **Profiles**: keep separate sets of keys and settings, and switch between
-  them. See [Profiles](/advanced/profiles/).
-- **Future-proof**: try the newest version of the OpenPGP standard (v6,
-  RFC 9580) and post-quantum algorithms. These are designed to stay safe even
-  against future quantum computers. See
-  [Post-Quantum Cryptography](/guides/post-quantum/).
-- **Protected memory**: sensitive data is guarded in secure memory while in
-  use. See [Memory Security](/advanced/memory-security/).
-- **Private**: everything runs locally, with no telemetry or tracking. The
-  app only goes online for features you use, such as key servers, email, or
-  the update check.
-- **Modules**: extra features come as modules. See
-  [Module Controller](/advanced/module-controller/).
+- **Key databases**: keep keys apart in
+  [separate places](/advanced/key-database/).
+- **Profiles**: keep whole setups apart, such as work and home. See
+  [Profiles](/advanced/profiles/).
+- **Smart cards**: keep a private key on a
+  [hardware card](/guides/smart-card/).
+
+</Card>
+<Card title="Use it where you are" icon="laptop">
+
+- **Windows, macOS and Linux**, and
+  [Android phones](/android/getting-started/).
+- **From a USB drive**: on Windows and Linux, in
+  [Portable Mode](/advanced/portable-mode/).
+- **On the command line**: sign git commits or use your keys in scripts with
+  [gfpipe](/advanced/gfpipe/).
+- **With modules**: extra features you can
+  [switch on or off](/advanced/module-controller/).
+
+</Card>
+<Card title="Stay private and safe" icon="approve-check">
+
+- **No tracking**: the app only goes online for features you use, such as key
+  servers, email, or the update check.
+- **Protected memory**: secret data is guarded
+  [while it is in use](/advanced/memory-security/).
+- **Ready for the future**: try
+  [post-quantum keys](/guides/post-quantum/), which are designed to stay safe
+  even against future quantum computers.
+
+</Card>
+</CardGrid>
 
 <Aside type="tip" title="Like GpgFrontend?">
 
@@ -68,10 +81,9 @@ the project.
 
 ## Where It Came From
 
-GpgFrontend is inspired by **[gpg4usb][git-gpg4usb]**, a stable, portable,
-cross-platform project, and shares its core ideas. GpgFrontend keeps the same
-focus on portability. On top of that, it adds advanced features, modern
-cryptographic standards, and a clean, easy-to-use interface.
+GpgFrontend is inspired by [gpg4usb][git-gpg4usb], a small encryption app you
+could carry on a USB drive. GpgFrontend keeps that idea, and adds newer
+encryption standards, more features, and a clean interface.
 
 The article _["The Past and Present of GpgFrontend: My Journey with an
 Open-Source Encryption Tool"][blog-history]_ tells the story. The project grew
@@ -79,9 +91,8 @@ from a simple wish:
 
 > "What if everyone could have a small, reliable, and secure 'crypto machine'?"
 
-That is the heart of the mission: to make OpenPGP encryption truly easy. The
-goal is a sturdy, simple, handy "digital machine" for everyone, on any major
-operating system.
+That is still the goal: to make OpenPGP encryption truly easy, for everyone, on
+any major system.
 
 ## Open Source and Free
 
