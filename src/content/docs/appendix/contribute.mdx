@@ -32,8 +32,8 @@ All contributions should follow these rules:
 
 - **C++ Standard:** C++ code must follow the C++17 standard.
 - **C Standard:** C code must follow the C11 standard.
-- **Rust Standard:** Since v2.2, GpgFrontend includes a Rust component (the
-  rPGP engine), located under the `rust/` directory and built into the project
+- **Rust Standard:** GpgFrontend includes a Rust component (the rPGP engine),
+  located under the `rust/` directory and built into the project
   via [Corrosion][github-corrosion]. Rust code must
   build with the Rust 2024 edition and Rust 1.89 or newer (the `pgp` 0.23 crate
   needs 1.89). It should be formatted with `rustfmt` and pass `clippy` using
@@ -501,7 +501,7 @@ release build too.
 
 The Python scripts in `scripts/` need Python 3.14 or newer. Their dependencies
 are listed in `scripts/pyproject.toml` and locked in `scripts/uv.lock`, and
-they are managed with [uv][uv]. There is no `requirements.txt` any more.
+they are managed with [uv][uv].
 
 ```sh
 uv sync --project scripts
@@ -510,9 +510,6 @@ uv run --project scripts python scripts/copyright_checking.py
 
 `copyright_checking.py` only checks by default and never writes. Add `--fix`
 to add the header to files that have none.
-
-The old `.devcontainer/` setup was removed. Set up your environment with the
-steps above instead.
 
 ## Manual Screenshots
 

@@ -50,7 +50,7 @@ GnuPG.
 **GpgFrontend Lite** is the edition in the Mac App Store. It also runs in a
 sandbox, the macOS App Sandbox. Lite is made without GnuPG and without smart
 card support. It uses only the rPGP engine, so installing GnuPG on your Mac
-changes nothing for Lite. The App Store delivers its updates. The tables
+changes nothing for Lite. The App Store delivers its updates. The sections
 below show everything Lite leaves out. For help choosing between Lite and the
 regular edition, see the
 [FAQ](/overview/faq/#gpgfrontend-lite-mac-app-store).
@@ -81,16 +81,13 @@ The Android app differs from the desktop builds:
 - It needs Android 9 or later, on a 64-bit ARM (`arm64-v8a`) or `x86_64`
   device. See [System Requirements](/appendix/system-requirement/).
 
-<Aside type="note" title="New in v2.3.0">
-
 The Android app is new in v2.3.0.
-
-</Aside>
 
 ### Test Builds
 
 Test builds let you try what is coming next. You find them on
-[Help Test GpgFrontend](/overview/help-test/). There are three kinds:
+[Help Test GpgFrontend](/overview/help-test/). There are three kinds: betas,
+release candidates and nightly builds.
 
 - A **beta** or a **release candidate** runs as the normal app. It uses the
   same keys and settings as your everyday copy.
@@ -113,15 +110,18 @@ developers. See
 
 ### Engines and Built-in Parts
 
-| What                                              | Official downloads and portable | Flatpak                | Mac App Store Lite           | Android |
-| ------------------------------------------------- | ------------------------------- | ---------------------- | ---------------------------- | ------- |
-| GnuPG engine                                      | Yes                             | Yes, its own GnuPG     | No                           | No      |
-| rPGP engine                                       | Yes                             | Yes                    | Yes                          | Yes     |
-| Smart cards (**Smart Card Controller**)           | Yes, with GnuPG                 | No                     | No                           | No      |
-| **VersionChecking** module (update check)         | Yes                             | No: Flathub updates it | No: the App Store updates it | No      |
-| **GatherGnupgInfo** module (**Help** > **GnuPG**) | Yes                             | Yes                    | No                           | No      |
-| The other modules (listed below)                  | Yes                             | Yes                    | Yes                          | No      |
-| Add modules made by others                        | Windows and Linux only          | No                     | No                           | No      |
+| What                                              | Official and portable | Flatpak | Lite | Android |
+| ------------------------------------------------- | --------------------- | ------- | ---- | ------- |
+| GnuPG engine                                      | Yes                   | Yes     | No   | No      |
+| rPGP engine                                       | Yes                   | Yes     | Yes  | Yes     |
+| Smart cards                                       | Yes, with GnuPG       | No      | No   | No      |
+| Update check (**VersionChecking** module)         | Yes                   | No      | No   | No      |
+| **Help** > **GnuPG** (**GatherGnupgInfo** module) | Yes                   | Yes     | No   | No      |
+| The other modules (listed below)                  | Yes                   | Yes     | Yes  | No      |
+| Add modules made by others                        | Not on macOS          | No      | No   | No      |
+
+"Lite" is the Mac App Store edition. The Flatpak and Lite have no update check
+because Flathub and the App Store update them.
 
 Modules are optional parts that add a feature. The other modules that come
 with the desktop builds are **InstantMessaging**, **PGPInspect**,
@@ -140,8 +140,7 @@ you export a key package for git or scripts, GpgFrontend saves a copy of
 gfpipe in the new folder. See [gfpipe](/advanced/gfpipe/) and
 [Key Package](/advanced/key-package/).
 
-The Android app does not have gfpipe either. If your copy of GpgFrontend has no
-gfpipe, the key package export says so:
+If your copy of GpgFrontend has no gfpipe, the key package export says so:
 
 > This installation does not include gfpipe, the command line tool that reads
 > the folder. Get it from a full GpgFrontend installation.
@@ -167,35 +166,36 @@ What they need depends on your system:
 
 Without a web view, an HTML email opens as its source text. See
 [HTML Messages Open as Source](/email/verify-inspect/#html-messages-open-as-source).
-And when you open a note, you see this message instead of the editor:
-
-> The note editor needs the web engine component, which is not available. The
-> note itself is standard OpenPGP and can still be decrypted with any OpenPGP
-> tool.
+A note tab shows a message instead of the editor. See
+[Before You Start: The Note Editor](/guides/encrypted-notes/#before-you-start-the-note-editor).
 
 ### Menus and Options Hidden in Sandboxed Builds
 
 The Flatpak and Mac App Store builds hide some menus and options, because
 they do not work inside a sandbox.
 
-| What                                                                              | Flatpak      | Mac App Store Lite |
-| --------------------------------------------------------------------------------- | ------------ | ------------------ |
-| **Advanced** > **Open Module Controller**                                         | Hidden       | Hidden             |
-| **Advanced** > **Open Smart Card Controller**                                     | Hidden       | Hidden             |
-| **Profiles** menu (and with it, temporary profiles and profile files)             | Shown        | Hidden             |
-| **Help** > **Check for Updates**                                                  | Not there    | Not there          |
-| **Help** > **GnuPG**                                                              | Shown        | Not there          |
-| Settings: **Network** page                                                        | Hidden       | Hidden             |
-| Settings: **Updates** page                                                        | Not there    | Not there          |
-| Settings, **General**: the **Data** box                                           | Hidden       | Hidden             |
-| Settings, **General**: the **Base** box (**Module Discovery**)                    | Hidden       | Hidden             |
-| Settings, **General**: **File Panel Opens At:**                                   | Hidden       | Hidden             |
-| Settings, **General**: **File Panel** in **Default Workspace As:**                | Not there    | Not there          |
-| Settings, **GnuPG**: the **Maintenance** box and **Clear password cache on exit** | Hidden       | Hidden             |
-| Settings, **Key Databases**: the **Local Only** tab and the **Edit** action       | Hidden       | Hidden             |
-| Adding a key database: **Choose Folder…** and **Convert to Relative Path**        | Hidden       | Hidden             |
-| Turning off the built-in key database                                             | Not possible | Not possible       |
-| Setup wizard: **Check for updates automatically, once a day**                     | Hidden       | Hidden             |
+These are missing in **both** builds:
+
+- On the **Advanced** menu: **Open Module Controller** and **Open Smart Card
+  Controller**
+- On the **Help** menu: **Check for Updates**
+- In Settings:
+  - the **Network** page and the **Updates** page
+  - **General**: the **Data** box, the **Base** box (**Module Discovery**) and
+    **File Panel Opens At:**
+  - **General**: the choice **File Panel** in **Default Workspace As:**
+  - **GnuPG**: the **Maintenance** box and **Clear password cache on exit**
+  - **Key Databases**: the **Local Only** tab and the **Edit** action
+- When you add a key database: **Choose Folder…** and **Convert to Relative
+  Path**
+- In the setup wizard: **Check for updates automatically, once a day**
+
+You also cannot turn off the built-in key database in these builds.
+
+Two things are missing **only in Lite**. The Flatpak has them:
+
+- the **Profiles** menu, and with it temporary profiles and profile files
+- **Help** > **GnuPG**
 
 Settings here means the Settings window (on macOS, Preferences). Some of
 these also change what you see:
@@ -223,12 +223,12 @@ menu is gone. Read your mail in the Mailbox instead, under **File** >
 
 ### Test and Self-Made Builds
 
-| What                                                | Stable, beta and release candidate                  | Nightly                            |
-| --------------------------------------------------- | --------------------------------------------------- | ---------------------------------- |
-| App name                                            | **GpgFrontend**                                     | **GpgFrontend Testing**            |
-| Keys and settings                                   | Shared with your everyday copy                      | Kept apart, in their own folder    |
-| Settings, **Updates**: **Also offer beta versions** | Shown                                               | Hidden                             |
-| Signed with the maintainer's OpenPGP key            | Stable only. The others have a signed checksum list | No. A signed checksum list instead |
+| What                                     | Stable, beta, release candidate             | Nightly                  |
+| ---------------------------------------- | ------------------------------------------- | ------------------------ |
+| App name                                 | **GpgFrontend**                             | **GpgFrontend Testing**  |
+| Keys and settings                        | Shared with your everyday copy              | Kept in their own folder |
+| **Also offer beta versions** in Settings | Shown                                       | Hidden                   |
+| How to check the files                   | Stable: `.sig` files. Others: checksum list | Checksum list            |
 
 To check a test build's files, see
 [Check a Test Build](/appendix/code-binary-verify/#check-a-test-build).
@@ -264,21 +264,30 @@ developer tools. Builds in modes such as **RelWithDebInfo** showed them.
 
 ### Differences by Operating System
 
-| What                                               | Windows                           | macOS                                  | Linux                                              |
-| -------------------------------------------------- | --------------------------------- | -------------------------------------- | -------------------------------------------------- |
-| Portable download                                  | Yes (`.zip`)                      | No                                     | Yes                                                |
-| GnuPG                                              | Included in the official packages | Install it with Homebrew (not in Lite) | Usually already there (Flatpak brings its own)     |
-| Default name of an exported key file               | `Name[email](key ID)_….asc`       | `Name<email>(key ID)_….asc`            | `Name<email>(key ID)_….asc`                        |
-| Default name of a revocation certificate           | `Name[email](key ID).rev`         | `Name<email>(key ID).rev`              | `Name<email>(key ID).rev`                          |
-| **GUI Pinentry Not Found** warning                 | Never                             | Possible, with the GnuPG engine        | Possible, with the GnuPG engine (never in Flatpak) |
-| Add modules made by others                         | Yes                               | No                                     | Yes (not in Flatpak)                               |
-| Short link for very long key database folder paths | Not needed                        | Yes                                    | Yes                                                |
-| Note editor and formatted HTML email               | With the WebView2 Runtime         | Yes                                    | Only with the **WebEngine** module                 |
+| What                                         | Windows       | macOS                    | Linux                 |
+| -------------------------------------------- | ------------- | ------------------------ | --------------------- |
+| Portable download                            | Yes (`.zip`)  | No                       | Yes                   |
+| GnuPG                                        | Included      | Install it with Homebrew | Usually already there |
+| **GUI Pinentry Not Found** warning           | Never         | Possible                 | Possible              |
+| Add modules made by others                   | Yes           | No                       | Yes                   |
+| Short link for a very long key database path | Not needed    | Yes                      | Yes                   |
+| Note editor and formatted HTML email         | With WebView2 | Yes                      | With **WebEngine**    |
 
-Some notes on this table:
+The Flatpak brings its own GnuPG, never shows the pinentry warning, and takes no
+added modules. Lite works without GnuPG.
 
-- Windows does not allow `<` and `>` in file names. So the default file name
-  uses square brackets there instead.
+The default file names also differ:
+
+- An exported key: `Name[email](key ID)_….asc` on Windows, and
+  `Name<email>(key ID)_….asc` on macOS and Linux.
+- A revocation certificate: `Name[email](key ID).rev` on Windows, and
+  `Name<email>(key ID).rev` on macOS and Linux.
+
+Windows does not allow `<` and `>` in file names, so square brackets are used
+there.
+
+More about these rows:
+
 - **Pinentry** is the small window in which GnuPG asks for your passphrase.
   On Linux and macOS, GpgFrontend warns you a few seconds after it starts if
   it finds no graphical one. The Flatpak build brings its own pinentry. See
@@ -294,12 +303,12 @@ Some notes on this table:
 
 ### Installed and Portable Copies
 
-| What                                                   | Installed                           | Portable                                   |
-| ------------------------------------------------------ | ----------------------------------- | ------------------------------------------ |
-| Where keys and settings are kept                       | Your user folder                    | The program's own folder                   |
-| Built-in key database                                  | Normally your GnuPG home folder     | A `db` folder inside the portable folder   |
-| **System keychain** to protect the program's own key   | Yes                                 | Greyed out in the **Portable** profile     |
-| **Convert to Relative Path** when adding a key database | Off unless you tick it             | Ticked for you                             |
+| What                                      | Installed                       | Portable                               |
+| ----------------------------------------- | ------------------------------- | -------------------------------------- |
+| Where keys and settings are kept          | Your user folder                | The program's own folder               |
+| Built-in key database                     | Normally your GnuPG home folder | A `db` folder in the portable folder   |
+| **System keychain** for the program's key | Yes                             | Greyed out in the **Portable** profile |
+| **Convert to Relative Path**              | Off unless you tick it          | Ticked for you                         |
 
 A **Local** profile that you make inside a portable copy can still use the
 system keychain and this computer's built-in key database. See

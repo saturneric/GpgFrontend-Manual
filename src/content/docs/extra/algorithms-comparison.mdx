@@ -6,13 +6,12 @@ sidebar:
   order: 1
 ---
 
-import { Aside, Badge, Card, CardGrid } from "@astrojs/starlight/components";
+import { Aside, Card, CardGrid } from "@astrojs/starlight/components";
 
-GpgFrontend supports many algorithms across two engines: the mature **GnuPG**
-backend and the newer **rPGP** backend. When you pick one, it helps to
-weigh four things: how strong it is, which engine supports it, the OpenPGP version
-it needs, and whether other tools can read it. For what the two engines are,
-see
+An algorithm is the method a key uses to encrypt or sign. GpgFrontend supports
+many of them, across two engines: **GnuPG** and **rPGP**. When you pick one, weigh
+four things: how strong it is, which engine supports it, the OpenPGP version it
+needs, and whether other tools can read it. For what the two engines are, see
 [Engines and Compatibility](/guides/fundamental-concepts/#engines-and-compatibility).
 
 This page starts with simple guidance and a quick comparison table, then explains
@@ -45,8 +44,8 @@ other tools yet.
 
 <Aside type="note" title="Changed in v2.3.0">
 
-The default used to be **Ed25519 / Curve25519**. It is now NIST P-384 (also in
-v2.2.7), because recent reports suggest 256-bit curves such as Ed25519 and NIST
+The default used to be **Ed25519 / Curve25519**. It is now NIST P-384,
+because recent reports suggest 256-bit curves such as Ed25519 and NIST
 P-256 may be weaker than thought. GpgFrontend now warns when you make a key on
 one of them. See
 [Keys on 256-Bit Curves](/guides/generate-key/#keys-on-256-bit-curves).
@@ -65,19 +64,19 @@ subkey. For subkeys you will keep for years, NIST P-384 is the safer pick.
 
 ## At a Glance
 
-| Algorithm                | Group        | Used for       | Engines                                                                        | Notes                         |
-| ------------------------ | ------------ | -------------- | ------------------------------------------------------------------------------ | ----------------------------- |
-| RSA                      | Classical    | Sign + Encrypt | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Best compatibility; slower    |
-| DSA                      | Classical    | Sign           | <Badge text="GnuPG" variant="note" />                                          | Legacy; avoid for new keys    |
-| ElGamal (ELG-E)          | Classical    | Encrypt only   | <Badge text="GnuPG" variant="note" />                                          | Rarely needed today           |
-| ECDSA (NIST curves)      | Elliptic     | Sign           | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Standardized by NIST; default |
-| EdDSA (Ed25519 / Ed448)  | Elliptic     | Sign           | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Modern, fast signing          |
-| ECDH (Curve25519 / X448) | Elliptic     | Encrypt        | <Badge text="GnuPG" variant="note" /> <Badge text="rPGP" variant="tip" />      | Modern, fast encryption       |
-| Brainpool curves         | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" /> <Badge text="rPGP" variant="tip" /> | Non-NIST; P-512 GnuPG only    |
-| secp256k1                | Elliptic     | Sign + Encrypt | <Badge text="GnuPG 2.3+" variant="note" />                                     | Used in blockchain            |
-| ML-DSA                   | Post-Quantum | Sign           | <Badge text="rPGP only" variant="tip" />                                       | New; OpenPGP v6               |
-| SLH-DSA                  | Post-Quantum | Sign           | <Badge text="rPGP only" variant="tip" />                                       | New; large signatures         |
-| Kyber / ML-KEM           | Post-Quantum | Encrypt        | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> | New; always hybrid            |
+| Algorithm               | Used for         | Engines          | Notes                          |
+| ----------------------- | ---------------- | ---------------- | ------------------------------ |
+| RSA                     | Sign and encrypt | GnuPG, rPGP      | Best compatibility, but slower |
+| DSA                     | Sign             | GnuPG            | Old. Avoid it for new keys     |
+| ElGamal (ELG-E)         | Encrypt          | GnuPG            | Rarely needed today            |
+| ECDSA (NIST curves)     | Sign             | GnuPG, rPGP      | The default for signing        |
+| EdDSA (Ed25519, Ed448)  | Sign             | GnuPG, rPGP      | Modern, fast                   |
+| ECDH (Curve25519, X448) | Encrypt          | GnuPG, rPGP      | Modern, fast                   |
+| Brainpool curves        | Sign and encrypt | GnuPG 2.3+, rPGP | P-512 only with GnuPG          |
+| secp256k1               | Sign and encrypt | GnuPG 2.3+       | Used in blockchains            |
+| ML-DSA                  | Sign             | rPGP             | Post-quantum. OpenPGP v6       |
+| SLH-DSA                 | Sign             | rPGP             | Post-quantum. Large signatures |
+| Kyber / ML-KEM          | Encrypt          | GnuPG 2.5+, rPGP | Post-quantum. Always hybrid    |
 
 Some rows have exceptions:
 
@@ -111,20 +110,14 @@ offers the smaller sizes.
 
 </Aside>
 
-<Aside type="note" title="Changed in v2.2.3">
-
-The smallest new RSA key on rPGP went up from 2048 to 3072 bits.
-
-</Aside>
-
 ### DSA (Digital Signature Algorithm)
 
 - **What it is**: an older signing algorithm, once commonly paired with
   ElGamal encryption.
 - **Where it stands now**: outdated. Newer algorithms such as EdDSA and ECDSA
   are faster, smaller, and safer.
-- **In GpgFrontend**: since v2.2.2, the rPGP engine cannot generate DSA keys at
-  all, following RFC 9580. GnuPG still offers it for older setups. Existing DSA
+- **In GpgFrontend**: the rPGP engine cannot generate DSA keys at all, following
+  RFC 9580. GnuPG still offers it for older setups. Existing DSA
   keys still import and verify.
 
 ### ElGamal (ELG-E)
@@ -174,7 +167,7 @@ when computing power or storage is limited. OpenPGP uses ECC in a few forms.
   for its use in Bitcoin and other blockchains, where fast signature checking
   matters. Only the GnuPG engine can make new secp256k1 keys, because the
   current OpenPGP standard does not include this curve. rPGP can still import
-  and use existing ones. (Changed in v2.2.3: rPGP could make them before.)
+  and use existing ones.
 
 ### EdDSA (Ed25519 and Ed448)
 
@@ -226,11 +219,8 @@ should be treated as rPGP-only for now.**
 
 Post-Quantum Cryptography is a set of algorithms meant to stay secure even against
 future large-scale quantum computers. In OpenPGP, PQC support is still new. The
-rPGP engine follows the finished standard for it, [RFC 9980][rfc9980] (since
-v2.2.3; before, it followed a draft).
-
-GpgFrontend v2.2 adds PQC key generation through its multi-engine design,
-mainly via the Rust-based **rPGP** engine.
+rPGP engine follows the finished standard for it, [RFC 9980][rfc9980]. To make
+such a key, see [Post-Quantum Cryptography](/guides/post-quantum/).
 
 ### ML-DSA (Signing)
 
@@ -272,8 +262,8 @@ an encryption subkey, pairing a post-quantum part with a classical ECDH part.
 Unlike ML-DSA and SLH-DSA above, Kyber is **not rPGP-only**. Both engines support
 it:
 
-- **GnuPG** 2.5.0 or later. Since v2.2.3, the Windows build of GpgFrontend
-  comes with GnuPG 2.5.24, so it works out of the box with the GnuPG engine.
+- **GnuPG** 2.5.0 or later. The Windows build of GpgFrontend comes with GnuPG
+  2.5.24, so it works out of the box with the GnuPG engine.
 - **rPGP**, the engine built into GpgFrontend.
 
 Available sizes:

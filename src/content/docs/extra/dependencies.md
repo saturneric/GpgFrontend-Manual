@@ -13,20 +13,14 @@ details, or to get the source code, visit the homepage of each project. To see
 what your computer needs to run the app, see
 [System Requirements](/appendix/system-requirement/).
 
-Some changes over time are worth knowing:
+The app's own cryptography (not your OpenPGP messages) uses **libsodium**. It
+encrypts the app's saved data (XChaCha20-Poly1305), covers hashing, random
+numbers and passwords, and checks the signature on the list of releases that
+the update check downloads. See
+[How Releases and Updates Work](/appendix/release-updates/).
 
-- Since v2.1.9, GpgFrontend no longer uses the QtAES library. The app's own
-  internal cryptography (not your OpenPGP messages) moved to OpenSSL, with
-  AES-GCM as the only mode.
-- Since v2.2.0, this internal cryptography uses **libsodium** instead of
-  OpenSSL. Its main use is to encrypt the app's own saved data
-  (XChaCha20-Poly1305). It also covers hashing, HMAC, random numbers,
-  password hashing and key derivation. OpenSSL is still used by the email
-  module, for its secure (TLS) connections to mail servers. Qt may also use
-  it for other secure connections.
-- Since v2.2.5, the update check also uses **libsodium**. It checks the
-  signature on the list of releases that the app downloads, so a fake list
-  is refused. See [How Releases and Updates Work](/appendix/release-updates/).
+**OpenSSL** is used by the email module, for its secure (TLS) connections to mail
+servers. Qt may also use it for other secure connections.
 
 ### Common
 

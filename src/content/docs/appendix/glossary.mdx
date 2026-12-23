@@ -15,6 +15,12 @@ encryption subkey to your key. Messages encrypted to you can then also be read
 by the owner of that other key, such as your organization's backup key. See
 [Add a Decryption Subkey](/guides/generate-use-subkey/#add-a-decryption-subkey-adsk).
 
+### Algorithm
+
+The method a key uses to encrypt or sign, such as RSA or NIST P-384. You choose
+it when you make a key. See
+[Comparison of Cryptographic Algorithms](/extra/algorithms-comparison/).
+
 ### Application Secure Key
 
 A key that GpgFrontend makes for itself. It locks the data the program saves
@@ -41,6 +47,11 @@ A signature that one key puts on another key's user ID. It says "I checked
 that this key belongs to this person." Certifications build the
 [web of trust](#web-of-trust). See
 [Certifications on a UID](/guides/view-keypair-info/#certifications-on-a-uid).
+
+### Checksum
+
+A short code worked out from a file. If the file changes, its checksum changes
+too. See [Check a Test Build](/appendix/code-binary-verify/#check-a-test-build).
 
 ### Engine
 
@@ -132,6 +143,18 @@ They are made at the same time and only work with each other. See
 A place on the internet that stores public keys, like a phone book for keys.
 You can find, publish and update keys there. See
 [Key Server Operations](/guides/key-server-operations/).
+
+### Key ToolBox
+
+The key list in the main window. Tick keys there to say who can read your message
+or which key signs it. See
+[Key ToolBox](/guides/understand-interface/#key-toolbox).
+
+### Key Version (v4 and v6)
+
+The format a key is written in. **v4** keys work in almost every OpenPGP program.
+**v6** keys are newer, and only the rPGP engine can use them. See
+[Key Format Version](/guides/view-keypair-info/#key-format-version).
 
 ### Lite Edition
 
@@ -262,12 +285,23 @@ A small device, such as a YubiKey or a Nitrokey, that holds your private key
 and does the signing and decrypting itself. The key never leaves the card. See
 [OpenPGP Smart Cards](/guides/smart-card/).
 
+### Status Panel
+
+The part of the main window that shows the result of your last action, in colour.
+See [Status Panel](/guides/understand-interface/#status-panel).
+
 ### Subkey
 
 A key that belongs to your primary key and does one daily job, such as
 encrypting or signing. Using subkeys for daily work lowers the risk to your
 primary key. See
 [Generate and Use Subkeys](/guides/generate-use-subkey/).
+
+### Symmetric Encryption
+
+Encryption with a password instead of a key. The same password locks and unlocks
+the message. See
+[Symmetric Encryption](/guides/symmetric-encrypt-decrypt/).
 
 ### TextPack
 

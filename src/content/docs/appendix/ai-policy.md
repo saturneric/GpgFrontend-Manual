@@ -166,7 +166,7 @@ it to get wrong, no matter who or what wrote the surrounding code.
 
 **They are not in the app.** Neither GpgFrontend nor any of its modules contains
 an AI feature or contacts an AI service. Nothing you type, encrypt, sign or open
-is sent anywhere.
+is sent to one.
 
 **They never see your data.** Development happens on test keys and sample files.
 Your keys stay on your computer, so no AI tool has any route to them.
