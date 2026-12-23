@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
+import MainWindowFigure from "../../../components/figures/MainWindowFigure.astro";
 
 This page is a tour of the GpgFrontend window. It shows you where each part
 is and what it does.
@@ -27,23 +28,19 @@ and menus are the same.
 
 ## The Window at a Glance
 
-The window has five main parts:
+<MainWindowFigure />
 
-- **Toolbars** (top): the main buttons, like Encrypt, Decrypt, Sign, and
-  Verify.
-- **Workspaces** (center): tabs where you work on files, text, email or
-  notes.
-- **Key ToolBox** (right): the list of your keys.
-- **Status Panel** (below the workspace): shows the result of each task.
-- **Status Bar** (bottom): tells you which profile and which engine you are
-  using, and shows when something needs your attention. A profile is one set
-  of settings and keys. An engine is the program that does the encryption
-  work, such as GnuPG.
+1. **Toolbars**: the main buttons, like Encrypt, Decrypt, Sign, and Verify.
+2. **Workspace**: tabs where you work on files, text, email or notes.
+3. **Key ToolBox**: the list of your keys. You tick the keys you want to use.
+4. **Status Panel**: shows the result of each task.
+5. **Status Bar**: tells you which profile and which engine you are using, and
+   shows when something needs your attention. A profile is one set of settings
+   and keys. An engine is the program that does the encryption work, such as
+   GnuPG.
 
-GpgFrontend remembers where each window was and how big it was. If you close
-a window while it is maximized, it opens maximized again next time.
-(Changed in v2.2.6. Before, windows moved down a little on each start, and a
-maximized window did not come back maximized.)
+GpgFrontend remembers where each window was, how big it was, and whether it was
+maximized.
 
 The rest of this page explains each part.
 
@@ -100,15 +97,8 @@ also lists the workspaces that modules add.
 
 ### Work With Many Tabs
 
-<Aside type="note" title="Changed in v2.2.6">
-
-Tabs now stay in one row that you can scroll, and new ways to close and find
-tabs were added.
-
-</Aside>
-
 All tabs stay in one row at the top of the workspace. When there are more
-tabs than fit, the row scrolls:
+tabs than fit, the row scrolls (since v2.2.6):
 
 - Turn the mouse wheel, or swipe on the trackpad, over the row. The row moves,
   but the tab you are in stays the same.
@@ -201,7 +191,8 @@ In the Text Editor you type new text or open a text file. For the steps, see
   and <kbd>Ctrl</kbd>+<kbd>S</kbd> to save. See
   [Keyboard Shortcuts](#keyboard-shortcuts).
 - **Plain text only**: text is saved as UTF-8 with no formatting, for clarity
-  and compatibility. Rich text editing may come later.
+  and compatibility. To write with formatting, use an
+  [encrypted note](/guides/encrypted-notes/) instead.
 - **Built-in font**: by default the editor uses JetBrains Mono NL, a font that
   comes with GpgFrontend. It covers Latin, Greek and Cyrillic letters. Other
   scripts, such as Arabic or Chinese, use a font from your system. To pick
@@ -250,12 +241,6 @@ choices:
 
 The choice applies only to the tab you are in. It is not saved: every new tab
 starts with **Automatic**.
-
-<Aside type="note" title="New in v2.2.3">
-
-**Text Direction** and the built-in JetBrains Mono NL font are new.
-
-</Aside>
 
 #### Find Text
 
@@ -381,7 +366,7 @@ After each task, such as encrypting or verifying, the **Status Panel** shows
 what happened and whether the task worked. It also shows details such as the
 time, the key IDs, and the algorithms used.
 
-### Color Coding for Status
+### Colour Coding for Status
 
 - **Green**: the task worked, no problems.
 - **Orange**: the task worked, but with a warning to check.
@@ -417,12 +402,6 @@ If you put it back into the main window while an email tab is open, it
 shrinks then. A panel that an email tab shrank opens fully again when you
 drag it out.
 
-<Aside type="note" title="New in v2.2.3">
-
-The Status Panel can now collapse to a thin bar.
-
-</Aside>
-
 ### Read the Report
 
 In the **Status** view, each result is shown as a small report page with the
@@ -433,20 +412,13 @@ file or piece of text. Each card lists the important facts.
 
 The report also has a round stamp with a check mark, a cross, or an
 exclamation mark. The stamp shows the result at a glance. It uses the same
-colours as in [Color Coding for Status](#color-coding-for-status).
+colours as in [Colour Coding for Status](#colour-coding-for-status).
 
 <Aside type="caution">
 
 The stamp is only a picture. It is **not** a digital signature, and it does not
 prove anything about the data. To check a signature, use **Verify** and read
 the result.
-
-</Aside>
-
-<Aside type="note" title="Changed in v2.2.3">
-
-The report has a new look. A cancelled or failed task now always shows a
-clear card, never an empty one.
 
 </Aside>
 
@@ -556,30 +528,30 @@ they mean.
 
 **Type**:
 
-| Code       | Meaning                                                                                  |
-| ---------- | ---------------------------------------------------------------------------------------- |
-| `pub`      | A public key (for encryption or verification).                                           |
-| `pub/sec`  | A key pair with both a public and a private key.                                         |
-| `pub/sec#` | A key pair whose primary private key is not on this computer.                            |
-| `pub/sec^` | One or more parts of the key are stored on a smart card. The `^` can follow `#`, as in `pub/sec#^`. |
-| `group`    | A key group (several public keys used together as one recipient).                        |
+| Code       | Meaning                                                                            |
+| ---------- | ---------------------------------------------------------------------------------- |
+| `pub`      | A public key. You can encrypt to it, or check signatures with it.                  |
+| `pub/sec`  | A key pair, with both a public and a private key.                                  |
+| `pub/sec#` | A key pair whose primary private key is not on this computer.                      |
+| `pub/sec^` | A key pair with parts on a smart card. The two signs can appear together, as `#^`. |
+| `group`    | A key group: several public keys used together as one recipient.                   |
 
 **Usage** (what the key can do):
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| `C`  | Certification: can sign other keys (usually primary keys only).      |
-| `E`  | Encryption: can encrypt data to this key.                            |
-| `S`  | Signing: can create digital signatures.                              |
-| `A`  | Authentication: can be used to log in (for example, SSH).            |
+| Code | Meaning                                                      |
+| ---- | ------------------------------------------------------------ |
+| `C`  | Certify: can sign other keys. Usually only primary keys can. |
+| `E`  | Encrypt: others can encrypt data to this key.                |
+| `S`  | Sign: can make digital signatures.                           |
+| `A`  | Authenticate: can be used to log in, for example with SSH.   |
 
 **Status** (whether the key is fit to use):
 
-| Code                               | Meaning                               |
-| ---------------------------------- | ------------------------------------- |
-| `OK`                               | Nothing wrong with it.                |
-| `Expiring Soon`                    | Still works, but will expire soon.    |
-| `Expired`, `Revoked`, `Disabled`   | Cannot be used.                       |
+| Status                           | Meaning                            |
+| -------------------------------- | ---------------------------------- |
+| `OK`                             | Nothing wrong with it.             |
+| `Expiring Soon`                  | Still works, but will expire soon. |
+| `Expired`, `Revoked`, `Disabled` | Cannot be used.                    |
 
 Rows are tinted to match the Status column, so a problem key stands out at a
 glance.
@@ -594,18 +566,21 @@ The toolbars at the top hold buttons for the main tasks. There are three
 toolbars: **File**, **Operations** and **Keys**. Here are their buttons, from
 left to right:
 
-| Button          | What it does                                                                                                              |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Open**        | Open a file or folder in the File Panel.                                                                                  |
-| **Workspace**   | Open a new tab, such as a File Panel or a Text Editor.                                                                    |
-| **Save File**   | Save the file in the current tab.                                                                                         |
-| **Encrypt**     | Lock the selected files or text for the chosen recipients.                                                                |
-| **Decrypt**     | Unlock the selected files or text. You don't need to pick a key. GpgFrontend finds the right private key for you.         |
-| **Sign**        | Sign the selected files or text with your private key.                                                                    |
-| **Verify**      | Check the signature on the selected files or text.                                                                        |
-| **New Keypair** | Make a new key pair. Press and hold the button, or right-click it, for **Quick Generate**. That makes a key in one click. |
-| **Import**      | Add existing public or private keys.                                                                                      |
-| **Manage Keys** | Open the **KeyPair Management** window.                                                                                   |
+| Button          | What it does                                                                        |
+| --------------- | ----------------------------------------------------------------------------------- |
+| **Open**        | Open a file or folder in the File Panel.                                            |
+| **Workspace**   | Open a new tab, such as a File Panel or a Text Editor.                              |
+| **Save File**   | Save the file in the current tab.                                                   |
+| **Encrypt**     | Lock the selected files or text for the people whose keys you ticked.               |
+| **Decrypt**     | Unlock the selected files or text. GpgFrontend finds the right private key for you. |
+| **Sign**        | Sign the selected files or text with your private key.                              |
+| **Verify**      | Check the signature on the selected files or text.                                  |
+| **New Keypair** | Make a new key pair.                                                                |
+| **Import**      | Add existing public or private keys.                                                |
+| **Manage Keys** | Open the **KeyPair Management** window.                                             |
+
+To make a key in one click, press and hold **New Keypair**, or right-click it,
+and choose **Quick Generate**.
 
 ![The Operations toolbar at the top of the main window][img-4]
 
@@ -640,13 +615,6 @@ the **Encrypt** button, you always pick it from the list. If **Sym. Encrypt**
 is the only action you ticked in the Encrypt row, it gets a plain button of
 its own.
 
-<Aside type="note" title="Changed in v2.2.3">
-
-Before v2.2.3, every ticked action had its own button. Now related actions
-share one button, and all the buttons have the same width.
-
-</Aside>
-
 ### Customization
 
 You can hide buttons you don't use, or add ones you use often:
@@ -672,12 +640,6 @@ At first only **Encrypt**, **Decrypt**, **Sign** and **Verify** are ticked.
 One of the other actions is **Sym. Encrypt**. It encrypts with a password
 instead of a key. See
 [Symmetric Encryption & Decryption](/guides/symmetric-encrypt-decrypt/).
-
-<Aside type="note" title="New in v2.2.3">
-
-The **On click** choice is new in v2.2.3.
-
-</Aside>
 
 Instant messaging has no toolbar buttons. Its actions are in the
 **Operations** menu. See [Instant Messaging](/guides/instant-messaging/).
@@ -873,45 +835,75 @@ The attention label is new.
 
 ## Keyboard Shortcuts
 
-These keys work in the main window. On macOS, use <kbd>Cmd</kbd> where
-Windows and Linux use <kbd>Ctrl</kbd>, and <kbd>Option</kbd> where they use
-<kbd>Alt</kbd>.
+These keys work in the main window.
 
-| Action                  | Windows and Linux                                                                          | macOS                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
-| New Text Editor         | <kbd>Ctrl</kbd>+<kbd>N</kbd> or <kbd>Ctrl</kbd>+<kbd>T</kbd>                               | <kbd>Cmd</kbd>+<kbd>N</kbd> or <kbd>Cmd</kbd>+<kbd>T</kbd> |
-| New File Panel          | <kbd>Ctrl</kbd>+<kbd>B</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>B</kbd>                                |
-| Save File               | <kbd>Ctrl</kbd>+<kbd>S</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>S</kbd>                                |
-| Save As                 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>               |
-| Print                   | <kbd>Ctrl</kbd>+<kbd>P</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>P</kbd>                                |
-| Close Tab               | <kbd>Ctrl</kbd>+<kbd>W</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>F4</kbd>)                 | <kbd>Cmd</kbd>+<kbd>W</kbd>                                |
-| Quit                    | <kbd>Ctrl</kbd>+<kbd>Q</kbd> (Linux only)                                                  | <kbd>Cmd</kbd>+<kbd>Q</kbd>                                |
-| Last used tab           | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>                                                             | <kbd>Cmd</kbd>+<kbd>&#125;</kbd>                           |
-| Back through used tabs  | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd>                                            | <kbd>Cmd</kbd>+<kbd>&#123;</kbd>                           |
-| Next tab in the row     | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>                                                       | <kbd>Cmd</kbd>+<kbd>Page Down</kbd>                        |
-| Previous tab in the row | <kbd>Ctrl</kbd>+<kbd>Page Up</kbd>                                                         | <kbd>Cmd</kbd>+<kbd>Page Up</kbd>                          |
-| Show Open Tabs          | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>               |
-| Full Screen             | <kbd>F11</kbd>                                                                             | none (use the window's full screen button)                 |
-| Mailbox                 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>                                                | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>M</kbd>              |
-| Undo                    | <kbd>Ctrl</kbd>+<kbd>Z</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>Z</kbd>                                |
-| Redo                    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>Y</kbd>) | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>               |
-| Cut                     | <kbd>Ctrl</kbd>+<kbd>X</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>X</kbd>                                |
-| Copy                    | <kbd>Ctrl</kbd>+<kbd>C</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>C</kbd>                                |
-| Paste                   | <kbd>Ctrl</kbd>+<kbd>V</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>V</kbd>                                |
-| Select All              | <kbd>Ctrl</kbd>+<kbd>A</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>A</kbd>                                |
-| Find                    | <kbd>Ctrl</kbd>+<kbd>F</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>F</kbd>                                |
-| Zoom In                 | <kbd>Ctrl</kbd>+<kbd>+</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>+</kbd>                                |
-| Zoom Out                | <kbd>Ctrl</kbd>+<kbd>-</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>-</kbd>                                |
-| Settings                | none (KDE desktop: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd>)                          | <kbd>Cmd</kbd>+<kbd>,</kbd>                                |
-| Encrypt                 | <kbd>Ctrl</kbd>+<kbd>E</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>E</kbd>                                |
-| Encrypt & Sign          | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>               |
-| Sym. Encrypt            | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>                                                | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>E</kbd>              |
-| Decrypt                 | <kbd>Ctrl</kbd>+<kbd>D</kbd>                                                               | <kbd>Cmd</kbd>+<kbd>D</kbd>                                |
-| Decrypt & Verify        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>               |
-| Sign                    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>               |
-| Verify                  | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>                                              | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>               |
+<Aside type="tip" title="On a Mac">
 
-A shortcut does nothing while its menu item is greyed out. For example,
+Press <kbd>Cmd</kbd> where this page says <kbd>Ctrl</kbd>, and
+<kbd>Option</kbd> where it says <kbd>Alt</kbd>. The few keys that differ are
+listed under [Different Keys on macOS](#different-keys-on-macos).
+
+</Aside>
+
+### Encrypt and Sign
+
+| Action           | Keys                                          |
+| ---------------- | --------------------------------------------- |
+| Encrypt          | <kbd>Ctrl</kbd>+<kbd>E</kbd>                  |
+| Encrypt & Sign   | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> |
+| Sym. Encrypt     | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>   |
+| Decrypt          | <kbd>Ctrl</kbd>+<kbd>D</kbd>                  |
+| Decrypt & Verify | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> |
+| Sign             | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> |
+| Verify           | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> |
+
+### Files and Tabs
+
+| Action                  | Keys                                                                       |
+| ----------------------- | -------------------------------------------------------------------------- |
+| New Text Editor         | <kbd>Ctrl</kbd>+<kbd>N</kbd> or <kbd>Ctrl</kbd>+<kbd>T</kbd>               |
+| New File Panel          | <kbd>Ctrl</kbd>+<kbd>B</kbd>                                               |
+| Mailbox                 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>                                |
+| Save File               | <kbd>Ctrl</kbd>+<kbd>S</kbd>                                               |
+| Save As                 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>                              |
+| Print                   | <kbd>Ctrl</kbd>+<kbd>P</kbd>                                               |
+| Close Tab               | <kbd>Ctrl</kbd>+<kbd>W</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>F4</kbd>) |
+| Show Open Tabs          | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>                              |
+| Last used tab           | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>                                             |
+| Back through used tabs  | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd>                            |
+| Next tab in the row     | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>                                       |
+| Previous tab in the row | <kbd>Ctrl</kbd>+<kbd>Page Up</kbd>                                         |
+| Full Screen             | <kbd>F11</kbd>                                                             |
+| Quit                    | <kbd>Ctrl</kbd>+<kbd>Q</kbd> (not on Windows)                              |
+
+### Edit Text
+
+| Action     | Keys                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------ |
+| Undo       | <kbd>Ctrl</kbd>+<kbd>Z</kbd>                                                               |
+| Redo       | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (Windows: also <kbd>Ctrl</kbd>+<kbd>Y</kbd>) |
+| Cut        | <kbd>Ctrl</kbd>+<kbd>X</kbd>                                                               |
+| Copy       | <kbd>Ctrl</kbd>+<kbd>C</kbd>                                                               |
+| Paste      | <kbd>Ctrl</kbd>+<kbd>V</kbd>                                                               |
+| Select All | <kbd>Ctrl</kbd>+<kbd>A</kbd>                                                               |
+| Find       | <kbd>Ctrl</kbd>+<kbd>F</kbd>                                                               |
+| Zoom In    | <kbd>Ctrl</kbd>+<kbd>+</kbd>                                                               |
+| Zoom Out   | <kbd>Ctrl</kbd>+<kbd>-</kbd>                                                               |
+
+**Settings** has no shortcut on Windows or on most Linux desktops. On KDE it is
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd>.
+
+### Different Keys on macOS
+
+- **Last used tab**: <kbd>Cmd</kbd>+<kbd>&#125;</kbd>
+- **Back through used tabs**: <kbd>Cmd</kbd>+<kbd>&#123;</kbd>
+- **Preferences**: <kbd>Cmd</kbd>+<kbd>,</kbd>
+- **Full screen**: there is no shortcut from GpgFrontend. Use the window's own
+  full screen button.
+
+### When a Shortcut Does Nothing
+
+A shortcut only works while its menu item is not greyed out. For example,
 <kbd>Ctrl</kbd>+<kbd>W</kbd> does not close a File Panel tab.
 
 The find bar has its own keys. See [Find Text](#find-text). The Mailbox

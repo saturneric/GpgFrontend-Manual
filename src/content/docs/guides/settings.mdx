@@ -39,12 +39,8 @@ Click **Edit** > **Settings**.
 The window has a search box at the top and a list of pages down the left
 side.
 
-<Aside type="note" title="Changed in v2.2.3">
-
-On macOS the window is now called **Preferences**, as is usual for macOS
-apps.
-
-</Aside>
+This page says **Settings** for both. On macOS there are no OK and Cancel
+buttons: your changes are saved when you close the window.
 
 ## Search for a Setting
 
@@ -56,14 +52,21 @@ For example, type `pin`. The list then shows only the page with the PIN
 setting, and that page opens. `proxy`, `theme`, and `update` work the same
 way.
 
-## The Four Groups
+## What Is on Each Page
 
-If you would rather browse, the pages are sorted into four groups:
+The pages are sorted into four groups:
 
 <CardGrid>
 <Card title="Application" icon="setting">
 
 How the program looks and behaves.
+
+- **General**: language, how operations behave, where the File Panel opens,
+  and which modules to look for.
+- **Appearance**: theme, toolbar buttons and fonts.
+- **Network**: proxy settings.
+- **Updates**: whether to check for new versions, and whether to offer beta
+  versions too.
 
 </Card>
 <Card title="Keys & Engines" icon="seti:lock">
@@ -71,36 +74,34 @@ How the program looks and behaves.
 Where your keys are kept, and which engine works with them. An engine is the
 program that does the encryption work, such as GnuPG.
 
+- **Key Databases**: your key databases, the default one, and the engine of
+  the built-in one.
+- **Key Generation**: what a new key starts with.
+- **GnuPG**: how GnuPG runs, and how to fix it when it is stuck.
+- **rPGP**: how long rPGP remembers a passphrase, and how it asks for one.
+- **Key Servers**: your list of key servers, and the default one.
+
 </Card>
 <Card title="Features" icon="puzzle">
 
 Extras that come from modules. A module is an add-on that gives GpgFrontend
 one more feature.
 
+- **Instant Messaging**: your phrase for
+  [instant messaging](/guides/instant-messaging/).
+- **Mail Accounts**: your accounts for
+  [sending and reading email](/email/accounts-sending/).
+
 </Card>
 <Card title="System" icon="seti:config">
 
-The technical settings, plus logging.
+The technical settings.
+
+- **Advanced**: how the program protects its own key, and how much it writes
+  to the log.
 
 </Card>
 </CardGrid>
-
-## What Is on Each Page
-
-| Page                  | Group          | What you change there                                                                                                                 |
-| --------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **General**           | Application    | Language, how operations behave, where the File Panel opens, which modules to look for                                                |
-| **Appearance**        | Application    | Theme, toolbar buttons, and the fonts of the text editor and the Status Panel                                                         |
-| **Network**           | Application    | Proxy settings                                                                                                                        |
-| **Updates**           | Application    | Whether GpgFrontend checks for a new version once a day, and whether it also offers beta versions                                     |
-| **Key Databases**     | Keys & Engines | Your key databases, which one is the default, and the built-in database's engine                                                      |
-| **Key Generation**    | Keys & Engines | The default key type, the made-up identity for Quick Generate, and your key profiles                                                  |
-| **GnuPG**             | Keys & Engines | What happens to GnuPG on exit, keeping it offline, fetching missing keys, using your own copy, and fixing it when it stops responding |
-| **rPGP**              | Keys & Engines | How long the rPGP engine remembers a passphrase, how long its passphrase window waits, and passphrase encryption strength             |
-| **Key Servers**       | Keys & Engines | The list of key servers, and which one is the default                                                                                 |
-| **Instant Messaging** | Features       | Your phrase for [instant messaging](/guides/instant-messaging/)                                                                       |
-| **Mail Accounts**     | Features       | Your email accounts for [sending and reading email](/email/accounts-sending/)                                                         |
-| **Advanced**          | System         | How the program protects its own key, and how much it writes to the log                                                               |
 
 Some pages only show up when they apply to you:
 
@@ -117,13 +118,6 @@ Some pages only show up when they apply to you:
 
 For every option that sandboxed builds hide, see
 [Editions and Builds](/appendix/builds/#menus-and-options-hidden-in-sandboxed-builds).
-
-<Aside type="note" title="New in v2.2.3">
-
-The **Updates** and **Mail Accounts** pages are new. The **Network** page now
-holds only the proxy settings.
-
-</Aside>
 
 ## The General Page
 
@@ -142,73 +136,129 @@ Sandboxed builds hide the whole **Base** box.
 
 ### Operation
 
-| Option                                                                      | What it does                                                                                                                                                                                    | Default              |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| **Default Workspace As:**                                                   | Which tab GpgFrontend opens first: **File Panel**, **Text Editor**, or a workspace a module adds, such as **Mailbox**.                                                                          | **File Panel**       |
-| **File Panel Opens At:**                                                    | The folder a new File Panel shows first: **Profile Workspace**, **Home Folder** or **Working Directory**. **Profile Workspace** is only listed when your profile has a workspace folder.        | **Home Folder**      |
-| **Cache text editor contents.**                                             | Keeps your open text tabs, including ones you have not saved, so they come back the next time you start GpgFrontend. See [Unsaved Editor Tabs](/advanced/memory-security/#unsaved-editor-tabs). | On                   |
-| **Import files dropped on the Key List without confirmation.**              | Ticked: a key file you drop on the Key List is imported right away. Not ticked: GpgFrontend asks you first.                                                                                     | Off                  |
-| **Remember which keys are checked in the key list between restarts.**       | GpgFrontend ticks the same keys again each time it starts.                                                                                                                                      | Off                  |
-| **Allow only one checked key in the key list.**                             | When you tick a key, the others are unticked. This stops a key from an earlier message from being added to the next one by mistake.                                                             | Off                  |
-| **Ask before encrypting to more than one recipient.**                       | GpgFrontend shows you the list of recipients and asks you to confirm.                                                                                                                           | Off                  |
-| **Allow undoing encrypt, decrypt and other operations in the text editor.** | See [Undo After an Operation](/advanced/memory-security/#undo-after-an-operation).                                                                                                              | Off                  |
-| **Use Binary Mode for File Operations**                                     | Saves files in binary instead of ASCII. See [Choose ASCII or Binary Output](/guides/file-operations/#choose-ascii-or-binary-output).                                                            | On                   |
-| **Files processed at the same time:**                                       | How many files of a batch GpgFrontend works on at once, from 0 to 16.                                                                                                                           | **Auto**             |
-| **Results of a folder's files:**                                            | Where the results go when you work on each file in a folder: **Beside Each File** or **In a New Folder Beside the Folder**.                                                                     | **Beside Each File** |
-| **Archive for encrypted folders:**                                          | What a folder is packed into when you encrypt it whole: **TAR** or **ZIP**. GpgFrontend opens both, however this is set.                                                                        | **TAR**              |
-| **Warn about keys expiring within:**                                        | How many days before its end date a key is marked **Expiring Soon**. You can pick from 1 to 365 days.                                                                                           | 30 days              |
+These settings change how GpgFrontend works from day to day.
 
-For **Default Workspace As:**, see
+#### Default Workspace As
+
+**Default:** File Panel
+
+Which tab GpgFrontend opens first: **File Panel**, **Text Editor**, or a
+workspace a module adds, such as **Mailbox**. See
 [Choose the First Tab](/guides/understand-interface/#choose-the-first-tab).
 
-When GpgFrontend asks before an import, the question window has its own box,
-**Ask before importing keys next time.** Untick it there to stop the
-question. **Import files dropped on the Key List without confirmation.** is
-then ticked here.
+Sandboxed builds do not offer **File Panel** here. They show this setting only
+when a module offers a workspace to choose. Without one, they always start with
+the **Text Editor**.
+
+#### File Panel Opens At
+
+**Default:** Home Folder
+
+The folder a new File Panel shows first: **Profile Workspace**, **Home
+Folder** or **Working Directory**. **Profile Workspace** is only listed when
+your profile has a workspace folder.
+
+Sandboxed builds hide this setting, and ask for a folder each time you open a
+File Panel.
+
+#### Cache text editor contents
+
+**Default:** On
+
+Keeps your open text tabs, including ones you have not saved, so they come
+back the next time you start GpgFrontend. See
+[Unsaved Editor Tabs](/advanced/memory-security/#unsaved-editor-tabs).
+
+#### Import files dropped on the Key List without confirmation
+
+**Default:** Off
+
+Ticked: a key file you drop on the Key List is imported right away. Not
+ticked: GpgFrontend asks you first. The question window has its own box, **Ask
+before importing keys next time.** Untick it there, and this option is ticked
+for you.
 
 <Aside type="note" title="Changed in v2.3.0">
 
-Before v2.3.0, **Import files dropped on the Key List without confirmation.**
-did the opposite of what it says: ticked meant GpgFrontend asked first. Now
-the box means what it says.
+Before, this option did the opposite of what it says: ticked meant GpgFrontend
+asked first.
 
 </Aside>
 
-**Files processed at the same time:** applies when you work on several files
-at once, in Batch Mode or on the files in a folder. **Auto** (0) uses about
-half of your computer's processor cores, at most 8. 1 works on one file at a
-time. With the GnuPG engine, decrypting and signing always go one file at a
-time, whatever you choose here. See
-[Batch Mode](/guides/file-operations/#work-on-many-files-at-once-batch-mode).
+#### Remember which keys are checked in the key list between restarts
 
-For **Results of a folder's files:**, see
+**Default:** Off
+
+GpgFrontend ticks the same keys again each time it starts.
+
+#### Allow only one checked key in the key list
+
+**Default:** Off
+
+When you tick a key, the others are unticked. This stops a key from an earlier
+message from being added to the next one by mistake. See
+[Turn On Extra Checks](/guides/encryption-safety/#turn-on-extra-checks).
+
+#### Ask before encrypting to more than one recipient
+
+**Default:** Off
+
+GpgFrontend shows you the list of recipients and asks you to confirm. See
+[Turn On Extra Checks](/guides/encryption-safety/#turn-on-extra-checks).
+
+#### Allow undoing encrypt, decrypt and other operations in the text editor
+
+**Default:** Off
+
+See [Undo After an Operation](/advanced/memory-security/#undo-after-an-operation)
+before you turn this on.
+
+#### Use Binary Mode for File Operations
+
+**Default:** On
+
+Saves files in binary instead of ASCII. See
+[Choose ASCII or Binary Output](/guides/file-operations/#choose-ascii-or-binary-output).
+
+#### Files processed at the same time
+
+**Default:** Auto
+
+How many files GpgFrontend works on at once in
+[Batch Mode](/guides/file-operations/#work-on-many-files-at-once-batch-mode)
+or in a folder, from 0 to 16. **Auto** (0) uses about half of your computer's
+processor cores, at most 8. With the GnuPG engine, decrypting and signing
+always go one file at a time, whatever you choose here.
+
+New in v2.3.0.
+
+#### Results of a folder's files
+
+**Default:** Beside Each File
+
+Where the results go when you work on each file in a folder: **Beside Each
+File** or **In a New Folder Beside the Folder**. See
 [Where the Results Go](/guides/file-operations/#where-the-results-go).
 
-Versions before v2.3.0 can only unpack TAR, so keep **TAR** if you send
-folders to someone who has not updated yet.
+New in v2.3.0.
 
-<Aside type="note" title="New in v2.3.0">
+#### Archive for encrypted folders
 
-**Files processed at the same time:**, **Results of a folder's files:** and
-**Archive for encrypted folders:** are new.
+**Default:** TAR
 
-</Aside>
+What a folder is packed into when you encrypt it whole: **TAR** or **ZIP**.
+GpgFrontend opens both, however this is set. Versions before v2.3.0 can only
+unpack TAR, so keep **TAR** if you send folders to someone who has not updated
+yet.
 
-Sandboxed builds hide **File Panel Opens At:**, and ask for a folder each
-time you open a File Panel. They do not offer **File Panel** under **Default
-Workspace As:**, and show that setting only when a module offers a workspace
-to choose. Without one, they always start with the **Text Editor**.
+New in v2.3.0.
 
-For more about the two recipient checks, see
-[Encryption Safety](/guides/encryption-safety/#turn-on-extra-checks).
+#### Warn about keys expiring within
 
-<Aside type="note" title="Changed in v2.2.3">
+**Default:** 30 days
 
-Undo after an operation is now off by default. **Module Discovery** replaces the
-old module loading setting. The default engine moved from this page to the **Key
-Databases** page.
-
-</Aside>
+How many days before its end date a key is marked **Expiring Soon**. You can
+pick from 1 to 365 days.
 
 ### Language
 
@@ -249,10 +299,9 @@ The toolbar is the row of buttons at the top of the main window.
 | **Icon Style** | **just text**, **just icons**, **text and icons** | **text and icons**                             |
 | **Actions**    | Tick the actions that get a button                | **Encrypt**, **Decrypt**, **Sign**, **Verify** |
 
-**On click** only appears when you tick more than one action in the Encrypt
-or Decrypt row. It picks which action a plain click runs. See
-[Customization](/guides/understand-interface/#customization) for how the
-buttons share actions.
+When you tick more than one action in the Encrypt or Decrypt row, a choice
+called **On click** appears. See
+[Customization](/guides/understand-interface/#customization).
 
 ### Text Editor
 
@@ -338,35 +387,42 @@ want this.
 
 To check yourself, click **Help** > **Check for Updates**. If you have not
 turned the check on, the window does not check by itself. Click **Check now**
-to check once. The window then tells you one of these things:
-
-| Message                                           | What it means and what to do                                                                                                                                                                                       |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **You're up to date**                             | Nothing to do.                                                                                                                                                                                                     |
-| **GpgFrontend … is available**                    | A new version. Click **Download** to get it.                                                                                                                                                                       |
-| **Updates are available**                         | More than one version is offered, for example a fix for your series and the current release. Pick one under **Offered**, then click **Download**. See [Which Updates the App Offers](/appendix/version-policy/#which-updates-the-app-offers). |
-| **This version has been withdrawn**               | Move to the version it names.                                                                                                                                                                                      |
-| **This build isn't from the official repository** | This is expected if you built GpgFrontend yourself.                                                                                                                                                                |
-| **Couldn't reach the update server**              | Try **Check again** later.                                                                                                                                                                                         |
-| **Update information couldn't be verified**       | The answer from the server did not pass the checks, so it was not used.                                                                                                                                            |
+to check once.
 
 Click **Details** to see each check the app made. For how the check works,
 see [How Releases and Updates Work](/appendix/release-updates/#update-checking).
 
-<Aside type="note" title="Changed in v2.2.5">
+The window tells you one of these things:
 
-The check now asks the project's own servers and verifies a signed update
-index, instead of asking GitHub Releases. **Also offer beta versions** is new.
-When more than one version is offered, you now pick which one to download.
+### You're up to date
 
-</Aside>
+Nothing to do.
 
-<Aside type="note" title="New in v2.2.3">
+### GpgFrontend … is available
 
-The **Updates** page and the background check are new, and the **Check for
-Updates** window was redesigned.
+A new version. Click **Download** to get it.
 
-</Aside>
+### Updates are available
+
+More than one version is offered, for example a fix for your series and the
+current release. Pick one under **Offered**, then click **Download**. See
+[Which Updates the App Offers](/appendix/version-policy/#which-updates-the-app-offers).
+
+### This version has been withdrawn
+
+Move to the version it names.
+
+### This build isn't from the official repository
+
+This is expected if you built GpgFrontend yourself.
+
+### Couldn't reach the update server
+
+Try **Check again** later.
+
+### Update information couldn't be verified
+
+The answer from the server did not pass the checks, so it was not used.
 
 ## The Key Databases Page
 
@@ -392,12 +448,6 @@ For everything on this page, see [Key Databases](/advanced/key-database/).
 
 This page decides what [making a new key](/guides/generate-key/) starts with.
 It has two tabs.
-
-<Aside type="note" title="New in v2.2.4">
-
-This page is new.
-
-</Aside>
 
 ### The Quick Generate Tab
 
@@ -506,10 +556,9 @@ profile you show again later stays shown.
 
 <Aside type="note" title="Changed in v2.3.0">
 
-The default profile is now **NIST P-384 (Standard ECC)**. This is also so in
-v2.2.7, unless you chose a default yourself. It used to be
-**Ed25519 / X25519 (Modern & Fast)**. **Show as Tile**, and the NIST P-521
-and Brainpool P-384 and P-512 profiles, are new.
+The default profile is now **NIST P-384 (Standard ECC)**, unless you chose a
+default yourself. It used to be **Ed25519 / X25519 (Modern & Fast)**. **Show
+as Tile**, and the NIST P-521 and Brainpool P-384 and P-512 profiles, are new.
 
 </Aside>
 
@@ -520,28 +569,44 @@ engine.
 
 ### General
 
-| Option                                           | What it does                                                                                         | Default |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ------- |
-| **Enable GpgME Debug Log**                       | Writes much more detail about GnuPG to the log, to help find a problem. Needs a restart.             | Off     |
-| **Terminate GnuPG background processes on exit** | Stops GnuPG's helper programs when you close GpgFrontend. This can affect other apps that use GnuPG. | On      |
-| **Clear password cache on exit**                 | Makes GnuPG forget every passphrase it remembers when you close GpgFrontend.                         | On      |
-| **Forbid all GnuPG network connection.**         | Keeps GnuPG offline. Takes effect without a restart.                                                 | Off     |
-| **Fetch missing keys automatically**             | While you verify a signature, GnuPG downloads the signer's missing public key.                       | Off     |
+#### Enable GpgME Debug Log
 
-Sandboxed builds hide **Clear password cache on exit**.
+**Default:** Off
 
-**Fetch missing keys automatically** lets GnuPG look for the key on a key
-server, or on the web server of the signer's mail domain. It is greyed out
-while **Forbid all GnuPG network connection.** is ticked. It is saved for this
-computer only, so it does not travel with an exported
-[profile](/advanced/profiles/). It takes effect without a restart.
+Writes much more detail about GnuPG to the log, to help find a problem. Needs
+a restart.
 
-<Aside type="note" title="New in v2.3.0">
+#### Terminate GnuPG background processes on exit
 
-**Fetch missing keys automatically** is new. It starts switched off, also for
-profiles from an earlier version.
+**Default:** On
 
-</Aside>
+Stops GnuPG's helper programs when you close GpgFrontend. This can affect
+other apps that use GnuPG.
+
+#### Clear password cache on exit
+
+**Default:** On
+
+Makes GnuPG forget every passphrase it remembers when you close GpgFrontend.
+Sandboxed builds hide this option.
+
+#### Forbid all GnuPG network connection
+
+**Default:** Off
+
+Keeps GnuPG offline. Takes effect without a restart.
+
+#### Fetch missing keys automatically
+
+**Default:** Off
+
+While you verify a signature, GnuPG downloads the signer's missing public key.
+It looks on a key server, or on the web server of the signer's mail domain.
+
+It takes effect without a restart, and is greyed out while **Forbid all GnuPG
+network connection.** is ticked. It is saved for this computer only, so it
+does not travel with an exported [profile](/advanced/profiles/). (New in
+v2.3.0.)
 
 ### Advanced
 
@@ -563,11 +628,12 @@ yourself.
 If GpgFrontend cannot use the folder, an **Illegal GnuPG Path** message tells
 you why, and nothing changes. The message says one of these:
 
-| Message                                                  | What it means                                                                          |
-| -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| "Target GnuPG Path is not an exists readable directory." | The folder does not exist, or GpgFrontend is not allowed to read it.                   |
-| "Target GnuPG Path is not an absolute path."             | The path does not start at the top of the drive.                                       |
-| "Target GnuPG Path contains no "gpgconf" executable."    | The folder does not hold the `gpgconf` program. On Windows the file is `gpgconf.exe`.  |
+- **"Target GnuPG Path is not an exists readable directory."** The folder does
+  not exist, or GpgFrontend is not allowed to read it.
+- **"Target GnuPG Path is not an absolute path."** The path does not start at
+  the top of the drive.
+- **"Target GnuPG Path contains no "gpgconf" executable."** The folder does not
+  hold the `gpgconf` program. On Windows the file is `gpgconf.exe`.
 
 ### Maintenance
 
@@ -598,13 +664,22 @@ engine. It has three boxes.
 The rPGP engine can remember a passphrase for a while, so you do not have to
 type it again each time. These settings only affect the rPGP engine.
 
-| Setting                               | What it means                                                                                   | Range                | Default     |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------- | ----------- |
-| **Password Cache TTL (minutes):**     | Forget the passphrase after it has not been used for this long. Each use starts the time again. | 1 to 1440 (24 hours) | 10 minutes  |
-| **Password Cache Max TTL (minutes):** | Forget the passphrase this long after you first typed it, even if it is still in use.           | 1 to 10080 (7 days)  | 120 minutes |
+#### Password Cache TTL (minutes)
 
-The second value is never shorter than the first. If you set it shorter,
-GpgFrontend saves it as the same as the first.
+**Default:** 10 minutes
+
+Forget the passphrase after it has not been used for this long. Each use
+starts the time again. From 1 to 1440 minutes (24 hours).
+
+#### Password Cache Max TTL (minutes)
+
+**Default:** 120 minutes
+
+Forget the passphrase this long after you first typed it, even if it is still
+in use. From 1 to 10080 minutes (7 days).
+
+This value is never shorter than **Password Cache TTL (minutes):**. If you set
+it shorter, GpgFrontend saves it as the same.
 
 ### Passphrase Prompt
 
@@ -644,12 +719,17 @@ one at a time.
 
 </Aside>
 
-| Part            | What it is                                                                                                                                                                                       |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Passphrase:** | Type your passphrase here. Tick **Show** to see what you type instead of dots.                                                                                                                   |
-| **Strength:**   | A bar and a word, from **Very weak** to **Strong**. It shows how hard your new passphrase is to guess. It appears when you choose a new passphrase.                                              |
-| **Confirm:**    | Type the new passphrase a second time. It appears when you make a new key or subkey, change a key's passphrase, or encrypt with a password only.                                                 |
-| **Closing in**  | A countdown at the bottom, for example `Closing in 0:59`. When it reaches zero, the window closes and the task is cancelled. It is not shown when **Passphrase Prompt Timeout (seconds):** is **Never**. |
+The window has these parts:
+
+- **Passphrase:** Type your passphrase here. Tick **Show** to see what you type
+  instead of dots.
+- **Strength:** A bar and a word, from **Very weak** to **Strong**. It appears
+  when you choose a new passphrase, and shows how hard it is to guess.
+- **Confirm:** Type the new passphrase a second time. It appears when you make a
+  new key or subkey, change a key's passphrase, or encrypt with a password only.
+- **Closing in** A countdown at the bottom, for example `Closing in 0:59`. When
+  it reaches zero, the window closes and the task is cancelled. It is not
+  shown when **Passphrase Prompt Timeout (seconds):** is **Never**.
 
 When the window asks you to confirm, two messages can stop you after you
 click **OK**:
@@ -728,24 +808,13 @@ level when you are done.
 
 </Aside>
 
-<Aside type="note" title="Changed in v2.2.3">
-
-**Trace** is a new log level.
-
-</Aside>
-
 ## When a Restart Is Needed
 
-Most settings take effect the moment you click OK. That now includes all
-changes on the **Key Databases** page, the built-in database's engine, and
-**Forbid all GnuPG network connection.** and **Fetch missing keys
-automatically** on the **GnuPG** page. GpgFrontend opens your key databases
-again, without a restart.
+Most settings take effect the moment you click OK. When you change a key
+database or its engine, GpgFrontend opens your key databases again, without a
+restart.
 
-On macOS there are no OK and Cancel buttons. Your changes are saved when you
-close the window.
-
-A few settings still need a restart. If you changed one of them, GpgFrontend
+A few settings need a restart. If you changed one of them, GpgFrontend
 shows a **Restart Required** message when you click OK. It names the pages
 with these changes. Click **Save and Restart** or **Save and Reload** to apply
 them, or **Cancel** to throw away every change you made in the window.
@@ -760,16 +829,7 @@ These changes need a reload or a restart:
 | Anything                                                         | **Advanced**   | The program restarts. |
 | **Module Discovery**                                             | **General**    | The program restarts. |
 
-Before v2.2.6, changing **Module Discovery** showed no message, and you had to
-close and open GpgFrontend yourself.
-
 A module's settings page may also ask for a restart.
-
-<Aside type="note" title="Changed in v2.2.3">
-
-Key database changes and the engine choice no longer need a restart.
-
-</Aside>
 
 <Aside type="caution" title="Cancel throws away everything">
 
@@ -801,22 +861,13 @@ seeing your smart card. Sandboxed builds hide this section.
 3. For **Restart Components** only: GpgFrontend asks you to confirm first, in
    a window called **Confirm**. Click **Yes** to go on.
 4. If the work takes a moment, a small window with the button's name shows
-   that GpgFrontend is busy. Wait for it to close. (New in v2.3.0.)
+   that GpgFrontend is busy. Wait for it to close.
 5. When the button is done, a window tells you how it went. It is called
    **Successful Operation** when it worked, and **Failed Operation** when it
    did not. If no open key database uses GnuPG, a window called **Nothing To
-   Do** says "No open key database uses GnuPG, so there was nothing to do."
-   (New in v2.2.6. Before, it said **Successful Operation** anyway.)
+   Do** says so instead.
 
 </Steps>
-
-The text in that window depends on the button:
-
-| Button                   | When it worked                                    | When it failed                                             |
-| ------------------------ | ------------------------------------------------- | ---------------------------------------------------------- |
-| **Clear Password Cache** | "Clear password cache successfully"               | "Failed to clear password cache of GnuPG"                  |
-| **Reload Components**    | "Reload all the GnuPG's components successfully"  | "Failed to reload all or one of the GnuPG's component(s)"  |
-| **Restart Components**   | "Restart all the GnuPG's components successfully" | "Failed to restart all or one of the GnuPG's component(s)" |
 
 These buttons act the moment you click them. Cancel does not undo them.
 Restarting interrupts anything GnuPG is doing, so do not use it during a
@@ -827,15 +878,14 @@ large file operation.
 When something looks wrong, it helps to see what GpgFrontend is using right
 now. Click **Help** > **About**, then open the **Status** tab.
 
-The tab shows:
+The tab shows, from top to bottom:
 
-1. **Needs Attention**: only appears when something is not as it should be,
-   for example when the system credential store cannot be used.
-2. **At a Glance**: your profile, how the application key is protected, and
-   the secure level.
-3. **Details**: rows for **Application**, **Profile**, **Folders** and
-   **OpenPGP Engines**. This card is always open. (Changed in v2.3.0. Before,
-   you clicked **More details** to open it.)
+- **Needs Attention**: only appears when something is not as it should be,
+  for example when the system credential store cannot be used.
+- **At a Glance**: your profile, how the application key is protected, and
+  the secure level.
+- **Details**: rows for **Application**, **Profile**, **Folders** and
+  **OpenPGP Engines**.
 
 Hold the mouse over a row to read more about it, or to see a long value in
 full.
@@ -848,36 +898,30 @@ page instead.
 
 The other tabs of the About window are also useful:
 
-| Tab                   | What it shows                                                                                                                                                                                                                                                                                             |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **About**             | A **Resources** card with links to the website, the documentation, the source code and the release notes.                                                                                                                                                                                                |
-| **Build Information** | The versions GpgFrontend was built with. Click **Copy Build Information** to copy them.                                                                                                                                                                                                                  |
-| **Translators**       | The people who translated GpgFrontend into other languages. A link at the bottom leads to the [translation guide](/appendix/translate-interface/).                                                                                                                                                        |
-| **Rust Engine**       | Only appears if your copy of GpgFrontend has the rPGP engine. Its **rPGP Engine** card shows the engine's version and the Rust compiler it was built with. The **Key Dependencies** card lists the main parts the engine is built from, with their versions. Click **Copy Engine Information** to copy all of it. |
+- **About**: links to the website, the documentation, the source code and the
+  release notes.
+- **Build Information**: the versions GpgFrontend was built with. Click **Copy
+  Build Information** to copy them.
+- **Translators**: the people who translated GpgFrontend. A link at the bottom
+  leads to the [translation guide](/appendix/translate-interface/).
+- **Rust Engine**: the version of the rPGP engine and the main parts it is built
+  from. Click **Copy Engine Information** to copy all of it. This tab only
+  appears if your copy of GpgFrontend has the rPGP engine.
 
 To see how GnuPG is set up, click **Help** > **GnuPG**. The window shows the
 GnuPG version at the top, and three tabs below it. You can only look here.
 Nothing in this window can be changed.
 
-| Tab             | What it shows                                                                                                           |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Components**  | Each program that is part of GnuPG: its **Name**, **Description**, **Version**, **Checksum** and **Binary Path**        |
-| **Directories** | The folders GnuPG uses, by **Directory Type** and **Path**                                                              |
-| **Options**     | GnuPG's settings: for each one, the **Component**, **Group**, **Key**, **Description**, **Default Value** and **Value** |
+- **Components**: each program that is part of GnuPG, with its version, its
+  **Checksum** and its **Binary Path** (where the program file is). The checksum
+  is a code worked out from the file. If the file changes, the code changes too.
+- **Directories**: the folders GnuPG uses.
+- **Options**: GnuPG's settings, with the **Default Value** and the **Value** now
+  in use.
 
 On the **Options** tab, **Key** is the name of a setting, not an OpenPGP key.
-The **Checksum** is a code worked out from the program file. If the file
-changes, the code changes too. The **Binary Path** is where the program file
-is.
 
 The **GnuPG** item comes from the built-in **GatherGnupgInfo** module. It
 appears only while that module is switched on in
 [Module Controller](/advanced/module-controller/). The Mac App Store Lite
 edition does not include this module, so it has no **GnuPG** item.
-
-<Aside type="note" title="Changed in v2.2.3">
-
-The **Status** tab was rebuilt, and the **About** and **Build Information**
-tabs were redesigned.
-
-</Aside>

@@ -1,0 +1,96 @@
+---
+// A numbered map of the main window. The numbers match the list on
+// src/content/docs/guides/understand-interface.mdx.
+---
+
+<figure class="main-window">
+  <svg
+    viewBox="0 0 580 330"
+    role="img"
+    aria-labelledby="main-window-title main-window-desc"
+  >
+    <title id="main-window-title">The five parts of the main window</title>
+    <desc id="main-window-desc">
+      The toolbars are at the top. Below them, the workspace fills the left
+      side, with the Status Panel under it. The Key ToolBox fills the right
+      side. The status bar runs along the bottom.
+    </desc>
+
+    <rect class="frame" x="2" y="2" width="576" height="326" rx="10"></rect>
+
+    <rect class="part" x="14" y="14" width="552" height="46" rx="6"></rect>
+    <text class="num" x="36" y="43" text-anchor="middle">1</text>
+    <text class="name" x="58" y="43">Toolbars</text>
+    <text class="note" x="548" y="43" text-anchor="end">what to do</text>
+
+    <rect class="part main" x="14" y="68" width="356" height="138" rx="6"
+    ></rect>
+    <text class="num" x="36" y="97" text-anchor="middle">2</text>
+    <text class="name" x="58" y="97">Workspace</text>
+    <text class="note" x="58" y="120">your text, files, email or notes</text>
+
+    <rect class="part" x="14" y="214" width="356" height="70" rx="6"></rect>
+    <text class="num" x="36" y="243" text-anchor="middle">4</text>
+    <text class="name" x="58" y="243">Status Panel</text>
+    <text class="note" x="58" y="266">did it work?</text>
+
+    <rect class="part" x="378" y="68" width="188" height="216" rx="6"></rect>
+    <text class="num" x="400" y="97" text-anchor="middle">3</text>
+    <text class="name" x="422" y="97">Key ToolBox</text>
+    <text class="note" x="422" y="120">whose key to use</text>
+
+    <rect class="part" x="14" y="292" width="552" height="26" rx="6"></rect>
+    <text class="num" x="36" y="310" text-anchor="middle">5</text>
+    <text class="name" x="58" y="310">Status Bar</text>
+    <text class="note" x="548" y="310" text-anchor="end">
+      profile and engine
+    </text>
+  </svg>
+  <figcaption>The five parts of the main window.</figcaption>
+</figure>
+
+<style>
+  .main-window {
+    margin: 1.5rem auto;
+    max-width: 36rem;
+  }
+  .main-window svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .frame {
+    fill: none;
+    stroke: var(--sl-color-gray-4);
+    stroke-width: 1.5;
+  }
+  .part {
+    fill: var(--sl-color-gray-6);
+    stroke: var(--sl-color-gray-5);
+    stroke-width: 1.5;
+  }
+  .part.main {
+    stroke: var(--sl-color-accent);
+    stroke-width: 2;
+  }
+  .num {
+    fill: var(--sl-color-accent-high);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .name {
+    fill: var(--sl-color-white);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .note {
+    fill: var(--sl-color-gray-2);
+    font-size: 13px;
+  }
+  .main-window figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    text-align: center;
+  }
+</style>
