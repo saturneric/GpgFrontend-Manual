@@ -155,3 +155,21 @@ html.lightbox-open {
 .sl-markdown-content td .sl-badge {
   white-space: nowrap;
 }
+
+/* Menu paths: **File** > **Workspace**. See src/plugins/menu-path.mjs. */
+.sl-markdown-content .menu-step {
+  white-space: nowrap;
+}
+
+.sl-markdown-content .menu-sep {
+  color: var(--sl-color-accent-high);
+  font-weight: 600;
+}
+
+/* Back-to-top button: keep it out of the "On this page" list, which is long on
+   some pages. From 72rem up, the list has its own column on the right. */
+@media (min-width: 72rem) {
+  .scroll-to-top-button.scroll-to-top-button {
+    right: calc(var(--sl-sidebar-width) + 0.5rem);
+  }
+}

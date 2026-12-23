@@ -3,10 +3,16 @@ import starlight from "@astrojs/starlight";
 import starlightThemeNova from "starlight-theme-nova";
 import sitemap from "@astrojs/sitemap";
 import starlightLinksValidator from "starlight-links-validator";
+import starlightScrollToTop from "starlight-scroll-to-top";
+import { satteri } from "@astrojs/markdown-satteri";
+import { menuPath } from "./src/plugins/menu-path.mjs";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://gpgfrontend.bktus.com",
+  markdown: {
+    processor: satteri({ hastPlugins: [menuPath()] }),
+  },
   integrations: [
     starlight({
       plugins: [
@@ -18,8 +24,11 @@ export default defineConfig({
           ],
         }),
         starlightLinksValidator(),
+        starlightScrollToTop({ tooltipText: "Back to top", threshold: 800 }),
       ],
       title: "GpgFrontend",
+      // Settings, messages and fields are h4 headings on the long pages.
+      tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 4 },
       description: "A Free, Easy-to-Use, Cross-Platform OpenPGP Crypto Tool.",
       lastUpdated: true,
       head: [

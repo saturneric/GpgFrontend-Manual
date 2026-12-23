@@ -3062,6 +3062,11 @@ starlight-links-validator@^0.27.0:
     unist-util-visit "^5.1.0"
     yaml "^2.8.3"
 
+starlight-scroll-to-top@^2.0.0:
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/starlight-scroll-to-top/-/starlight-scroll-to-top-2.0.0.tgz#31ea252809a83668b19ac60cae08c0088b4a7ab7"
+  integrity sha512-KXvghfBr7nGLDhmWCP5/BXQOgZ60J4NSXsqbvWryZ5hUXeonSXR0Zl45j/+bZh1L9eWf3AYTV6YZT1HXXNdSlA==
+
 starlight-theme-nova@^0.12.3:
   version "0.12.3"
   resolved "https://registry.npmjs.org/starlight-theme-nova/-/starlight-theme-nova-0.12.3.tgz"
