@@ -1,7 +1,7 @@
 # GpgFrontend User Manual
 
 This repository holds the source for the GpgFrontend user manual, published at
-**https://www.gpgfrontend.bktus.com/**.
+**https://gpgfrontend.bktus.com/**.
 
 The site is built with [Astro](https://astro.build/) and the
 [Starlight](https://starlight.astro.build/) docs theme. You write pages in
@@ -40,12 +40,15 @@ sidebar:
 | ----------- | ----------------- | -------------------------------------- |
 | `overview/` | Overview          | Intro, downloads, getting started, FAQ |
 | `guides/`   | Brief Guides      | Step-by-step how-to pages              |
+| `email/`    | Email             | Writing, reading and sending email     |
+| `android/`  | Android           | The Android app                        |
 | `advanced/` | Advanced Features | Deeper topics for power users          |
 | `appendix/` | Appendix          | Reference material, dev setup          |
 | `extra/`    | Extra             | Background notes and comparisons       |
 
 The sidebar fills itself from these folders, so adding a file is enough to make
-it appear. There is no separate list to update.
+it appear. The one exception is **Brief Guides**: its pages are listed by hand, in
+sub-groups, in `astro.config.mjs`. Add a new guide page there.
 
 Other useful locations:
 
@@ -73,7 +76,8 @@ Your page content starts here, written in Markdown.
 - **`description`** is used for search and social link previews. Keep it to one
   clear sentence.
 - **`sidebar.order`** sets the position inside its group. Lower numbers come
-  first. Leave it out and the page sorts by title.
+  first. Leave it out and the page sorts by title. Brief Guides pages follow the
+  list in `astro.config.mjs` instead.
 
 ## Add a new page
 
@@ -81,7 +85,8 @@ Your page content starts here, written in Markdown.
    `src/content/docs/guides/my-topic.mdx`.
 2. Add the frontmatter block shown above, at least a `title`.
 3. Write your content below it.
-4. Save. The page appears in the sidebar on its own.
+4. For a page in `guides/`, add it to the list in `astro.config.mjs`.
+5. Save. The page appears in the sidebar.
 
 Use clear, simple file names with words joined by hyphens, such as
 `generate-key.mdx`. The file name becomes part of the page address.
@@ -115,6 +120,12 @@ Use the building blocks the same way on every page:
 - `<FileTree>` for folder layouts, and `<kbd>Ctrl</kbd>+<kbd>F</kbd>` for
   keyboard shortcuts.
 - `<Aside type="danger">` for anything that cannot be undone.
+- A list of settings, messages or terms: give each one its own heading (`###` or
+  `####`) when it needs more than a short phrase, so it shows up in "On this
+  page", in the search, and can be linked. Use a small table when a short phrase
+  is enough. Don't put such lists in boxes.
+- Menu paths need no component. Write `**File** > **Workspace** > **Mailbox**`,
+  and the site styles it as one unit (`src/plugins/menu-path.mjs`).
 
 A few tips that save trouble:
 
@@ -132,8 +143,12 @@ for the full list.
 Page images are hosted on an external CDN and linked by full address:
 
 ```markdown
-![](https://img.bktus.com/xxxxxxxx.webp)
+![What the picture shows][img-1]
+
+[img-1]: https://img.bktus.com/xxxxxxxx.webp
 ```
+
+Put the `[img-1]:` line at the end of the file. External links work the same way.
 
 This keeps the repository small. Upload your image to the CDN first, then paste
 its address.
