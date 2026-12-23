@@ -15,12 +15,6 @@ see it, what it means, and what to do.
 You do not need to set anything up. The defaults are safe. Read on if a
 warning surprised you, or if you want extra checks.
 
-<Aside type="note" title="New in v2.2.3">
-
-Most of the checks on this page were added or changed in GpgFrontend v2.2.3.
-
-</Aside>
-
 ## Turn On Extra Checks
 
 Two extra checks are off by default. Turn them on if you often write to
@@ -68,34 +62,29 @@ same reason.
 
 The reason is one of these:
 
-| Message                                                                                              | What it means and what to do                                                                                                    |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **The key of ... has been revoked.**                                                                 | The owner has cancelled this key. Ask them for their new one.                                                                   |
-| **The key of ... expired on ....**                                                                   | The key is past its end date. Ask the owner to extend it, then [refresh it](/guides/key-server-operations/) or import it again. |
-| **The key of ... is disabled.**                                                                      | The key is marked as disabled. **KeyPair Management** lists it under **Disabled**. Pick another key.                            |
-| **The key of ... has no subkey that can encrypt.**                                                   | This key can only sign. Ask the owner for a key that can encrypt.                                                               |
-| **The encryption subkey of ... expired on ....**                                                     | The part of the key used for encrypting has expired, even though the main key has not. Ask the owner to extend it.              |
-| **The encryption subkey of ... has been revoked or disabled.**                                       | The part of the key used for encrypting has been cancelled.                                                                     |
-| **The key group ... has no keys in it.**                                                             | This [key group](/guides/key-group/) is empty. Add keys to it, or pick other keys.                                              |
-| **The key group ... holds a key that is missing or cannot be encrypted to.**                         | A key in this [key group](/guides/key-group/) is gone or cannot encrypt. Fix or remove it in the group.                         |
-| **The key of ... is DSA or RSA under 2048 bits, which this engine refuses to use (RFC 9580).**       | rPGP only. Ask for a newer key, or use a GnuPG key database.                                                                    |
-| **The encryption subkey of ... is ElGamal or Brainpool P-512, which this engine cannot encrypt to.** | rPGP only. Use a GnuPG key database.                                                                                            |
+| Reason                                                                                           | What it means and what to do                                          |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| The key of ... has been revoked.                                                                 | The owner has cancelled this key. Ask for the new one.                |
+| The key of ... expired on ....                                                                   | The key is past its end date. Ask the owner to extend it.             |
+| The key of ... is disabled.                                                                      | Pick another key. **KeyPair Management** lists it under **Disabled**. |
+| The key of ... has no subkey that can encrypt.                                                   | This key can only sign. Ask for a key that can encrypt.               |
+| The encryption subkey of ... expired on ....                                                     | The part used for encrypting has expired. Ask the owner to extend it. |
+| The encryption subkey of ... has been revoked or disabled.                                       | The part used for encrypting has been cancelled. Ask for a new key.   |
+| The key group ... has no keys in it.                                                             | Add keys to the group, or pick other keys.                            |
+| The key group ... holds a key that is missing or cannot be encrypted to.                         | Fix that key, or remove it from the group.                            |
+| The key of ... is DSA or RSA under 2048 bits, which this engine refuses to use (RFC 9580).       | rPGP only. The key is too weak. Ask for a newer key.                  |
+| The encryption subkey of ... is ElGamal or Brainpool P-512, which this engine cannot encrypt to. | rPGP only. Use a GnuPG key database.                                  |
+
+After the owner extends a key, [refresh it](/guides/key-server-operations/) or
+import it again. For key groups, see [Key Groups](/guides/key-group/). A key
+that is too weak for rPGP may still work in a GnuPG key database.
 
 Dates are shown as year, month, day, for example `2026-03-08`.
 
-<Aside type="note" title="New in v2.3.0">
+<Aside type="note" title="Changed in v2.3.0">
 
 The reasons for a disabled key and for an empty key group are new. The rPGP
-engine can now encrypt to keys on the Brainpool P-256 and P-384 curves, so
-the last reason names only Brainpool P-512.
-
-</Aside>
-
-<Aside type="note" title="New in v2.2.6">
-
-The last three reasons are new. Before v2.2.6, a key group with a broken key
-could still be picked, and the broken key was left out without a word. Keys
-that rPGP refuses were only said to have no subkey that can encrypt.
+engine can now encrypt to keys on the Brainpool P-256 and P-384 curves.
 
 </Aside>
 
@@ -130,8 +119,9 @@ message. So the post-quantum protection does not hold for it.
 
 ## Weak Recipient Keys (rPGP Engine)
 
-The rPGP engine follows the current OpenPGP rules. It will not encrypt to
-keys that those rules call too weak, or to keys it can't work with:
+The rPGP engine follows the current OpenPGP rules. It does not encrypt to keys
+that those rules call too weak, or to keys it can't work with. For these keys,
+**Encrypt** is greyed out:
 
 - **DSA** keys.
 - **RSA** keys shorter than **2048 bits**.
@@ -139,21 +129,27 @@ keys that those rules call too weak, or to keys it can't work with:
 - Elliptic-curve keys (a modern, compact kind of key) built on the
   **Brainpool P-512** or **secp256k1** curves. A curve is the maths such a key is
   built on.
-- Elliptic-curve keys set up to use an old, weak hash method: **MD5**,
-  **SHA-1** or **RIPEMD-160**.
 
-If only some of the ticked keys are like that, GpgFrontend skips them and
-encrypts to the rest. The result in the Status Panel says **Encrypted with
-warnings. Some recipients could not be added. Please review the invalid
-recipient list.** The details list each skipped key under **Invalid
-Recipients**, with its fingerprint and the reason.
+Ask the owner for a newer, stronger key. If that is not possible, use a GnuPG
+key database.
 
-The people whose keys were skipped **cannot** read the message. Ask them for a
-newer, stronger key.
+### If the Result Says "Encrypted With Warnings"
 
-If none of the ticked keys can be used, nothing is encrypted.
+Two rare faults only show up while rPGP encrypts: an encryption subkey that is a
+short RSA key inside a stronger key, and an elliptic-curve key set up to use an
+old, weak hash method (**MD5**, **SHA-1** or **RIPEMD-160**).
 
-There is one more case where rPGP encrypts nothing. Some keys say they can only
+GpgFrontend then skips that key and encrypts to the rest. The result in the
+Status Panel says **Encrypted with warnings. Some recipients could not be added.
+Please review the invalid recipient list.** The details list each skipped key
+under **Invalid Recipients**, with its fingerprint and the reason.
+
+The people whose keys were skipped **cannot** read the message. If none of the
+ticked keys can be used, nothing is encrypted.
+
+### If Two Keys Need Different Message Formats
+
+Some keys say they can only
 read the newer message format, while other keys can't read that format. If
 you tick both kinds at once, there is no format that every recipient can read,
 so the whole encryption fails. Encrypt the message separately for each group.
@@ -169,13 +165,6 @@ tampering with it cannot be detected. It may be a legacy message.**
 
 Ask the sender to encrypt the message again with up-to-date software.
 
-<Aside type="note" title="Changed in v2.2.3">
-
-In v2.2.2, the text of such a message was still shown. It is now held back,
-because there is no way to know if someone changed it.
-
-</Aside>
-
 ## Signed by a Key You Do Not Have
 
 When you decrypt or verify a signed message, you need the signer's public key
@@ -188,12 +177,6 @@ as a **warning**, not a failure:
 
 Until you import that key and check again, you do not know who signed the
 message. See [Import & Export Key Pair](/guides/import-export-key-pair/).
-
-<Aside type="note" title="Changed in v2.2.3">
-
-A missing signer key used to count as a failure, and the output was not kept.
-
-</Aside>
 
 ## Files Are Only Written When the Operation Works
 

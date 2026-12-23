@@ -150,28 +150,21 @@ Right-click an item in the File Panel to see what you can do with it:
 The window checks the name as you type. The **Create** or **Rename** button
 stays greyed out, and a short message says why:
 
-| Message                                                                          | What to do                                                        |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **Enter a folder name.** or **Enter a file name.**                               | The box is empty. Type a name.                                    |
-| **The name must not contain path separators.**                                   | Remove any `/` or `\`.                                            |
-| **This name is reserved.** or **This name is reserved by the operating system.** | Pick another name.                                                |
-| **The name must not contain < > : " \| ? \* or end in a dot or a space.**        | Windows only. Remove those signs, or the dot or space at the end. |
-| **Enter a name different from the current one.**                                 | When renaming, the name is still the same. Change it.             |
-| **A file or folder with this name already exists.**                              | Pick another name.                                                |
-
-The Windows rule about signs and a dot or space at the end is new in v2.2.6.
+- **Enter a folder name.** or **Enter a file name.** The box is empty. Type a
+  name.
+- **The name must not contain path separators.** Remove any `/` or `\`.
+- **This name is reserved.** or **This name is reserved by the operating
+  system.** Pick another name.
+- **The name must not contain < > : " | ? \* or end in a dot or a space.** This
+  appears on Windows only. Remove those signs, or the dot or space at the end.
+- **Enter a name different from the current one.** When renaming, the name is
+  still the same. Change it.
+- **A file or folder with this name already exists.** Pick another name.
 
 If the name is fine but the item still cannot be made or renamed, for example
 because you are not allowed to write to that folder, a message says so. Its
 title is **Unable to Create Folder**, **Unable to Create File** or **Unable to
 Rename**.
-
-<Aside type="note" title="Changed in v2.2.3">
-
-Making and renaming files and folders now uses one clear window that checks
-the name before you click.
-
-</Aside>
 
 ## Encrypt, Decrypt, Sign, or Verify a File
 
@@ -196,15 +189,15 @@ instead. See [Choose ASCII or Binary Output](#choose-ascii-or-binary-output).
 
 ### Which Buttons Work on What You Selected
 
-Each button only works on certain items. If a button is greyed out, check
-what you selected:
+Each button only works on certain items. The ending of the file name decides. If
+a button is greyed out, check what you selected:
 
-| Button                                               | Works on                                                        | Does not work on                                   |
-| ---------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------- |
-| **Encrypt**, **Encrypt & Sign** and **Sym. Encrypt** | Files and folders                                               | Files that end in `.gpg`, `.pgp`, `.asc` or `.sig` |
-| **Decrypt** and **Decrypt & Verify**                 | Folders, and files that end in `.gpg`, `.pgp` or `.asc`         | Other files                                        |
-| **Sign**                                             | Files and folders                                               | Files that end in `.gpg`, `.pgp`, `.asc` or `.sig` |
-| **Verify**                                           | Folders, and files that end in `.gpg`, `.pgp`, `.asc` or `.sig` | Other files                                        |
+| Button                                            | Folders | Files                                      |
+| ------------------------------------------------- | ------- | ------------------------------------------ |
+| **Encrypt**, **Encrypt & Sign**, **Sym. Encrypt** | Yes     | All, except `.gpg`, `.pgp`, `.asc`, `.sig` |
+| **Sign**                                          | Yes     | All, except `.gpg`, `.pgp`, `.asc`, `.sig` |
+| **Decrypt**, **Decrypt & Verify**                 | Yes     | Only `.gpg`, `.pgp`, `.asc`                |
+| **Verify**                                        | Yes     | Only `.gpg`, `.pgp`, `.asc`, `.sig`        |
 
 Capital letters in these endings do not matter: `REPORT.PDF.GPG` counts as a
 `.gpg` file.
@@ -292,11 +285,10 @@ is. You send both files together. You need **your private key**.
    own** key. If you tick no key, or a key that can't sign, **Sign** is greyed
    out.
 3. **Click Sign.**
-4. **Choose a key, if asked.** If your key has more than one part that can
-   sign and still works (not revoked or expired), a window called **Select
-   Signing Key(s)** opens. The main key counts too, if it can sign. Tick the
-   key or subkey to use and click **Confirm**. Your choice is used with the
-   rPGP engine. With GnuPG, GnuPG itself chooses which signing part to use.
+4. **Choose a key, if asked.** If a window called **Select Signing Key(s)**
+   opens, tick the key or subkey to use and click **Confirm**. It opens when
+   more than one part of your key can sign. See
+   [Sign Text](/guides/text-operations/#sign-text).
 5. **Enter your passphrase** when asked.
 6. **Find the signature file.** It appears next to the original, for example
    `report.pdf.sig`.
@@ -444,12 +436,6 @@ Two selected files may lead to the same new file name. For example,
 `notes.gpg` and `notes.asc` would both decrypt to `notes`. Then an **Error**
 message lists them, and nothing is done. Process those files one at a time.
 
-<Aside type="note" title="New in v2.2.5">
-
-GpgFrontend checks for this since v2.2.5.
-
-</Aside>
-
 ![The batch mode button marked at the right of the path bar][img-5]
 
 ![Three files selected in Batch Mode, with Encrypt marked][img-6]
@@ -465,12 +451,12 @@ places.
 Select the folder in the File Panel instead of a file, then encrypt it the
 same way as a file. GpgFrontend does two things:
 
-1. It packs the folder into one archive (a `.tar` file) that holds all its
-   files and subfolders. GpgFrontend does this itself. You don't need a
-   separate tar program.
-2. It encrypts that archive. You get a `.tar.gpg` file (binary) or a
-   `.tar.asc` file (ASCII), depending on your output format. For example, a
-   folder called `photos` becomes `photos.tar.gpg`.
+- It packs the folder into one archive (a `.tar` file) that holds all its
+  files and subfolders. GpgFrontend does this itself. You don't need a
+  separate tar program.
+- It encrypts that archive. You get a `.tar.gpg` file (binary) or a
+  `.tar.asc` file (ASCII), depending on your output format. For example, a
+  folder called `photos` becomes `photos.tar.gpg`.
 
 To pack folders as ZIP instead, choose **ZIP** for
 **Archive for encrypted folders:** in
@@ -490,11 +476,11 @@ GpgFrontend treats a file as an encrypted archive when its name ends in
 `.tar` or `.zip`, followed by `.gpg`, `.pgp` or `.asc`. Capital letters do not
 matter. GpgFrontend does two things:
 
-1. It decrypts the file back into the `.tar` or `.zip` archive.
-2. It unpacks that archive into a folder next to the encrypted file, with the
-   same files and subfolders as the original. The folder gets the name without
-   the two endings: `photos.tar.gpg` becomes the folder `photos`, and
-   `My.Photos.TAR.PGP` becomes `My.Photos`.
+- It decrypts the file back into the `.tar` or `.zip` archive.
+- It unpacks that archive into a folder next to the encrypted file, with the
+  same files and subfolders as the original. The folder gets the name without
+  the two endings: `photos.tar.gpg` becomes the folder `photos`, and
+  `My.Photos.TAR.PGP` becomes `My.Photos`.
 
 You don't need to unpack anything by hand.
 
@@ -539,13 +525,6 @@ If a folder with that name is already there, GpgFrontend asks first. If you
 go on, your existing folder is not deleted. It is renamed to `photos.bak`
 and kept next to the new one. If `photos.bak` is taken too, the name is
 `photos.bak-2`, then `photos.bak-3`, and so on.
-
-<Aside type="note" title="Changed in v2.2.5">
-
-Before v2.2.5, an existing folder with the same name was deleted and
-replaced. Now it is kept as `<name>.bak`.
-
-</Aside>
 
 ## Work on Each File in a Folder
 
@@ -640,11 +619,11 @@ so there is no place beside it. For the limits, see
 
 The ending of a file name tells you what kind of file it is:
 
-| Ending   | What the file holds                                                                                              |
-| -------- | ---------------------------------------------------------------------------------------------------------------- |
-| **.asc** | ASCII output, also called ASCII-armored. Only normal text characters. It can be encrypted data or a signature.   |
-| **.gpg** | Binary output. The file is encrypted, or encrypted and signed. It is smaller than an ASCII file.                 |
-| **.sig** | A binary signature file. It holds a signature only.                                                              |
+| Ending   | What the file holds                                            |
+| -------- | -------------------------------------------------------------- |
+| **.asc** | Encrypted data or a signature, written as normal text (ASCII). |
+| **.gpg** | Encrypted data in binary form. Smaller than an ASCII file.     |
+| **.sig** | A signature only, in binary form.                              |
 
 ### Choose ASCII or Binary Output
 
@@ -659,6 +638,7 @@ to paste into an email.
 1. Open **Settings** and go to the **General** section.
 2. Find the option **Use Binary Mode for File Operations**.
 3. Check it for binary (`.gpg` / `.sig`), or uncheck it for ASCII (`.asc`).
+4. Click **OK**. On macOS, close the window instead.
 
 </Steps>
 

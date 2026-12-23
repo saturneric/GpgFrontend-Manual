@@ -31,12 +31,6 @@ password that you use nowhere else, and share it in a safe way. See
 
 </Aside>
 
-## How It Works
-
-1. You choose a **strong password**.
-2. GpgFrontend uses that password to **encrypt** the data.
-3. Anyone with the **same password** can **decrypt** it.
-
 ## Encrypt With a Password
 
 The action is called **Sym. Encrypt**.
@@ -74,13 +68,6 @@ plain button of its own. For more about such buttons, see
 
 ![The main window toolbar, with the shared Encrypt button marked][img-2]
 
-<Aside type="note" title="Changed in v2.2.3">
-
-Before v2.2.3, **Sym. Encrypt** always had its own toolbar button. Now it
-shares the **Encrypt** button when another action in its row is ticked.
-
-</Aside>
-
 ### Encrypt Text or a File
 
 <Steps>
@@ -101,6 +88,17 @@ shares the **Encrypt** button when another action in its row is ticked.
 
 ![The Encrypt button's list open, with Sym. Encrypt marked][img-3]
 
+<Aside type="caution" title="Can the other person open it?">
+
+The other person needs **exactly the same password** to decrypt it.
+
+If your key database uses the **rPGP** engine, they also need a program that
+knows the current OpenPGP standard, such as GpgFrontend with rPGP. GnuPG cannot
+open it. If they use GnuPG, encrypt with a GnuPG key database. See
+[Technical Details](#technical-details-gnupg-vs-rpgp).
+
+</Aside>
+
 ### Encrypt Several Files at Once
 
 In the File Panel, turn on Batch Mode and select several files or folders
@@ -115,12 +113,6 @@ nothing is encrypted.
 
 Before v2.2.6, GpgFrontend asked for the password once for every file or
 folder.
-
-</Aside>
-
-<Aside type="note" title="Same password">
-
-The other person needs **exactly the same password** to decrypt the message.
 
 </Aside>
 
@@ -195,13 +187,6 @@ The passphrase is turned into the symmetric key with an **Argon2id** S2K.
 Argon2 needs a lot of memory on purpose. This makes guessing a weak passphrase
 much more costly than with the classic iterated-and-salted S2K.
 
-<Aside type="note" title="Changed in v2.2.3">
-
-rPGP now writes passphrase-encrypted messages as SEIPD v2. Up to v2.2.2 it
-used SEIPD v1. Both kinds still decrypt.
-
-</Aside>
-
 #### Choose How Much Memory Argon2 Uses
 
 Argon2 needs memory to turn your password into a key. The same amount is
@@ -220,12 +205,6 @@ choose the amount:
 </Steps>
 
 The choice applies only to messages you encrypt from now on.
-
-<Aside type="note" title="New in v2.2.3">
-
-The **Argon2 Parameters:** setting is new. Before, rPGP always used 2 GB.
-
-</Aside>
 
 <Aside type="caution" title="rPGP symmetric output needs a modern tool">
 

@@ -32,15 +32,15 @@ Every task on this page works on the text in the current **Text Editor** tab.
 You can start each task in three ways: a toolbar button, the **Operations**
 menu, or a keyboard shortcut. They all do the same thing:
 
-| Task                         | Toolbar button | **Operations** menu  | Shortcut     |
-| ---------------------------- | -------------- | -------------------- | ------------ |
-| Encrypt                      | **Encrypt**    | **Encrypt**          | <kbd>Ctrl</kbd>+<kbd>E</kbd>       |
-| Encrypt and sign             | (not at first) | **Encrypt & Sign**   | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> |
-| Encrypt with a password only | (not at first) | **Sym. Encrypt**     | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>   |
-| Decrypt                      | **Decrypt**    | **Decrypt**          | <kbd>Ctrl</kbd>+<kbd>D</kbd>       |
-| Decrypt and verify           | (not at first) | **Decrypt & Verify** | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> |
-| Sign                         | **Sign**       | **Sign**             | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> |
-| Verify                       | **Verify**     | **Verify**           | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> |
+| Task                    | Toolbar button | **Operations** menu  | Shortcut                                      |
+| ----------------------- | -------------- | -------------------- | --------------------------------------------- |
+| Encrypt                 | **Encrypt**    | **Encrypt**          | <kbd>Ctrl</kbd>+<kbd>E</kbd>                  |
+| Encrypt and sign        | (not at first) | **Encrypt & Sign**   | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> |
+| Encrypt with a password | (not at first) | **Sym. Encrypt**     | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>   |
+| Decrypt                 | **Decrypt**    | **Decrypt**          | <kbd>Ctrl</kbd>+<kbd>D</kbd>                  |
+| Decrypt and verify      | (not at first) | **Decrypt & Verify** | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> |
+| Sign                    | **Sign**       | **Sign**             | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> |
+| Verify                  | **Verify**     | **Verify**           | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> |
 
 On macOS, press <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>, and
 <kbd>Option</kbd> instead of <kbd>Alt</kbd>. For every shortcut, see
@@ -202,7 +202,7 @@ key**.
 3. **Click Sign.** Or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>.
 4. **Choose a subkey, if asked.** If your key has more than one part that can
    sign and still works (not revoked or expired), a window called
-   **Select Signing Key(s)** opens. The main key counts too, if it can sign.
+   **Select Signing Key(s)** opens. The primary key counts too, if it can sign.
    Tick the key or subkey to use and click **Confirm**. Your choice is used
    with the rPGP engine. With GnuPG, GnuPG itself chooses which signing part
    to use.
@@ -218,6 +218,13 @@ key**.
 
 ![Signed text between the BEGIN and END lines, with a green Sign report][img-4]
 
+<Aside type="caution" title="Do not edit signed text">
+
+After signing, do not change anything in the text, not even a space or an empty
+line. Any change, however small, makes the signature fail.
+
+</Aside>
+
 <Aside type="note" title="Sign is greyed out?">
 
 **Sign** only works when every ticked key can sign. If you ticked no key, or
@@ -231,17 +238,9 @@ out. Untick the keys that can't sign, and tick your own key.
 A ticked key may be one that can sign, but cannot be used right now. For
 example, it has expired or was revoked, or its private key is not on this
 computer. Then a message called **Sign** opens before the passphrase window.
-This works the same for text and for files.
-It says "These checked keys cannot sign and are left out:" and names each key
+This works the same for text and for files. It says "These checked keys cannot sign and are left out:" and names each key
 and why. Click **OK** to sign with the other keys, or **Cancel** to stop.
 (New in v2.3.0.)
-
-<Aside type="caution" title="Do not edit signed text">
-
-After signing, do not change anything in the text, not even a space or an empty
-line. Any change, however small, makes the signature fail.
-
-</Aside>
 
 ## Verify a Signature
 
@@ -260,7 +259,7 @@ list.
 4. **Read the result in the Status Panel.**
    - **Green**: the signature is good. The message is unchanged and was signed
      by the key shown. If you have not marked that key as trusted, the text
-     says **Valid but Not Fully Trusted**, but the colour is still green.
+     says so, but the colour is still green.
    - **Orange**: the signature could not be fully checked. Most often you
      don't have the sender's public key. See
      [If the Sender's Key Is Missing](#if-the-senders-key-is-missing).
@@ -272,6 +271,30 @@ list.
 The text in the tab is not changed when you verify.
 
 ![A signed message in the tab, and a green Verify report in the Status Panel][img-5]
+
+### What the Result Words Mean
+
+The report gives each signature its own status:
+
+| Status                        | What it means                                                         |
+| ----------------------------- | --------------------------------------------------------------------- |
+| **Fully Valid** or **Valid**  | The signature is good.                                                |
+| **Valid (Not Fully Trusted)** | The signature is good, but you have not marked the key as trusted.    |
+| **Valid (with Issues)**       | The signature is good, but something else is wrong. Read the warning. |
+| **Key Missing**               | You don't have the sender's public key, so nothing was checked.       |
+| **Key Expired**               | The signing key is past its end date.                                 |
+| **Signature Expired**         | The sender gave the signature an end date, and it has passed.         |
+| **Key Revoked**               | The owner has cancelled the signing key. Do not rely on it.           |
+| **Key Not Authorized**        | This key is not allowed to sign. Do not rely on it.                   |
+| **Invalid**                   | The signature is bad, or it cannot be accepted.                       |
+
+With the rPGP engine, a good signature says **Valid**, never **Fully Valid**.
+rPGP has no owner trust, so it cannot say how much you trust the signer. Check
+the fingerprint to be sure who signed.
+
+The **Details** view of the Status Panel uses slightly different words, for
+example **Valid but Not Fully Trusted** and **Invalid Signature**. To mark a key
+as trusted, see [Trust a Key](/guides/openpgp-trust-manage/).
 
 A few more things the report can tell you:
 
@@ -313,7 +336,7 @@ This window needs the KeyServerSync module. If that module is turned off, the
 window does not appear.
 
 - Click **Yes** to search the key server for the keys. Each missing key is
-  searched for. (Before v2.2.6, only the first one was.)
+  searched for.
 - Click **No** to stop. A message called **Verification Incomplete** reminds
   you that you can import the keys later. Then
   [import the key](/guides/import-export-key-pair/) yourself and verify again.
@@ -378,15 +401,6 @@ character for character.
 
 Pressing <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a normal new line, the same
 as <kbd>Enter</kbd>.
-
-<Aside type="note" title="Changed in v2.2.3">
-
-Earlier versions sometimes changed line endings and special spaces before an
-operation. v2.2.3 keeps the text exactly. So a signature may now give a
-different result than it did in v2.2.2. If a signature made with an older
-version fails to verify, ask the sender to sign the text again.
-
-</Aside>
 
 ## Undo After an Operation
 

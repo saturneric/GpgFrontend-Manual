@@ -17,20 +17,6 @@ of it into links.
 single line of letters and numbers. You can paste the line into any chat app,
 and the line does not show what it is.
 
-<Aside type="note" title="New in v2.2.2">
-
-Instant messaging was added in GpgFrontend v2.2.2.
-
-</Aside>
-
-<Aside type="note" title="Changed in v2.2.3">
-
-Instant messaging now comes from a module that ships with GpgFrontend. The
-toolbar buttons for it are gone. Use the **Operations** menu instead. **IM
-Encrypt** now also works with a password when no key is ticked.
-
-</Aside>
-
 ## Send a Message
 
 <Steps>
@@ -64,25 +50,18 @@ says "The message could not be encrypted." The reason follows, when
 GpgFrontend knows it. The window has the same title for **IM Encrypt &
 Sign**.
 
-<Aside type="note" title="Changed in v2.3.0">
-
-Before v2.3.0, nothing happened in this case, so the menu item seemed to do
-nothing.
-
-</Aside>
-
 ### What the Status Panel Shows
 
 After encrypting, the Status Panel shows the usual encryption result, plus an
 **Instant Messaging** card with these lines:
 
-| Line                                                    | What it shows                                                                                                         |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Encoding**                                            | How the line is written.                                                                                              |
-| **Container Format**                                    | The version of the message format.                                                                                    |
-| **Message Book**                                        | Whether you use your own shared phrase or the built-in default.                                                       |
-| **Book Fingerprint**                                    | A short code for your phrase, if you set one. Without a phrase, the card shows **Set a Phrase** instead, with the place to set it. |
-| **OpenPGP Payload**, **Token Length** and **Wire Overhead** | Sizes, which you can usually ignore.                                                                              |
+- **Message Book**: whether you use your own shared phrase or the built-in one.
+- **Book Fingerprint**: a short code for your phrase, if you set one. Without a
+  phrase, the card shows **Set a Phrase** instead, with the place to set it.
+- **Encoding** and **Container Format**: how the line is written, and the version
+  of the message format. You can usually ignore these.
+- **OpenPGP Payload**, **Token Length** and **Wire Overhead**: sizes. You can
+  usually ignore these too.
 
 ## Read a Message
 
@@ -153,13 +132,6 @@ phrase into a book, for example because the computer ran low on memory.
 GpgFrontend then refuses to send or read IM messages with that phrase. It
 never quietly uses the built-in phrase instead.
 
-<Aside type="note" title="Changed in v2.2.6">
-
-**Copy** now clears the phrase from the clipboard after a minute. A phrase
-you paste stays hidden until you click **Show**.
-
-</Aside>
-
 The **Message Book Phrase** box has these buttons:
 
 | Button              | What it does                                              |
@@ -172,7 +144,8 @@ The **Message Book Phrase** box has these buttons:
 
 A copied phrase is cleared from the clipboard after a minute, or when you quit
 GpgFrontend, unless you copied something else meanwhile. Clipboard history
-tools are asked not to keep it.
+tools are asked not to keep it. A phrase you paste stays hidden until you click
+**Show**.
 
 <Aside type="caution" title="You must both use exactly the same phrase">
 
@@ -180,9 +153,6 @@ If the phrases do not match, your friend cannot read your messages at all. The
 fingerprint check is there so you notice this straight away.
 
 </Aside>
-
-If you set a phrase in v2.2.2, you do not need to set it again. GpgFrontend
-moves it over by itself.
 
 ### What Happens Without a Phrase
 
