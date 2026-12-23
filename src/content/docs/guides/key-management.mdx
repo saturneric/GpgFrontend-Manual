@@ -56,7 +56,7 @@ which one.
 ## Right-Click a Key
 
 This is where most of the work happens. Right-click any key for a menu of
-things you can do to it. All of this is new in v2.2.2.
+things you can do to it.
 
 The menu only lists what you can do with the key you clicked. For example,
 **Export Private Key...** is missing for a key you have no private key for.
@@ -156,8 +156,7 @@ key could be deleted. The key list shows the ones that are still there."
 
 <Aside type="note" title="Changed in v2.2.6">
 
-The **Deleting Keys** window now lists every key you picked and says clearly
-when private keys go with them. **Set Expiry...**, **New Subkey** and
+**Set Expiry...**, **New Subkey** and
 **Generate Revocation Certificate...** are now greyed out for revoked keys
 and for keys whose primary key is not here.
 
@@ -191,13 +190,9 @@ To look someone up on a key server, open **Key** > **Import Key** and choose
 For the full steps, see
 [Key Server Operations](/guides/key-server-operations/).
 
-<Aside type="note" title="Changed in v2.2.3">
-
-The key server items now come from the key server module (an add-on that
-comes with GpgFrontend). If it is turned off, these items are not in the
-menus. See [Module Controller](/advanced/module-controller/).
-
-</Aside>
+These items come from the key server module (an add-on that comes with
+GpgFrontend). If it is turned off, they are not in the menus. See
+[Module Controller](/advanced/module-controller/).
 
 ## Right-Click an Empty Area
 
@@ -218,17 +213,17 @@ For more ways to bring keys in, see
 
 These work anywhere in the **KeyPair Management** window:
 
-| Keys | What it does |
-| --- | --- |
-| <kbd>Ctrl</kbd>+<kbd>N</kbd> | **New Keypair**: open the window to make a key. |
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> | **Quick Generate**: make a key in one click. |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> | **New Subkey** for the selected key. |
-| <kbd>Ctrl</kbd>+<kbd>O</kbd> | **File** > **Open**: import a key from a file. |
-| <kbd>Ctrl</kbd>+<kbd>V</kbd> | Import a key from the clipboard. |
-| <kbd>Ctrl</kbd>+<kbd>F</kbd> | **Find Key**: jump to the search box. |
-| <kbd>F5</kbd> | **Refresh Key List**. |
-| <kbd>Delete</kbd> | **Delete Selected Keys**. |
-| <kbd>Ctrl</kbd>+<kbd>Q</kbd> | **Close** the window. |
+| Action                                        | Keys                                          |
+| --------------------------------------------- | --------------------------------------------- |
+| **New Keypair**                               | <kbd>Ctrl</kbd>+<kbd>N</kbd>                  |
+| **Quick Generate**                            | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>   |
+| **New Subkey** for the selected key           | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> |
+| **File** > **Open**: import a key from a file | <kbd>Ctrl</kbd>+<kbd>O</kbd>                  |
+| Import a key from the clipboard               | <kbd>Ctrl</kbd>+<kbd>V</kbd>                  |
+| **Find Key**: jump to the search box          | <kbd>Ctrl</kbd>+<kbd>F</kbd>                  |
+| **Refresh Key List**                          | <kbd>F5</kbd>                                 |
+| **Delete Selected Keys**                      | <kbd>Delete</kbd>                             |
+| **Close** the window                          | <kbd>Ctrl</kbd>+<kbd>Q</kbd>                  |
 
 On macOS, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>, and
 <kbd>Option</kbd> instead of <kbd>Alt</kbd>.
@@ -249,8 +244,7 @@ On macOS, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>, and
      level. A window called **Modify Owner Trust Level** opens and says how
      many checked keys the level applies to. Pick a level and click **OK**.
      If all the keys have the same level now, that level is picked at first.
-     If not, **Undefined** is picked. (Changed in v2.3.0. Before,
-     **Undefined** was always picked at first.)
+     If not, **Undefined** is picked.
    - **Extend Expiry of Checked Keys...**: set a new expiry date on all of
      them at once. Useful when several keys expire around the same time. It
      only changes keys you have the private key for. Despite the name, the
@@ -308,20 +302,20 @@ If a menu item is greyed out, hover over it. The tooltip says why.
 
 The usual reasons are simple:
 
-| Tooltip                                                                                | What it means                                                                           |
-| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| "Select a key first."                                                                  | Nothing is selected.                                                                    |
-| "Select exactly one key for this."                                                     | The action only works on one key at a time.                                             |
-| "Only available for a key, not a key group."                                           | You selected a key group.                                                               |
-| "Only available for a key you own the private half of."                                | You cannot change someone else's key.                                                   |
-| "The secret of this key's primary key is not here, so the key cannot be changed here." | Only the subkeys are here. Exporting still works.                                       |
-| "This key has been revoked and is changed no more."                                    | A revoked key cannot be changed.                                                        |
-| "This key carries no email address."                                                   | There is nothing to copy.                                                               |
-| "You need a private key to certify with."                                              | Certifying uses one of your private keys, and you have none.                            |
-| "Check or select at least one key first."                                              | Tick or select a key.                                                                   |
-| "Tick the box beside at least one key first."                                          | **Delete Checked Keys** only works on ticked keys.                                      |
-| "Expiry can only be changed on keys you own."                                          | None of the keys you picked for **Extend Expiry of Checked Keys...** has a private key. |
-| "This keyring holds no private keys."                                                  | **Back Up All Private Keys...** has nothing to save.                                    |
+| Tooltip                                                                              | What it means                                        |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| Select a key first.                                                                  | Nothing is selected.                                 |
+| Select exactly one key for this.                                                     | The action only works on one key at a time.          |
+| Only available for a key, not a key group.                                           | You selected a key group.                            |
+| Only available for a key you own the private half of.                                | You cannot change someone else's key.                |
+| The secret of this key's primary key is not here, so the key cannot be changed here. | Only the subkeys are here. Exporting still works.    |
+| This key has been revoked and is changed no more.                                    | A revoked key cannot be changed.                     |
+| This key carries no email address.                                                   | There is nothing to copy.                            |
+| You need a private key to certify with.                                              | You have no private key to certify with.             |
+| Check or select at least one key first.                                              | Tick or select a key.                                |
+| Tick the box beside at least one key first.                                          | **Delete Checked Keys** only works on ticked keys.   |
+| Expiry can only be changed on keys you own.                                          | None of the keys you picked has a private key.       |
+| This keyring holds no private keys.                                                  | **Back Up All Private Keys...** has nothing to save. |
 
 If only the subkeys of a key are on this device, **Set Expiry...**, **New
 Subkey** and **Generate Revocation Certificate...** are greyed out. They need

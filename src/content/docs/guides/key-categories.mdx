@@ -50,19 +50,26 @@ Some categories are built in. GpgFrontend fills them for you.
 
 The **KeyPair Management** window has these:
 
-| Category                                 | What it shows                                                                                                                           |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **All**                                  | Every key.                                                                                                                              |
-| **Key Group**                            | Your key groups.                                                                                                                        |
-| **Only Public Key**                      | Keys you have no private key for. These are other people's keys.                                                                        |
-| **Has Private Key**                      | Keys you own.                                                                                                                           |
-| **Expiring Soon**                        | Keys that expire soon. At first that means within the next 30 days. You can change the number of days (see the tip below).            |
-| **No Primary Key**                       | Keys where you do not have the private part of the primary key. Keys you only have the public part of are listed here too.            |
-| **Revoked**, **Expired**, **Disabled**   | Keys with a problem.                                                                                                                    |
+| Category                               | What it shows                                                             |
+| -------------------------------------- | ------------------------------------------------------------------------- |
+| **All**                                | Every key.                                                                |
+| **Key Group**                          | Your key groups.                                                          |
+| **Only Public Key**                    | Other people's keys. You have no private key for them.                    |
+| **Has Private Key**                    | Keys you own.                                                             |
+| **Expiring Soon**                      | Keys that expire within the next 30 days.                                 |
+| **No Primary Key**                     | Keys without the primary key's private part, so also other people's keys. |
+| **Revoked**, **Expired**, **Disabled** | Keys with a problem.                                                      |
 
 **Only Public Key**, **Has Private Key** and **No Primary Key** leave out
 expired, revoked and disabled keys. You find those in **Revoked**,
 **Expired** and **Disabled**, or under **All**.
+
+<Aside type="tip" title='Change what "soon" means'>
+
+Open **Settings**, go to **General**, and set **Warn about keys expiring
+within** to the number of days you want.
+
+</Aside>
 
 The **Key ToolBox** has a shorter list, made for picking keys:
 
@@ -88,13 +95,6 @@ the one in the Key ToolBox:
 Clicking a category only changes which keys you see. Keys you ticked in one
 category stay ticked when you switch to another. A category that holds a
 ticked key shows a dot. If a category has no keys, the window says so.
-
-<Aside type="tip" title='Change what "soon" means'>
-
-Open **Settings**, go to **General**, and set **Warn about keys expiring
-within** to the number of days you want.
-
-</Aside>
 
 ## Make Your Own
 
@@ -138,14 +138,6 @@ keys will be added to the new category.
 
 </TabItem>
 </Tabs>
-
-<Aside type="note" title="Changed in v2.2.4">
-
-Making or changing a category now uses one window, with the name, the colour
-and a preview together. It used to ask for the name and the colour in two
-separate small windows.
-
-</Aside>
 
 ## Put Keys in a Category
 
@@ -193,21 +185,12 @@ Right-click a category in the **KeyPair Management** window to find:
 - **Set Colour...** and **Reset Colour**: change only the colour. These work
   on the built-in categories too.
 - **Edit Category...**: change the name and colour in the same window as
-  above. Click **Save** when you are done. (Before v2.2.4 this was **Rename
-  Category**.) Only for your own categories.
+  above. Click **Save** when you are done. Only for your own categories.
 - **Delete Category...**: remove the category. Only the label goes. Your keys
   are never touched. Only for your own categories.
 
 To change the order, drag a category up or down the list. GpgFrontend
 remembers the order.
-
-<Aside type="note" title="Where the Favourite tab went">
-
-GpgFrontend v2.2.2 replaced the old **Favourite** tab with categories. Old
-favourites are not carried over. Make a category and put those keys back in
-it.
-
-</Aside>
 
 ## Good to Know
 

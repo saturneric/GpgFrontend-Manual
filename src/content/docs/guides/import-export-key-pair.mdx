@@ -57,23 +57,35 @@ You can import a public or private key in a few ways.
 
 ### Choose Where the Key Comes From
 
-| Choice          | Where you find it       | What it does                                                                                                                                            |
-| --------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **File**        | Both windows            | Pick a public or private key file.                                                                                                                      |
-| **Editor**      | Main window only        | Imports the key from the text in the current editor tab. Paste the key into a tab first.                                                                |
-| **Clipboard**   | Both windows            | Imports the key text you copied to your clipboard. In the **KeyPair Management** window you can also press <kbd>Ctrl</kbd>+<kbd>V</kbd>.                |
-| **Key Package** | KeyPair Management only | Imports keys from a protected backup file. See [Key Package](/advanced/key-package/).                                                                   |
-| **Key Server**  | Both windows            | Search for the person, and double-click a result to import that key. **Public keys only.** See [Key Server Operations](/guides/key-server-operations/). |
+#### File
 
-A few more details:
+Pick a public or private key file. The file window shows **Keyring files** only:
+files that end in `.asc`, `.gpg` or `.pgp`. A key file can be at most 16 MB. In
+the **KeyPair Management** window, **File** > **Open** (<kbd>Ctrl</kbd>+<kbd>O</kbd>)
+does the same.
 
-- **File**: the file window shows **Keyring files** only: files that end in
-  `.asc`, `.gpg` or `.pgp`. A key file can be at most 16 MB. In the **KeyPair
-  Management** window, **File** > **Open** does the same. The shortcut is
-  <kbd>Ctrl</kbd>+<kbd>O</kbd>.
-- **Key Server**: a key server is a website that stores public keys. If the
-  key server module is turned off, **Key Server** is not in the menu. See
-  [Module Controller](/advanced/module-controller/).
+#### Clipboard
+
+Imports the key text you copied. In the **KeyPair Management** window you can
+also press <kbd>Ctrl</kbd>+<kbd>V</kbd>.
+
+#### Key Server
+
+A key server is a website that stores **public keys**. Search for the person, and
+double-click a result to import that key. See
+[Key Server Operations](/guides/key-server-operations/). If the key server
+module is turned off, this choice is not in the menu. See
+[Module Controller](/advanced/module-controller/).
+
+#### Editor
+
+Only in the main window. Imports the key from the text in the current editor
+tab. Paste the key into a tab first.
+
+#### Key Package
+
+Only in the **KeyPair Management** window. Imports keys from a protected backup
+file. See [Key Package](/advanced/key-package/).
 
 ### Drag and Drop Keys
 
@@ -92,14 +104,6 @@ A few more details:
 
 A dropped file that is bigger than 16 MB, or that GpgFrontend cannot read, is
 skipped. A message lists the files that were not imported.
-
-<Aside type="note" title="Changed in v2.2.5">
-
-Dropping keys on the **KeyPair Management** window now asks first, the same
-as the Key ToolBox. Key files up to 16 MB can be imported. Before, the limit
-for a picked file was 1 MB.
-
-</Aside>
 
 ## Import a Key Backup From OpenKeychain
 
@@ -176,6 +180,9 @@ Double-click a row to open that key's details. Right-click a row for two
 choices: **Show Key Details** and **Copy Fingerprint**. Click **OK** to close
 the window.
 
+If GpgFrontend found no key at all, you only see the message "No keys found
+to import".
+
 ### If a Key Shares a Key With Another Key Pair
 
 Rarely, an imported key pair carries a key (the primary key or a subkey) that
@@ -205,9 +212,6 @@ checked more strictly, and a private key file made by GnuPG that holds only
 placeholders (no real secret) is stored as a public key.
 
 </Aside>
-
-If GpgFrontend found no key at all, you only see the message "No keys found
-to import".
 
 ## Export a Key
 
@@ -384,7 +388,7 @@ You can save them all in one go:
    key database into one protected file, called a
    [Key Package](/advanced/key-package/). Keys whose private parts are all on
    a smart card, or that hold no real private part here, are left out: such a
-   backup could not sign or decrypt anything. (Changed in v2.2.6.)
+   backup could not sign or decrypt anything.
 2. The same window opens as for any Key Package, with all private keys
    already included. When it asks what you want to do with the keys, choose
    **Move them to another device**, so a PIN protects the backup.
@@ -414,6 +418,8 @@ Make a backup before you do something that can lose a key:
 - **Before you move a key onto a smart card.** The private key leaves your
   computer. See
   [Move an Existing Key to the Card](/guides/smart-card/#move-an-existing-key-to-the-card).
+- **Before you update from 2.2 to 2.3, if you use the rPGP engine.** Version 2.2
+  cannot open the key database any more afterwards.
 - **Before you try a beta or a release candidate.** These test versions use
   the same keys and settings as your normal GpgFrontend. See
   [Version Numbering Policy](/appendix/version-policy/#stable-beta-release-candidate-and-nightly).

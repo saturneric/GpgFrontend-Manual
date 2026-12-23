@@ -22,16 +22,6 @@ Key servers are handy when:
 GpgFrontend gives you simple buttons and windows for all of this. You do not
 need to type any commands.
 
-<Aside type="note" title="Changed in v2.2.3">
-
-You can now check whether a key is published. The old **Sync Public Key**
-button in the Key ToolBox was removed. The **Network Ability** option in
-**Settings**, **Network** was removed too. That option checked on its own
-whether your keys were published. Use **Refresh Public Key From Key Server** and **Check
-Publication Status** instead.
-
-</Aside>
-
 ## Find and Import a Key
 
 <Steps>
@@ -76,8 +66,7 @@ HTTP, so anyone on the network can see and change what you look up." Click
 
 <Aside type="note" title="New in v2.3.0">
 
-GpgFrontend now warns you before it searches a typed-in `http://` server. So
-does v2.2.7.
+GpgFrontend now warns you before it searches a typed-in `http://` server.
 
 </Aside>
 
@@ -116,12 +105,6 @@ else the server sends back:
 Before v2.2.6, GpgFrontend imported whatever keys the server sent back.
 
 </Aside>
-
-You can then check the key in the key list:
-
-- when the key was made;
-- its user ID and key ID;
-- whether it is expired or revoked.
 
 ## Work With One Key
 
@@ -227,12 +210,6 @@ To confirm an address, ask for verification on the key server's website. See
 GpgFrontend never checks this by itself. Each check tells the server which
 key you are interested in. So GpgFrontend only asks the server when you click.
 
-<Aside type="note" title="New in v2.2.3">
-
-**Check Publication Status** is new in v2.2.3.
-
-</Aside>
-
 <Aside type="note" title="Changed in v2.3.0">
 
 Before v2.3.0, a VKS server that had the key was always reported as
@@ -274,13 +251,6 @@ Good to know:
   Refresh Stopped** or **Key Publishing Stopped** message appears. None of the
   fetched keys are imported. Start the batch again.
 - GpgFrontend waits up to 15 seconds for each answer from the server.
-
-<Aside type="note" title="Changed in v2.2.3">
-
-Publishing and refreshing many keys at once first came in v2.2.2. Since
-v2.2.3, GpgFrontend sends the keys as one batch.
-
-</Aside>
 
 ## Choose Your Key Servers
 
@@ -337,13 +307,6 @@ nothing or shows an error.
 
 - **Test Selected**: test the selected server again and update its **Status**.
 - **Delete Selected**: remove the selected server from the list.
-
-<Aside type="note" title="Changed in v2.2.2">
-
-Before v2.2.2, publishing always used `keys.openpgp.org`. Now it uses the
-default server you choose here.
-
-</Aside>
 
 ## If the Key Server Items Are Missing
 

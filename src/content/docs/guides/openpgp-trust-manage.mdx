@@ -38,14 +38,8 @@ Two words come up often on this page:
 - **Owner Trust** comes from GnuPG. It only works when GnuPG is the active
   engine. With the rPGP engine, its menus and buttons are hidden.
 - **Certifying** UIDs works with both engines. Only taking a certification
-  back (**Revoke Certification...**) needs GnuPG.
-
-</Aside>
-
-<Aside type="note" title="Changed in v2.3.0">
-
-You can now certify UIDs, and see the certifications on a key, with the rPGP
-engine too. Before, this needed GnuPG.
+  back (**Revoke Certification...**) needs GnuPG. Before v2.3.0, certifying
+  needed GnuPG too.
 
 </Aside>
 
@@ -66,13 +60,19 @@ own Web of Trust without a central authority.
 
 The trust levels are:
 
-| Level         | What it means                                                                                                                                                                                                              |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Undefined** | You have not decided yet. (A key whose level you never set shows **Unknown** in its details.)                                                                                                                             |
-| **Never**     | You do not trust this owner to vouch for other keys.                                                                                                                                                                       |
-| **Marginal**  | You trust this owner a little.                                                                                                                                                                                             |
-| **Full**      | You trust this owner completely.                                                                                                                                                                                           |
-| **Ultimate**  | This is your own key. GnuPG gives this level to keys it makes for you. GpgFrontend never changes a level by itself. If you import one of your own keys from elsewhere, it starts as **Unknown**. Set it to **Ultimate** yourself. |
+| Level         | What it means                                        |
+| ------------- | ---------------------------------------------------- |
+| **Undefined** | You have not decided yet.                            |
+| **Never**     | You do not trust this owner to vouch for other keys. |
+| **Marginal**  | You trust this owner a little.                       |
+| **Full**      | You trust this owner completely.                     |
+| **Ultimate**  | This is your own key.                                |
+
+A key whose level you never set shows **Unknown** in its details.
+
+GnuPG gives **Ultimate** to keys it makes for you. GpgFrontend never changes a
+level by itself. So if you import one of your own keys from elsewhere, it starts
+as **Unknown**. Set it to **Ultimate** yourself.
 
 With Owner Trust, you stay in control of your trust network and you do not
 need constant updates from key servers.
@@ -119,8 +119,8 @@ private key for. For your own keys, use one of the other ways.
 
 <Aside type="tip" title="Several keys at once">
 
-Since v2.2.2 you can set the level of several keys at once. In the **KeyPair
-Management** window, tick the keys you want. Then open the **Operations** menu
+You can set the level of several keys at once. In the **KeyPair Management**
+window, tick the keys you want. Then open the **Operations** menu
 and choose **Bulk**, then **Set Owner Trust for Checked Keys...**. The
 **Modify Owner Trust Level** window asks which level to apply to the checked
 keys. If they all have the same level now, that level is picked for you.
@@ -232,15 +232,6 @@ computer.
 You can also certify one of your own keys with another of your own keys.
 **Certify Key...** is greyed out when you have no private key to certify with.
 
-<Aside type="note" title="Changed in v2.2.4">
-
-The certify window was redesigned. It used to be called **Sign For Key's
-UID(s)**, with a **Sign** button. On the **UIDs** tab, **Sign UID** is now
-**Certify User ID...**. GpgFrontend now always certifies with the key you
-tick.
-
-</Aside>
-
 ### Take Back a Certification
 
 <Steps>
@@ -261,41 +252,25 @@ The key's own self-signature cannot be taken back this way. Revoking it would
 withdraw the UID, so use **Revoke UID** for that. See
 [Certifications on a UID](/guides/view-keypair-info/#certifications-on-a-uid).
 
-<Aside type="note" title="New in v2.2.4">
-
-**Revoke Certification...** is new in v2.2.4.
-
-</Aside>
-
 ![The UIDs tab with the Certifications of Selected User ID list highlighted][img-3]
 
 ### What Happens to Your Certification
 
-GpgFrontend was not designed to send these signatures to key servers for you.
-
-- GpgFrontend does not upload your signed UIDs to key servers on its own.
-- If you do upload one, whether it is accepted depends on each key server's
-  rules.
+GpgFrontend does not upload your signed UIDs to key servers on its own. If you
+upload the key yourself, each key server decides whether it keeps your
+certification.
 
 ### Why Uploads Are Not Automatic
 
 A third-party signature is a signature on a key that someone other than the
 key's owner made. Your certification of another person's key is one.
 
-**Key servers behave differently.**
-
-- keys.openpgp.org and other key servers treat third-party signatures
-  differently.
-- Some accept them, some need the UID checked first, and some reject them.
-
-**Keys would get bigger.**
-
-- Every extra signature makes the public key larger.
-- Many third-party signatures would make keys very large and slow to sync.
-
-**Most people do not need it.**
-
-- Most users check fingerprints by hand and rely on Owner Trust.
+- **Key servers behave differently.** Some accept third-party signatures, some
+  need the UID checked first, and some reject them.
+- **Keys would get bigger.** Every extra signature makes the public key larger
+  and slower to sync.
+- **Most people do not need it.** They check fingerprints by hand and rely on
+  Owner Trust.
 
 ## Trust in Organizations
 
@@ -310,16 +285,7 @@ signs everyone's key.
   certificates). It is usually done with gpgsm, the GnuPG tool for S/MIME
   (email signed and encrypted with such certificates).
 
-GpgFrontend does not support gpgsm or CA management yet. It may be added later
-if users want it.
-
-## Possible Future Features
-
-- An optional prompt after you sign a UID, asking if you want to upload the
-  updated key.
-- A clear warning that keys get larger when you upload third-party signatures.
-- Support for organization trust models, such as CA-based signing and
-  certificates.
+GpgFrontend does not support gpgsm or CA management.
 
 [img-1]: https://img.bktus.com/QAqcbIEY.webp
 [img-2]: https://img.bktus.com/mhHyMwPf.webp

@@ -94,15 +94,6 @@ With the rPGP engine, the window shows a note for a v4 key: "Post-quantum
 subkeys are not offered: this key uses the v4 key format. Generate a v6 key
 to use them." With GnuPG, this note does not appear.
 
-<Aside type="note" title="Changed in v2.2.4">
-
-The window used to be called **Generate New Subkey** and showed every option
-at once (**Usage**, **Algorithm**, **Key Length**, **Expire Date**, **Non
-Expired**). Now you pick what the subkey is for, and the detailed choices are
-under **Expert Mode**.
-
-</Aside>
-
 <Aside type="tip" title="Plan ahead">
 
 When you set up a key, make one subkey for each job you need (signing,
@@ -127,8 +118,7 @@ That's all you need to add a subkey.
 
 <Aside type="tip" title="Change one subkey's passphrase on its own">
 
-Since v2.2.2 you can give a single subkey a new passphrase without touching
-the others. On the **Keychain** tab, right-click the subkey and choose **Change
+You can give a single subkey a new passphrase without touching the others. On the **Keychain** tab, right-click the subkey and choose **Change
 Passphrase**.
 
 You are asked for the current passphrase first. Only after you enter it
@@ -180,26 +170,12 @@ subkeys. You can revoke and replace those. But if you lose the primary key,
 you lose control of your whole identity, so **back it up safely first**. See
 [Back Up Your Keys](/guides/import-export-key-pair/#back-up-your-keys).
 
-The setup has three steps:
+First you export the subkeys to a file. Then you import that file into another
+key database. At the end, you back up the full key and delete it from this
+computer.
 
-1. Export a subkey to its own file.
-2. Import that file into another key database.
-3. Remove the primary key, and use the subkeys on their own.
-
-<Aside type="note" title="Changed in v2.2.6">
-
-Exporting subkeys without the primary key now works with the rPGP engine too.
-Before v2.2.6, it needed the GnuPG engine. You can also export several
-subkeys into one file.
-
-</Aside>
-
-<Aside type="note" title="Changed in v2.3.0">
-
-With the rPGP engine, you can now also export the subkeys of a version 6
-key.
-
-</Aside>
+This works with both engines. With the rPGP engine it needs v2.2.6 or later,
+and v2.3.0 or later for a version 6 key.
 
 ### Step 1: Export Your Subkeys
 
@@ -236,40 +212,72 @@ key.
    database that should hold the subkey. See
    [Key Databases](/advanced/key-database/).
 
-   ![Switch Key Database][img-4]
+   ![The key database button in the Key ToolBox, with its list open][img-4]
 
 2. **Import the file**: click **Import** in the top toolbar and choose
    **File**. Browse to the exported subkey file.
 
-   ![Import the Subkey][img-5]
+   ![The Import button in the toolbar, with its menu open][img-5]
 
 3. **Select the file**: pick the subkey file and click **Open**. The subkey is
    imported into the key database you chose.
 4. **Check it**: find the key in the **Key ToolBox**, then double-click it to
    open its **Key Details**.
 
-   ![Verify Imported Subkey][img-6]
+   ![The imported key in the Key ToolBox][img-6]
 
 </Steps>
 
-### Step 3: Use a Key Without Its Primary Key
+### Step 3: Move the Full Key Off This Computer
 
-Once the subkey is in its own database, you can store your primary key
-somewhere safe and delete it from GpgFrontend. The key still works for
-everyday tasks, with a few limits.
+Your full key, with the primary key in it, is still in the first key database.
+Now you put a copy somewhere safe and delete it here.
+
+<Aside type="danger" title="Do not delete before you have checked the backup">
+
+If the backup does not work, your primary key is gone for good. You then lose
+control of your identity: you cannot add subkeys, change dates or revoke
+anything any more.
+
+</Aside>
+
+<Steps>
+
+1. In the **Key ToolBox**, switch back to the key database that holds the full
+   key.
+2. Make a backup on an offline drive, as shown in
+   [Back Up Your Keys](/guides/import-export-key-pair/#back-up-your-keys). Make
+   a [revocation certificate](/advanced/key-revocation/#make-a-revocation-certificate)
+   too, and keep it with the backup.
+3. Check the backup: import it into a
+   [temporary profile](/advanced/temporary-profiles/), and look for the key
+   there. Its **Type** must be `pub/sec`, without a `#`.
+4. Click **Manage Keys**. In the list, right-click the key and choose **Delete
+   Selected Keys**. Read the question, then click **Yes**.
+5. Switch to the key database with the subkeys. Encrypt a short text to
+   yourself and decrypt it, to see that it works.
+
+</Steps>
+
+When you need the primary key again, for example to add a subkey or to change
+a date, import the backup, make the change, and repeat these steps.
+
+### Step 4: Use a Key Without Its Primary Key
+
+The key still works for everyday tasks, with a few limits.
 
 In the **Key ToolBox**, a `#` at the end of the **Type** (for example,
 `pub/sec#`) means the private primary key isn't in this key database. This is
 expected when you have removed the primary key on purpose and kept the subkeys
 for daily use.
 
-![Meaning of '#' Symbol][img-7]
+![A key with the type pub/sec# in the Key ToolBox][img-7]
 
 To confirm, open the key's **Key Details**. On the **KeyPair** tab, the
 **Primary Key Existence** field should say **Does not exist**, and a grey line
 under the fingerprint says **The primary key's secret is not on this device.**
 
-![Primary Key Not Exists][img-8]
+![Key Details, with Primary Key Existence set to Does not exist][img-8]
 
 **What still works** with only subkeys present:
 
@@ -277,7 +285,7 @@ under the fingerprint says **The primary key's secret is not on this device.**
 - You can **sign**, but only if you kept a signing subkey. So make a signing
   subkey before you remove the primary key, if you'll need one later.
 
-![Use Subkey to Encrypt][img-9]
+![Encrypting to a key that has only its subkeys here][img-9]
 
 **What you can't do** without the primary key:
 
@@ -291,8 +299,7 @@ All of these tasks need the private primary key.
 ## Add a Decryption Subkey (ADSK)
 
 The **Add** button on the **Keychain** tab also has an **Add ADSK(s)...**
-item. ADSK is short for
-Additional Decryption Subkey. It attaches another key's encryption subkey to
+item. ADSK is short for Additional Decryption Subkey. It attaches another key's encryption subkey to
 your key. Messages encrypted to you can then also be read by the owner of that
 other key (for example, your organization's backup key).
 

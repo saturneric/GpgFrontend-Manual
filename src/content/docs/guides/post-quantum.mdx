@@ -6,7 +6,7 @@ sidebar:
   label: Post-Quantum Keys
 ---
 
-import { Aside, Badge, Card, CardGrid, Steps } from "@astrojs/starlight/components";
+import { Aside, Card, CardGrid, Steps } from "@astrojs/starlight/components";
 
 GpgFrontend lets you make and use **post-quantum keys** with a few clicks. You
 do not need the command line. This page explains in plain words what that
@@ -33,14 +33,8 @@ years?"
 If the answer is yes, it makes sense to start using new, **quantum-proof**
 encryption now, before quantum computers catch up. This kind of encryption is
 called **post-quantum**. NIST, the standards office of the United States, has
-approved a new set of post-quantum algorithms. OpenPGP is starting to use them.
-
-<Aside type="note" title="Changed in v2.2.3">
-
-The rPGP engine now follows the finished standard for post-quantum OpenPGP
-(RFC 9980). In v2.2.2 it followed an earlier draft of that standard.
-
-</Aside>
+approved a new set of post-quantum algorithms, and there is now a finished
+standard for using them in OpenPGP (RFC 9980).
 
 <Aside type="tip" title="Do you actually need this?">
 
@@ -81,23 +75,28 @@ A quick plain-words guide:
 With the rPGP engine, all of them need the newer **version 6 (v6)** key
 format. GpgFrontend picks v6 for you when you choose a post-quantum option.
 
-The table below lists the exact options for reference. The last column shows
-which engine can make each one. **KEM** (key encapsulation mechanism) is the
-part that locks the one-time key of a message, so it is used for encryption.
+The tables below list the exact options and which engine can make each one.
 
-| Algorithm              | OpenPGP Type | Purpose    | Engine support |
-| ---------------------- | ------------ | ---------- | -------------- |
-| ML-KEM-768 + X25519    | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| ML-KEM-1024 + X448     | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> <Badge text="rPGP" variant="tip" /> |
-| ML-KEM-768 + X448      | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> |
-| ML-KEM-1024 + X25519   | Hybrid KEM   | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> |
-| ML-KEM-768 or ML-KEM-1024 + NIST P-256, P-384 or P-521 | Hybrid KEM | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> |
-| ML-KEM-768 or ML-KEM-1024 + Brainpool P-256, P-384 or P-512 | Hybrid KEM | Encryption | <Badge text="GnuPG 2.5+" variant="note" /> |
-| ML-DSA-65 + Ed25519    | Hybrid sign  | Signing    | <Badge text="rPGP" variant="tip" /> |
-| ML-DSA-87 + Ed448      | Hybrid sign  | Signing    | <Badge text="rPGP" variant="tip" /> |
-| SLH-DSA-SHAKE-128S     | Hash-based   | Signing    | <Badge text="rPGP" variant="tip" /> |
-| SLH-DSA-SHAKE-128F     | Hash-based   | Signing    | <Badge text="rPGP" variant="tip" /> |
-| SLH-DSA-SHAKE-256S     | Hash-based   | Signing    | <Badge text="rPGP" variant="tip" /> |
+**For encryption.** These are all hybrids of ML-KEM and a classic curve:
+
+| Algorithm                                            | GnuPG 2.5+ | rPGP |
+| ---------------------------------------------------- | ---------- | ---- |
+| ML-KEM-768 + X25519                                  | yes        | yes  |
+| ML-KEM-1024 + X448                                   | yes        | yes  |
+| ML-KEM-768 + X448                                    | yes        | no   |
+| ML-KEM-1024 + X25519                                 | yes        | no   |
+| ML-KEM-768 or 1024 + NIST P-256, P-384 or P-521      | yes        | no   |
+| ML-KEM-768 or 1024 + Brainpool P-256, P-384 or P-512 | yes        | no   |
+
+**For signing:**
+
+| Algorithm           | Kind       | GnuPG 2.5+ | rPGP |
+| ------------------- | ---------- | ---------- | ---- |
+| ML-DSA-65 + Ed25519 | Hybrid     | no         | yes  |
+| ML-DSA-87 + Ed448   | Hybrid     | no         | yes  |
+| SLH-DSA-SHAKE-128S  | Hash-based | no         | yes  |
+| SLH-DSA-SHAKE-128F  | Hash-based | no         | yes  |
+| SLH-DSA-SHAKE-256S  | Hash-based | no         | yes  |
 
 <Aside type="note" title="GnuPG and rPGP keys are not the same">
 
@@ -147,8 +146,7 @@ That's it. You now hold a post-quantum OpenPGP key.
 ## Encrypt to Post-Quantum and Classic Keys Together
 
 If one message goes to recipients with post-quantum keys and recipients with
-classic keys, GpgFrontend shows a **Mixed Recipient Types** warning (new in
-v2.2.3). Anyone who can break a classic key can read the whole message, so it
+classic keys, GpgFrontend shows a **Mixed Recipient Types** warning. Anyone who can break a classic key can read the whole message, so it
 is safer to encrypt one message for each group. See
 [Mixing Post-Quantum and Classical Recipients](/guides/encryption-safety/#mixing-post-quantum-and-classical-recipients).
 

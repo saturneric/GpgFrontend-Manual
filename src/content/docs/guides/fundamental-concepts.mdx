@@ -6,7 +6,7 @@ sidebar:
   order: 1
 ---
 
-import { Aside, Card, CardGrid } from "@astrojs/starlight/components";
+import { Aside, Card, CardGrid, Steps } from "@astrojs/starlight/components";
 import EncryptSignFigure from "../../../components/figures/EncryptSignFigure.astro";
 import KeyStructureFigure from "../../../components/figures/KeyStructureFigure.astro";
 
@@ -114,15 +114,20 @@ or import them.
 
 You now know enough to begin. A good first path, in this order:
 
+<Steps>
+
 1. [Getting Started](/overview/getting-started/): install GpgFrontend for your
    platform.
 2. [Generate Key Pair](/guides/generate-key/): make your key pair, then back
    it up safely.
-3. Lock something so only the right person can open it. Use
+3. [Import & Export Key Pair](/guides/import-export-key-pair/): exchange
+   public keys with others. You need a person's public key to lock something for
+   them.
+4. Lock something so only the right person can open it. Use
    [File Operations](/guides/file-operations/) for a file, or
    [Text Operations](/guides/text-operations/) for a text message.
-4. [Import & Export Key Pair](/guides/import-export-key-pair/): exchange
-   public keys with others.
+
+</Steps>
 
 If you ever feel stuck, the
 [Frequently Asked Questions (FAQ)](/overview/faq/) page answers the most
