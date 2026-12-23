@@ -13,8 +13,8 @@ ways to carry them across:
 
 | File                    | What it carries                   | Phone opens it | Phone makes it |
 | ----------------------- | --------------------------------- | -------------- | -------------- |
-| Profile file (`.gfp`)   | Your whole setup: keys, settings. | Yes            | Yes            |
-| Key package (`.gfpack`) | Only the keys you pick.           | Yes            | No             |
+| Profile file (`.gfp`)   | Your whole setup: keys, settings  | Yes            | Yes            |
+| Key package (`.gfpack`) | Only the keys you pick            | Yes            | No             |
 
 The phone uses only the rPGP engine. Keep this in mind when your keys on the
 computer are in GnuPG. See [Keys Kept in GnuPG](#keys-kept-in-gnupg) below.
@@ -97,7 +97,7 @@ Keys in your computer's own GnuPG key database do not go into a profile file
 at all. Neither do the keys of a **Local Only** key database. After the
 import, the app then says that this database is unavailable: "It pointed at
 keys kept outside the profile, which stay on the other device." See
-[What Travels in a Profile Package](/advanced/key-database/#what-travels-in-a-profile-package).
+[What Travels in a Profile File](/advanced/key-database/#what-travels-in-a-profile-file).
 
 To bring keys like these to your phone, send them in a key package.
 
