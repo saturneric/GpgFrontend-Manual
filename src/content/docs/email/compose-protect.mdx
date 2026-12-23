@@ -76,7 +76,7 @@ or **To:** is filled in from your keys when you sign or encrypt.
 
 </Aside>
 
-To add more people:
+### Add More People
 
 <Steps>
 
@@ -133,14 +133,7 @@ to. A key ID is a short code that names a key. So the other readers can see
 the Bcc person's key ID, and may work out who got a secret copy.
 
 When you send an encrypted message with Bcc people, GpgFrontend warns you
-about this with **Blind recipients may be identifiable** (new in v2.2.6).
-
-</Aside>
-
-<Aside type="note" title="New in v2.2.3">
-
-The header fields are now part of the message tab. The old pop-up window that
-asked for From, To and Subject is gone.
+about this with **Blind recipients may be identifiable**.
 
 </Aside>
 
@@ -193,6 +186,10 @@ was encrypted to, or the only usable key for that address. Your own keys are
 not ticked. An address with several keys is left for you to choose (see
 [Pick the Keys](#pick-the-keys)). **Forward** clears the ticks.
 
+On a message you are still writing, these buttons are not on the row. You find
+**Send...** and **Attach File...** there instead. Other actions are under
+**More**.
+
 ### Answer Encrypted Mail
 
 An answer to an encrypted message should be encrypted too:
@@ -208,10 +205,6 @@ Replies now start from the keys of the message they answer, and answers to
 encrypted mail are kept encrypted.
 
 </Aside>
-
-On a message you are still writing, these buttons are not on the row. You find
-**Send...** and **Attach File...** there instead. Other actions are under
-**More**.
 
 ## Message and Raw Source
 
@@ -346,13 +339,13 @@ Encryption locks the content of a message. But some parts must stay readable,
 so that mail servers can deliver it. Know what others can see before you
 send.
 
-| Part of the message                                           | Who can read it                                                     |
-| ------------------------------------------------------------- | ------------------------------------------------------------------- |
-| The body text                                                 | Only the people you encrypted to                                    |
-| Attachments and their file names                              | Only the people you encrypted to                                    |
-| The **Subject**                                               | Only the people you encrypted to. On the outside it shows as `...`. |
-| **From**, **To**, **Cc**, **Date** and the other header lines | Anyone who handles the message, such as mail servers                |
-| The key IDs the message was encrypted to                      | Anyone who has the message, including every recipient               |
+| Part of the message                                       | Who can read it                                      |
+| --------------------------------------------------------- | ---------------------------------------------------- |
+| The body text                                             | Only the people you encrypted to                     |
+| Attachments and their file names                          | Only the people you encrypted to                     |
+| The **Subject**                                           | Only the people you encrypted to. Others see `...`.  |
+| **From**, **To**, **Cc**, **Date** and other header lines | Anyone who handles the message, such as mail servers |
+| The key IDs it was encrypted to                           | Anyone who has the message                           |
 
 The real subject is kept inside the encrypted part, so the people you
 encrypted to still see it. The message ID (a code that names the message)
@@ -380,10 +373,12 @@ used. This includes a key you ticked for a Bcc person. See
 
 ### You Cannot Read Your Own Message Unless You Add Your Key
 
-GpgFrontend encrypts only to the keys you tick. It does not add your own key
-by itself. If you do not tick your own key, you cannot open the message later,
-not even the copy in your Sent folder. See
-[Sign or Encrypt the Message](#sign-or-encrypt-the-message).
+GpgFrontend encrypts only to the keys you tick. If your own key is not one of
+them, you cannot open the message later, not even the copy in your Sent folder.
+
+To have your own key added every time, turn on **Also encrypt to my own key** in
+your account. See
+[Also Encrypt to Your Own Key](/email/accounts-sending/#also-encrypt-to-your-own-key).
 
 ## Signed and Encrypted Messages Are Locked
 
@@ -529,7 +524,7 @@ The **Also encrypted to your key**, **Not encrypted to your own key** and
 
 ## Tips and Troubleshooting
 
-- **Send... is grayed out.** Hover over the button. A tip tells you what is
+- **Send... is greyed out.** Hover over the button. A tip tells you what is
   missing, for example a subject, a recipient or a mail account.
 - **A signature shows as bad, but the text looks fine.** A signature covers the
   exact bytes of the message. Some programs change line endings or re-encode a

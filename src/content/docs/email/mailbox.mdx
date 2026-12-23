@@ -91,9 +91,8 @@ The Mailbox has four parts:
 The line at the bottom shows counts, such as **50 messages** or **3 unread**,
 and what the Mailbox is doing. When some messages wait to be decrypted, the
 line has a count such as **2 to decrypt**. Click it to list only those
-messages. At the right end, the arrows (**Newer
-messages** and **Older messages**) move between pages, for example **1-50 of
-2,000**.
+messages. At the right end, the arrows (**Newer messages** and **Older
+messages**) move between pages, for example **1-50 of 2,000**.
 
 ### Switch Accounts
 
@@ -476,34 +475,36 @@ or **Collapse** to show only a summary.
 The **Signed** column tells you if a file is covered by the message's
 signature:
 
-| Signed column                     | What it means                                              |
-| :-------------------------------- | :--------------------------------------------------------- |
-| **signed**                        | Covered, and the signature is good.                        |
-| **signed, not checked**           | Covered, but the signature has not been checked yet.       |
-| **signed, could not be checked**  | Covered, but the check gave no answer.                     |
-| **signature not good**            | Covered by a signature that failed. Do not trust it.       |
-| **unsigned**                      | Not covered. Anyone could have added this file.            |
+| Signed column                    | What it means                                        |
+| -------------------------------- | ---------------------------------------------------- |
+| **signed**                       | Covered, and the signature is good.                  |
+| **signed, not checked**          | Covered, but the signature has not been checked yet. |
+| **signed, could not be checked** | Covered, but the check gave no answer.               |
+| **signature not good**           | Covered by a signature that failed. Do not trust it. |
+| **unsigned**                     | Not covered. Anyone could have added this file.      |
 
 In a message that is **Only partly signed**, the covered files still show
 **signed**. **signed, not checked** also shows when the message had too many
 signed parts to check them all.
 
 File names lose hidden control characters. Such characters can make a name
-like `invoice.exe` look like `invoice.pdf` on screen (new in v2.2.6).
+like `invoice.exe` look like `invoice.pdf` on screen.
 
 ### Attachment Actions
 
 Click **Attachments** on the action row, or right-click a file in the list.
 The two menus offer these actions:
 
-| Action          | In the menu          | What it does                                                                               |
-| :-------------- | :------------------- | :----------------------------------------------------------------------------------------- |
-| **Open**        | Both                 | Opens the file with the app your computer uses for it. You can also double-click the file. |
-| **Save...**     | Both                 | Saves the selected files to a folder.                                                      |
-| **Remove**      | Both                 | Takes the selected files out of the message. This only works on a message you can edit.    |
-| **Save All...** | **Attachments** only | Saves every attachment to a folder.                                                        |
-| **Import Key**  | Right-click only     | Imports the file into your key database. This shows only when the file is an OpenPGP key.  |
-| **Copy Name**   | Right-click only     | Copies the file name.                                                                      |
+- **Open**: opens the file with the app your computer uses for it. You can also
+  double-click the file.
+- **Save...**: saves the selected files to a folder.
+- **Remove**: takes the selected files out of the message. This only works on a
+  message you can edit.
+- **Save All...** (only under **Attachments**): saves every attachment to a
+  folder.
+- **Import Key** (only on right-click): imports the file into your key database.
+  This shows only when the file is an OpenPGP key.
+- **Copy Name** (only on right-click): copies the file name.
 
 To open a file, GpgFrontend first writes a copy of it to a temporary folder on
 your computer. For an encrypted message, this copy is not encrypted. The
@@ -548,7 +549,7 @@ came from.
 <Aside type="note" title="Changed in v2.3.0">
 
 Older Office files (`.doc`, `.xls`, `.ppt`) are no longer opened for you.
-Save them instead. This is also so in v2.2.7.
+Save them instead.
 
 </Aside>
 

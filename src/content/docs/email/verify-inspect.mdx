@@ -39,22 +39,79 @@ there is a status button. We call it the **badge**. It tells you, in a few
 words, what kind of message this is. Click the badge to open the Security
 menu, which shows the details.
 
-| Badge                                | What it means                                                                                                                                                                |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Not signed or encrypted**          | An ordinary message. Nothing proves who sent it. This is normal for most email.                                                                                              |
-| **Encrypted**                        | The message is hidden. It has no signature.                                                                                                                                  |
-| **Signature not checked**            | The message has a signature, but it has not been checked yet. This says nothing good or bad so far.                                                                          |
-| **Encrypted, signature not checked** | The same, for an encrypted message.                                                                                                                                          |
-| **Signature verified**               | The signature is good: the message was not changed since it was signed. It also shows when the key is not fully trusted, so it does not prove the key belongs to the sender. |
-| **Only partly signed**               | The signatures are good, but some parts are not signed.                                                                                                                      |
-| **Encrypted, signature verified**    | The same, for an encrypted message.                                                                                                                                          |
-| **Signed by a different address**    | The signature is good, but the key belongs to a different address than the one in **From**. Be careful.                                                                      |
-| **Signature or key expired**         | The signature matches, but the signature or the key has expired.                                                                                                             |
-| **Signed by an unknown key**         | You do not have the sender's public key, so the signature cannot be checked. Import their key, then check again. This badge also shows when the result could not be read.    |
-| **Signature could not be checked**   | The check ran, but it could not give an answer. Trying again may help.                                                                                                       |
-| **Signing key not authorized**       | The signature is correct, but the key that made it is not allowed to sign. Do not trust it.                                                                                  |
-| **Bad signature**                    | The signature does not match the message, or the key was revoked. The message may have been changed. Do not trust it.                                                        |
-| **Malformed OpenPGP structure**      | The message says it uses OpenPGP, but it is not built the right way. It may not verify or decrypt.                                                                           |
+### Nothing to Worry About
+
+#### Signature verified
+
+The signature is good: the message was not changed since it was signed. It also
+shows when the key is not fully trusted, so it does not prove the key belongs to
+the sender.
+
+#### Encrypted, signature verified
+
+The same, for an encrypted message.
+
+#### Not signed or encrypted
+
+An ordinary message. Nothing proves who sent it. This is normal for most email.
+
+#### Encrypted
+
+The message is hidden. It has no signature.
+
+### Not Known Yet
+
+#### Signature not checked
+
+The message has a signature, but it has not been checked yet. This says nothing
+good or bad so far.
+
+#### Encrypted, signature not checked
+
+The same, for an encrypted message.
+
+#### Signed by an unknown key
+
+You do not have the sender's public key, so the signature cannot be checked.
+Import their key, then check again. This badge also shows when the result could
+not be read.
+
+#### Signature could not be checked
+
+The check ran, but it could not give an answer. Trying again may help.
+
+### Look Closer
+
+#### Only partly signed
+
+The signatures are good, but some parts are not signed.
+
+#### Signed by a different address
+
+The signature is good, but the key belongs to a different address than the one
+in **From**. Be careful.
+
+#### Signature or key expired
+
+The signature matches, but the signature or the key has expired.
+
+#### Malformed OpenPGP structure
+
+The message says it uses OpenPGP, but it is not built the right way. It may not
+verify or decrypt.
+
+### Do Not Trust It
+
+#### Bad signature
+
+The signature does not match the message, or the key was revoked. The message may
+have been changed.
+
+#### Signing key not authorized
+
+The signature is correct, but the key that made it is not allowed to sign.
+
+### Good to Know About Badges
 
 **Signature verified** means every part of the message is covered by a good
 signature. **Only partly signed** means some parts are outside every
@@ -178,18 +235,55 @@ Right-click a header to **Copy Value** or **Copy Whole Field**.
 
 These are the warnings you may see, in plain words:
 
-| Warning                                                         | What it means                                                                                                                                   |
-| :-------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Signed part no longer in canonical form**                     | A program changed the message after it was signed. Usually only the line endings changed. The signature may fail even though nobody meant harm. |
-| **Duplicate ... header**                                        | A header that should appear once appears more than once. Different email apps may show different values.                                        |
-| **Address may be disguised**                                    | An address uses letters that can look like a different, familiar address. Check it closely.                                                     |
-| **Replies go somewhere else**                                   | If you reply, your answer goes to a different domain than the sender's.                                                                         |
-| **Malformed signed section** or **Malformed encrypted section** | The message is not built the right way.                                                                                                         |
-| **Not everything is signed**                                    | Some parts are outside the signature. Anyone could have added them.                                                                             |
-| **Signature covers the encrypted data only**                    | The signature shows who sent the encrypted block, not who wrote what is inside. Anyone can sign a copy of someone else's encrypted message.     |
-| **Public key attached**                                         | The message carries a public key. A key in a message proves nothing about who sent it. Anyone can make a key with any name.                     |
-| **Detached signature attached**                                 | The message carries a signature file for something else. Opening the message does not check it.                                                 |
-| **Blind recipients are visible**                                | The message has a Bcc header, so every reader can see who got a secret copy.                                                                    |
+#### Not everything is signed
+
+Some parts are outside the signature. Anyone could have added them.
+
+#### Signature covers the encrypted data only
+
+The signature shows who sent the encrypted block, not who wrote what is inside.
+Anyone can sign a copy of someone else's encrypted message.
+
+#### Address may be disguised
+
+An address uses letters that can look like a different, familiar address. Check
+it closely.
+
+#### Replies go somewhere else
+
+If you reply, your answer goes to a different domain than the sender's.
+
+#### Duplicate ... header
+
+A header that should appear once appears more than once. Different email apps may
+show different values.
+
+#### Blind recipients are visible
+
+The message has a Bcc header, so every reader can see who got a secret copy.
+
+#### Public key attached
+
+The message carries a public key. A key in a message proves nothing about who
+sent it. Anyone can make a key with any name.
+
+#### Detached signature attached
+
+The message carries a signature file for something else. Opening the message does
+not check it.
+
+#### Signed part no longer in canonical form
+
+A program changed the message after it was signed. Usually only the line endings
+changed. The signature may fail even though nobody meant harm.
+
+#### Malformed signed section
+
+The signed part of the message is not built the right way.
+
+#### Malformed encrypted section
+
+The encrypted part of the message is not built the right way.
 
 ## Check Before Exporting
 
@@ -280,12 +374,6 @@ you set to **Read-only**.
 If the button says **Restart to Show Preview**, the preview was just
 installed. Restart GpgFrontend to use it.
 
-<Aside type="note" title="New in v2.2.4">
-
-HTML messages can now be previewed.
-
-</Aside>
-
 ## Check Again When Your Keys Change
 
 A check result depends on the keys you have. So GpgFrontend clears the
@@ -303,13 +391,6 @@ For example, a message that said **Signed by an unknown key** can show
 
 The panel that says whether you can open an encrypted message is updated by
 itself. So is the [Mailbox](/email/mailbox/): it checks its messages again.
-
-<Aside type="note" title="New in v2.2.3">
-
-Open messages now drop their old signature result after your key databases
-are reloaded.
-
-</Aside>
 
 [img-1]: https://img.bktus.com/VxtyZM0Y.webp
 [img-2]: https://img.bktus.com/c0jtxDj6.webp
